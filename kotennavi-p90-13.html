@@ -117,21 +117,10 @@
           <p class="ktn-mgmt-head__desc">取引は出品者と購入者のあいだで進むため、管理者の対応は状態の確認・連絡先の確認・問題が起きたときの強制キャンセルなどに限ります。</p>
         </div>
 
-        <div class="p315-urgent-filter">
-          <div class="p315-urgent-filter__info">
-            <span class="p315-urgent-filter__icon" aria-hidden="true">●</span>
-            <span class="p315-urgent-filter__text">要対応（事務局の操作が要る取引）が<strong class="p315-urgent-filter__count" id="p9013UrgentCount">3</strong>件あります</span>
-          </div>
-          <label class="p315-urgent-filter__check">
-            <input type="checkbox" id="p9013UrgentOnly" title="要対応の取引のみ表示">
-            要対応のみ表示
-          </label>
-        </div>
-
         <div class="p319-toolbar">
           <div class="p319-toolbar__filters p9013-filters">
             <!-- 検索の欄の並び（2026-11-12 ユーザー指示）：1段目＝取引番号・申込NID・取引状態／2段目＝作品の NID・URL・展覧会の NID・URL／3段目＝出品者の NID・購入者の UID・名前。
-               取引番号・申込NID・ID・URL・名前は、取引中・終了の両方から探し、見つかった方のタブを開く。展覧会は P90-12 の「取引管理 →」から ?ex=、作品は ?work= でも開ける -->
+               取引番号・申込NID・ID・URL・名前は、要対応のタブで見つからなければ一覧のタブを開く。展覧会は P90-12 の「取引管理 →」から ?ex=、作品は ?work= でも開ける -->
             <div class="p9013-row p9013-row--1">
               <label class="p319-filter p9013-q">
                 <span class="p319-filter__label">取引番号</span>
@@ -189,11 +178,12 @@
             <thead>
               <tr>
                 <th>申込NID<br>取引番号</th>
-                <th>作品名</th>
+                <th>作品名<br>展覧会名</th>
                 <th>出品者</th>
                 <th>購入者</th>
                 <th>取引状態</th>
-                <th>期限</th>
+                <th class="p9013-col-due">期限</th>
+                <th class="p9013-col-at">申込日時</th>
               </tr>
             </thead>
             <tbody>
@@ -315,6 +305,7 @@
             </tbody>
           </table>
         </div>
+        <nav class="ktn-pagination" id="p9013Pagination" aria-label="ページ送り" hidden></nav>
 
         <div class="p319-empty" id="p9013Empty" hidden>
           <p class="p319-empty__msg">該当する取引がありません。</p>

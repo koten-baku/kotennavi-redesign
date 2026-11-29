@@ -32,9 +32,10 @@
   <button class="dbtn" id="dbarEdit" onclick="setDemoMode('edit')">編集</button>
   <span class="dbar-sep">編集するユーザー：</span>
   <button class="dbtn" data-demo-uid="U-10007" onclick="p901DemoUser('U-10007')">ユーザー</button>
-  <button class="dbtn" data-demo-uid="U-10003" onclick="p901DemoUser('U-10003')">クリエイター＋LIAISON+</button>
-  <button class="dbtn" data-demo-uid="U-10120" onclick="p901DemoUser('U-10120')">ギャラリー＋LIAISON+</button>
-  <button class="dbtn" data-demo-uid="U-10530" onclick="p901DemoUser('U-10530')">LIAISON+ 取消済み</button>
+  <button class="dbtn" data-demo-uid="U-10003" onclick="p901DemoUser('U-10003')">クリエイター＋LIAISON+（利用可能）</button>
+  <button class="dbtn" data-demo-uid="U-10120" onclick="p901DemoUser('U-10120')">ギャラリー＋LIAISON+（利用可能）</button>
+  <button class="dbtn" data-demo-uid="U-10530" onclick="p901DemoUser('U-10530')">LIAISON+（承認済・Stripe設定中）</button>
+  <button class="dbtn" data-demo-uid="U-10640" onclick="p901DemoUser('U-10640')">LIAISON+（取消）</button>
   <button class="dbtn" data-demo-uid="U-20131" onclick="p901DemoUser('U-20131')">購入を止めている</button>
   <button class="dbtn" data-demo-uid="U-10712" onclick="p901DemoUser('U-10712')">停止中</button>
   <button class="dbtn" data-demo-uid="U-90001" onclick="p901DemoUser('U-90001')">管理者（A）</button>
@@ -302,7 +303,8 @@
     'U-10007': { email: 'hanako.y@example.com', nick: '山田 花子', role: '', cgApp: { role: 'gallery', st: 'pending', id: 'a3' }, lp: '', idOk: false, terms: { site: ['2026.04.01', '2026.04.08'] }, status: 'active', notify: { reminder: true, watch: true, news: false } },
     'U-10003': { email: 'toru.t@example.com', nick: '田中 透', role: 'creator', page: 'CR-1042', lp: 'on', lpApp: 'granted', idOk: true, terms: { site: ['2026.04.01', '2026.04.03'], lp: ['2026.04.01', '2026.05.20'] }, status: 'active', notify: { reminder: true, watch: false, news: false, audience: true, insight: true } },
     'U-10120': { email: 'info@yugen.example.com', nick: 'YUGEN Gallery', role: 'gallery', page: 'GA-0412', lp: 'on', lpApp: 'granted', idOk: true, terms: { site: ['2026.04.01', '2026.04.02'], lp: ['2026.04.01', '2026.04.15'] }, status: 'active', notify: { reminder: false, watch: false, news: true, audience: true, insight: false } },
-    'U-10530': { email: 'hayasaka.mio@example.com', nick: '早坂 美緒', role: 'creator', page: 'CR-2210', lp: '', lpApp: 'granted', lpRevoked: { date: '2026.11.05', reason: '費用の未払い' }, idOk: true, terms: { site: ['2026.04.01', '2026.04.11'], lp: ['2026.04.01', '2026.06.02'] }, status: 'active', notify: { reminder: true, watch: true, news: false, audience: true, insight: true } },
+    'U-10530': { email: 'hayasaka.mio@example.com', nick: '早坂 美緒', role: 'creator', page: 'CR-2210', lp: '', lpApp: 'granted', idOk: false, terms: { site: ['2026.04.01', '2026.04.11'], lp: ['2026.04.01', '2026.06.02'] }, status: 'active', notify: { reminder: true, watch: true, news: false, audience: true, insight: true } },
+    'U-10640': { email: 'ishikawa.haruka@example.com', nick: '石川 遥', role: 'creator', page: 'CR-2477', lp: '', lpApp: 'cancelled', idOk: false, terms: { site: ['2026.04.01', '2026.06.20'], lp: ['2026.04.01', '2026.07.01'] }, status: 'active', notify: { reminder: true, watch: true, news: true } },   /* LIAISON+ の申込を取消（2026-11-29） */
     'U-20131': { email: 'kobayashi.kenta@example.com', nick: '小林 健太', role: '', lp: '', buyStop: { date: '2026.11.02', reason: '支払期限切れが重なる' }, idOk: false, terms: { site: ['2026.04.01', '2026.05.09'] }, status: 'active', notify: { reminder: true, watch: true, news: false } },
     'U-90001': { email: 'yamamoto@koten-navi.com', username: 'yamamoto', nick: '山本', admin: 'A' },
     'U-90002': { email: 'suzuki@koten-navi.com', username: 'suzuki', nick: '鈴木', admin: 'L' },
@@ -362,23 +364,23 @@
     if (lp === 'on' && !b.idOk) w += '本人確認と口座の登録が済んでいないので、作品が売れても代金を振り込めません。';
     var rw = document.getElementById('p901RoleWarn'); rw.textContent = w; rw.hidden = !w;
     /* LIAISON+ の申込の状況（P90-11 と同じ状態名・2026-11-02）と、本人確認・口座 */
-    var st = b.lpRevoked ? ['cancelled', '出品停止中（' + b.lpRevoked.date + '・' + b.lpRevoked.reason + '）'] : b.lp === 'on' ? ['granted', '利用中'] :
-      b.lpApp === 'pending' ? ['pending', '申込の確認中'] : b.lpApp === 'cancelled' ? ['cancelled', '申込を取消（審査で）'] : b.lpApp === 'granted' ? ['pending', '承認済み・利用の準備中'] : ['new', '申込なし'];
-    document.getElementById('p901LpState').innerHTML = '<span class="ktn-review-status ktn-review-status--' + st[0] + '">' + st[1] + '</span>';
+    /* LIAISON+ の状態は P90-7・P90-8 と同じ5つ（申込中・確認中・承認済・Stripe設定中・利用可能・取消・2026-11-29）。申込が無いときは「申込なし」 */
+    var lk = b.lp === 'on' ? 'active' : b.lpApp === 'granted' ? 'stripe' : b.lpApp === 'new' ? 'new' : b.lpApp === 'pending' ? 'pending' : b.lpApp === 'cancelled' ? 'cancelled' : '';
+    var lpChip = lk ? '<span class="ktn-review-status ktn-review-status--' + KTN_LP_STATE[lk][1] + (lk === 'stripe' ? ' ktn-review-status--asis' : '') + '">' + KTN_LP_STATE[lk][0] + '</span>' : '<span class="ktn-review-status ktn-review-status--new">申込なし</span>';
+    document.getElementById('p901LpState').innerHTML = lpChip;
     var bs = b.buyStop ? ['cancelled', '購入停止中（' + b.buyStop.date + '・' + b.buyStop.reason + '）'] : ['granted', '利用中'];
     document.getElementById('p901BuyState').innerHTML = '<span class="ktn-review-status ktn-review-status--' + bs[0] + '">' + bs[1] + '</span>';
     /* アカウント（ユーザーは必ず付く）：有効＝「ブロック」／ブロック中＝「ブロック解除」。新規・クローンはまだアカウントが無いので出さない */
     document.getElementById('p901AcctState').innerHTML = b.block ? '<span class="ktn-review-status ktn-review-status--cancelled">ブロック中（' + b.block.date + '・' + b.block.reason + '）</span>' : '<span class="ktn-review-status ktn-review-status--granted">有効</span>';
     document.querySelector('[data-p901-ops="acct"]').innerHTML = !QUID || document.getElementById('p901ModeBanner') && !document.getElementById('p901ModeBanner').hidden ? '' : b.block ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-p901-resume="acct">ブロック解除</button>' : '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-p901-stop="acct">ブロック</button>';
-    /* ボタン：利用中＝停止／止めている＝再開。LIAISON+ が申込なし・審査中のときは出さない（付けるのは P90-11 の審査） */
-    document.querySelector('[data-p901-ops="lp"]').innerHTML = b.lp === 'on' ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-p901-stop="lp">出品停止</button>' : b.lpRevoked ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-p901-resume="lp">出品再開</button>' : '';
+    /* LIAISON+ を外すのは P90-11-1 の「承認を取り消す」（A）。作品の出品停止は 2026-11-29 にやめた（作品の非公開・展覧会の非公開で対応する） */
+    document.querySelector('[data-p901-ops="lp"]').innerHTML = b.lp === 'on' ? '<a class="ktn-action-btn" href="kotennavi-p90-11-1.html">LIAISON+ の審査で見る →</a>' : '';
     document.querySelector('[data-p901-ops="buy"]').innerHTML = b.buy === 'on' ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-p901-stop="buy">購入停止</button>' : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-p901-resume="buy">購入再開</button>';
     var rw2 = document.getElementById('p901RoleWarn'); if (w) { rw2.textContent = w; rw2.hidden = false; }
     /* クリエイター・ギャラリー機能の申込（承認の前だけ・2026-11-18）。ロールは承認済みのものだけで、申込中はここに状況を出す */
     var cg = document.getElementById('p901CgCheck'), ca = b.cgApp;
     if (cg) { cg.hidden = !ca; if (ca) cg.innerHTML = (ca.role === 'gallery' ? 'ギャラリー' : 'クリエイター') + '機能の申込：<span class="ktn-review-status ktn-review-status--' + ({ new: 'new', pending: 'pending', cancelled: 'cancelled' }[ca.st] || 'pending') + '">' + ({ new: '未処理', pending: '確認中', cancelled: '取消' }[ca.st] || '確認中') + '</span> <a class="ktn-guide-link" href="./kotennavi-p90-2-1.html?id=' + ca.id + '">申込を見る →</a>'; }
-    var APP = { pending: '確認中', granted: '利用開始', cancelled: '取消' };
-    document.getElementById('p901LpCheck').innerHTML = 'LIAISON+ の申込：' + (b.lpApp ? '<span class="ktn-review-status ktn-review-status--' + b.lpApp + '">' + APP[b.lpApp] + '</span> <a class="ktn-guide-link" href="./kotennavi-p90-11.html">申込を見る →</a>' : 'なし') + '　本人確認と振込の口座の登録：' + (b.idOk ? '済み' : 'まだ');
+    document.getElementById('p901LpCheck').innerHTML = 'LIAISON+ の申込：' + (b.lpApp ? lpChip + ' <a class="ktn-guide-link" href="./kotennavi-p90-11.html">申込を見る →</a>' : 'なし') + '　本人確認と振込の口座の登録：' + (b.idOk ? '済み' : 'まだ');
   }
   function p901RoleChanged() {
     var b = P901_BASE || {}, role = p901CurRole();
@@ -477,18 +479,18 @@
       onDone: function (r) { if (KTN.auditRecord) KTN.auditRecord('ロールの変更', { t: 'user', nid: QUID || '', name: nickEl.value.trim() }, KTN.reasonText(r) + '（' + change + '）'); done(); } });
   }
 
-  /* LIAISON+ の利用の取消（2026-11-11）・購入の停止：「利用停止」「購入停止」のボタンから（2026-11-15 にトグル＋保存から、その場で止めるモーダルへ）。費用の未払い（管理者マニュアル L6 の最後）・規約に反する利用など。
-     理由は必須で操作の記録に残る。本人へのメールは P90-9 のテンプレート（S-M-12①〜③）から始め、送る前に直せる */
+  /* 購入の停止：「購入停止」のボタンから（2026-11-15 にトグル＋保存から、その場で止めるモーダルへ。作品の出品停止〔S-M-12〕は 2026-11-29 にやめた）。費用の未払い（管理者マニュアル L6 の最後）・規約に反する利用など。
+     理由は必須で操作の記録に残る。本人へのメールは P90-9 のテンプレート（S-M-13①〜③）から始め、送る前に直せる */
   /* LIAISON+ の利用停止・購入停止・アカウントのブロックと、その再開（モーダルは共通の KTN.userStop／KTN.userResume＝P90-15・P90-16 からも使う・2026-11-17） */
   function p901Revoke(name, done, kind) {
     KTN.userStop({ kind: kind, name: name, uid: QUID, onStopped: function (stamp) {
-      if (kind === 'acct') P901_BASE.block = stamp; else if (kind === 'buy') { P901_BASE.buy = ''; P901_BASE.buyStop = stamp; } else { P901_BASE.lp = ''; P901_BASE.lpRevoked = stamp; }
+      if (kind === 'acct') P901_BASE.block = stamp; else { P901_BASE.buy = ''; P901_BASE.buyStop = stamp; }
       p901RoleSync(); if (done) done(); } });
   }
   function p901Resume(name, kind) {
-    var b = P901_BASE, st = kind === 'acct' ? b.block : kind === 'lp' ? b.lpRevoked : b.buyStop;
+    var b = P901_BASE, st = kind === 'acct' ? b.block : b.buyStop;
     KTN.userResume({ kind: kind, name: name, uid: QUID, state: st, onResumed: function () {
-      if (kind === 'acct') b.block = null; else if (kind === 'lp') { b.lp = 'on'; b.lpRevoked = null; } else { b.buy = 'on'; b.buyStop = null; }
+      if (kind === 'acct') b.block = null; else { b.buy = 'on'; b.buyStop = null; }
       p901RoleSync(); } });
   }
 

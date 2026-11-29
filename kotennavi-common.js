@@ -662,10 +662,11 @@ KTN.USER_APPS = {
   'cr-pending':    { role: ['creator', 'pending'], lp: null },
   'cr-granted':    { role: ['creator', 'granted'], lp: null },
   'cr-lp-pending': { role: ['creator', 'granted'], lp: 'pending' },
+  'cr-lp-stripe':  { role: ['creator', 'granted'], lp: 'stripe' },   /* 審査を通り、Stripe の口座の設定がまだ（2026-11-29） */
   'ga-lp-granted': { role: ['gallery', 'granted'], lp: 'granted' },
-  'ga-cancelled':  { role: ['gallery', 'cancelled'], lp: null }
+  'ga-cancelled':  { role: ['gallery', 'cancelled'], lp: null }   /* 取消は本人の画面に出さない（2026-11-29）＝「未申込」と同じ見え方 */
 };
-KTN.USER_APP_LABEL = { pending: '確認中', granted: '利用開始', cancelled: '取消', returned: '差し戻し' };
+KTN.USER_APP_LABEL = { pending: '確認中', stripe: '口座の設定待ち', granted: '利用開始', cancelled: '取消', returned: '差し戻し' };   /* stripe＝LIAISON+ の審査は通ったが口座の設定がまだ（利用開始と分ける・2026-11-29） */
 /* 紐づくページ（利用開始のとき strip に出す）のデモデータ。本番はユーザーに紐づくクリエイター／ギャラリーのレコードから描画 */
 KTN.USER_LINKED = {
   creator: { name: '田中 透', ini: '田', bg: 'linear-gradient(145deg,#8aaa6a,#4a7a2a)', href: 'kotennavi-p3.html', watchers: 348, exh: 12, articles: 8, works: 24 },
@@ -673,7 +674,7 @@ KTN.USER_LINKED = {
 };
 KTN.setUserApps = function (key) {
   var d = KTN.USER_APPS[key] || KTN.USER_APPS.none;
-  function chip(el, st) { el.className = 'ktn-review-status ktn-review-status--' + st; el.textContent = KTN.USER_APP_LABEL[st]; }
+  function chip(el, st) { el.className = 'ktn-review-status ktn-review-status--' + (st === 'stripe' ? 'pending' : st); el.textContent = KTN.USER_APP_LABEL[st]; }
   /* ロールが「利用開始」なら、状況チップの代わりに「紐づくページ」の段を出す（確認中・取消はチップのまま） */
   var granted = !!(d.role && d.role[1] === 'granted');
   document.querySelectorAll('[data-user-linked]').forEach(function (box) {
@@ -699,14 +700,16 @@ KTN.setUserApps = function (key) {
   document.querySelectorAll('[data-user-apps]').forEach(function (row) {
     var r = row.querySelector('[data-user-app="role"]');
     var l = row.querySelector('[data-user-app="lp"]');
-    r.hidden = !d.role || granted;
-    if (d.role && !granted) {
+    /* 取消は本人の画面に出さない（2026-11-29 ユーザー指示・ロールも LIAISON+ も） */
+    var roleCan = d.role && d.role[1] === 'cancelled', lpOn = d.lp && d.lp !== 'cancelled';
+    r.hidden = !d.role || granted || roleCan;
+    if (d.role && !granted && !roleCan) {
       r.querySelector('.ktn-mgmt-context__app-name').textContent = d.role[0] === 'creator' ? 'クリエイター機能' : 'ギャラリー機能';
       chip(r.querySelector('.ktn-review-status'), d.role[1]);
     }
-    l.hidden = !d.lp;
-    if (d.lp) chip(l.querySelector('.ktn-review-status'), d.lp);
-    row.hidden = r.hidden && !d.lp;
+    l.hidden = !lpOn;
+    if (lpOn) chip(l.querySelector('.ktn-review-status'), d.lp);
+    row.hidden = r.hidden && !lpOn;
   });
   document.querySelectorAll('[data-user-apps-btn]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-user-apps-btn') === key); });
   /* ページ側で申込状況に連動させたい表示がある場合用（例：P5-13 のオーナー向け通知の行） */
@@ -2765,17 +2768,16 @@ function ktnTermsOpen(keys) {
   m.hidden = false;
 }
 /* デモバー「規約」：同意済／利用規約が変わった／LIAISON+ の規約も（どのページにも） */
-/* ══ 作品の出品停止（出品者）・LIAISON+ での購入停止（購入者）の表示（2026-11-18 ユーザー確認）══
-   出品停止＝展覧会のオーナー（出品者）の状態で、作品を公開のページに出すかを決める（出品のデータは消さない＝再開すると戻る）。
-   止めているあいだ：取引を終える・作品を直す・展覧会を掲載することはできる／作品を出す・売ることだけができない。
-   購入停止＝その人だけ、LIAISON+ の購入の申込ができない。デモは sessionStorage（デモバー）。本番はアカウントの状態から */
-KTN.stopState = function () { var g = function (k) { try { return window.sessionStorage.getItem(k) === '1'; } catch (e) { return false; } }; return { seller: g('ktnSellerStop'), buyer: g('ktnBuyerStop') }; };
-var KTN_STOP_SELLER_PAGES = ['p2-11', 'p2', 'p2-1', 'p2-2', 'p2-3', 'p2-4', 'p2-5', 'p2-5-1', 'p6-1', 'p6-2', 'p2-12', 'p2-121', 'p3-15', 'p4-15', 'p3-15-1', 'p4-15-1'];
+/* ══ LIAISON+ での購入停止（購入者）の表示（2026-11-18 ユーザー確認）══
+   購入停止＝その人だけ、LIAISON+ の購入の申込ができない。デモは sessionStorage（デモバー）。本番はアカウントの状態から。
+   作品の出品停止（出品者）は 2026-11-29 にやめた（後工程からの仕様変更＝LIAISON は申込が要らないので出品者を止める仕組みが合わない・作品の報告などへの対応は作品の非公開 → 展覧会の非公開でほぼ足りる・いきなり厳しくせず管理者が手で対応する）。
+   seller は互換のため常に false を返す */
+KTN.stopState = function () { var g = function (k) { try { return window.sessionStorage.getItem(k) === '1'; } catch (e) { return false; } }; return { seller: false, buyer: g('ktnBuyerStop') }; };
 var KTN_STOP_BUYER_PAGES = ['p6-2', 'p5-14'];
 function ktnStopNote(html) { return '<div class="ktn-work-hidden-note ktn-stop-note" role="note">' + html + '</div>'; }
 /* 展覧会の公開のページで、LIAISON の印と作品への入口を出すのは「公開中の作品が1点以上」のときだけ（2026-11-22 ユーザー確認）。
    LIAISON はすべての展覧会の標準（追108）で、オーナーが選ぶものではない。作品が0点の展覧会は、印・「作品」のタブ・案内の帯・右の作品へのリンク・タグの LIAISON を出さない。
-   出品停止の出品者の展覧会も同じ（公開中の作品が0点になる）。デモ：デモバー「オンラインの作品：あり／なし（0点）」（sessionStorage ktnExhNoWorks）。本番は公開中の出品の件数で決める */
+   デモ：デモバー「オンラインの作品：あり／なし（0点）」（sessionStorage ktnExhNoWorks）。本番は公開中の出品の件数で決める */
 var KTN_PUBLIC_EXH_PAGES = ['p2', 'p2-1', 'p2-2', 'p2-3', 'p2-4', 'p2-5', 'p2-5-1'];
 function ktnNoWorksApply() {
   var page = window.ktnState && window.ktnState.page; if (KTN_PUBLIC_EXH_PAGES.indexOf(page) < 0) return;
@@ -2794,26 +2796,26 @@ function ktnNoWorksApply() {
       [].forEach.call(lis, function (b) { b.addEventListener('click', function () {
         try { window.sessionStorage.setItem('ktnExhNoWorks', '0'); } catch (x) {}
         KTN.exh.works = 'yes'; document.getElementById('ktnNoWorksBtn').classList.remove('on');
-        if (!KTN.stopState().seller) { document.body.classList.remove('is-no-works'); var em = document.querySelector('.ktn-stop-empty'), gr = document.getElementById('p25Grid'); if (em) em.remove(); if (gr) gr.hidden = false; }
+        document.body.classList.remove('is-no-works'); var em = document.querySelector('.ktn-stop-empty'), gr = document.getElementById('p25Grid'); if (em) em.remove(); if (gr) gr.hidden = false;
       }, true); });
     }
   }
   if (no) KTN.exh.works = 'no';
-  if (!(no || KTN.stopState().seller)) return;
+  if (!no) return;
   document.body.classList.add('is-no-works');
   if ((page === 'p2-5' || page === 'p2-5-1') && !document.querySelector('.ktn-stop-empty')) {
     var grid = document.getElementById('p25Grid'); if (grid) { grid.hidden = true; grid.insertAdjacentHTML('beforebegin', '<p class="ktn-stop-empty">この展覧会では、現在オンラインで公開している作品はありません。</p>'); }
   }
   ktnNoWorksView();
 }
-/* P2-5／P2-5-1 に、公開中の作品が0点（か出品停止）のとき直接来た場合（2026-11-22 ユーザー提案）：
+/* P2-5／P2-5-1 に、公開中の作品が0点のとき直接来た場合（2026-11-22 ユーザー提案）：
    入口は出さないので、来るのは古いリンク・ブックマーク・打ち込みだけ。公開期間の外（2026-07-18）と同じに扱う＝
    一般の人（ゲスト・ログイン）＝サイト共通の404（P60-15「見つかりません」・HTTP 404・展覧会の存在は伝えない）／
    オーナー・管理者＝ページを見せ、上にプレビューの帯（なぜ一般に出ていないか）。役割を替えるたびに描き直す（ヘッダーの描き直しから呼ぶ） */
 function ktnNoWorksView() {
   var page = window.ktnState && window.ktnState.page;
   if ((page !== 'p2-5' && page !== 'p2-5-1') || !document.body.classList.contains('is-no-works')) return;
-  var r = window.ktnState.role, canSee = r === 'user+creator' || r === 'user+gallery' || r === 'admin', stop = KTN.stopState().seller;
+  var r = window.ktnState.role, canSee = r === 'user+creator' || r === 'user+gallery' || r === 'admin';
   var main = document.querySelector('.ktn-main'), old = document.getElementById('ktnNoWorks404');
   if (old) old.remove();
   if (main) [].forEach.call(main.children, function (x) { if (x.hasAttribute('data-nf-hid')) { x.hidden = false; x.removeAttribute('data-nf-hid'); } });
@@ -2832,8 +2834,7 @@ function ktnNoWorksView() {
     band.hidden = false;
     var lb = document.getElementById('p25PreviewBadgeLabel'), ds = document.getElementById('p25PreviewDesc');
     if (lb) lb.textContent = '非公開（作品0点）';
-    if (ds) ds.textContent = stop ? '作品の出品を停止しているため、このページは一般の方には表示されません（404）。出品者と管理者だけが見られます。'
-      : '公開中の作品が0点のため、このページは一般の方には表示されません（404）。作品を出品すると公開されます。出品者と管理者だけが見られます。';
+    if (ds) ds.textContent = '公開中の作品が0点のため、このページは一般の方には表示されません（404）。作品を出品すると公開されます。出品者と管理者だけが見られます。';
     [].forEach.call(band.querySelectorAll('.p25-preview-band__period, .p25-preview-band__note'), function (x) { x.hidden = true; });
   }
 }
@@ -2845,30 +2846,9 @@ function ktnStopApply() {
   if (bar && !document.getElementById('ktnStopDbar')) {
     var g = function (key, label, on) { return '<span class="dbar-sep">' + label + '：</span><button class="dbtn' + (on ? '' : ' on') + '" data-stop-demo="' + key + ':0">なし</button><button class="dbtn' + (on ? ' on' : '') + '" data-stop-demo="' + key + ':1">あり</button>'; };
     var h = '';
-    if (KTN_STOP_SELLER_PAGES.indexOf(page) >= 0) h += g('ktnSellerStop', '出品者の出品停止', st.seller);
     if (KTN_STOP_BUYER_PAGES.indexOf(page) >= 0) h += g('ktnBuyerStop', '購入停止', st.buyer);
     if (h) { bar.insertAdjacentHTML('beforeend', '<span id="ktnStopDbar"></span>' + h);
       bar.addEventListener('click', function (e) { var b = e.target.closest('[data-stop-demo]'); if (!b) return; var p = b.dataset.stopDemo.split(':'); try { window.sessionStorage.setItem(p[0], p[1]); } catch (x) {} location.reload(); }); }
-  }
-  if (st.seller && KTN_STOP_SELLER_PAGES.indexOf(page) >= 0) {
-    document.body.classList.add('is-seller-stopped');
-    if (page === 'p2-5' || page === 'p2-5-1') {   /* 展覧会の作品の一覧：作品を出さない（オンラインの作品0点と同じ） */
-      var grid = document.getElementById('p25Grid'); if (grid) { grid.hidden = true; grid.insertAdjacentHTML('beforebegin', '<p class="ktn-stop-empty">この展覧会では、現在オンラインで公開している作品はありません。</p>'); }
-    } else if (page === 'p6-1' || page === 'p6-2') {   /* 作品のページ：見られない */
-      var ct = document.querySelector('.ktn-main .ktn-content'); if (ct) { [].forEach.call(ct.children, function (x) { x.hidden = true; }); ct.insertAdjacentHTML('afterbegin', '<div class="ktn-stop-page"><p class="ktn-stop-page__t">この作品は、現在ご覧いただけません。</p><p><a class="ktn-guide-link" href="./kotennavi-p2.html">展覧会のページへ →</a></p></div>'); }
-    } else {   /* 出品者の管理の画面 */
-      var wrap = document.querySelector('.ktn-mgmt-wrap'), head = wrap && wrap.querySelector('.ktn-mgmt-head');
-      var isWorks = page === 'p2-12' || page === 'p2-121';   /* P2-12-1 のページの id は p2-121 */
-      if (page === 'p2-11') {   /* 展覧会の編集：展覧会の掲載・編集はできる。作品のオンライン展示（LIAISON・LIAISON+）だけができない（2026-11-22） */
-        if (head) head.insertAdjacentHTML('afterend', ktnStopNote('<strong>作品の出品を停止しているため、この展覧会では作品をオンラインで展示できません（LIAISON・LIAISON+）。</strong>展覧会の掲載と編集は、これまでどおりお使いいただけます。ご不明な点につきましては、お問い合わせください。'));
-        var pl = document.querySelector('.p211-presave__liaison'); if (pl) pl.innerHTML = '<p class="p211-presave__title">LIAISON・LIAISON+（オンラインの作品展示）について</p><ul class="p211-presave__list"><li>作品の出品を停止しているため、この展覧会では作品をオンラインで展示できません。ご不明な点につきましては、お問い合わせください。</li></ul>';
-        ktnStopTags(); return;
-      }
-      var msg = isWorks ? '<strong>作品の出品を停止しているため、作品の追加・取り外し・価格や販売状態の変更はできません。</strong>出品していた作品は、ここで確かめられます。ご不明な点につきましては、お問い合わせください。'
-        : '<strong>作品の出品を停止しています。</strong>進んでいる取引は、これまでどおりお手続きください。ご不明な点につきましては、お問い合わせください。';
-      if (head) head.insertAdjacentHTML('afterend', ktnStopNote(msg));
-      if (isWorks && wrap) wrap.querySelectorAll('input, select, textarea, button').forEach(function (x) { if (!x.closest('.ktn-mgmt-head') && !x.closest('.ktn-stop-note') && !x.closest('.ktn-fold') && !x.classList.contains('ktn-fold')) x.disabled = true; });
-    }
   }
   if (st.buyer && KTN_STOP_BUYER_PAGES.indexOf(page) >= 0) {
     document.body.classList.add('is-buyer-stopped');
@@ -2879,19 +2859,10 @@ function ktnStopApply() {
       var w2 = document.querySelector('.ktn-mgmt-wrap .ktn-mgmt-head'); if (w2) w2.insertAdjacentHTML('afterend', ktnStopNote('<strong>現在、LIAISON+ でのご購入のお申込みを停止しています。</strong>進んでいるお取引は、これまでどおりお手続きいただけます。ご不明な点につきましては、お問い合わせください。'));
     }
   }
-  ktnStopTags();
 }
-/* オーナーメニュー：作品管理の横に「停止中」（ヘッダーを描き直すたびに付ける） */
-function ktnStopTags() { if (!KTN.stopState().seller) return; document.querySelectorAll('.ktn-ddi').forEach(function (it) { if (/作品管理/.test(it.textContent) && /LIAISON|リエゾン/.test(it.textContent) && !it.querySelector('.ktn-stop-tag')) it.insertAdjacentHTML('beforeend', '<span class="ktn-stop-tag">停止中</span>'); }); }
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.is-stop-disabled'); if (!b) return;
   e.preventDefault(); e.stopImmediatePropagation(); KTN.toast('現在、LIAISON+ でのご購入のお申込みをお受けできません');
-}, true);
-/* 停止中は、作品の追加（候補のカード・新規作成）を押しても動かさない（見た目でも隠している・念のため） */
-document.addEventListener('click', function (e) {
-  if (!document.body.classList.contains('is-seller-stopped')) return;
-  var t = e.target.closest && e.target.closest('#p212CandidateGrid, #p212AddBtn, .p2-12-add-panel a, .p2-12-remove-btn'); if (!t) return;
-  e.preventDefault(); e.stopImmediatePropagation(); KTN.toast('作品の出品を停止しているため、作品は追加できません');
 }, true);
 window.ktnStopApply = ktnStopApply;
 function ktnTermsDbar() {
@@ -4199,7 +4170,7 @@ KTN.afterText = ktnAfterText;
    mail があるときは、操作しても閉じず、操作のボタンの下の開閉のボタンが押せるようになる（P90-5 の削除と同じ形） */
 /* 機能申込（P11-2・P11-3・P11-4）の取り下げと再申込（2026-11-23 ユーザー確認）。
    ・審査中（確認中・口座登録・Stripe の審査中）は、本人が「申込を取り下げる」→ 取消（本人の取り下げ）。事務局へ自動のメール（P11-2／P11-3＝A-M-12J・register@／P11-4＝A-M-13J・liaison@）。本人へはメールを送らない（画面に出る）
-   ・取消のあとは「改めて申し込む」＝前の内容が入った申込フォーム（新しい申込として審査）。事務局が取消のときに「再申込を受け付けない」を選んだとき・費用の未払いで出品停止のとき（P11-4）は出さず「お問い合わせください」
+   ・取消のあとは「改めて申し込む」＝前の内容が入った申込フォーム（新しい申込として審査）。事務局が取消のときに「再申込を受け付けない」を選んだときは出さず「お問い合わせください」
    o＝{ key, pending:[バナーの id], cancelled:バナーの id, mail:'A-M-12J', mailTo:'register@', setMode(mode), agree:同意のチェックの選択子, blocked()：再申込を止める別の理由 }。
    デモは sessionStorage ktnApplyCancel:{key}＝{ by:'office'|'self', no:true|false }。デモバーに「取消：事務局／本人の取り下げ」「再申込：受け付ける／受け付けない」 */
 KTN.applyFlow = function (o) {
@@ -4578,7 +4549,6 @@ KTN.init = function (opts) {
        「編集・問合せ」「LIAISON+ 対応」の管理者には出さない（その人の仕事の入口は P90 系）＝管理者の操作を持たない役割（staff）として描く */
     var hdrRole = KTN.headerRole(page, role);
     if (acEl) acEl.innerHTML = getActions(page, hdrRole);
-    if (typeof ktnStopTags === 'function') ktnStopTags();   /* 作品の出品停止のあいだ、作品管理の項目に「停止中」（2026-11-18） */
     if (typeof ktnNoWorksView === 'function') ktnNoWorksView();   /* P2-5／P2-5-1 の作品0点：役割で 404／プレビューの帯（2026-11-22） */
     /* 作成・編集の画面（入力の途中）では、ヘッダーのメニュー（オーナー・my・管理者・…）を出さない＝ガイドだけ（2026-11-04 ユーザー指示：
        編集の途中でメニューからページを移るのは好ましくない。どの設定がどのメニューかは、画面に入る前にメニューで見ている）。
@@ -4712,7 +4682,7 @@ KTN.init = function (opts) {
     if (window.KTN.pages && typeof window.KTN.pages[pageId] === 'function') {
       window.KTN.pages[pageId]();
     }
-    /* 作品の出品停止・購入停止の表示（ページ固有処理の後＝作品の一覧・ボタンが描かれてから・2026-11-18） */
+    /* 購入停止の表示と、作品0点の展覧会の表示（ページ固有処理の後＝作品の一覧・ボタンが描かれてから・2026-11-18） */
     if (!window._ktnStopDone) { window._ktnStopDone = true; ktnStopApply(); }
     /* CTAウィジェット共通初期化（ページ固有処理の後に実行） */
     if (window.KTN.cta && typeof window.KTN.cta.init === 'function') {

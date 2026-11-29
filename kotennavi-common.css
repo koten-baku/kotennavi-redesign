@@ -8033,7 +8033,7 @@ body.is-offline [data-txn-op]:hover{transform:none;box-shadow:none}
 body.is-txn-paused [data-txn-op]{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
 body.is-txn-paused [data-txn-op]:hover{transform:none;box-shadow:none}
 .ktn-admin-hidden-tag{margin-left:6px;vertical-align:middle;white-space:nowrap}
-/* 作品の出品停止・購入停止（2026-11-18） */
+/* 購入停止（2026-11-18・作品の出品停止は 2026-11-29 にやめた） */
 .ktn-stop-note{margin:12px 20px 0}
 .ktn-stop-empty{margin:12px 0;font-size:.88rem;color:var(--muted)}
 .ktn-stop-page{max-width:var(--w-article);margin:40px auto;padding:0 20px;text-align:center}
@@ -8043,11 +8043,7 @@ body.is-txn-paused [data-txn-op]:hover{transform:none;box-shadow:none}
 .is-stop-disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
 .ktn-stop-tag{margin-left:6px;font-size:.66rem;color:#b43c14;font-weight:600}
 /* 作品管理（P2-12・P2-12-1）は見るだけ：作品の追加の欄を出さず、並べ替え（ドラッグ）・取り外しも動かさない（2026-11-18） */
-body.is-seller-stopped .p2-12-work-list{pointer-events:none}
-body.is-seller-stopped .p2-12-work-card__handle,body.is-seller-stopped .p2-12-remove-btn{display:none}
-/* 出品停止のあいだ、展覧会のページ（P2 系）に作品のタブ・LIAISON の帯・右の「作品を見る」・作品の欄を出さない（2026-11-18）。P2-5／P2-5-1 を直接開いたときは「作品はありません」 */
-body.is-seller-stopped .p2-12-add-area,body.is-seller-stopped .p2-5-grid,body.is-seller-stopped .p2-subnav__item--liaison,body.is-seller-stopped .p2-liaison-banner,body.is-seller-stopped #p2SideLinkWorks,body.is-seller-stopped #p2-sec-works{display:none !important}
-/* 展覧会の公開のページで、公開中の作品が0点（か出品停止）のとき：LIAISON の印と作品への入口を出さない（2026-11-22・ktnNoWorksApply） */
+/* 展覧会の公開のページで、公開中の作品が0点のとき：LIAISON の印と作品への入口を出さない（2026-11-22・ktnNoWorksApply） */
 body.is-no-works #p2LiaisonBadge,body.is-no-works .p2-subnav__item--liaison,body.is-no-works .p2-liaison-banner,body.is-no-works #p2-sec-works,body.is-no-works #p2SideLinkWorks{display:none !important}
 body.is-no-works .ktn-tagbar a[href*="f=liaison%3A"],body.is-no-works .ktn-tag-pills li:has(> a[href*="f=liaison%3A"]),body.is-no-works .ktn-tag-pills a[href*="f=liaison%3A"]{display:none !important}
 .p901-adminrole{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.84rem}
@@ -8091,6 +8087,7 @@ body.ktn-offline-page{background:var(--paper)}
 .ktn-review-status--new{color:#5b6470;background:rgba(91,100,112,.08)}
 .ktn-review-status--pending{color:#a06010;background:rgba(160,96,16,.06)}
 .ktn-review-status--granted{color:#1a7a42;background:rgba(26,122,66,.06)}
+.ktn-review-status--asis{text-transform:none;letter-spacing:.02em}   /* 英字を大文字にしない印（Stripe などの固有名詞・2026-11-29） */
 .ktn-review-status--returned{color:#b43c14;background:rgba(180,60,20,.06)}
 .ktn-review-status--cancelled{color:#5b6470;background:rgba(91,100,112,.1)}
 
@@ -14977,10 +14974,21 @@ body.is-admin-view [aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 .p9013-qi__acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .p9013-flag{display:block;margin-top:4px;font-size:.66rem;font-weight:700;color:#b43c14}
 .p9013-flag.is-2{color:#4b44c9}
+.p9013-flag.is-info{color:var(--muted);font-weight:600}   /* 決済の失敗（要対応ではない・2026-11-28） */
+.p9013-qp__who{font-size:.74rem;font-weight:600;color:var(--muted)}
 .p9013-flag.is-3{color:var(--accent)}
 
 /* P90-13：1つの表の中で区分ごとにまとめる（2026-11-12）。区分の見出しの行・行の中の「対応待ち」の段 */
 .p9013-today__cell{font:inherit;text-align:left;cursor:pointer}
+.p9013-today__more{font-size:.72rem;color:var(--muted)}
+.p9013-due{margin:0 0 10px;font-size:.84rem}.p9013-due dt{font-weight:700;color:var(--ink)}.p9013-due dd{margin:0;font-family:var(--fm)}   /* 取引の詳細と操作の先頭の期限の日付（2026-11-28） */
+/* P90-13 一覧のタブ（2026-11-28）：申込日時を出し、期限の列と「取引の詳細と操作」は出さない／要対応のタブでは申込日時を出さない */
+.p315-archive-table:not(.is-all) .p9013-col-at,.p315-archive-table.is-all .p9013-col-due,.p315-archive-table.is-all td[data-label="期限"],.p315-archive-table.is-all tr.p9013-trow,.p315-archive-table.is-all tr.p9013-bd-row{display:none}
+.p9013-col-at{font-family:var(--fm);font-size:.78rem;line-height:1.5}
+/* パソコンの幅の列の幅（2026-11-28）：1 申込NID・取引番号／2 作品名・展覧会名／3 出品者／4 購入者／5 取引状態／6 期限（要対応）／7 申込日時（一覧・右寄せ） */
+@media(min-width:641px){body.p90-13-page .p315-archive-table{table-layout:fixed}body.p90-13-page .p315-archive-table th:nth-child(1){width:17%}body.p90-13-page .p315-archive-table th:nth-child(2){width:24%}body.p90-13-page .p315-archive-table th:nth-child(3){width:15%}body.p90-13-page .p315-archive-table th:nth-child(4){width:14%}body.p90-13-page .p315-archive-table th:nth-child(5){width:16%}body.p90-13-page .p315-archive-table th:nth-child(6),body.p90-13-page .p315-archive-table th:nth-child(7){width:14%}body.p90-13-page .p315-archive-table td{overflow-wrap:break-word}body.p90-13-page .p315-archive-table td[data-label="出品者"] .cb{display:block;width:fit-content;margin-bottom:3px}body.p90-13-page .p315-archive-table .p9013-col-at{text-align:right;white-space:nowrap}}
+/* スマホの表の項目名（2行の見出しを、カードの項目名にも出す・2026-11-28） */
+@media(max-width:640px){body.p90-13-page .p315-archive-table td[data-label="作品名"]::before{content:"作品名\A展覧会名";white-space:pre-line}body.p90-13-page .p315-archive-table td[data-label="申込NID"]::before{content:"申込NID\A取引番号";white-space:pre-line}}
 .p9013-today__cell--warn{cursor:default}
 .p9013-today__note{margin:8px 0 0;font-size:.72rem;color:var(--muted)}
 .p315-archive-table tr.p9013-grp > td{padding:14px 8px 6px;background:none;border-bottom:2px solid var(--ink)}
