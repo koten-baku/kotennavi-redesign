@@ -3214,6 +3214,8 @@ KTN.NOTICE_DEFS = {
     { id: 'NT-30',  role: 'creator・gallery', when: '事務局から費用の請求が届いた', text: '費用のご請求が届きました（{{subject}}）', dest: 'P3-17／P4-17', mail: 'S-P-01〜S-P-03' },
     { id: 'NT-31',  role: 'creator・gallery', when: '事務局から作品についての確認のお願いが届いた', text: '作品《{{artworkName}}》についてのご確認のお願いが届きました（{{subject}}）', dest: 'P2-12-1', mail: 'S-W-01〜S-W-03' },
     { id: 'NT-32',  role: 'user・creator・gallery', when: '事務局から取引の進め方についてのお願いが届いた（注意行為）', text: 'お取引の進め方についてのお願いが届きました', dest: 'P3-15／P4-15（出品者）・P5-14（購入者）', mail: 'S-K-01〜S-K-06' },
+    { id: 'NT-38',  role: 'creator・gallery', when: '作品に購入の申込があった（自動のメール A-T-27 と対・2026-11-30）', text: '作品《{{artworkName}}》に購入の申込がありました（申込 {{queueCount}}件）', dest: 'P3-15-1／P4-15-1', mail: 'A-T-27' },
+    { id: 'NT-39',  role: 'creator・gallery', when: '作品への購入の申込がキャンセルされた（申込済のうち・自動のメール A-T-28 と対・2026-11-30）', text: '作品《{{artworkName}}》への購入の申込が1件キャンセルされました（申込 {{queueCount}}件）', dest: 'P3-15-1／P4-15-1', mail: 'A-T-28' },
     { id: 'NT-37',  role: 'creator・gallery', when: '確認を依頼した展覧会を、事務局が削除した（P2-11・P90-5・自動のメール A-D-06 と対・2026-11-17）', text: '確認を依頼された展覧会「{{exhibitionName}}」を削除しました。詳しくはメールをご確認ください', dest: 'P3-18／P4-18', mail: 'A-D-06' },
     { id: 'NT-36',  role: 'creator・gallery', when: '公開日を指定した展覧会が、その日に公開された（2026-11-17）', text: '展覧会「{{exhibitionName}}」を、指定の公開日に公開しました。展覧会のページからシェアできます', dest: 'P2', mail: 'A-E-04' },
     { id: 'NT-14',  role: 'user',             when: 'ウォッチしているクリエイター・ギャラリーから、イベントのクーポンが届いた（出品者が送った直後）', text: '{{senderName}}から、クーポン「{{campaignName}}」が届きました', dest: 'その展覧会の作品（P2-5-1）', mail: 'A-C-05（すぐに送る・P5-13 の①で停止可）' }
@@ -4246,6 +4248,7 @@ KTN.opConfirm = function (o) {
   var mb = o.mail && KTN.mailBox ? KTN.mailBox(m.querySelector('[data-mailbox]'), Object.assign({ lockText: ktnAfterText(o.okLabel, o.doneLabel) }, o.mail)) : null;
   var ok = m.querySelector('[data-ok]'), cx = m.querySelector('.p211-modal__foot [data-close]');
   ok.onclick = function () {
+    if (o.check && o.check(m) === false) return;   /* 入力のもれがあれば止める（o.check・2026-11-30） */
     if (o.onDone) o.onDone();
     if (o.done !== false) KTN.toast(o.done || '実行しました（デモ）');
     if (!mb) { m.hidden = true; return; }

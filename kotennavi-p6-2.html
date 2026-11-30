@@ -64,6 +64,9 @@
   <span class="dbar-sep" style="margin-left:12px">購入（ログイン）：</span>
   <button class="dbtn on" data-buystop-demo onclick="ktnBuyStopDemo(false,this)">申し込める</button>
   <button class="dbtn" data-buystop-demo onclick="ktnBuyStopDemo(true,this)">止められている</button>
+  <span class="dbar-sep" style="margin-left:12px">あなたの申込（ログイン）：</span>
+  <button class="dbtn on" data-mine-demo onclick="p62MineDemo(false,this)">順番待ち・なし</button>
+  <button class="dbtn" data-mine-demo onclick="p62MineDemo(true,this)">あなたの番（取引中）</button>
 </div>
 
 
@@ -318,6 +321,7 @@
                     style="display:none" onclick="openCancelApplyModal()">申込をキャンセルする</button>
             <button class="ktn-action-btn ktn-action-btn--dark p6-liaison__btn-desk" id="p62DeskBtn"
                     style="display:none" onclick="window.location.href='kotennavi-p3-16.html'">取引デスクへ →</button>
+            <a class="ktn-action-btn ktn-action-btn--dark p6-liaison__btn-desk" id="p62TxnBtn" href="kotennavi-p5-15.html" style="display:none">取引ワークスペースへ →</a>
           </div>
 
         </div>
