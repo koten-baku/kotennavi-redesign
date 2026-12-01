@@ -28766,6 +28766,13 @@ function P9022Data() {
   return { KIND: KIND, LOGS: LOGS, readSeen: readSeen, setSeen: setSeen };
 }
 
+/* P90-29 管理者マニュアル：表の各セルに見出しの言葉を持たせる（スマホでは表をカードの形にし、見出しをセルの上に出す・2026-12-01 ユーザー指摘「ほとんどが縦書きになって読みにくい」） */
+KTN.pages['p90-29'] = function () {
+  document.querySelectorAll('.p70-table').forEach(function (t) {
+    var hs = [].map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    t.querySelectorAll('tbody tr').forEach(function (tr) { [].forEach.call(tr.children, function (td, i) { if (hs[i]) td.setAttribute('data-label', hs[i]); }); });
+  });
+};
 KTN.pages['p90-22'] = function () {
   var D = P9022Data();
   var list = document.getElementById('p9022List');
@@ -28784,7 +28791,7 @@ KTN.pages['p90-22'] = function () {
       var on = !!seen[l.id];
       var title = l.url ? '<a class="p9022-title" href="' + l.url + '" target="_blank" rel="noopener">' + l.title + '</a>' : '<span class="p9022-title">' + l.title + '</span>';
       return '<tr class="' + (on ? 'is-seen' : '') + '">' +
-        '<td data-label="日時" class="p902-cell--muted">' + l.at + '</td>' +
+        '<td data-label="日時" class="p902-cell--muted">' + ktnAppWhen(l.at) + '</td>' +
         '<td data-label="種類">' + D.KIND[l.kind].label + '</td>' +
         '<td data-label="対象">' + title + '<div class="p9022-detail">' + l.detail + '</div></td>' +
         '<td data-label="投稿者" class="p902-cell--muted">' + l.who + '</td>' +
@@ -29389,7 +29396,7 @@ KTN.pages['p90-5'] = function () {
         od.map(function (x) {
           return '<tr><td data-label="展覧会名"><span class="p90cm-title">' + esc5(x.name) + '</span><span class="p905-who__meta">NID ' + esc5(x.nid) + '</span></td>' +
             '<td data-label="元の会期">' + esc5(x.term || '—') + '</td>' +   /* 削除する前に登録されていた会期（2026-11-17） */
-            '<td data-label="投稿者"><span class="p905-who">' + esc5(x.owner) + '</span><span class="p905-who__meta"><span class="cb cb-person cb-' + x.role + '">' + x.role + '</span> ' + esc5(x.uid) + '</span></td>' +
+            '<td data-label="投稿者"><span class="cb cb-person cb-' + x.role + '">' + x.role + '</span><span class="p905-who">' + esc5(x.owner) + '</span><span class="p905-who__meta">' + esc5(x.uid) + '</span></td>' +
             '<td data-label="削除する前の状態">' + esc5(x.before) + (x.asked ? '<span class="p905-who__meta">内容の問い合わせ中だった</span>' : '') + '</td>' +
             '<td data-label="削除した日時">' + esc5(x.at) + '</td></tr>';
         }).join('') + '</tbody></table></div>'
@@ -29423,7 +29430,7 @@ KTN.pages['p90-5'] = function () {
       DELREQ.map(function (r) {
         var mid = 'p905Del' + r.id, open = !!window.ktnFoldOpen[mid];
         return '<tr class="p9013-has-trow"><td data-label="展覧会名"><a class="p90cm-title" href="./kotennavi-p2.html" target="_blank" rel="noopener">' + r.title + '</a><span class="p90cm-sub">NID ' + r.nid + '・会期 ' + r.start + ' 〜 ' + r.end + '</span></td>' +
-          '<td data-label="オーナー"><a class="p905-who p905-who--link" href="./kotennavi-' + (r.role === 'creator' ? 'p3' : 'p4') + '.html" target="_blank" rel="noopener">' + r.who + '</a><span class="p905-who__meta">' + r.role + ' ' + r.uid + '</span></td>' +
+          '<td data-label="オーナー"><span class="cb cb-person cb-' + r.role + '">' + r.role + '</span><a class="p905-who p905-who--link" href="./kotennavi-' + (r.role === 'creator' ? 'p3' : 'p4') + '.html" target="_blank" rel="noopener">' + r.who + '</a><span class="p905-who__meta">' + r.uid + '</span></td>' +
           '<td data-label="依頼日時"><span class="p907-dt">' + r.at + '</span></td>' +
           '<td data-label="理由">' + r.reason + '</td>' +
           '<td data-label="操作"><div class="p90cm-acts"><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-dr="del" data-id="' + r.id + '"' + (applyOf(r) ? ' disabled' : '') + '>削除する</button><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-dr="decline" data-id="' + r.id + '">依頼を断る</button></div>' + blockNote(r) + '</td></tr>' +
@@ -29442,7 +29449,7 @@ KTN.pages['p90-5'] = function () {
       (h.length ? '<div class="p315-archive-table-wrap"><table class="p315-archive-table p905-deldone__table" aria-label="処理した依頼"><thead><tr><th>展覧会名</th><th>オーナー</th><th>処理</th><th>処理の理由</th><th>処理した管理者</th><th>処理した日時</th></tr></thead><tbody>' +
         h.map(function (x) {
           return '<tr><td data-label="展覧会名"><span class="p90cm-title">' + e(x.title) + '</span><span class="p905-who__meta">NID ' + e(x.nid) + '・会期 ' + e(x.term) + '</span></td>' +
-            '<td data-label="オーナー"><span class="p905-who">' + e(x.who) + '</span><span class="p905-who__meta"><span class="cb cb-person cb-' + x.role + '">' + x.role + '</span> ' + e(x.uid) + '</span><span class="p905-who__meta">依頼 ' + e(x.reqAt) + '・' + e(x.reqReason) + '</span></td>' +
+            '<td data-label="オーナー"><span class="cb cb-person cb-' + x.role + '">' + x.role + '</span><span class="p905-who">' + e(x.who) + '</span><span class="p905-who__meta">' + e(x.uid) + '</span><span class="p905-who__meta">依頼 ' + e(x.reqAt) + '・' + e(x.reqReason) + '</span></td>' +
             '<td data-label="処理">' + (x.result === 'deleted' ? '削除した' : '断った') + '</td>' +
             '<td data-label="処理の理由">' + e(x.why || '—') + '</td>' +
             '<td data-label="処理した管理者">' + e(x.by || '—') + '</td>' +
@@ -30381,7 +30388,7 @@ function ktnPayoutAdj() {
     if (!head.querySelector('[data-adj-th]')) head.children[2].insertAdjacentHTML('afterend', '<th data-adj-th>振込の調整</th>');
     var done = {};
     [].slice.call(table.querySelectorAll('tbody tr')).reverse().forEach(function (tr) {
-      var nm = tr.querySelector('td[data-label="出品者名・ロール"] a'), pay = tr.querySelector('td[data-label="振込予定額"]'), st = tr.querySelector('td[data-label="状態"] .ktn-review-status--pending');
+      var nm = tr.querySelector('td[data-label="出品者"] a'), pay = tr.querySelector('td[data-label="振込予定額"]'), st = tr.querySelector('td[data-label="状態"] .ktn-review-status--pending');
       if (!nm || !pay) return;
       var name = nm.textContent.trim();
       SELLERS[name] = tr.querySelector('.cb-gallery') ? 'gallery' : 'creator';
@@ -30492,7 +30499,7 @@ function ktnClaims() {
       CL.map(function (c, i) {
         var total = c.fee + c.cost, rest = total - c.offset, done = c.step >= 4, over = c.step === 3;
         var act = done ? '—' : c.step < 3 ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-claim="' + i + '">' + ['1回目の請求を送る', '2回目の請求を送る', '最後の通知を送る'][c.step] + '</button>' :
-          (lvN >= 3 ? '<a class="ktn-action-btn ktn-action-btn--alert" href="./kotennavi-p90-11.html">LIAISON+ の承認を取り消す（P90-11-1） →</a>' : '<span class="p90cm-sub">期限を過ぎたら admin が LIAISON+ の承認を取り消す</span>');   /* 2026-11-29 に作品の出品停止（P90-1-1）から承認の取消（P90-11-1）に */
+          (lvN >= 3 ? '<a class="ktn-action-btn ktn-action-btn--alert" href="./kotennavi-p90-11.html">LIAISON+ の承認の取消へ →</a>' : '<span class="p90cm-sub">期限を過ぎたら admin が LIAISON+ の承認を取り消す</span>');   /* 2026-11-29 に作品の出品停止（P90-1-1）から承認の取消（P90-11-1）に */
         if (!done) act += ' <button type="button" class="ktn-op-btn ktn-op-btn--sm" data-paid="' + i + '">支払いを記録する</button>';
         return '<tr><td data-label="出品者"><span class="cb cb-person cb-' + c.role + '">' + c.role + '</span> ' + esc(c.seller) + '</td>' +
           '<td data-label="取引・請求額">' + esc(c.txn) + '<span class="p90cm-sub">《' + esc(c.work) + '》決済手数料 ' + yen(c.fee) + '＋費用 ' + yen(c.cost) + '・差し引き ' + yen(c.offset) + '・残り <strong>' + yen(rest) + '</strong></span></td>' +
@@ -30542,7 +30549,7 @@ function ktnPayoutFilter() {
   function apply() {
     var q = inp.value.trim(), st = stSel ? stSel.value : '', n = 0;
     document.querySelectorAll('.p315-archive-table[aria-label="振込一覧"] tbody tr').forEach(function (tr) {
-      var ok = (!q || nm(tr, '出品者名・ロール').indexOf(q) >= 0) && (!st || !!tr.querySelector('td[data-label="状態"] .ktn-review-status--' + st));
+      var ok = (!q || nm(tr, '出品者').indexOf(q) >= 0) && (!st || !!tr.querySelector('td[data-label="状態"] .ktn-review-status--' + st));
       tr.hidden = !ok; if (ok) n++;
     });
     var c = document.getElementById('p9014Count'); if (c) c.textContent = n + '件';
@@ -31068,7 +31075,7 @@ KTN.CM_CFG.exh = function () {
   function who(r) {
     var name = r.role === 'admin' ? '<span class="p905-who">' + r.who + '</span>' : '<a class="p905-who p905-who--link" href="./kotennavi-' + (r.role === 'creator' ? 'p3' : 'p4') + '.html" target="_blank" rel="noopener">' + r.who + '</a>';
     var role = r.role === 'admin' ? '<span class="p905-role">admin</span>' : '<span class="cb cb-person cb-' + r.role + '">' + r.role + '</span>';
-    return name + '<span class="p905-who__meta">' + role + ' ' + r.uid + '</span>' + (r.provider ? '<span class="p905-provider">情報提供者：' + r.provider + '</span>' : '');
+    return role + name + '<span class="p905-who__meta">' + r.uid + '</span>' + (r.provider ? '<span class="p905-provider">情報提供者：' + r.provider + '</span>' : '');
   }
   var rows = [
     { id: 'e1', posted: '2026.10.27', updated: '2026.10.29', nid: '197069', title: '猫濱展vol.2', who: 'ギャラリーみなと', role: 'gallery', uid: 'U-10388', start: '2026.10.29', end: '2026.11.03', status: 'live' },
@@ -31528,7 +31535,7 @@ KTN.pages['p90-12'] = function () {
     e.alert = ws.filter(function (w) { return (w.tx && URGENT[w.tx[1]]) || w.paused; }).length;
   });
   function whoHtml(r) {
-    return '<a class="p905-who p905-who--link" href="./kotennavi-' + (r.role === 'creator' ? 'p3' : 'p4') + '.html" target="_blank" rel="noopener">' + r.who + '</a><span class="p905-who__meta">' + r.role + '</span>';   /* UID は出さない（2026-11-04） */
+    return '<span class="cb cb-person cb-' + r.role + '">' + r.role + '</span><a class="p905-who p905-who--link" href="./kotennavi-' + (r.role === 'creator' ? 'p3' : 'p4') + '.html" target="_blank" rel="noopener">' + r.who + '</a>';   /* バッジが上・名前が下（2026-12-01） */   /* UID は出さない（2026-11-04） */
   }
   var AWS = { sale: '販売中', negot: '商談中', sold: '売約済', inquiry: '要問合せ', nsale: '非売品' };
   function exhCfg(ph) {

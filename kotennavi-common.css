@@ -10359,16 +10359,17 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
    max-width:100% が効くと表が枠幅へ圧縮され、fixed の列幅ごと縮んで判定が細くなる（実際そうなった）。
    width は列幅の合計（130+180+150+110+218=788）＋罫線ぶん。table-layout:fixed は
    確定した table 幅を必要とするので auto にしない。 */
-.p9017-picks-wrap .p9017-picks-table{table-layout:fixed;width:792px;max-width:none;min-width:0}
-.p9017-picks-wrap .p9017-picks-table th:nth-child(1),.p9017-picks-wrap .p9017-picks-table td:nth-child(1){width:130px}
-.p9017-picks-wrap .p9017-picks-table th:nth-child(2),.p9017-picks-wrap .p9017-picks-table td:nth-child(2){width:180px}
-.p9017-picks-wrap .p9017-picks-table th:nth-child(3),.p9017-picks-wrap .p9017-picks-table td:nth-child(3){width:150px}
-.p9017-picks-wrap .p9017-picks-table th:nth-child(4),.p9017-picks-wrap .p9017-picks-table td:nth-child(4){width:110px}
-.p9017-picks-wrap .p9017-picks-table th:nth-child(5),.p9017-picks-wrap .p9017-picks-table td:nth-child(5){width:218px}
+.p9017-picks-wrap .p9017-picks-table{table-layout:fixed;width:100%;max-width:none;min-width:0}   /* 横に送らない（2026-12-01・前は 792px 固定） */
+.p9017-picks-wrap .p9017-picks-table th:nth-child(1),.p9017-picks-wrap .p9017-picks-table td:nth-child(1){width:14%}
+.p9017-picks-wrap .p9017-picks-table th:nth-child(2),.p9017-picks-wrap .p9017-picks-table td:nth-child(2){width:19%}
+.p9017-picks-wrap .p9017-picks-table th:nth-child(3),.p9017-picks-wrap .p9017-picks-table td:nth-child(3){width:23%}
+.p9017-picks-wrap .p9017-picks-table th:nth-child(4),.p9017-picks-wrap .p9017-picks-table td:nth-child(4){width:16%}
+.p9017-picks-wrap .p9017-picks-table th:nth-child(5),.p9017-picks-wrap .p9017-picks-table td:nth-child(5){width:28%}
 .p9017-picks-table td{word-break:break-word;overflow-wrap:anywhere}
 /* 掲載期間：2つの日付を縦に積む（横並びだと列が広がる） */
 .p9017-dates{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
-.p9017-dates .p9017-date{width:100%;min-width:0}
+.p9017-dates .p9017-date{width:100%;min-width:0;padding-left:6px;padding-right:4px;font-size:.78rem}   /* 日付が日付の選択のアイコンに隠れないように（2026-12-01） */
+.p9017-picks-wrap .p9017-picks-table th,.p9017-picks-wrap .p9017-picks-table td{padding-left:10px;padding-right:10px}
 /* 掲載：順と「出す／出さない」を縦に積んで1列にまとめる */
 .p9017-ordfield{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .p9017-ordfield__lb{font-size:.72rem;color:var(--muted);white-space:nowrap}
@@ -11363,8 +11364,8 @@ body.p60-page,body.p11-page{--page-accent:#005da7;--page-accent-bg:rgba(0,93,167
 .p70-flow__step-body{font-family:var(--fn);font-size:.78rem;line-height:1.7;color:var(--ink);margin:0}
 .p70-flow__step-deadline{display:inline-block;font-family:var(--fn);color:#8b5e3c;margin-top:7px}
 
-.p70-step-list__item{counter-increment:step-counter;display:flex;font-family:var(--fn);color:var(--ink)}
-.p70-step-list__item::before{content:counter(step-counter);flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.p70-step-list__item{counter-increment:step-counter;display:block;position:relative;padding-left:40px;font-family:var(--fn);color:var(--ink)}   /* flex だと文の中の <strong> などが別の列になり縦書きのように並ぶので、ふつうの文の箱にして番号を左に置く（2026-12-01） */
+.p70-step-list__item::before{content:counter(step-counter);position:absolute;left:0;top:0;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .p70-step-list__item--prep{counter-increment:none}
 .p70-path-diagram{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 20px}
 .p70-path-diagram__col{display:flex;flex-direction:column}
@@ -15045,3 +15046,55 @@ body.is-admin-view [aria-disabled="true"]{opacity:.45;cursor:not-allowed}
   .p909-table tr.is-same > td:first-child::before{content:none}
   .p909-table tr.is-same:not(.is-same-last):not(.p9013-has-trow):not(:has(+ tr.p909-detail:not([hidden]))){margin-bottom:4px}
 }
+
+/* P90-14 販売代金管理：横に送らずに収める（2026-11-30 ユーザー指示）。PC・タブレットだけ（540px 以下は共通のカードの形）。見出しは小さい2行目で補い、金額と日付は折り返さない。操作のボタンは折り返す */
+@media(min-width:541px){
+  .p9014-wrap .p315-archive-table-wrap{overflow-x:visible}
+  .p9014-wrap .p315-archive-table{min-width:0}
+  .p9014-wrap .p315-archive-table th{white-space:normal;vertical-align:bottom;padding:8px 10px}
+  .p9014-wrap .p315-archive-table td{padding:10px}
+  .p9014-wrap .p315-archive-table th:first-child,.p9014-wrap .p315-archive-table td:first-child{padding-left:14px}
+  .p9014-wrap .p315-archive-table[aria-label="振込一覧"] th:not(:first-child),.p9014-wrap .p315-archive-table[aria-label="振込一覧"] td:not(:first-child){white-space:nowrap}
+  .p9014-adj th:nth-child(2),.p9014-adj td:nth-child(2),.p9014-claims th:first-child,.p9014-claims td:first-child{min-width:130px}
+  .p9014-adj td[data-label="操作"],.p9014-claims td[data-label="操作"]{display:table-cell}
+  .p9014-claims td[data-label="操作"]{width:150px}
+  .p9014-adj td[data-label="操作"] > *,.p9014-claims td[data-label="操作"] > *{margin:0 6px 6px 0}
+}
+.p9014-claims .ktn-action-btn{white-space:normal;text-align:left;line-height:1.5}
+
+/* 管理の表で、人のバッジと名前を2段に（2026-12-01 ユーザー指示「出品者の表示はバッジとクリエイター・ギャラリー名を2段に」）。PC・タブレットだけ（スマホのカードは1行のまま） */
+@media(min-width:541px){
+  .p315-archive-table td > .cb.cb-person:first-child,.p315-archive-table td > .p905-role:first-child{display:block;width:max-content;margin:0 0 4px}   /* display:table だと表の border-collapse を受け継いで余白が消える */
+  .p90cm-table th,.p90cm-table td{padding-left:10px;padding-right:10px}   /* 横に送らない（P90-1 など・2026-12-01） */
+  .p90cm-table th:first-child,.p90cm-table td:first-child{padding-left:14px}
+}
+/* 管理者マニュアル（P90-29）の表：共通の .p70-table は「最後の列＝数値」で折り返さないので、文の列として折り返す（横に送らない・2026-12-01） */
+.p90-29-page .p70-table{width:100%}
+.p90-29-page .p70-table tbody td:last-child{white-space:normal;font-family:var(--fn);font-weight:400}
+/* P90-10 月ごとの数字：14列を8列に（合計の下にクリエイター・ギャラリーを小さく・横に送らない・2026-12-01） */
+.p9010-monthly-wrap{overflow-x:auto}
+.p9010-monthly{min-width:0}
+.p9010-monthly th{white-space:normal;vertical-align:top;word-break:keep-all}   /* 見出しも上段をそろえる（2026-12-01） */
+.p9010-monthly th,.p9010-monthly td{padding-left:7px;padding-right:7px}.p9010-monthly th:first-child,.p9010-monthly td:first-child{padding-left:12px}.p9010-monthly th:last-child,.p9010-monthly td:last-child{padding-right:12px}
+.p9010-monthly td.p9010-monthly__grp{white-space:normal}
+.p9010-monthly__grp .p9010-monthly__sum{display:block;font-weight:600}
+.p9010-monthly__sub{display:block;font-size:.64rem;color:var(--muted);letter-spacing:0}
+.p9010-monthly td{white-space:nowrap}.p9010-monthly td.p9010-monthly__grp{white-space:normal}.p9010-monthly td:first-child .p9010-monthly__now{display:table;margin:3px 0 0}.p9010-monthly th:nth-child(1),.p9010-monthly td:nth-child(1),.p9010-monthly th:nth-child(2),.p9010-monthly td:nth-child(2){min-width:0}
+@media(max-width:540px){.p9010-monthly-wrap{max-height:none}.p9010-monthly td.p9010-monthly__grp{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 8px}.p9010-monthly__grp .p9010-monthly__sum,.p9010-monthly__sub{display:inline}.p9010-monthly__grp::before{flex-basis:100%}}
+/* タブレット幅（管理の箱が 760px より狭くなる幅）では、管理の表の1行の決まり（P90-2／P90-11 の nowrap など）を外して折り返し、横に送らない（2026-12-01）。PC では今までどおり1行 */
+@media(max-width:960px){.p902-table td,.p902-table th,.p90cm-table td,.p90cm-table th{white-space:normal}.p90cm-table .p90cm-sub,.p902-table td{overflow-wrap:anywhere}.p90cm-table th,.p90cm-table td{padding-left:6px;padding-right:6px}.p90cm-table th:first-child,.p90cm-table td:first-child{padding-left:10px}}
+/* 狭い幅で横に送らない（2026-12-01）：P3-13／P4-13 のタブは折り返す、P4-11 の料金の行も折り返す */
+.p313-tabs{flex-wrap:wrap}
+.p211-facility-price{flex-wrap:wrap}
+/* P90-29 のスマホ：表をカードの形に（1行目＝太字の見出し、ほかのセルは見出しの言葉を上に小さく・2026-12-01） */
+@media(max-width:540px){
+  .p90-29-page .p70-table,.p90-29-page .p70-table tbody,.p90-29-page .p70-table tr,.p90-29-page .p70-table td{display:block;width:auto}
+  .p90-29-page .p70-table thead{display:none}
+  .p90-29-page .p70-table{border:0}
+  .p90-29-page .p70-table tr{border:1px solid var(--border);border-radius:4px;margin-bottom:10px;background:#fff}
+  .p90-29-page .p70-table td{border:0;border-top:1px solid var(--border);padding:8px 12px;white-space:normal}
+  .p90-29-page .p70-table td:first-child{border-top:0;font-weight:600;background:var(--paper)}
+  .p90-29-page .p70-table td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.66rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+}
+/* P90-10 月ごとの数字：どのセルも上をそろえる（合計の行の高さをそろえる・2026-12-01） */
+.p9010-monthly td{vertical-align:top}
