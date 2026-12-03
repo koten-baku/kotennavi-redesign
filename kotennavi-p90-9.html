@@ -139,6 +139,10 @@
           <!-- ツールバー：画面・パターン -->
           <div class="p319-toolbar">
             <div class="p319-toolbar__filters">
+              <label class="p319-filter p319-filter--q">
+                <span class="p319-filter__label">検索</span>
+                <input class="p319-filter__sel" type="search" id="p909Q" placeholder="番号・名前・件名の一部">
+              </label>
               <label class="p319-filter">
                 <span class="p319-filter__label">ページ</span>
                 <select class="p319-filter__sel" id="p909FilterScreen">
@@ -151,6 +155,18 @@
                   <option value="">すべて</option>
                   <option value="normal">正常系</option>
                   <option value="abnormal">非正常系</option>
+                </select>
+              </label>
+              <label class="p319-filter">
+                <span class="p319-filter__label">送信先</span>
+                <select class="p319-filter__sel" id="p909FilterTo">
+                  <option value="">すべて</option>
+                </select>
+              </label>
+              <label class="p319-filter">
+                <span class="p319-filter__label">送信元</span>
+                <select class="p319-filter__sel" id="p909FilterFrom">
+                  <option value="">すべて</option>
                 </select>
               </label>
               <label class="p319-filter">
@@ -185,9 +201,19 @@
           <!-- ツールバー：ページ（トリガー元）。選択肢は JS がデータから作る -->
           <div class="p319-toolbar">
             <div class="p319-toolbar__filters">
+              <label class="p319-filter p319-filter--q">
+                <span class="p319-filter__label">検索</span>
+                <input class="p319-filter__sel" type="search" id="p909AutoQ" placeholder="番号・名前・件名の一部">
+              </label>
               <label class="p319-filter">
                 <span class="p319-filter__label">ページ</span>
                 <select class="p319-filter__sel" id="p909AutoFilterCategory">
+                  <option value="">すべて</option>
+                </select>
+              </label>
+              <label class="p319-filter">
+                <span class="p319-filter__label">送信先</span>
+                <select class="p319-filter__sel" id="p909AutoFilterTo">
                   <option value="">すべて</option>
                 </select>
               </label>
@@ -211,6 +237,10 @@
           <p class="p909-all-summary" id="p909AllSummary"></p>
           <div class="p319-toolbar">
             <div class="p319-toolbar__filters">
+              <label class="p319-filter p319-filter--q">
+                <span class="p319-filter__label">検索</span>
+                <input class="p319-filter__sel" type="search" id="p909AllQ" placeholder="番号・名前・件名の一部">
+              </label>
               <label class="p319-filter">
                 <span class="p319-filter__label">送り方</span>
                 <select class="p319-filter__sel" id="p909AllFilterHow">
@@ -218,13 +248,6 @@
                   <option value="auto">自動</option>
                   <option value="manual">手動</option>
                   <option value="publish">公開時に自動</option>
-                </select>
-              </label>
-              <label class="p319-filter">
-                <span class="p319-filter__label">文面</span>
-                <select class="p319-filter__sel" id="p909AllFilterBody">
-                  <option value="">すべて</option>
-                  <option value="none">未起草のみ</option>
                 </select>
               </label>
             </div>

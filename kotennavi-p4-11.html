@@ -36,6 +36,8 @@
   <button class="dbtn" id="dbarLpNone" onclick="setLpMode('none')">未申請</button>
   <button class="dbtn" id="dbarLpPending" onclick="setLpMode('pending')">審査中</button>
   <button class="dbtn on" id="dbarLpApproved" onclick="setLpMode('approved')">承認済</button>
+  <button class="dbtn" id="dbarLpCancelled" onclick="setLpMode('cancelled')">取消（再申込できる）</button>
+  <button class="dbtn" id="dbarLpCancelledNo" onclick="setLpMode('cancelledNo')">取消（再申込を受け付けない）</button>
   <span class="dbar-sep">はじめて割（管理者の枠）：</span>
   <button class="dbtn on" data-camp-acct onclick="ktnCampAcctDemo('gallery','on',this)">適用中</button>
   <button class="dbtn" data-camp-acct onclick="ktnCampAcctDemo('gallery','progress',this)">申込の審査中</button>
@@ -514,6 +516,16 @@
               <a class="ktn-guide-link" href="./kotennavi-p11-4.html">リエゾンプラスに申し込む →</a>
             </div>
 
+            <!-- LIAISON+ 取消（事務局の取消・デモ：dbarLpCancelled・2026-12-02）。改めて申し込める＝P11-4 の取消の帯の「改めて申し込む」へ。
+                 事務局が「再申込を受け付けない」を選んだとき（P11-4 のデモバー「再申込：受け付けない」）は、お問い合わせの案内だけ。本人の取り下げは未申請と同じ（最初から申し込む） -->
+            <div id="p411LpCancelled" hidden>
+              <div class="p114-privacy-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                <span data-lp-cancel-text>前回のリエゾンプラスのお申込みは、取消となりました。理由につきましては、お送りしたメールをご確認ください。改めてお申し込みいただけます。</span>
+              </div>
+              <a class="ktn-guide-link" href="./kotennavi-p11-4.html" data-lp-cancel-link>改めて申し込む →</a>
+            </div>
+
             <!-- LIAISON+ 審査中（デモ：dbarLpPending） -->
             <div id="p411LpPending" hidden>
               <div class="p114-privacy-note">
@@ -649,11 +661,22 @@ function setLpMode(mode) {
   document.getElementById('p411LpNone').hidden = (mode !== 'none');
   document.getElementById('p411LpPending').hidden = (mode !== 'pending');
   document.getElementById('p411LpApproved').hidden = (mode !== 'approved');
+  var isCan = mode === 'cancelled' || mode === 'cancelledNo';
+  document.getElementById('p411LpCancelled').hidden = !isCan;
+  document.getElementById('dbarLpCancelled').classList.toggle('on', mode === 'cancelled');
+  document.getElementById('dbarLpCancelledNo').classList.toggle('on', mode === 'cancelledNo');
+  if (isCan) {   /* 事務局の取消は2つ：再申込できる／再申込を受け付けない（デモバーで切り替え・2026-12-02）。受け付けないときは申込のフォームへのリンクを出さない */
+    var no = mode === 'cancelledNo';
+    try { sessionStorage.setItem('ktnApplyCancel:p11-4', JSON.stringify({ by: 'office', no: no })); } catch (e) {}   /* P11-4 を開いたときも同じ取消になる */
+    var box = document.getElementById('p411LpCancelled');
+    box.querySelector('[data-lp-cancel-text]').innerHTML = no ? '前回のリエゾンプラスのお申込みは、取消となりました。改めてのお申込みは、お受けしておりません。ご不明な点につきましては、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">お問い合わせ</a>ください。' : '前回のリエゾンプラスのお申込みは、取消となりました。理由につきましては、お送りしたメールをご確認ください。改めてお申し込みいただけます。';
+    box.querySelector('[data-lp-cancel-link]').hidden = no;
+  }
   document.getElementById('dbarLpNone').classList.toggle('on', mode === 'none');
   document.getElementById('dbarLpPending').classList.toggle('on', mode === 'pending');
   document.getElementById('dbarLpApproved').classList.toggle('on', mode === 'approved');
   /* オーナーメニューのLIAISON+コンソール/取引デスク/販売代金管理表示は「承認済」時のみ（審査中・未申請は申込導線に差し替え） */
-  KTN.lp.applied = (mode === 'approved');
+  KTN.lp.applied = (mode === 'approved');   /* 取消のあとは、オーナーメニューも「LIAISON+に申し込む」に戻る */
   if (typeof ktnRender === 'function') ktnRender();
 }
 

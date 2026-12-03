@@ -111,7 +111,7 @@
         <div class="ktn-mgmt-head">
           <h2 class="ktn-mgmt-head__title">作品購入ユーザー一覧</h2>
           <p class="ktn-mgmt-head__en">PURCHASING USERS</p>
-          <p class="ktn-mgmt-head__desc">個別の取引は「取引履歴を見る」から取引デスクで確認できます。</p>
+          <p class="ktn-mgmt-head__desc">LIAISON+ で取引が完了した、またはキャンセルになったことのある購入者の一覧です。期間で絞ると、その期間に取引の完了かキャンセルがあった人が出ます。購入実績と注意行為の記録は、期間にかかわらず全期間の数です。個別の取引は「取引履歴を見る」から確認できます。</p>
         </div>
 
         <!-- ツールバー：期間 -->
@@ -135,51 +135,172 @@
             <thead>
               <tr>
                 <th>ユーザー名<span class="p9021-th-sub">UID・メールアドレス</span></th>
-                <th>購入実績</th>
-                <th>最終購入日</th>
+                <th>購入実績<span class="p9021-th-sub">全期間</span></th>
+                <th>最後の取引<span class="p9021-th-sub">完了・キャンセル</span></th>
                 <th>操作</th>
               </tr>
             </thead>
             <tbody id="p9016List">
               <tr data-rank="0" data-uid="U-10007">
                 <td data-label="ユーザー名"><span class="p9015-who__name" data-name>山田 花子</span><span class="p90cm-sub">U-10007</span><span class="p90cm-sub p9016-mail">yamada.hanako@example.com</span></td>
-                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">5件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥187,000</span></span></td>
-                <td data-label="最終購入日" class="p902-cell--muted">2026.08.18</td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">5件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥187,000</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.08.18</td>
                 <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
               </tr>
               <tr data-rank="0" data-uid="U-20114">
                 <td data-label="ユーザー名"><span class="p9015-who__name" data-name>中村 美咲</span><span class="p90cm-sub">U-20114</span><span class="p90cm-sub p9016-mail">nakamura.misaki@example.com</span></td>
-                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">8件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥312,500</span></span></td>
-                <td data-label="最終購入日" class="p902-cell--muted">2026.08.20</td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">8件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥312,500</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.08.20</td>
                 <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
               </tr>
               <tr data-rank="0" data-uid="U-20116">
                 <td data-label="ユーザー名"><span class="p9015-who__name" data-name>伊藤 直樹</span><span class="p90cm-sub">U-20116</span><span class="p90cm-sub p9016-mail">ito.naoki@example.com</span></td>
-                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">12件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥540,000</span></span></td>
-                <td data-label="最終購入日" class="p902-cell--muted">2026.08.22</td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">12件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥540,000</span></span><span class="p901-role">キャンセル <span class="p9015-num">2件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.08.22</td>
                 <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
               </tr>
               <tr data-rank="1" data-uid="U-20115">
                 <td data-label="ユーザー名"><span class="p9015-who__name" data-name>鈴木 一郎</span><span class="p90cm-sub">U-20115</span><span class="p90cm-sub p9016-mail">suzuki.ichiro@example.com</span></td>
-                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">2件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥64,000</span></span></td>
-                <td data-label="最終購入日" class="p902-cell--muted">2026.07.02</td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">2件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥64,000</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.07.02</td>
                 <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
               </tr>
               <tr data-rank="1" data-uid="U-20122">
                 <td data-label="ユーザー名"><span class="p9015-who__name" data-name>渡辺 由紀</span><span class="p90cm-sub">U-20122</span><span class="p90cm-sub p9016-mail">watanabe.yuki@example.com</span></td>
-                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">3件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥95,400</span></span></td>
-                <td data-label="最終購入日" class="p902-cell--muted">2026.06.30</td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">3件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥95,400</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.06.30</td>
                 <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
               </tr>
               <tr data-rank="2" data-uid="U-20131">
                 <td data-label="ユーザー名"><span class="p9015-who__name" data-name>小林 健太</span><span class="p90cm-sub">U-20131</span><span class="p90cm-sub p9016-mail">kobayashi.kenta@example.com</span></td>
-                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">1件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥28,000</span></span></td>
-                <td data-label="最終購入日" class="p902-cell--muted">2026.03.11</td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">1件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥28,000</span></span><span class="p901-role">キャンセル <span class="p9015-num">3件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.03.11</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="0" data-uid="U-31000">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>高橋 真理</span><span class="p90cm-sub">U-31000</span><span class="p90cm-sub p9016-mail">sample1@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">1件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥24,000</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.11.10</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="1" data-uid="U-31001">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>田村 光</span><span class="p90cm-sub">U-31001</span><span class="p90cm-sub p9016-mail">sample2@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">2件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥54,200</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.09.11</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="2" data-uid="U-31002">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>森 さやか</span><span class="p90cm-sub">U-31002</span><span class="p90cm-sub p9016-mail">sample3@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">3件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥90,600</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.03.12</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="0" data-uid="U-31003">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>石井 翔</span><span class="p90cm-sub">U-31003</span><span class="p90cm-sub p9016-mail">sample4@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">4件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥133,200</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.11.13</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="1" data-uid="U-31004">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>前田 結衣</span><span class="p90cm-sub">U-31004</span><span class="p90cm-sub p9016-mail">sample5@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">1件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥36,400</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.09.14</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="2" data-uid="U-31005">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>藤田 大輔</span><span class="p90cm-sub">U-31005</span><span class="p90cm-sub p9016-mail">sample6@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">0件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥0</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.03.15</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="0" data-uid="U-31006">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>岡本 彩</span><span class="p90cm-sub">U-31006</span><span class="p90cm-sub p9016-mail">sample7@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">3件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥127,800</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.11.16</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="1" data-uid="U-31007">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>松本 涼</span><span class="p90cm-sub">U-31007</span><span class="p90cm-sub p9016-mail">sample8@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">4件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥182,800</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.09.17</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="2" data-uid="U-31008">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>井上 千夏</span><span class="p90cm-sub">U-31008</span><span class="p90cm-sub p9016-mail">sample9@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">1件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥48,800</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.03.18</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="0" data-uid="U-31009">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>木村 拓海</span><span class="p90cm-sub">U-31009</span><span class="p90cm-sub p9016-mail">sample10@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">2件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥103,800</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.11.19</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="1" data-uid="U-31010">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>林 美穂</span><span class="p90cm-sub">U-31010</span><span class="p90cm-sub p9016-mail">sample11@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">3件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥165,000</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.09.20</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="2" data-uid="U-31011">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>清水 蓮</span><span class="p90cm-sub">U-31011</span><span class="p90cm-sub p9016-mail">sample12@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">0件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥0</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.03.21</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="0" data-uid="U-31012">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>山口 葵</span><span class="p90cm-sub">U-31012</span><span class="p90cm-sub p9016-mail">sample13@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">1件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥61,200</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.11.22</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="1" data-uid="U-31013">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>中島 悠</span><span class="p90cm-sub">U-31013</span><span class="p90cm-sub p9016-mail">sample14@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">2件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥128,600</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.09.23</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="2" data-uid="U-31014">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>原田 花</span><span class="p90cm-sub">U-31014</span><span class="p90cm-sub p9016-mail">sample15@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">3件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥202,200</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.03.24</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="0" data-uid="U-31015">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>小川 陸</span><span class="p90cm-sub">U-31015</span><span class="p90cm-sub p9016-mail">sample16@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">4件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥282,000</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.11.25</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="1" data-uid="U-31016">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>後藤 遥</span><span class="p90cm-sub">U-31016</span><span class="p90cm-sub p9016-mail">sample17@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">1件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥73,600</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.09.26</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="2" data-uid="U-31017">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>長谷川 湊</span><span class="p90cm-sub">U-31017</span><span class="p90cm-sub p9016-mail">sample18@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">0件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥0</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.03.27</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="0" data-uid="U-31018">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>近藤 菜々</span><span class="p90cm-sub">U-31018</span><span class="p90cm-sub p9016-mail">sample19@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">3件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥239,400</span></span><span class="p901-role">キャンセル <span class="p9015-num">1件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.11.10</td>
+                <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
+              </tr>
+              <tr data-rank="1" data-uid="U-31019">
+                <td data-label="ユーザー名"><span class="p9015-who__name" data-name>坂本 颯</span><span class="p90cm-sub">U-31019</span><span class="p90cm-sub p9016-mail">sample20@example.com</span></td>
+                <td data-label="購入実績"><span class="p901-role">購入 <strong class="p9015-num">4件</strong></span><span class="p901-role">金額 <span class="p9015-num">¥331,600</span></span><span class="p901-role">キャンセル <span class="p9015-num">0件</span></span></td>
+                <td data-label="最後の取引" class="p902-cell--muted">2026.09.11</td>
                 <td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-13.html">取引履歴を見る →</a></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <nav class="ktn-pagination" id="p9016Pager" aria-label="ページ送り" hidden></nav>
 
         <!-- ゼロ状態 -->
         <div class="p319-empty" id="p9016Empty" hidden>
@@ -219,22 +340,28 @@
     var countEl = document.getElementById('p9016Count');
     var emptyEl = document.getElementById('p9016Empty');
     var RANK = { '': 99, thismonth: 0, '3m': 1, '1y': 2 };
+    var PAGE = 1, PER = 20, pager = document.getElementById('p9016Pager');   /* 20件ずつ（2026-12-02） */
 
     function render() {
       var fp = periodSel ? periodSel.value : '';
       var maxRank = RANK[fp];
       var visible = 0;
+      var hits = [];
       rows.forEach(function (tr) {
         var wo = document.getElementById('p9016WarnOnly');   /* 注意行為ありのみ（pages.js ktnWarnPage が足す・2026-11-12） */
         var match = (maxRank === 99 || Number(tr.dataset.rank) <= maxRank) && (!(wo && wo.checked) || tr.dataset.warn === 'warn');   /* 2026-11-15：期間が「すべて」のとき注意行為ありのみが効いていなかったのを直した */
         tr.hidden = !match;
-        if (match) visible++;
+        if (match) { visible++; hits.push(tr); }
       });
+      var pages = Math.max(1, Math.ceil(hits.length / PER)); if (PAGE > pages) PAGE = pages;
+      hits.forEach(function (tr, i) { if (i < (PAGE - 1) * PER || i >= PAGE * PER) tr.hidden = true; });
+      if (window.KTN && KTN.pagination) KTN.pagination.render(pager, { page: PAGE, totalPages: pages, onGoto: function (p) { PAGE = p; render(); var t = document.querySelector('.p9016-wrap .p315-archive-table'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'start' }); } });
+      var tb = document.querySelector('.p9016-wrap .p319-toolbar'); if (tb) tb.dispatchEvent(new Event('change'));   /* 注意行為の記録の行（ktnWarnPage）も合わせて隠す */
       if (countEl) countEl.innerHTML = '<strong>' + visible + '</strong>件該当';
       if (emptyEl) emptyEl.hidden = visible !== 0;
     }
     window.p9016Render = render;
-    if (periodSel) periodSel.addEventListener('change', render);
+    if (periodSel) periodSel.addEventListener('change', function () { PAGE = 1; render(); });
     render();
   })();
 </script>

@@ -873,7 +873,7 @@ var P114_STEP_CFG = {
   form:          ['seller', 'future', 'future', 'future'],
   pending:       ['done',   'seller', 'future', 'future'],
   step2:         ['done',   'done',   'seller', 'future'],
-  stripePending: ['done',   'done',   'done',   'seller'],
+  stripePending: ['done',   'done',   'seller', 'future'],   /* Stripe の審査中は「口座・Stripe」が今の段（2026-12-01 ユーザー指摘＝前は口座・Stripe に✓が付いていた） */
   approved:      ['done',   'done',   'done',   'done'],
   cancelled:     ['done',   'future', 'future', 'future']
 };

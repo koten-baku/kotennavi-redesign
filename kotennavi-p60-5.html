@@ -124,7 +124,9 @@
         <li class="p70-toc__item"><span class="p70-toc__num">2</span><a class="p70-toc__link" href="#password">パスワード管理</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">3</span><a class="p70-toc__link" href="#notification">通知設定</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">4</span><a class="p70-toc__link" href="#inquiry">作品へのお問合わせ</a></li>
-        <li class="p70-toc__item"><span class="p70-toc__num">5</span><a class="p70-toc__link" href="#contact">解決しない場合</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">5</span><a class="p70-toc__link" href="#review">レビュー</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">6</span><a class="p70-toc__link" href="#withdraw">退会</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">7</span><a class="p70-toc__link" href="#contact">解決しない場合</a></li>
       </ol>
     </nav>
 
@@ -168,10 +170,30 @@
       <div id="p605QaInquiry"></div>
     </section>
 
-    <!-- 5. 解決しない場合 -->
-    <section class="p70-section" id="contact">
+    <!-- 5. レビュー（P8-11 のガイド・2026-12-02） -->
+    <section class="p70-section" id="review">
       <div class="p70-section__head">
         <span class="p70-section__num">5</span>
+        <h2 class="p70-section__title">レビュー</h2>
+        <span class="p70-section__en">Reviews</span>
+      </div>
+      <div id="p605QaReview"></div>
+    </section>
+
+    <!-- 6. 退会（P5-100 のガイド・2026-12-02） -->
+    <section class="p70-section" id="withdraw">
+      <div class="p70-section__head">
+        <span class="p70-section__num">6</span>
+        <h2 class="p70-section__title">退会</h2>
+        <span class="p70-section__en">Leaving</span>
+      </div>
+      <div id="p605QaWithdraw"></div>
+    </section>
+
+    <!-- 7. 解決しない場合 -->
+    <section class="p70-section" id="contact">
+      <div class="p70-section__head">
+        <span class="p70-section__num">7</span>
         <h2 class="p70-section__title">解決しない場合</h2>
         <span class="p70-section__en">Still need help?</span>
       </div>
@@ -203,6 +225,8 @@ document.addEventListener('DOMContentLoaded', function () {
   KTN.renderQA('#p605QaSecurity', { audience: 'user', category: 'account-security', hideGroup: true });
   KTN.renderQA('#p605QaNotify', { audience: 'user', category: 'account-notify', hideGroup: true });
   KTN.renderQA('#p605QaInquiry', { audience: 'user', category: 'inquiry-send', hideGroup: true });
+  KTN.renderQA('#p605QaReview', { audience: 'user', category: 'account-review', hideGroup: true });
+  KTN.renderQA('#p605QaWithdraw', { audience: 'user', category: 'account-withdraw', hideGroup: true });
 
   var dbarView = document.getElementById('dbarView');
   if (dbarView) {

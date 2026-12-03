@@ -706,9 +706,18 @@ KTN.setUserApps = function (key) {
     if (d.role && !granted && !roleCan) {
       r.querySelector('.ktn-mgmt-context__app-name').textContent = d.role[0] === 'creator' ? 'クリエイター機能' : 'ギャラリー機能';
       chip(r.querySelector('.ktn-review-status'), d.role[1]);
+      /* 申込のフォームへの入口（2026-12-02 ユーザー指示：クリエイター・ギャラリー機能の申込は P5-11 から）。取り下げ・取消のときは出さない（ここに来ない＝上で隠れる） */
+      var lk = r.querySelector('[data-user-app-link]');
+      if (!lk) { r.insertAdjacentHTML('beforeend', '<a class="ktn-guide-link ktn-mgmt-context__app-link" data-user-app-link></a>'); lk = r.querySelector('[data-user-app-link]'); }
+      lk.href = d.role[0] === 'creator' ? 'kotennavi-p11-2.html' : 'kotennavi-p11-3.html';
+      lk.textContent = '申込の状況を確認する →';
     }
     l.hidden = !lpOn;
     if (lpOn) chip(l.querySelector('.ktn-review-status'), d.lp);
+    /* LIAISON+ の申込へも（P3-11／P4-11 と同じく・2026-12-02 ユーザー指示）。利用開始のあとは出さない（申込は終わっている）・取消は上で隠れる */
+    var ll = l.querySelector('[data-user-app-link]');
+    if (lpOn && d.lp !== 'granted') { if (!ll) { l.insertAdjacentHTML('beforeend', '<a class="ktn-guide-link ktn-mgmt-context__app-link" data-user-app-link href="kotennavi-p11-4.html">申込の状況を確認する →</a>'); } }
+    else if (ll) ll.remove();
     row.hidden = r.hidden && !lpOn;
   });
   document.querySelectorAll('[data-user-apps-btn]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-user-apps-btn') === key); });
@@ -1836,6 +1845,13 @@ KTN.QA = [
   { id: 'ACC-N02', cat: 'account-notify', aud: 'user', grp: '通知設定', q: '設定はすぐに反映されますか？', a: 'はい。トグルを切り替えると自動的に保存されます。保存ボタンの操作は不要です。' },
   { id: 'ACC-N03', cat: 'account-notify', aud: 'user', grp: '通知設定', q: '取引の連絡メールはオフにできますか？', a: 'いいえ。LIAISON+の取引の連絡（購入確定・お支払い・発送・受取確認・取引完了・キャンセルなど）は、相手のいる取引で期限を過ぎないようにするため、すべて停止できません。取引の状況はいつでも取引ワークスペースでもご確認いただけます。' },
   { id: 'ACC-N04', cat: 'account-notify', aud: 'user', grp: '通知設定', q: 'スマホにプッシュ通知を受け取れますか？', a: 'はい。プッシュ通知で届くのは、LIAISON+ の取引で、あなたの対応が必要になったときの知らせです（そのほかのお知らせはメールとサイト内のお知らせで届きます）。設定は端末ごとで、iPhone では、先に個展なびをホーム画面に追加してください。{{pushGuide}}は「スマホで使う」のページにあります。' },
+  { id: 'ACC-R01', cat: 'account-review', aud: 'user', grp: 'レビュー', q: '書いたレビューを直せますか？', a: 'はい。レビューのページの「レビューを編集」から、チェックイン日・評価・本文・写真を直せます。直した内容は、保存するとすぐに公開のページに反映されます。' },
+  { id: 'ACC-R02', cat: 'account-review', aud: 'user', grp: 'レビュー', q: 'レビューを取り消したいときは？', a: 'レビューの本文を空欄にして保存することはできません。取り消すときは、myページのチェックインの一覧から、そのチェックインのレビューを削除してください。' },
+  { id: 'ACC-R03', cat: 'account-review', aud: 'user', grp: 'レビュー', q: 'レビューに書いてはいけないことは？', a: '出展者や来場者を傷つける内容、個人を特定できる情報、展覧会と関係のない宣伝は書かないでください。規約に反するレビューは、事務局が非公開にすることがあります。詳しくは「掲載内容に関する対応方針」をご覧ください。' },
+  { id: 'ACC-W01', cat: 'account-withdraw', aud: 'user', grp: '退会', q: '退会すると、何が消えますか？', a: 'プロフィール・アカウントの情報、ウォッチ・興味あり！・チェックインの記録、コレクションルームの内容が削除され、元に戻せません。取引が完了した記録は、法令に基づき一定の期間保持します。' },
+  { id: 'ACC-W02', cat: 'account-withdraw', aud: 'user', grp: '退会', q: 'クリエイター・ギャラリー機能を使っていても退会できますか？', a: 'はい。退会しても、クリエイター・ギャラリーのページと、登録した展覧会はサイトに残ります。登録した記事・作品は非公開になり、退会のあとは編集・削除はできなくなります。' },
+  { id: 'ACC-W03', cat: 'account-withdraw', aud: 'user', grp: '退会', q: '退会できないのはどんなときですか？', a: '未完了の取引（発送待ち・受取確認待ちなど）があるとき、開催予定・開催中の LIAISON+ の展覧会があるとき、LIAISON+ の最後の取引が終わってから2週間が過ぎていないときは、退会できません。退会のページに理由が表示されます。' },
+  { id: 'ACC-W04', cat: 'account-withdraw', aud: 'user', grp: '退会', q: 'メールが多いので退会したいのですが？', a: 'メールは、退会しなくても myページの「通知設定」で止められます。' },
 
   /* ─── cat:'creator-apply'（クリエイター機能申込＝p11-2）／cat:'gallery-apply'（ギャラリー機能申込＝p11-3）───
      どちらも申込ページ下部にアコーディオンFAQとして描画（KTN.renderQA '#p112Faq' / '#p113Faq' guide）。
@@ -2889,11 +2905,11 @@ window.ktnTermsOpen = ktnTermsOpen;
 /* 展覧会のリエゾン+コンソールへのリンク（data-console-link）：見ている人がギャラリーなら P4-15-1、クリエイターなら P3-15-1（P2-12-1 など・2026-11-05） */
 function ktnConsoleLinks() { var r = String(window.ktnState && window.ktnState.role || ''); document.querySelectorAll('[data-console-link]').forEach(function (a) { a.setAttribute('href', 'kotennavi-' + (r.indexOf('gallery') >= 0 ? 'p4-15-1' : 'p3-15-1') + '.html?ex=a1'); }); }
 /* 作成・編集の画面（ヘッダーのメニューを出さないページ）の一覧 */
-KTN.EDIT_NO_MENU = ['p2-11', 'p6-11', 'p3-11', 'p4-11', 'p5-11', 'p5-12', 'p5-13', 'p61-11', 'p2-12', 'p2-121'];
+KTN.EDIT_NO_MENU = ['p2-11', 'p6-11', 'p3-11', 'p4-11', 'p5-11', 'p5-12', 'p5-13', 'p61-11', 'p2-12', 'p2-121', 'p5-100'];   /* P5-100（退会）も入力の途中の画面＝ガイドだけ（2026-12-02） */
 /* ── 画面の下の削除（P6-11 作品＝オーナー・編集のとき／P61-11 お知らせ＝管理者・編集のとき・2026-11-04）。P2-11 は pages.js（確認前・確認済で分ける）── */
 function ktnEditDelete() {
   var page = window.ktnState && window.ktnState.page, role = window.ktnState && window.ktnState.role;
-  if (page !== 'p6-11' && page !== 'p61-11') return;
+  if (page !== 'p6-11') return;   /* P61-11 は、ページの中の「このお知らせを削除する」（理由つき・2026-11-23）だけにする＝2つ出ていた（2026-12-02 ユーザー指摘） */
   var area = document.getElementById('ktnEditDelete');
   if (!area) {
     var wrap = document.querySelector('.ktn-mgmt-wrap'); if (!wrap) return;
@@ -3685,7 +3701,9 @@ function getActions(page, role) {
        まだ該当チャプターが無いため装飾のまま。 */
     const guideFile = role === 'gallery' ? './kotennavi-p60-7.html' : './kotennavi-p60-6.html';
     const guideAnchor = page === 'p2-11' ? '#exhibition-edit' : page === 'p2-13' ? '#article-edit' : page === 'p2-14' ? '#insight' : page === 'p2-7' ? '#venue-print' : '';
-    const guideBtn = owbtn('info', 'ガイド', guideAnchor ? `window.open('${guideFile}${guideAnchor}','_blank')` : '');
+    /* P2-12＝リエゾン-作品出品ガイド（P70-1）の出品の流れ、P2-12-1＝作品販売ガイド（P70-2）の出品の設定（2026-12-02 ユーザー指摘＝リンクが無かった） */
+    const guideUrl = page === 'p2-12' ? './kotennavi-p70-1.html#listing-flow' : page === 'p2-121' ? './kotennavi-p70-2.html#setup' : guideAnchor ? guideFile + guideAnchor : '';
+    const guideBtn = owbtn('info', 'ガイド', guideUrl ? `window.open('${guideUrl}','_blank')` : '');
     /* P2-11（展覧会の編集）はオーナーメニューを出さない（2026-11-04 ユーザー指示）：編集の画面からほかの管理へ移る必要はなく、削除はページの下の「削除」で行う */
     if (page === 'p2-11') return guideBtn + (role === 'admin' ? dd('管理者', p2AdminMenuItems(page)) : '');
     if (role === 'creator' || role === 'gallery')
@@ -3772,7 +3790,7 @@ function getActions(page, role) {
   }
 
   /* ── P5 myページ＋サブ（p5-1/p5-2含む全サブページ共通「設定」dd・2026-08-14 統合） ── */
-  if (['p5', 'p5-1', 'p5-2', 'p5-3', 'p5-4', 'p5-11', 'p5-12', 'p5-13', 'p5-14', 'p5-15', 'p5-16', 'p5-17'].includes(page)) {
+  if (['p5', 'p5-1', 'p5-2', 'p5-3', 'p5-4', 'p5-11', 'p5-12', 'p5-13', 'p5-14', 'p5-15', 'p5-16', 'p5-17', 'p5-100'].includes(page)) {
     if (role === 'guest') return '';
     const cmn = page === 'p5' ? shareBtn() + sep() : '';
     /* ガイドリンク：p5-11〜p5-16（myページ管理サブページ）のみ、対応するFAQ/ガイド章へ直接結線
@@ -3787,6 +3805,7 @@ function getActions(page, role) {
       'p5-14': './kotennavi-p70-11.html#overview',
       'p5-15': './kotennavi-p70-11.html#trouble',
       'p5-16': './kotennavi-p60-5.html#inquiry',
+      'p5-100': './kotennavi-p60-5.html#withdraw',   /* 退会（2026-12-02） */
       'p5-17': './kotennavi-p70-3.html#coupon',   /* 購入ガイドの「クーポンを使うとき」（2026-10-25） */
     };
     const guideUrl = P5_GUIDE[page] || '';
@@ -3874,9 +3893,10 @@ function getActions(page, role) {
   }
 
   if (page === 'p8-11') {
-    /* 編集画面の中なので「編集」は出さない（P61-11 と同じ）。非公開・削除は管理者の欄「公開の状態と削除」にもある */
-    if (role === 'admin') return dd('管理者', ddi('trash', '削除', true));
-    return '';
+    /* 編集画面の中なので「編集」は出さない（P61-11 と同じ）。非公開・削除は管理者の欄「公開の状態と削除」にもある。ガイド＝P60-5 のレビュー（2026-12-02） */
+    var p811Guide = owbtn('info', 'ガイド', "window.open('./kotennavi-p60-5.html#review','_blank')");
+    if (role === 'admin') return p811Guide + dd('管理者', ddi('trash', '削除', true));
+    return p811Guide;
   }
 
   /* ── P61 お知らせ ── */
@@ -3894,7 +3914,8 @@ function getActions(page, role) {
   }
 
   if (page === 'p61-11') {
-    if (role === 'admin') return dd('管理者', ddi('trash', '削除', true));
+    /* ほかの管理者のページと同じく「マニュアル」（P90-29 のお知らせを直す箇所・2026-12-01 ユーザー指摘＝ガイドのリンクが無かった） */
+    if (role === 'admin') return owbtn('info', 'マニュアル', "location.href='./kotennavi-p90-29.html#a-texts'") + dd('管理者', ddi('trash', '削除', true));
     return '';
   }
 
@@ -4209,7 +4230,10 @@ KTN.applyFlow = function (o) {
   }
   /* 取消のバナーの中身（setMode のたびに呼ぶ） */
   function render() {
-    var b = el(o.cancelled); if (!b || b.hidden) return;
+    var b = el(o.cancelled);
+    /* 本人が取り下げた申込は、フォーム（と申込の流れ）を見せない＝状態の帯と「最初から申し込む」だけ（2026-12-02 ユーザー指示）。事務局の取消は、何を取り消されたか確かめられるよう読み取り専用のまま */
+    document.body.classList.toggle('is-apply-withdrawn', !!(b && !b.hidden && rd().by === 'self'));
+    if (!b || b.hidden) return;
     var v = rd(), self = v.by === 'self', blocked = v.no || (o.blocked && o.blocked());
     var tt = b.querySelector('.p114-status-notice__title'), ds = b.querySelector('.p114-status-notice__desc');
     if (tt) tt.textContent = self ? 'お申込みを取り下げました' : 'お申込みは取消となりました';
@@ -4237,13 +4261,32 @@ KTN.applyFlow = function (o) {
   }
   return { render: render };
 };
+/* ══ 入力の途中でオーナーメニューからほかのページへ移るときの確認（2026-12-02 ユーザー判断）══
+   P3／P4-12〜21 はオーナーメニューを残す（管理の画面のあいだを移る入口）。ただし入力の欄がある画面（取引デスクの発送の入力・販売代金の精算の設定・お問合わせへの返信）で、
+   入れたまま保存していないときは、メニューの項目を押したら「入力した内容は保存されていません」と確かめる。絞り込み・検索の欄は数えない */
+KTN.DIRTY_PAGES = ['p3-16', 'p4-16', 'p3-17', 'p4-17', 'p3-20', 'p4-20'];
+KTN.formDirty = false;
+function ktnDirtyField(t) {
+  if (!t || !t.closest || !t.closest('.ktn-mgmt-wrap')) return false;
+  if (t.type === 'search' || t.closest('.p319-toolbar, .p315-tab-nav, .ktn-pagination, [data-no-dirty]')) return false;
+  return /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !/^(checkbox|radio|button|submit)$/.test(t.type || '') || t.tagName === 'TEXTAREA';
+}
+document.addEventListener('input', function (e) { var pg = window.ktnState && window.ktnState.page; if (KTN.DIRTY_PAGES.indexOf(pg) >= 0 && ktnDirtyField(e.target)) KTN.formDirty = true; }, true);
+document.addEventListener('click', function (e) {
+  if (!KTN.formDirty) return;
+  var it = e.target.closest && e.target.closest('#ktnActs .ktn-ddi'); if (!it || !it.getAttribute('onclick')) return;
+  e.preventDefault(); e.stopPropagation();
+  KTN.opConfirm({ title: '入力した内容は保存されていません', okLabel: 'ページを移る', done: false,
+    note: 'ほかのページへ移ると、この画面で入力した内容は失われます。',
+    onDone: function () { KTN.formDirty = false; it.click(); } });
+}, true);
 KTN.opConfirm = function (o) {
   var m = document.getElementById('ktnOpConfirmModal');
   if (!m) { m = document.createElement('div'); m.className = 'p211-modal'; m.id = 'ktnOpConfirmModal'; m.hidden = true; document.body.appendChild(m); m.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) m.hidden = true; }); }
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   m.innerHTML = '<div class="p211-modal__overlay" data-close></div><div class="p211-modal__box" role="dialog" aria-modal="true" style="max-height:calc(100vh - 40px);overflow-y:auto">' +
     '<p class="p211-modal__title">' + esc(o.title) + '</p>' + (o.note ? '<p class="p211-modal__note">' + o.note + '</p>' : '') +
-    '<div class="p211-modal__foot"><button type="button" class="ktn-op-btn" data-close>キャンセル</button><button type="button" class="ktn-op-btn ' + (o.danger ? 'ktn-op-btn--danger' : 'ktn-op-btn--primary') + '" data-ok>' + esc(o.okLabel || '実行する') + '</button></div>' +
+    '<div class="p211-modal__foot"><button type="button" class="ktn-op-btn" data-close>' + esc(o.cancelLabel || 'キャンセル') + '</button><button type="button" class="ktn-op-btn ' + (o.danger ? 'ktn-op-btn--danger' : 'ktn-op-btn--primary') + '" data-ok>' + esc(o.okLabel || '実行する') + '</button></div>' +
     '<div class="p211-field" data-mailbox></div></div>';
   var mb = o.mail && KTN.mailBox ? KTN.mailBox(m.querySelector('[data-mailbox]'), Object.assign({ lockText: ktnAfterText(o.okLabel, o.doneLabel) }, o.mail)) : null;
   var ok = m.querySelector('[data-ok]'), cx = m.querySelector('.p211-modal__foot [data-close]');
@@ -4551,7 +4594,8 @@ KTN.init = function (opts) {
     /* 公開のページ（P90 系以外）のヘッダーの「管理者」メニューは admin だけ（案2・2026-10-29・docs/admin-roles.md）。
        「編集・問合せ」「LIAISON+ 対応」の管理者には出さない（その人の仕事の入口は P90 系）＝管理者の操作を持たない役割（staff）として描く */
     var hdrRole = KTN.headerRole(page, role);
-    if (acEl) acEl.innerHTML = getActions(page, hdrRole);
+    /* E・L（staff）は公開のページでシェア・興味あり！なども出さない（管理者はユーザーの機能を使わない・2026-12-01 ユーザー指示）＝ヘッダーの右側は空 */
+    if (acEl) acEl.innerHTML = hdrRole === 'staff' ? '' : getActions(page, hdrRole);
     if (typeof ktnNoWorksView === 'function') ktnNoWorksView();   /* P2-5／P2-5-1 の作品0点：役割で 404／プレビューの帯（2026-11-22） */
     /* 作成・編集の画面（入力の途中）では、ヘッダーのメニュー（オーナー・my・管理者・…）を出さない＝ガイドだけ（2026-11-04 ユーザー指示：
        編集の途中でメニューからページを移るのは好ましくない。どの設定がどのメニューかは、画面に入る前にメニューで見ている）。

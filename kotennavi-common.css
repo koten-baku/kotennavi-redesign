@@ -15098,3 +15098,25 @@ body.is-admin-view [aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 }
 /* P90-10 月ごとの数字：どのセルも上をそろえる（合計の行の高さをそろえる・2026-12-01） */
 .p9010-monthly td{vertical-align:top}
+/* P2-12 のモードの帯：説明の文は1段で、ボタン・リンクはその下の段に（説明を折り返させない・2026-12-01） */
+.p2-12-mode-bar__plus{flex-direction:column;align-items:flex-start}
+.p2-12-mode-bar__plus .p2-12-mode-bar__plus-text{flex:none}   /* 縦に並べたので、横並びのときの幅の指定（280px）が高さにならないように */
+.ktn-mgmt-context__app-link{font-size:.72rem;margin-left:6px}   /* myページの設定の画面の「Applications」から申込のフォームへ（2026-12-02） */
+body.is-apply-withdrawn .ktn-mgmt-wrap,body.is-apply-withdrawn .ktn-steps{display:none}   /* 取り下げた申込のフォームは見せない（P11-2・P11-3・P11-4・2026-12-02） */
+/* 取引の一時停止のあいだ、取引メッセージの入力を出さない（2026-12-02） */
+body.is-txn-paused .p515-comments__form{display:none}
+.p515-comments__paused{margin:8px 0 0;padding:10px 12px;border:1px solid #e3c7b8;border-radius:4px;background:#fbf3ee;font-size:.8rem;color:#7a3a14}
+/* P90-9 の絞り込み：選ぶ欄が長い選択肢で広がってはみ出さないように。検索の欄を足した（2026-12-02） */
+.p909-tab-panel .p319-toolbar__filters{flex:1 1 auto;min-width:0}
+.p909-tab-panel .p319-filter{min-width:0;max-width:100%}
+.p909-tab-panel .p319-filter__sel{max-width:100%;min-width:0}
+.p909-tab-panel select.p319-filter__sel{width:220px}
+.p909-tab-panel .p319-filter--q .p319-filter__sel{width:220px}
+@media(max-width:540px){.p909-tab-panel select.p319-filter__sel,.p909-tab-panel .p319-filter--q .p319-filter__sel{width:100%}}
+.p4-prof-map-distance__btn{background:none;border:0;padding:0;font:inherit;cursor:pointer}   /* P4 の「現在地から 距離を見る」（押したときだけ位置情報をたずねる・2026-12-02） */
+/* P90-9 自動送信の表：PC の列幅（12%・32% など）がスマホのカードでも効いて、番号と発火イベントが1文字ずつ折り返していた（2026-12-02） */
+@media(max-width:640px){.p909-auto-table th:nth-child(n),.p909-auto-table td:nth-child(n){width:auto}.p909-auto-table{table-layout:auto}.p909-table .ktn-fold__btn,.p909-table button{white-space:nowrap}}
+/* 「事務局が非公開」の印が、縦に並べた枠（flex の縦）の中で横いっぱいに伸びないように（2026-12-02） */
+.ktn-admin-hidden-tag{align-self:flex-start;flex:0 0 auto}
+/* P90-9 のスマホ：手動送信の操作（編集・削除など）を横に並べる（2026-12-02） */
+@media(max-width:640px){.p909-actions-stack{flex-direction:row;flex-wrap:wrap}}
