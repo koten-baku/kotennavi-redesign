@@ -36,6 +36,9 @@
   <span class="dbar-sep">確認：</span>
   <button class="dbtn" id="dbarConfOff" onclick="setConfirmed(false)">確認前</button>
   <button class="dbtn on" id="dbarConfOn" onclick="setConfirmed(true)">確認済</button>
+  <span class="dbar-sep">招待券：</span>
+  <button class="dbtn on" data-invite-demo onclick="p211InviteDemo('yes',this)">あり</button>
+  <button class="dbtn" data-invite-demo onclick="p211InviteDemo('none',this)">なし</button>
   <span class="dbar-sep">会期：</span>
   <button class="dbtn dbtn-exh" data-exh-key="phase" onclick="ktnSetExh('phase','before',this)">会期前</button>
   <button class="dbtn dbtn-exh on" data-exh-key="phase" onclick="ktnSetExh('phase','during',this)">会期中</button>
@@ -1055,34 +1058,21 @@
           <div class="p211-admin-group">
             <div class="p211-admin-group__label">招待券・おすすめ</div>
 
-            <!-- 招待券プレゼント有無 -->
+            <!-- 招待券プレゼント有無（A だけ・2026-12-06。担当は A だけ＝E・L には出さない） -->
+            <div data-admin-lv="A">
             <div class="p211-field">
               <label class="p211-label">招待券プレゼント有無</label>
-              <select class="p211-select" style="max-width:200px">
+              <select class="p211-select" id="p211InviteSel" style="max-width:200px" onchange="p211InviteSync()">
                 <option value="none">- なし -</option>
-                <option value="yes">あり</option>
+                <option value="yes" selected>あり</option>
               </select>
             </div>
 
-            <!-- 招待券プレゼント申込URL -->
-            <div class="p211-field">
-              <label class="p211-label">招待券プレゼント申込URL</label>
-              <input class="p211-input" type="url" placeholder="https://">
+            <!-- 招待券プレゼントの設定は P90-31-1 で（応募期間・当選数・応募資格・フォーム・応募の一覧）。ここは有無とリンクだけ（2026-12-04 ユーザー指示・旧＝申込 URL〔Google フォーム〕と応募期間） -->
+            <div class="p211-field" id="p211InviteLink">
+              <a class="ktn-guide-link" href="./kotennavi-p90-31-1.html?ex=198650" target="_blank" rel="noopener">招待券プレゼントを設定する（応募期間・当選数・応募資格） →</a>
+              <p class="p211-help">「あり」にした展覧会は、トップの PICK UP の候補にもなります。</p>
             </div>
-
-            <!-- 招待券プレゼント応募期間 -->
-            <div class="p211-field">
-              <label class="p211-label">招待券プレゼント応募期間</label>
-              <div style="display:flex;gap:12px;flex-wrap:wrap">
-                <div style="flex:1 1 180px">
-                  <p class="p211-help" style="margin-bottom:4px">申込開始日付</p>
-                  <input class="p211-input" type="date">
-                </div>
-                <div style="flex:1 1 180px">
-                  <p class="p211-help" style="margin-bottom:4px">申込終了日付</p>
-                  <input class="p211-input" type="date">
-                </div>
-              </div>
             </div>
 
             <!-- オススメ設定 -->
@@ -1222,6 +1212,9 @@
 <script src="kotennavi-common.js"></script>
 <script src="kotennavi-pages.js"></script>
 <script>
+/* 招待券プレゼント：「なし」のときは設定へのリンクを隠す（デモバーで切り替え・2026-12-04）。管理者の欄なので、見えるのはロール「管理者」のとき */
+function p211InviteSync() { var v = document.getElementById('p211InviteSel').value; document.getElementById('p211InviteLink').hidden = v !== 'yes'; }
+function p211InviteDemo(v, btn) { document.getElementById('p211InviteSel').value = v; p211InviteSync(); document.querySelectorAll('[data-invite-demo]').forEach(function (b) { b.classList.toggle('on', b === btn); }); }
 KTN.init({ page: 'p2-11', role: 'gallery' });
 
 /* ── デモモード切り替え ── */

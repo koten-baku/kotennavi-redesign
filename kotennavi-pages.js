@@ -9927,7 +9927,8 @@ function P902Data() {
     return MAIL_TEMPLATES.filter(function (t) { return t.status === 'active' && t.pattern === pattern; });
   }
   function templatesByPrefix(prefix) {
-    return MAIL_TEMPLATES.filter(function (t) { return t.status === 'active' && t.variantKey.indexOf(prefix) === 0; });
+    var extra = []; try { extra = JSON.parse(sessionStorage.getItem('ktnTplNew') || '[]').filter(function (t) { return t.screenId === 'p90-2' && t.status !== 'archived' && (t.variantKey || '').indexOf(prefix) === 0; }); } catch (e) {}   /* P90-9 の「使う操作」で足したもの（2026-12-03） */
+    return MAIL_TEMPLATES.filter(function (t) { return t.status === 'active' && t.variantKey.indexOf(prefix) === 0; }).concat(extra);
   }
   /* 確認理由・取消理由は同じ枠（CANCEL_REASON_LABEL）を共有するため、variantKeyのprefixを外した裸のキーで登録・参照する */
   function bareReasonKey(variantKey) {
@@ -10954,7 +10955,7 @@ KTN.pages['p90-2-1'] = function () {
     if (reviewActionsEl) reviewActionsEl.hidden = true;
     if (grantTemplateSel) {
       /* 申込のロールのテンプレートだけ（クリエイターの申込＝creator-new／creator-link・2026-11-17 ユーザー指示） */
-      grantTemplateSel.innerHTML = D.templatesByPattern('normal').filter(function (t) { return t.variantKey.indexOf(current.role + '-') === 0; }).map(function (t) {
+      grantTemplateSel.innerHTML = D.templatesByPattern('normal').filter(function (t) { return t.variantKey.indexOf(current.role + '-') === 0; }).concat(ktnTplCustoms('p90-2', /^grant-/)).map(function (t) {
         return '<option value="' + t.variantKey + '">' + t.name + '</option>';
       }).join('');
       grantTemplateSel.value = defaultGrantVariantKey(current);
@@ -11124,7 +11125,8 @@ function P9011Data() {
     return MAIL_TEMPLATES.filter(function (t) { return t.status === 'active' && t.pattern === pattern; });
   }
   function templatesByPrefix(prefix) {
-    return MAIL_TEMPLATES.filter(function (t) { return t.status === 'active' && t.variantKey.indexOf(prefix) === 0; });
+    var extra = []; try { extra = JSON.parse(sessionStorage.getItem('ktnTplNew') || '[]').filter(function (t) { return t.screenId === 'p90-11' && t.status !== 'archived' && (t.variantKey || '').indexOf(prefix) === 0; }); } catch (e) {}   /* P90-9 の「使う操作」で足したもの（2026-12-03） */
+    return MAIL_TEMPLATES.filter(function (t) { return t.status === 'active' && t.variantKey.indexOf(prefix) === 0; }).concat(extra);
   }
   /* 確認理由・取消理由はREVIEW_REASON_LABEL（=CANCEL_REASON_LABEL）と同じ枠を共有するため、
      variantKeyのprefixを外した裸のキーで登録・参照する（P902Dataのbareキー方式と同パターン） */
@@ -11888,7 +11890,7 @@ KTN.pages['p90-11-1'] = function () {
     closeActionPanels();
     if (reviewActionsEl) reviewActionsEl.hidden = true;
     if (inviteTemplateSel) {
-      inviteTemplateSel.innerHTML = D.templatesByPattern('normal').map(function (t) {
+      inviteTemplateSel.innerHTML = D.templatesByPattern('normal').concat(ktnTplCustoms('p90-11', /^invite$/)).map(function (t) {
         return '<option value="' + t.variantKey + '">' + t.name + '</option>';
       }).join('');
       inviteTemplateSel.value = 'invite';
@@ -12290,6 +12292,10 @@ function ktnMailTemplates() {
     { id: 'mt-p6111-2', screenId: 'p61-11', pattern: 'normal', variantKey: 'recommend', from: KTN.NOTICE_MAIL.recommend.from,
       name: 'おすすめ', subject: KTN.NOTICE_MAIL.recommend.subject, body: KTN.NOTICE_MAIL.recommend.body,
       status: 'active', usageNote: 'カテゴリ「おすすめ」のお知らせをメールでも送るとき（A-N-02・通知設定で受け取る設定の人だけ）。P61-11 で読み込み、お知らせごとに編集し、公開したあと「メールを送信する」で送る（保存とは別・夜間は送れない・2026-11-15）。', updatedAt: '2026.10.3' },
+    { id: 'mt-p9031-1', screenId: 'p90-31', pattern: 'normal', variantKey: 'invite-win', from: 'info@koten-navi.com',
+      name: '招待券プレゼント 当選のお知らせ（送付先のご返信のお願い）', subject: '【個展なび】招待券プレゼント当選のお知らせ（{{exhibitionName}}）',
+      body: '{{userName}} 様\n\nこのたびは、個展なびの招待券プレゼントにご応募いただき、ありがとうございました。\n厳正な抽選の結果、ご当選されましたので、お知らせいたします。\n\n──────────────────────────────\n 展覧会：{{exhibitionName}}\n 会場：{{venueName}}\n 会期：{{exhibitionTerm}}\n 当選：招待券 {{ticketCount}}\n──────────────────────────────\n\n招待券は、個展なびから郵送いたします。\nお手数ですが、{{replyDeadline}} までに、このメールへのご返信で、次の3点をお知らせください。\n　1. お名前（ご応募のときのお名前）\n　2. 送付先のご住所（郵便番号から）\n　3. お電話番号\n\n期限までにご返信がない場合は、当選を取り消させていただくことがあります。\nいただいたご住所・お電話番号は、招待券の発送にのみ使用し、発送のあとは削除いたします。\n\n{{commonFooter}}',
+      status: 'active', usageNote: '抽選（オフライン）のあと、当選を確定した人にだけ送る（S-G-01・2026-12-04）。落選の人には送らない。送付先はメールの返信で受け取り、サイトには残さない。', updatedAt: '2026.12.4' },
     { id: 'mt-p2sns-1', screenId: 'p2-sns', pattern: 'normal', variantKey: 'listing-notice', from: 'info@koten-navi.com',
       name: '展覧会情報掲載のお知らせ', subject: '【個展なび】展覧会情報掲載のお知らせ', body: P2SNS_LISTING_BODY,
       status: 'active', usageNote: '出展者から展覧会情報の登録連絡を受け、掲載完了を返信する時に送る（S-E-02・展覧会ページの「SNSテキスト生成」から移設・旧「新着展覧会表示」ツール）。', updatedAt: '2026.8.21' },
@@ -12343,17 +12349,22 @@ var KTN_TPL_GROUPS = {
   'p60-12': [['reply', 'ご要望への返信の選択肢（P90-21-1）', [], /./]],
   'p60-13': [['reply', '問題報告への対応の選択肢（P90-21-1）', [], /./]],
   'p60-14': [['reply', '修正依頼への回答の選択肢（P90-21-1）', [], /./]],
-  'p90-21-1': [['reply', '取引の相談への回答の選択肢（P90-21-1）', [], /./]]
+  'p90-21-1': [['reply', '取引の相談への回答の選択肢（P90-21-1）', [], /./]],
+  /* 機能申込の審査（P90-2-1・P90-11-1）：理由を選ぶ操作（2026-12-03 ユーザー指摘＝使う操作に選択肢が出なかった）。ここで足すと、審査の画面の理由の選択に並ぶ（審査の画面の「＋ 新しいテンプレートとして追加」と同じ） */
+  /* 承認のご案内は、新規作成とリンク付けで押すボタンが違うので分ける。審査通過のご案内（P90-11）・承認の取消も操作の1つ（2026-12-03 ユーザー指摘） */
+  'p90-2': [['grant-new', '承認する（新規ページを作成）のご案内（P90-2-1）', [], /^(creator|gallery)-new$/], ['grant-link', '承認する（既存ページにリンク付け）のご案内（P90-2-1）', [], /^(creator|gallery)-link$/], ['confirm', '確認のお願いを送る の理由（P90-2-1）', [], /^confirm-/], ['cancel', '取消にする の理由（P90-2-1）', [], /^cancel-/], ['revoke', '承認を取り消す のご連絡（P90-2-1）', [], /^revoke$/]],
+  'p90-11': [['invite', '審査を通す（口座の登録・Stripe へ進む）のご案内（P90-11-1）', [], /^invite$/], ['confirm', '確認のお願いを送る の理由（P90-11-1）', [], /^confirm-/], ['cancel', '取消にする の理由（P90-11-1）', [], /^cancel-/], ['revoke', '承認を取り消す のご連絡（P90-11-1）', [], /^revoke$/]]
 };
 var KTN_TPL_SKIP = { 'p90-13': /^(answer|confirm-detail)$/ };   /* 取引の相談への回答は P90-21-1 の場面 */
 var KTN_TPL_EXTRA = { 'p90-1': { 'lp-buy-': ['p90-16'] } };   /* 購入停止は P90-16 でも（作品の出品停止〔S-M-12〕は 2026-11-29 にやめた） */
 var KTN_TPL_OWN = { 'p90-2': 1, 'p90-11': 1, 'p61-11': 1 };   /* 自分の中で足す画面（P90-2-1・P90-11-1 の「＋ 新しいテンプレートとして追加」）と、公開で送るニュース */
 KTN.tplScenes = function (screen) {
   var grp = KTN_TPL_GROUPS[screen] || [], out = grp.map(function (g) { return [g[0], g[1], g[2]]; });
+  if (!grp.length) { grp = []; Object.keys(KTN_TPL_GROUPS).forEach(function (sc) { KTN_TPL_GROUPS[sc].forEach(function (g) { if (g[2] && g[2].indexOf(screen) >= 0) { grp.push(g); out.push([g[0], g[1], g[2]]); } }); }); }   /* 共有する操作（P2-11 の管理者の欄＝P90-5 の問い合わせ・2026-12-03） */
   if (KTN_TPL_OWN[screen] || /^p60-1[1-4]$|^p90-21-1$/.test(screen)) return out;
   var skip = KTN_TPL_SKIP[screen], ex = KTN_TPL_EXTRA[screen] || {};
   ktnMailTemplates().forEach(function (t) {
-    if (t.custom || t.screenId !== screen || t.status === 'archived') return;
+    if (t.custom || t.status === 'archived' || (t.screenId !== screen && !(ktnTplOn(t, screen) && t.screenId !== 'p90-9'))) return;   /* ほかの画面が主のテンプレートでも、この画面で使うもの（P90-16 の購入停止など）は並べる（2026-12-03） */
     if (skip && skip.test(t.variantKey)) return;
     if (grp.some(function (g) { return g[3] && g[3].test(t.variantKey); })) return;
     var more = []; Object.keys(ex).forEach(function (p) { if (t.variantKey.indexOf(p) === 0) more = ex[p]; });
@@ -12361,6 +12372,8 @@ KTN.tplScenes = function (screen) {
   });
   return out;
 };
+/* P90-9 で「使う操作」を選んで足したテンプレート（デモは sessionStorage）。審査の画面の選択肢に足す */
+function ktnTplCustoms(screen, sceneRe) { try { return JSON.parse(sessionStorage.getItem('ktnTplNew') || '[]').filter(function (t) { return t.screenId === screen && t.status !== 'archived' && sceneRe.test(t.scene || ''); }); } catch (e) { return []; } }
 function ktnTplScene(screen, scene) { var a = KTN.tplScenes(screen); for (var i = 0; i < a.length; i++) if (a[i][0] === scene) return a[i]; return null; }
 /* 文面が1つに決まっている操作で、同じ場面に A が足したテンプレートがあれば、選択肢を出す（1つの間は出さない） */
 KTN.tplVariants = function (screen, base) {
@@ -12520,6 +12533,7 @@ function ktnMailAud(no) {   /* 手で送るメールの送信先（P90-9 の全�
   if (no === 'S-M-13') return '購入者';
   if (/^S-M-/.test(no)) return '申込者';
   if (no === 'S-E-02') return '掲載依頼の送信者';
+  if (/^S-G-/.test(no)) return '招待券プレゼントの当選者（ユーザー）';
   if (no === 'S-E-03') return '確認を依頼した展覧会のオーナー';
   if (/^S-FQ-/.test(no)) return 'お問い合わせの送信者';
   if (/^S-FW-/.test(no)) return 'ご要望の送信者';
@@ -12639,7 +12653,7 @@ KTN.MAIL_NO = {
   'mt-p9011-1': 'S-M-08',
   'mt-p9011-2': 'S-M-09①', 'mt-p9011-3': 'S-M-09②', 'mt-p9011-4': 'S-M-09③', 'mt-p9011-5': 'S-M-09④', 'mt-p9011-6': 'S-M-09⑤',
   'mt-p9011-7': 'S-M-10①', 'mt-p9011-8': 'S-M-10②', 'mt-p9011-9': 'S-M-10③', 'mt-p9011-10': 'S-M-10④', 'mt-p9011-11': 'S-M-10⑤', 'mt-p9011-12': 'S-M-10⑥', 'mt-10w': 'S-M-07⑧', 'mt-p902-r1': 'S-M-14', 'mt-p9011-r1': 'S-M-15',
-  'mt-p2sns-1': 'S-E-02', 'mt-p901-u2': 'S-U-02', 'mt-p905-d1': 'S-D-01', 'mt-p905-d2': 'S-D-02', 'mt-p905-1': 'S-E-03①', 'mt-p905-2': 'S-E-03②', 'mt-p905-3': 'S-E-03③',
+  'mt-p9031-1': 'S-G-01', 'mt-p2sns-1': 'S-E-02', 'mt-p901-u2': 'S-U-02', 'mt-p905-d1': 'S-D-01', 'mt-p905-d2': 'S-D-02', 'mt-p905-1': 'S-E-03①', 'mt-p905-2': 'S-E-03②', 'mt-p905-3': 'S-E-03③',
   'mt-p6011-1': 'S-FQ-01', 'mt-p6011-2': 'S-FQ-02', 'mt-p6011-3': 'S-FQ-03', 'mt-p6011-4': 'S-FQ-04', 'mt-p6011-5': 'S-FQ-05', 'mt-p6011-6': 'S-FQ-06',
   'mt-p6012-1': 'S-FW-01', 'mt-p6012-2': 'S-FW-02',
   'mt-p6013-1': 'S-FR-01', 'mt-p6013-2': 'S-FR-02', 'mt-p6013-3': 'S-FR-03', 'mt-p6013-4': 'S-FR-04', 'mt-p6013-5': 'S-FR-05',
@@ -12722,6 +12736,7 @@ function ktnAutoMails() {
     { id: 'A-T-11J', category: 'txn', event: "会場売約済の通知（事務局あて）", aud: "事務局", source: "出品者が P3-15-1／P4-15-1（リエゾン+コンソール）で「会場売約済にする」", timing: "操作の直後（自動）", subject: "【会場売約済】《{{artworkName}}》{{exhibitionName}}", body: "出品者が、作品を会場売約済にしました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 出品者：{{sellerName}}\n キャンセルになった申込：{{cancelCount}}件\n 日時：{{changedAt}}\n──────────────────────────────\n\n※ 対応は不要です。知らせるためのメールです。", note: "2026-11-14 ユーザー指示（liaison-info@）。申込者あて（A-T-11）は申込があるときだけ送るが、こちらは申込の有無にかかわらず送る。", updatedAt: '2026.11.14' },
     { id: 'A-T-22J', category: 'txn', event: "出品の取消の通知（事務局あて）", aud: "事務局", source: "出品者が P3-15-1／P4-15-1（リエゾン+コンソール）で「出品取消」を実行した", timing: "操作の直後（自動）", subject: "【出品取消】《{{artworkName}}》{{exhibitionName}}", body: "出品者が、作品の出品を取り消しました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 出品者：{{sellerName}}\n キャンセルになった申込：{{cancelCount}}件\n 日時：{{changedAt}}\n──────────────────────────────\n\n※ 対応は不要です。知らせるためのメールです。", note: "2026-11-14 ユーザー指示（liaison-info@）。申込者あて（A-T-22）は申込があるときだけ送るが、こちらは申込の有無にかかわらず送る。", updatedAt: '2026.11.14' },
     { id: 'A-T-26J', category: 'txn', event: "精算下限額の変更の通知（事務局あて）", aud: "事務局", source: "出品者が P3-17／P4-17（販売代金の明細）で精算下限額を変更した", timing: "変更の直後（自動）", subject: "【精算下限額の変更】{{sellerName}}", body: "出品者が、精算下限額を変更しました。\n\n──────────────────────────────\n 出品者：{{sellerName}}（{{senderUid}}）\n 変更前：{{beforeAmount}}\n 変更後：{{afterAmount}}\n 日時：{{changedAt}}\n──────────────────────────────\n\n※ 対応は不要です。知らせるためのメールです。", note: "2026-11-14 ユーザー指示（liaison-info@）。精算下限額＝¥1,000〜¥100,000 で出品者が決める（06_リエゾン_サービス仕様書 第16章）。", updatedAt: '2026.11.14' },
+    { id: 'A-G-01', category: 'activity', event: '招待券プレゼントに応募した', aud: '応募したユーザー', source: '展覧会のページ（P2）の「応募する」', timing: '応募の直後', subject: '【個展なび】招待券プレゼントへのご応募を受け付けました（{{exhibitionName}}）', body: "{{userName}} 様\n\n個展なびの招待券プレゼントへのご応募を受け付けました。\n\n──────────────────────────────\n 展覧会：{{exhibitionName}}\n 会場：{{venueName}}\n 会期：{{exhibitionTerm}}\n 応募期間：{{applyTerm}}\n 当選数：{{winCount}}\n 応募のお名前：{{applicantName}}\n──────────────────────────────\n\n当選者の発表は、当選された方へのメールをもってかえさせていただきます（落選された方へのご連絡はいたしません）。\n当選のメールに送付先をご返信いただいた方に、招待券をお送りします。期限までにご返信がない場合は、当選を取り消させていただくことがあります。\n\n当選のメールは、このメールと同じアドレス（info@koten-navi.com）からお送りします。迷惑メールのフォルダに入らないよう、受信の設定をご確認ください。\n\nご入力いただいたお名前は、招待券プレゼントの抽選と発送にのみ使用いたします。詳しくは、プライバシーポリシーをご確認ください。\n　{{privacyUrl}}\n\n{{commonFooter}}", note: '2026-12-04 ユーザー確認（応募の受付を本人が確かめられるように・当選のメールと同じアドレスから送り迷惑メールに入りにくくする・当選の決まりを伝える）。止められない（応募の確認のため）', updatedAt: '2026.12.4' },
     { id: 'A-T-27', category: 'txn', event: '購入の申込があった（出品者あて）', aud: '出品者', source: 'S0 申込済', timing: '申込直後', subject: "【個展なび】作品《{{artworkName}}》に購入の申込がありました", body: "{{userName}} 様\n\nリエゾンプラスで、作品に購入の申込がありました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n この作品の申込：{{queueCount}}件（申込ID の順にご案内します）\n──────────────────────────────\n\nこの時点では、まだ購入は確定していません。\n会期中は会場でのご購入が優先されます。申込者の順番が来たときに、購入確定のお願いを別にお送りします。\n\n申込の状況は、リエゾン+コンソールで確認できます。\n　{{consoleUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-11-30 ユーザー指示（申込は購入者と同時に出品者にも送る）', updatedAt: '2026.11.30' },
     { id: 'A-T-28', category: 'txn', event: '購入の申込のキャンセル（出品者あて）', aud: '出品者', source: 'S0 申込済 → キャンセル', timing: '購入者が申込済のうちにキャンセルした直後', subject: "【個展なび】作品《{{artworkName}}》への購入の申込がキャンセルされました", body: "{{userName}} 様\n\nリエゾンプラスで、作品への購入の申込がキャンセルされました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n 理由：申込者がお申込みをキャンセルしました\n この作品の申込：{{queueCount}}件\n──────────────────────────────\n\nあなたが対応することはありません。ほかの申込は、申込ID の順のまま進みます。\n\n申込の状況は、リエゾン+コンソールで確認できます。\n　{{consoleUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-11-30 ユーザー指示（申込と同じく、キャンセルも出品者に送る）。S1・S2 のキャンセルは A-T-08（双方）', updatedAt: '2026.11.30' },
     { id: 'A-N-01', category: 'activity', event: "② ウォッチ新着（ウォッチ中のクリエイター・ギャラリーが展覧会・記事を公開）", aud: "全ユーザー（P5-13 で停止可）", source: "展覧会・記事の公開", timing: "随時（短時間の連続公開は1通にまとめる）", subject: "【個展なび】{{personName}}が新しい{{contentKind}}を公開しました", body: "{{userName}} 様\n\nウォッチ中の{{personName}}が、新しい{{contentKind}}を公開しました。\n\n{{newItems}}\n\n※このメールは、通知設定で「ウォッチ新着」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "作品は対象外。記事は会期に関係なく通知、会期後に登録した展覧会自体は通知しない。docs/email-templates.md「ユーザーが選べるメール」", updatedAt: '2026.10.5' },
@@ -12742,7 +12757,7 @@ function ktnAutoMails() {
     { id: "A-C-02", category: 'campaign', event: "チェックインクーポンのご案内（会期が終わった日・購入者あて）", aud: "ユーザー（その展覧会のチェックインクーポンを持っていて、まだ使っていない人・P5-13 の①リマインダーで停止可）", source: "クーポンを受け取った展覧会の会期が終わった日", timing: "会期が終わった日の夕方に1通（販売期間が会期と同じ日に終わる展覧会には送らない）", subject: "【個展なび】「{{exhibitionName}}」の作品は、{{saleEndDate}} までオンラインでご購入いただけます", body: "{{userName}} 様\n\n「{{exhibitionName}}」にお越しいただき、ありがとうございました。\n会期は終わりましたが、作品は {{saleEndDate}} まで、\nリエゾンプラスでオンラインからご購入いただけます。\n\n会場でチェックインしたときに受け取ったクーポンを、\nこの展覧会の作品にお使いいただけます。\n\n──────────────────────────────\n クーポン：{{campaignName}}\n 値引き：{{benefitText}}\n 使える作品：「{{exhibitionName}}」の作品\n 使用期限：{{saleEndDate}}（販売期間の終わり）まで\n──────────────────────────────\n\n■ 作品を見る\n　{{worksUrl}}\n\n■ 持っているクーポンを確認する\n　{{couponUrl}}\n\n※売約済みになった作品は、ご購入いただけません。\n※このメールは、通知設定で「リマインダー」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "受け取ったときの知らせは、その場の表示（チェックインの完了の画面）とサイト内のお知らせ NT-13。メールは会期が終わった日に送る＝会場にいるあいだは画面で伝わり、会期のあとに「まだ買えます」と伝える方が購入につながる。興味あり！のクーポンは、このメールではなく翌朝のリマインダー A-R-01 の項目で知らせる。{{worksUrl}}＝その展覧会の LIAISON+ の作品（P2-5-1）、{{couponUrl}}＝P5-17", updatedAt: '2026.10.12' },
     { id: "A-C-05", category: 'campaign', event: "クーポンが届きました（ウォッチ中のクリエイター・ギャラリーから・購入者あて）", aud: "ユーザー（送った人をウォッチしている人・P5-13 の①リマインダーで停止可）", source: "イベントのクーポン（C-05）を、出品者が LIAISON+ の作品管理（P2-12-1）から送ったとき", timing: "送った直後（自動）", subject: "【個展なび】{{senderName}}から「{{campaignName}}」が届きました", body: "{{userName}} 様\n\nウォッチしている{{senderName}}から、クーポン「{{campaignName}}」が届きました。\n\n──────────────────────────────\n クーポン：{{benefitText}}\n 使える作品：展覧会「{{exhibitionName}}」の作品\n 使用期限：{{couponUntil}}（または販売期間の終わりの早い方）\n──────────────────────────────\n\n■ 展覧会の作品を見る\n　{{exhibitionUrl}}\n\n■ 持っているクーポンを確認する\n　{{couponUrl}}\n\n{{campaignBlock}}※1回の購入に使えるクーポンは1枚です。\n※このメールは、通知設定で「リマインダー」を受け取る設定にしている方にお送りしています。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "docs/email-templates.md A-C-05 と同内容。{{campaignBlock}}＝キャンペーンのお知らせ（P90-20 でつないだニュース）があるときだけ「■ キャンペーンのお知らせ」とその URL の2行と空行、無いときは空。サイト内のお知らせ NT-14 は設定にかかわらず出す。", updatedAt: '2026.10.15' },
     { id: "A-C-06", category: 'campaign', event: "ウォッチャーにクーポンを送りました（送信の記録・出品者あて）", aud: "クーポンを送ったクリエイター・ギャラリー（取引に関わる記録のため停止できない）", source: "イベントのクーポン（C-05）を、LIAISON+ の作品管理（P2-12-1）から送ったとき", timing: "送った直後（自動）", subject: "【個展なび】ウォッチャーにクーポンを送りました（{{exhibitionName}}）", body: "{{userName}} 様\n\n「{{exhibitionName}}」のウォッチャーに、クーポンを送りました。\n\n──────────────────────────────\n 送った日時：{{sentAt}}\n 送った人数：{{watcherCount}}人（メールを受け取らない設定の人には、サイト内のお知らせだけが届きます）\n クーポン：{{campaignName}}（{{benefitText}}）\n 使える作品：「{{exhibitionName}}」の作品・1人1枚\n 使用期限：{{couponUntil}}（または販売期間の終わりの早い方）\n──────────────────────────────\n\n■ 値引きについて\n値引き分は個展なびが負担します。受取金額とサービス利用料は、\n値引きの前の金額で計算します。\n\n■ 使われた件数を確認する（LIAISON+ の作品管理）\n　{{listingUrl}}\n\n■ キャンペーン・特典\n　{{termsUrl}}\n\n{{commonFooter}}", note: "docs/email-templates.md A-C-06 と同内容。送れるのは展覧会ごとに1回なので、この記録も1回。", updatedAt: '2026.10.15' },
-    { id: "A-C-04J", category: 'campaign', event: "キャンペーンの上限のお知らせ（事務局あて）", aud: "事務局", source: "対象になった人数・個展なびの負担のどちらかが、上限の 80% を超えたとき／上限に達して自動で止まったとき", timing: "超えた直後（自動・それぞれ1回）", subject: "【個展なび・事務局】キャンペーン「{{campaignName}}」が{{limitState}}", body: "キャンペーン「{{campaignName}}」（{{campaignId}}）が{{limitState}}。\n\n──────────────────────────────\n 対象になった人：{{peopleNow}} / {{peopleLimit}}\n 使われた取引：{{usedCount}}\n 個展なびの負担：{{costNow}} / {{costLimit}}\n 実施期間：{{campaignTerm}}\n──────────────────────────────\n\n上限に達すると、新しく特典を渡すのを自動で止めます。すでに渡した特典は有効です。\n続けるときは、上限を上げてください。\n\n■ 料率・キャンペーン管理\n　{{adminUrl}}", note: "{{limitState}}＝「上限の 80% を超えました」／「上限に達したため、自動で止まりました」。{{adminUrl}}＝P90-20", updatedAt: '2026.10.12' },
+    { id: "A-C-04J", category: 'campaign', event: "キャンペーンの上限のお知らせ（事務局あて）", aud: "事務局", source: "対象になった人数・個展なびの負担のどちらかが、上限の 80% を超えたとき／上限に達して自動で止まったとき", timing: "超えた直後（自動・それぞれ1回）", subject: "【個展なび・事務局】キャンペーン「{{campaignName}}」が{{limitState}}", body: "キャンペーン「{{campaignName}}」（{{campaignId}}）が{{limitState}}。\n\n──────────────────────────────\n 対象になった人：{{peopleNow}} / {{peopleLimit}}\n 使われた取引：{{usedCount}}\n 個展なびの負担：{{costNow}} / {{costLimit}}\n 実施期間：{{campaignTerm}}\n──────────────────────────────\n\n上限に達すると、新しく特典を渡すのを自動で止めます。すでに渡した特典は有効です。\n続けるときは、上限を上げてください。\n\n■ LIAISON+ の設定\n　{{adminUrl}}", note: "{{limitState}}＝「上限の 80% を超えました」／「上限に達したため、自動で止まりました」。{{adminUrl}}＝P90-20", updatedAt: '2026.10.12' },
     { id: 'A-E-01', category: 'exhibition', event: '管理者確認済のオーナーへ通知', aud: '展覧会オーナー（クリエイター/ギャラリー）', source: 'p2-11 admin confirm', timing: '確認完了時（自動）',
       subject: '【個展なび】「{{exhibitionName}}」の内容を確認しました', body: AUTO_BODY_E01, note: 'docs/email-templates.md A-E-01 と同内容。', updatedAt: '2026.8.27' },
     { id: 'A-E-04', category: 'exhibition', event: '公開日に展覧会を公開したことのオーナーへの通知', aud: '展覧会オーナー（クリエイター/ギャラリー）', source: '公開日を指定して確認済みの展覧会が、その日に公開された', timing: '公開の直後（自動）', subject: '【個展なび】「{{exhibitionName}}」を公開しました', body: "{{userName}} 様\n\nご登録いただいた展覧会「{{exhibitionName}}」を公開しました。\nあわせて、あなたのページをウォッチしている {{watcherCount}}人に、\n新しい展覧会が掲載されたことをメールでお知らせしました。\n\n　{{pageUrl}}\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: '2026-11-14（いまの動きに合わせた）。公開日を指定したときだけ。確認と同時に公開したときは A-E-01 に同じことを書く。ウォッチャーへは同時に A-N-01。管理者へのコピーは mod-event@。', updatedAt: '2026.11.14' },
@@ -12765,7 +12780,7 @@ function ktnAutoMails() {
 }
 KTN.pages['p90-9'] = function () {
 
-  var SCREEN_LABEL = { 'p2-11': '展覧会の編集（管理者の欄）', 'p90-21-1': 'お問合わせ・報告の詳細', 'p90-2': 'クリエイター/ギャラリー機能申込管理', 'p90-11': 'リエゾンプラス機能申込管理', 'p2-sns': '展覧会掲載依頼', 'p60-11': 'お問い合わせ', 'p60-12': 'ご要望', 'p60-13': '問題報告', 'p60-14': '修正依頼', 'p61-11': 'お知らせ-新規/編集', 'p90-13': '取引管理（事務局）', 'p90-14': '販売代金管理（事務局）', 'p90-1': 'ユーザー管理', 'p90-12': 'リエゾンプラスコンソール', 'p90-15': 'リエゾンプラス申込者一覧', 'p90-16': '作品購入ユーザー一覧', 'p90-5': '展覧会の確認' };
+  var SCREEN_LABEL = { 'p90-31': '招待券プレゼント', 'p2-11': '展覧会の編集（管理者の欄）', 'p90-21-1': 'お問合わせ・報告の詳細', 'p90-2': 'クリエイター/ギャラリー機能申込管理', 'p90-11': 'リエゾンプラス機能申込管理', 'p2-sns': '展覧会掲載依頼', 'p60-11': 'お問い合わせ', 'p60-12': 'ご要望', 'p60-13': '問題報告', 'p60-14': '修正依頼', 'p61-11': 'お知らせ-新規/編集', 'p90-13': '取引管理（事務局）', 'p90-14': '販売代金管理（事務局）', 'p90-1': 'ユーザー管理', 'p90-12': 'リエゾンプラスコンソール', 'p90-15': 'リエゾンプラス申込者一覧', 'p90-16': '作品購入ユーザー一覧', 'p90-5': '展覧会の確認' };
   var PATTERN_LABEL = { normal: '正常系', abnormal: '非正常系' };
   var PATTERN_CLS   = { normal: 'cb-normal', abnormal: 'cb-abnormal' };
 
@@ -12950,6 +12965,7 @@ KTN.pages['p90-9'] = function () {
     'A-F-05': 'p6-13', 'A-F-06': 'p6-13', 'A-F-07': 'p6-14',
     'A-M-01': 'p11-2', 'A-M-01J': 'p11-2', 'A-M-03': 'p11-3', 'A-M-03J': 'p11-3', 'A-M-05': 'p11-4', 'A-M-05J': 'p11-4', 'A-M-12J': 'p11-2', 'A-M-13J': 'p11-4', 'A-C-01': 'campaign', 'A-C-02': 'campaign', 'A-C-04J': 'campaign', 'A-C-05': 'campaign', 'A-C-06': 'campaign', 'A-C-07': 'campaign',
     'A-E-03J': 'p2-11', 'A-O-01J': 'p2-11', 'A-O-02J': 'p7-11', 'A-D-07J': 'p90', 'A-O-03J': 'p5-100', 'A-O-07J': 'p90', 'A-D-01J': 'p90', 'A-D-02J': 'p2-11', 'A-D-03': 'p2-11', 'A-D-06': 'p2-11', 'A-D-03J': 'p2-11', 
+    'A-G-01': 'p2',
     'A-T-01': 'txn', 'A-T-27': 'txn', 'A-T-28': 'txn', 'A-T-02': 'txn', 'A-T-03': 'txn', 'A-T-04': 'txn', 'A-T-05': 'txn', 'A-T-06': 'txn', 'A-T-07': 'txn', 'A-T-08': 'txn', 'A-T-09': 'txn', 'A-T-10': 'txn',
     'A-T-11': 'p3-15-1', 'A-T-11J': 'p3-15-1', 'A-T-22J': 'p3-15-1', 'A-T-26J': 'p3-17', 'A-T-18': 'p90-12', 'A-T-20': 'p90-12', 'A-T-21': 'p90-12', 'A-T-22': 'p3-15-1', 'A-T-24': 'p90-12', 'A-T-25': 'p90-12', 'A-T-12': 'p90-14', 'A-T-13': 'txn', 'A-T-14': 'txn', 'A-T-15J': 'txn', 'A-T-16': 'txn', 'A-T-17': 'txn', 'A-F-08': 'txn', 'A-F-08J': 'txn', 'A-M-11': 'p90-11-1',
     'A-N-01': 'batch', 'A-R-01': 'batch', 'A-N-03': 'batch', 'A-N-05': 'batch', 'A-I-01': 'batch', 'A-N-02': 'p61-11', 'A-N-04': 'p61-11', 'A-N-01J': 'batch', 'A-R-01J': 'batch', 'A-N-05J': 'batch', 'A-I-01J': 'batch', 'A-N-02J': 'p61-11', 'A-N-04J': 'p61-11', 'A-E-01': 'p2-11', 'A-E-04': 'batch', 'A-O-05J': 'batch', 'A-O-06J': 'batch'
@@ -13204,7 +13220,8 @@ KTN.pages['p90-9'] = function () {
     ['activity', 'アクティビティ・お知らせ'], ['exhibition', '展覧会'], ['monitor', '見守り（事務局あて）'], ['other', 'その他（番号なし）']
   ];
   /* P5-13（通知設定）で利用者が止められるもの＝どの設定でオン・オフするか（P5-13 の項目名）。ほかは止められない */
-  var ALL_STOPPABLE = { 'A-R-01': '① リマインダー', 'A-N-01': '② ウォッチ新着', 'A-N-02': '③ 個展なびからのおすすめ', 'A-N-03': '④ ウォッチ・チェックイン・コメントのお知らせ', 'A-N-05': '④ ウォッチ・チェックイン・コメントのお知らせ', 'A-I-01': '⑤ インサイトの月次レポート' };
+  var ALL_STOPPABLE = { 'A-R-01': '① リマインダー', 'A-N-01': '② ウォッチ新着', 'A-N-02': '③ 個展なびからのおすすめ', 'A-N-03': '④ ウォッチ・チェックイン・コメントのお知らせ', 'A-N-05': '④ ウォッチ・チェックイン・コメントのお知らせ', 'A-I-01': '⑤ インサイトの月次レポート',
+    'A-C-01': '① リマインダー', 'A-C-02': '① リマインダー', 'A-C-05': '① リマインダー' };   /* キャンペーンのメールも ① リマインダーで止められる（email-templates「キャンペーン系」・2026-12-03 に足りなかったのを足した） */
   /* 手動の種類の名前（パターンが複数ある種類だけ。1つなら template の名前） */
   var ALL_FAMILY_NAME = {
     'S-M-02': 'クリエイター機能 利用開始のご案内', 'S-M-04': 'ギャラリー機能 利用開始のご案内',
@@ -13436,6 +13453,10 @@ KTN.pages['p90-9'] = function () {
           '作品ページ（リエゾンプラス）',
           '購入の申込'
       ],
+      'A-G-01': [
+          '展覧会のページ（P2）の招待券プレゼントの欄',
+          '「応募する」（氏名〔本名〕を入れて応募したとき）'
+      ],
       'A-T-27': [
           '作品ページ（リエゾンプラス）',
           '購入の申込（出品者あて・A-T-01 と同時）'
@@ -13574,7 +13595,9 @@ KTN.pages['p90-9'] = function () {
     if (sum) sum.innerHTML = '全 <strong>' + rows.length + '</strong> 種類：自動 <strong>' + cAuto.length + '</strong>（うち文面未起草 ' + cAuto.filter(function (r) { return !r.hasBody; }).length + '）・手動 <strong>' + cMan.length + '</strong>（テンプレート ' + nTpl + ' 本）・公開時に自動 <strong>' + cPub.length + '</strong>';
     var tc = document.getElementById('p909TabCountAll'); if (tc) tc.textContent = rows.length + '種類';
     var allq = p909Norm((document.getElementById('p909AllQ') || {}).value);
-    var shown = rows.filter(function (r) { return (!fHow || r.how === fHow) && (!fBody || !r.hasBody) && (!allq || p909Norm([r.no, r.name || '', r.when || ''].join(' ')).indexOf(allq) >= 0); });
+    var fStop = (document.getElementById('p909AllFilterStop') || {}).value || '';   /* 受け取る人の設定で絞る（2026-12-03） */
+    var stopKind = function (r) { return ALL_STOPPABLE[r.no] ? 'stop' : p909Roles(r.aud).join() === '事務局' ? 'office' : 'nostop'; };
+    var shown = rows.filter(function (r) { return (!fHow || r.how === fHow) && (!fStop || stopKind(r) === fStop || (fStop.indexOf('stop:') === 0 && ALL_STOPPABLE[r.no] === fStop.slice(5))) && (!fBody || !r.hasBody) && (!allq || p909Norm([r.no, r.name || '', r.when || ''].join(' ')).indexOf(allq) >= 0); });
     var cnt = document.getElementById('p909AllCount'); if (cnt) cnt.innerHTML = '<strong>' + shown.length + '</strong>件該当';
     var html = '';
     ALL_CATS.forEach(function (c) {
@@ -13606,7 +13629,9 @@ KTN.pages['p90-9'] = function () {
     });
     list.innerHTML = html || '<div class="p319-empty"><p class="p319-empty__msg">該当するメールがありません。</p></div>';
   }
-  ['p909AllFilterHow'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('change', renderAll); });
+  /* 受け取る人の設定に、通知設定（P5-13）の種類ごとの選択肢を足す（2026-12-03 ユーザー指示）。「止められる」の直後に並べる */
+  (function () { var el = document.getElementById('p909AllFilterStop'); if (!el) return; var after = el.querySelector('option[value="stop"]'); Object.keys(ALL_STOPPABLE).map(function (k) { return ALL_STOPPABLE[k]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort().reverse().forEach(function (v) { after.insertAdjacentHTML('afterend', '<option value="stop:' + v + '">　└ ' + v + '</option>'); }); })();
+  ['p909AllFilterHow', 'p909AllFilterStop'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('change', renderAll); });
   var p909AllQEl = document.getElementById('p909AllQ'); if (p909AllQEl) p909AllQEl.addEventListener('input', renderAll);
   /* 番号を押す＝そのタブへ切り替えて、該当する行へスクロールし、少しのあいだ強調する */
   (function () {
@@ -13722,10 +13747,10 @@ KTN.pages['p90-9'] = function () {
   function fillScenes(sel, cur, locked) {
     if (!formScene) return;
     var a = KTN.tplScenes(formScreen.value);
-    formScene.innerHTML = '<option value="">（場面なし＝A が番号で選んで使う）</option>' + a.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('');
+    formScene.innerHTML = '<option value="">（決めない＝A が番号で選んで使う）</option>' + a.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('');
     formScene.value = cur || sel || '';
     formScene.disabled = !!locked;
-    if (sceneHelp) sceneHelp.textContent = locked ? '作ったあとは変えられません（変えるときは、新しく作り直してください）。' : a.length ? '送信の画面の、この場面の選択肢に並びます（E・L も選べます）。1つだった場面は、足すと選択肢が出ます。選ばないときは、A が「ほかのテンプレートを番号で選ぶ」で使います。' : (KTN_TPL_OWN[formScreen.value] ? 'この画面のテンプレートは、送信の画面（P90-2-1・P90-11-1）の「＋ 新しいテンプレートとして追加」で足します。' : 'この画面には、足せる場面がありません。A が「ほかのテンプレートを番号で選ぶ」で使います。');
+    if (sceneHelp) sceneHelp.textContent = locked ? '作ったあとは変えられません（変えるときは、新しく作り直してください）。' : a.length ? '選んだ操作のメールの選択肢に並びます（E・L も選べます）。テンプレートが1つだった操作は、足すと選択肢が出ます。決めないときは、A が「ほかのテンプレートを番号で選ぶ」で使います。' : (KTN_TPL_OWN[formScreen.value] ? 'この画面のテンプレートは、送信の画面（P90-2-1・P90-11-1）の「＋ 新しいテンプレートとして追加」で足します。' : (/^p90-(2|11)$/.test(formScreen.value) ? '機能申込の審査のテンプレートは、審査の画面（P90-2-1・P90-11-1）の理由の選択にある「＋ 新しいテンプレートとして追加」で足します（理由とテンプレートが組になるため）。ここで作ったときは、A が「ほかのテンプレートを番号で選ぶ」で使います。' : 'この画面には、テンプレートを選ぶ操作がありません。A が「ほかのテンプレートを番号で選ぶ」で使います。'));
   }
   /* 識別キーの自動：custom-{画面}-{場面}-{日時}（2026-11-22 ユーザー確認＝A に入れさせない） */
   function autoKey() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return 'custom-' + formScreen.value + '-' + ((formScene && formScene.value) || 'any') + '-' + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()); }
@@ -13795,7 +13820,8 @@ KTN.pages['p90-9'] = function () {
       /* 送信の画面で「新規」として選べるように残す（2026-11-22・デモは sessionStorage） */
       var nt = TEMPLATES[TEMPLATES.length - 1]; nt.custom = true;
       var sc = formScene && formScene.value ? ktnTplScene(nt.screenId, formScene.value) : null;
-      nt.scene = sc ? sc[0] : ''; nt.screens = [nt.screenId].concat(sc ? sc[2] : []);   /* 場面がほかの画面でも使われるとき（問い合わせ＝P2-11）は、その画面も足す */
+      nt.scene = sc ? sc[0] : ''; nt.screens = [nt.screenId].concat(sc ? sc[2] : []);
+      if (KTN_TPL_OWN[nt.screenId] && /^(confirm|cancel)$/.test(nt.scene)) nt.variantKey = nt.scene + '-custom-' + Date.now();   /* 承認のご案内・審査通過・承認の取消は scene で拾う */   /* 機能申込の審査の理由の選択に並ぶように（2026-12-03） */   /* 場面がほかの画面でも使われるとき（問い合わせ＝P2-11）は、その画面も足す */
       try { var sv = JSON.parse(sessionStorage.getItem('ktnTplNew') || '[]'); sv.push(nt); sessionStorage.setItem('ktnTplNew', JSON.stringify(sv)); } catch (er) {}
     }
     closeEditModal();
@@ -24845,7 +24871,8 @@ KTN.P1_EX = [
     { id: 14, title: '路地と光 — 街歩き写真部', venue: 'コートギャラリー谷中', area: '東京', s: '07.03', e: '07.15', hours: '11:00–18:00', status: 'live',   remain: '残り7日',  rd: 7,  tags: ['写真'], liaison: '',        pop: 71, int: 104, ci: 38, dist: '1.8km', isNew: 1, imgH: 220, bg: 'linear-gradient(135deg,#8a8a70,#4e4e38)' },
 ];
 KTN.TOP = (function () {
-  var KEY = 'ktnDemoTop';
+  var KEY = 'ktnDemoTop2';   /* 2026-12-07 に PICK UP を「固定枠＋自動」にしたので名前を変えた（前の pickup を読まない） */
+  function dOff(n) { var t = new Date(); t.setDate(t.getDate() + n); return ymd(t); }
   var WEEK = ['月', '火', '水', '木', '金', '土', '日'];
   var DEF = {
     /* 曜日ごとの見出し（0＝月曜 … 6＝日曜） */
@@ -24862,19 +24889,18 @@ KTN.TOP = (function () {
     opDated: [
       { date: '2026-11-03', ja: '文化の日の、展覧会', en: 'A Culture Day Edition' }
     ],
-    /* PICK UP（id＝KTN.P1_EX の展覧会） */
-    pickup: [
-      { id: 1,  en: 'Shapes of Silence — Toru Tanaka',  lead: '日常の光と影を静謐な色面に還元する田中透、3年ぶりの個展。近作の油彩24点を、LIAISONオンライン展示とあわせて公開しています。' },
-      { id: 2,  en: 'Voices of Ink — Contemporary Sho', lead: '筆と墨のいまを問う気鋭6名によるグループ展。会期はまもなく終了、LIAISON+でのオンライン購入は販売期間中も受け付けます。' },
-      { id: 5,  en: 'Experiments in Matiere',           lead: '絵肌＝マチエールの物質感を主題に、支持体と画材の実験を重ねる4名の共同展示。ギャラリーの壁一面を使ったインスタレーションも。' },
-      { id: 13, en: 'Temperature of Abstraction',       lead: '抽象絵画の「温度」をテーマにした注目のグループ展。興味あり！とチェックインがいま最も集まっています。会期は残りわずか。' },
-      { id: 11, en: 'Practicing Self-Portraits',        lead: 'セルフポートレイトという営みを見つめ直す写真と映像の個展。開催前からLIAISON+のオンライン展示・販売が話題です。' }
+    /* PICK UP の固定枠（PR・広告・2026-12-07）。id＝KTN.P1_EX の展覧会・type＝pr（有料会員）／ad（広告枠）・from〜to＝掲載期間（YYYY-MM-DD）。
+       en・lead は任意（空なら展覧会のデータの英語のタイトル・説明の冒頭）。同じ日に載るのは最大5件 */
+    fixed: [
+      { id: 13, type: 'pr', from: dOff(-3), to: dOff(4), en: '', lead: '抽象絵画の「温度」をテーマにした注目のグループ展。興味あり！とチェックインがいま最も集まっています。会期は残りわずか。' },
+      { id: 5,  type: 'ad', from: dOff(-1), to: dOff(10), en: '', lead: '' },
+      { id: 11, type: 'pr', from: dOff(5), to: dOff(12), en: '', lead: '' }
     ]
   };
   function copy(o) { return JSON.parse(JSON.stringify(o)); }
   function load() {
     var d = copy(DEF);
-    try { var v = JSON.parse(window.sessionStorage.getItem(KEY) || 'null'); if (v) { ['opWeek', 'opDated', 'pickup'].forEach(function (k) { if (v[k]) d[k] = v[k]; }); } } catch (e) {}
+    try { var v = JSON.parse(window.sessionStorage.getItem(KEY) || 'null'); if (v) { ['opWeek', 'opDated', 'fixed'].forEach(function (k) { if (v[k]) d[k] = v[k]; }); } } catch (e) {}
     return d;
   }
   function save(d) { try { window.sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
@@ -24888,7 +24914,70 @@ KTN.TOP = (function () {
     d.opDated.forEach(function (x) { if (x.date === key) hit = x; });
     return hit ? { ja: hit.ja, en: hit.en, dated: true } : { ja: d.opWeek[weekIdx(dt)].ja, en: d.opWeek[weekIdx(dt)].en, dated: false };
   }
-  return { WEEK: WEEK, DEF: DEF, load: load, save: save, reset: reset, ymd: ymd, weekIdx: weekIdx, titleFor: titleFor };
+  /* ── PICK UP（2026-12-04 決定・handoff 追174-515／2026-12-07 作成）──
+     その日の5件は、日の初め（0:00）に1回決め、その日はだれが開いても同じ（開くたびのランダムにしない＝検索エンジンが毎回ちがうリンクを見ないように）。
+     埋める順：①固定枠（PR・広告・掲載期間の中のもの・登録の順）②招待券プレゼントの応募を受け付けている展覧会 ③人気。②③はその日の並びで選ぶ。
+     会期が終わった展覧会・公開していない展覧会は候補にしない。自動の候補は約20件。
+     本番：毎日 0:00 にバッチがその日の5件と順番を決めて保存し、P1 は読むだけ。招待券の受付中は招待券のデータ（KTN.INVITE と同じもの）から判定する */
+  var MAX = 5, AUTO_MAX = 20;
+  /* 展覧会のデータの英語のタイトル・説明（デモ。本番は展覧会のデータ）。リード文は説明の冒頭を P1 の欄に収まる長さで切る */
+  var EXDATA = {
+    1: { en: 'Shapes of Silence — Toru Tanaka', desc: '日常の光と影を静謐な色面に還元する田中透、3年ぶりの個展。近作の油彩24点を、LIAISONオンライン展示とあわせて公開しています。' },
+    2: { en: 'Voices of Ink — Contemporary Sho', desc: '筆と墨のいまを問う気鋭6名によるグループ展。会期はまもなく終了、LIAISON+でのオンライン購入は販売期間中も受け付けます。' },
+    3: { en: 'Weaving Light — Megumi Shinohara', desc: '光の粒子を編むように撮りためた、篠原恵の新作写真展。朝と夕方の光を追ったシリーズを中心に構成しています。' },
+    4: { en: '', desc: '木版画の「彫り」と「摺り」の現在を、京都の工房に集う作家たちの新作で紹介します。摺りの実演の日もあります。' },
+    5: { en: 'Experiments in Matiere', desc: '絵肌＝マチエールの物質感を主題に、支持体と画材の実験を重ねる4名の共同展示。ギャラリーの壁一面を使ったインスタレーションも。' },
+    6: { en: 'Sea and Solitude — Taku Yamane', desc: '玄界灘の海と、そこに立つ人の影を撮り続けてきた山根拓の写真展。大判のプリントを中心に約30点を展示します。' },
+    7: { en: '', desc: '二人の書家が、同じ言葉を異なる筆致で書き分ける二人展。筆の呼吸の違いを並べて見られます。' },
+    8: { en: 'Urban Watercolors — Minori Okajima', desc: '港町の路地や運河を、透明水彩で軽やかに描く岡島みのりの個展。スケッチブックの原画もあわせて展示します。' },
+    9: { en: '', desc: '土のかたまりからリズムを生み出す陶の作家たちのグループ展。器とオブジェの両方を、手に取れる距離で紹介します。' },
+    10: { en: 'Microcosm in Copper — Ryo Hayase', desc: '銅版の細密な線で小さな宇宙を描く早瀬涼の個展。新作の連作と、制作に使う道具も公開しています。' },
+    11: { en: 'Practicing Self-Portraits', desc: 'セルフポートレイトという営みを見つめ直す写真と映像の個展。開催前からLIAISON+のオンライン展示・販売が話題です。' },
+    12: { en: 'A Garden in Glass — Fumino Miyoshi', desc: 'ガラスのなかに庭を閉じ込める三好文乃の個展。吹きガラスの器と、光を受けて表情を変えるオブジェを展示します。' },
+    13: { en: 'Temperature of Abstraction', desc: '抽象絵画の「温度」をテーマにしたグループ展。色と筆致の熱を、5名の作家の新作で比べられます。' },
+    14: { en: '', desc: '谷中の路地を歩いて撮った、写真部のメンバーによるグループ展。街の光と影を、それぞれの目線で切り取っています。' }
+  };
+  /* 招待券プレゼントの応募を受け付けている展覧会（デモ。本番は招待券のデータ） */
+  var INVITE_OPEN = [4, 12];
+  var LEAD_MAX = 90;
+  function leadOf(x) { var t = (EXDATA[x.id] || {}).desc || ''; return t.length > LEAD_MAX ? t.slice(0, LEAD_MAX) + '…' : t; }
+  function enOf(x) { return (EXDATA[x.id] || {}).en || ''; }
+  function exOf(id) { var r = null; KTN.P1_EX.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+  /* 展覧会の NID（デモ：P1 のデモの展覧会の id から 198700＋id。本番は展覧会の NID） */
+  function nidOf(x) { return x ? String(198700 + x.id) : ''; }
+  function byNid(v) { var n = String(KTN.sitePath ? KTN.sitePath(v) : v).replace(/\D/g, ''), r = null; KTN.P1_EX.forEach(function (x) { if (nidOf(x) === n) r = x; }); return { nid: n, x: r }; }
+  function live(x) { return x && x.status !== 'ended' && x.published !== false; }
+  /* 人気の点数（暫定・2026-12-07 ユーザー指示。最終の決め方は後工程）＝直近30日の PV ＋ 興味あり！の数 × 5 ＋ チェックインの数 × 10（ひとつの数字だけで決めない）。
+     デモ：PV の値が無いので pop × 25 を直近30日の PV とみなし、int・ci を直近30日の興味あり！・チェックインの数とみなす */
+  var SCORE_W = { int: 5, ci: 10 };
+  function pv30(x) { return (x.pop || 0) * 25; }
+  function score(x) { return pv30(x) + (x.int || 0) * SCORE_W.int + (x.ci || 0) * SCORE_W.ci; }
+  function fixedOn(dt, d) { var k = ymd(dt); return (d || load()).fixed.filter(function (f) { return f.from && f.to && f.from <= k && k <= f.to && live(exOf(f.id)); }); }
+  function fixedState(f, dt) { var k = ymd(dt || new Date()); return !f.from || !f.to ? 'none' : k < f.from ? 'soon' : k > f.to ? 'past' : 'on'; }
+  /* 自動の候補：招待券の受付中（why＝invite）と人気の上位（why＝pop）。両方なら invite */
+  function candidates() {
+    var inv = KTN.P1_EX.filter(function (x) { return live(x) && INVITE_OPEN.indexOf(x.id) >= 0; });
+    var pop = KTN.P1_EX.filter(function (x) { return live(x) && INVITE_OPEN.indexOf(x.id) < 0; }).sort(function (a, b) { return score(b) - score(a); });
+    return inv.map(function (x) { return { x: x, why: 'invite' }; }).concat(pop.map(function (x) { return { x: x, why: 'pop' }; })).slice(0, AUTO_MAX);
+  }
+  /* その日の並び（日付から決まる＝その日はだれが開いても同じ） */
+  function seeded(list, key) {
+    var h = 0; for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    var a = list.slice(); for (var j = a.length - 1; j > 0; j--) { h = (h * 1103515245 + 12345) >>> 0; var k = h % (j + 1), t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
+  }
+  function today(dt, d) {
+    dt = dt || new Date(); d = d || load();
+    var out = [], used = {};
+    fixedOn(dt, d).slice(0, MAX).forEach(function (f) { var x = exOf(f.id); if (used[x.id]) return; used[x.id] = 1; out.push({ id: x.id, en: f.en || enOf(x), lead: f.lead || leadOf(x), pr: true, why: f.type }); });
+    var c = candidates(), key = ymd(dt);
+    seeded(c.filter(function (y) { return y.why === 'invite'; }), key + 'i').concat(seeded(c.filter(function (y) { return y.why === 'pop'; }), key + 'p')).forEach(function (y) {
+      if (out.length >= MAX || used[y.x.id]) return; used[y.x.id] = 1; out.push({ id: y.x.id, en: enOf(y.x), lead: leadOf(y.x), pr: false, why: y.why });
+    });
+    return out;
+  }
+  return { WEEK: WEEK, DEF: DEF, MAX: MAX, load: load, save: save, reset: reset, ymd: ymd, weekIdx: weekIdx, titleFor: titleFor,
+    today: today, candidates: candidates, fixedOn: fixedOn, fixedState: fixedState, score: score, pv30: pv30, enOf: enOf, leadOf: leadOf, exOf: exOf, nidOf: nidOf, byNid: byNid, live: live };
 }());
 
 KTN.pages['p1'] = function () {
@@ -24901,9 +24990,8 @@ KTN.pages['p1'] = function () {
   function exById(id) { for (var i = 0; i < EX.length; i++) if (EX[i].id === id) return EX[i]; return null; }
 
   /* ── A. ヒーロー（ピックアップ・自動ローテーション） ── */
-  /* PICK UP の展覧会・順番・欧文サブ・リード文は P90-19「トップページの管理」で決める（KTN.TOP・2026-10-07） */
-  var HERO = KTN.TOP.load().pickup.filter(function (h) { return exById(h.id); });
-  if (!HERO.length) HERO = KTN.TOP.DEF.pickup;
+  /* PICK UP：その日の5件（固定枠〔PR・広告〕→ 招待券プレゼントの受付中 → 人気・日替わり）。決め方は KTN.TOP.today（P90-19 で固定枠を登録・2026-12-07） */
+  var HERO = KTN.TOP.today(new Date()).filter(function (h) { return exById(h.id); });
   var heroIdx = 0, heroTimer = null;
 
   function renderHero(i) {
@@ -24919,9 +25007,10 @@ KTN.pages['p1'] = function () {
     var liHtml = x.liaison
       ? '<span class="lb-dot ' + (x.liaison === 'li-plus' ? 'li-plus' : 'li') + '"><span class="lb-dot-inner"></span>' + (x.liaison === 'li-plus' ? 'LIAISON+' : 'LIAISON') + '</span>'
       : '';
-    document.getElementById('p1HeroBadges').innerHTML = '<span class="cb cb-content cb-exhibition">exhibition</span>' + sbHtml + liHtml;
+    /* 固定枠（有料会員の PR・広告枠）は「PR」と出す（広告であることが分かるように＝ステルスマーケティングの規制・PR と広告は見る人には同じなので「PR」にそろえる・2026-12-07） */
+    document.getElementById('p1HeroBadges').innerHTML = (h.pr ? '<span class="p1-hero__pr" title="有料の掲載枠です">PR</span>' : '') + '<span class="cb cb-content cb-exhibition">exhibition</span>' + sbHtml + liHtml;
     document.getElementById('p1HeroTitle').textContent = x.title;
-    document.getElementById('p1HeroEn').textContent = h.en;
+    var enEl = document.getElementById('p1HeroEn'); enEl.textContent = h.en || ''; enEl.hidden = !h.en;   /* 英語のタイトルが無い展覧会は出さない */
     var pinSvg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6.5c0 3.2-5 7.5-5 7.5S3 9.7 3 6.5a5 5 0 0 1 10 0z"/><circle cx="8" cy="6.5" r="1.8"/></svg>';
     var calSvg = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1"/><path d="M2.5 6.8h11M5.5 2v2.5M10.5 2v2.5"/></svg>';
     document.getElementById('p1HeroMeta').innerHTML =
@@ -24972,6 +25061,22 @@ KTN.pages['p1'] = function () {
     renderHero(0);
     startHeroTimer();
   })();
+  /* デモバー「PICK UP」（Fix時に削除）：日替わり（今日・明日・明後日）と、固定枠なし（すべて自動）・固定枠5件（すべて PR）を確かめる */
+  window.p1PickCase = function (k, btn) {
+    var T = KTN.TOP, d = T.load(), dt = new Date();
+    if (k === 'd1' || k === 'd2') dt.setDate(dt.getDate() + (k === 'd1' ? 1 : 2));
+    if (k === 'nofixed') d.fixed = [];
+    if (k === 'allfixed') { var f = T.ymd(dt); d.fixed = [
+      { id: 13, type: 'pr', from: f, to: f, en: '', lead: '抽象絵画の「温度」をテーマにした注目のグループ展。会期は残りわずか（固定枠でリード文を書き替えた例）。' },
+      { id: 5, type: 'ad', from: f, to: f, en: 'Matiere Lab — Four Painters', lead: '' },
+      { id: 4, type: 'pr', from: f, to: f, en: '', lead: '' },
+      { id: 1, type: 'pr', from: f, to: f, en: '', lead: '' },
+      { id: 8, type: 'ad', from: f, to: f, en: '', lead: '' }]; }
+    var L = T.today(dt, d).filter(function (h) { return exById(h.id); });
+    HERO.length = 0; L.forEach(function (h) { HERO.push(h); });
+    renderHero(0); startHeroTimer();
+    document.querySelectorAll('[data-pick-case]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+  };
 
   /* ── B. News 帯＝個展なびからのニュース（P61 のニュースのタブと同じもの・2026-09-30）
      旧：展覧会の動き（新着掲載・まもなく終了・LIAISON+）＝ラベルの「News」と中身が合わず、「最新の展覧会」「LIAISON」の欄と重なっていたので置き換えた。
@@ -26237,42 +26342,73 @@ KTN.pages['p90-19'] = function () {
     document.getElementById('p9019Today').innerHTML = '今日のトップの見出し：<strong>' + esc(t.ja || '（未入力）') + '</strong>　' + esc(t.en) + (t.dated ? '（日付を指定した見出し）' : '（' + T.WEEK[T.weekIdx(new Date())] + '曜日の見出し）');
   }
 
-  /* PICK UP */
+  /* PICK UP（2026-12-07 作り替え・handoff 追174-515）：固定枠（PR・広告）を登録し、自動の候補と今日の5件は見るだけ */
+  var TYPE = { pr: 'PR（有料会員）', ad: '広告' };
+  var FST = { on: ['掲載中', 'granted'], soon: ['掲載前', 'new'], past: ['掲載終了', 'cancelled'], none: ['期間が未入力', 'returned'] };
+  var WHY = { pr: 'PR（有料会員）', ad: '広告', invite: '招待券プレゼント', pop: '人気' };
   function renderPick() {
-    var opts = function (sel) {
-      return KTN.P1_EX.map(function (x) { return '<option value="' + x.id + '"' + (x.id === sel ? ' selected' : '') + '>' + esc(x.title) + '（' + esc(x.venue) + '）</option>'; }).join('');
-    };
-    pickEl.innerHTML = data.pickup.map(function (p, i) {
-      var x = exName(p.id);
+    pickEl.innerHTML = data.fixed.map(function (p, i) {
+      var x = exName(p.id), fs = FST[T.fixedState(p)];
       return '<div class="p9019-pick">' +
         '<div class="p9019-pick__head"><span class="p9019-pick__no">' + (i + 1) + '</span>' +
-          '<select class="p211-select" data-pick="' + i + '" data-k="id">' + opts(p.id) + '</select>' +
+          (x ? '<span class="p9019-pick__ex"><span class="p90cm-title">' + esc(x.title) + '</span><span class="p90cm-sub">NID ' + T.nidOf(x) + '・' + esc(x.area + '｜' + x.venue + '｜2026.' + x.s + '—' + x.e) + '</span></span>' : '<span class="p9019-pick__ex p902-cell--muted">展覧会を探してください</span>') +
+          '<span class="ktn-review-status ktn-review-status--' + fs[1] + '">' + fs[0] + '</span>' +
           '<span class="p9019-pick__ops">' +
             '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-move="' + i + '" data-dir="-1"' + (i === 0 ? ' disabled' : '') + '>上へ</button>' +
-            '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-move="' + i + '" data-dir="1"' + (i === data.pickup.length - 1 ? ' disabled' : '') + '>下へ</button>' +
+            '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-move="' + i + '" data-dir="1"' + (i === data.fixed.length - 1 ? ' disabled' : '') + '>下へ</button>' +
             '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-del-pick="' + i + '">外す</button>' +
           '</span></div>' +
-        (x ? '<p class="p9019-pick__meta">' + esc(x.area + '｜' + x.venue + '｜2026.' + x.s + '—' + x.e) + '</p>' : '') +
-        '<label class="p211-label">欧文サブ</label><input class="p211-input" type="text" data-pick="' + i + '" data-k="en" value="' + esc(p.en) + '">' +
-        '<label class="p211-label">リード文</label><textarea class="p211-textarea" rows="3" data-pick="' + i + '" data-k="lead">' + esc(p.lead) + '</textarea>' +
+        '<div class="p9019-pick__find"><input class="p211-input p90cm-nid" data-find="' + i + '" value="' + (x ? T.nidOf(x) : '') + '" placeholder="例：198713・exhibition/198713" aria-label="展覧会の NID・URL"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-find-btn="' + i + '">' + (x ? '展覧会を変える' : '展覧会を探す') + '</button></div>' +
+        '<div class="p9019-pick__row">' +
+          '<label class="p9019-pick__f"><span class="p211-label">種類</span><select class="p211-select" data-pick="' + i + '" data-k="type"><option value="pr"' + (p.type === 'pr' ? ' selected' : '') + '>PR（有料会員）</option><option value="ad"' + (p.type === 'ad' ? ' selected' : '') + '>広告</option></select></label>' +
+          '<label class="p9019-pick__f"><span class="p211-label">掲載の開始日</span><input class="p211-input" type="date" data-pick="' + i + '" data-k="from" value="' + esc(p.from) + '"></label>' +
+          '<label class="p9019-pick__f"><span class="p211-label">掲載の終了日</span><input class="p211-input" type="date" data-pick="' + i + '" data-k="to" value="' + esc(p.to) + '"></label>' +
+        '</div>' +
+        '<label class="p211-label">欧文サブ（任意）</label><input class="p211-input" type="text" data-pick="' + i + '" data-k="en" value="' + esc(p.en) + '" placeholder="' + esc(x ? T.enOf(x) || '空なら出しません' : '') + '">' +
+        '<label class="p211-label">リード文（任意）</label><textarea class="p211-textarea" rows="3" data-pick="' + i + '" data-k="lead" placeholder="' + esc(x ? T.leadOf(x) : '') + '">' + esc(p.lead) + '</textarea>' +
       '</div>';
-    }).join('') || '<p class="p9019-empty">PICK UP に出す展覧会がありません。</p>';
-    var add = document.getElementById('p9019AddPick');
-    add.disabled = data.pickup.length >= MAX;
-    document.getElementById('p9019PickCount').textContent = data.pickup.length + ' / ' + MAX + '件';
+    }).join('') || '<p class="p9019-empty">固定枠はありません（その日の5件は、すべて自動の候補から選びます）。</p>';
+    var on = T.fixedOn(new Date(), data).length;
+    document.getElementById('p9019PickCount').textContent = '今日の掲載中 ' + on + ' / ' + T.MAX + '件（登録 ' + data.fixed.length + '件）';
+    renderAuto();
   }
-  pickEl.addEventListener('input', function (e) { var i = e.target.dataset.pick; if (i != null) data.pickup[i][e.target.dataset.k] = e.target.dataset.k === 'id' ? +e.target.value : e.target.value; });
-  pickEl.addEventListener('change', function (e) { if (e.target.dataset.k === 'id') { data.pickup[e.target.dataset.pick].id = +e.target.value; renderPick(); } });
+  /* 今日の5件と自動の候補（見るだけ） */
+  function renderAuto() {
+    var t = T.today(new Date(), data);
+    document.getElementById('p9019TodayPick').innerHTML = t.map(function (h, i) {
+      var x = exName(h.id);
+      return '<tr><td data-label="順">' + (i + 1) + '</td><td data-label="展覧会"><span class="p90cm-title">' + esc(x.title) + '</span><span class="p90cm-sub">' + esc(x.area + '｜' + x.venue) + '</span></td>' +
+        '<td data-label="入った理由">' + WHY[h.why] + (h.pr ? '<span class="p90cm-sub">P1 に「PR」と出ます</span>' : '') + '</td></tr>';
+    }).join('');
+    var tids = t.map(function (h) { return h.id; });
+    document.getElementById('p9019Auto').innerHTML = T.candidates().map(function (y) {
+      return '<tr' + (tids.indexOf(y.x.id) >= 0 ? ' class="is-today"' : '') + '><td data-label="展覧会"><span class="p90cm-title">' + esc(y.x.title) + '</span><span class="p90cm-sub">' + esc(y.x.area + '｜' + y.x.venue + '｜2026.' + y.x.s + '—' + y.x.e) + '</span></td>' +
+        '<td data-label="候補の理由">' + WHY[y.why] + '</td><td data-label="人気の点数">' + T.score(y.x).toLocaleString() + '<span class="p90cm-sub p9019-score">PV ' + T.pv30(y.x).toLocaleString() +   /* 興味あり！・チェックインはカードと同じアイコン（.ec-action・2026-12-07 ユーザー指示） */
+          '<span class="ec-action" title="興味あり！" aria-label="興味あり！ ' + (y.x.int || 0) + '"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z"/></svg>' + (y.x.int || 0) + '</span>' +
+          '<span class="ec-action" title="チェックイン" aria-label="チェックイン ' + (y.x.ci || 0) + '"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="10" cy="5" r="4"/><circle cx="5" cy="11" r="2.4"/></svg>' + (y.x.ci || 0) + '</span></span></td>' +
+        '<td data-label="今日">' + (tids.indexOf(y.x.id) >= 0 ? '<span class="p9019-today">今日</span>' : '') + '</td></tr>';
+    }).join('');
+  }
+  pickEl.addEventListener('input', function (e) { var i = e.target.dataset.pick; if (i != null) data.fixed[i][e.target.dataset.k] = e.target.value; });
+  pickEl.addEventListener('change', function (e) { var i = e.target.dataset.pick; if (i == null) return; var k = e.target.dataset.k; data.fixed[i][k] = e.target.value; if (k === 'from' || k === 'to' || k === 'type') renderPick(); });
+  /* 展覧会を NID・URL で探す（2026-12-07 ユーザー指示＝プルダウンでは数千件から選べない。ほかの管理画面と同じ部品・ドメインのあとだけ）。
+     会期が終わった・公開していない展覧会は登録できない。本番は展覧会の API で探す */
+  function findEx(i) {
+    var inp = pickEl.querySelector('[data-find="' + i + '"]'), r = T.byNid(inp ? inp.value : '');
+    if (!r.nid) { KTN.toast('展覧会の NID・URL を入れてください'); return; }
+    if (!r.x) { KTN.toast('NID ' + r.nid + ' の展覧会は見つかりません（デモ：198701〜198714）'); return; }
+    if (!T.live(r.x)) { KTN.toast('会期が終わった展覧会・公開していない展覧会は載せられません'); return; }
+    data.fixed[i].id = r.x.id; renderPick();
+  }
+  pickEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.dataset.find != null) { e.preventDefault(); findEx(e.target.dataset.find); } });
   pickEl.addEventListener('click', function (e) {
+    var fb = e.target.closest('[data-find-btn]'); if (fb) { findEx(fb.dataset.findBtn); return; }
     var m = e.target.closest('[data-move]'), d = e.target.closest('[data-del-pick]');
-    if (m) { var i = +m.dataset.move, j = i + (+m.dataset.dir), a = data.pickup; var t = a[i]; a[i] = a[j]; a[j] = t; renderPick(); }
-    if (d) { data.pickup.splice(+d.dataset.delPick, 1); renderPick(); }
+    if (m) { var i = +m.dataset.move, j = i + (+m.dataset.dir), a = data.fixed; var t = a[i]; a[i] = a[j]; a[j] = t; renderPick(); }
+    if (d) { data.fixed.splice(+d.dataset.delPick, 1); renderPick(); }
   });
   document.getElementById('p9019AddPick').addEventListener('click', function () {
-    if (data.pickup.length >= MAX) return;
-    var used = data.pickup.map(function (p) { return p.id; });
-    var next = KTN.P1_EX.filter(function (x) { return used.indexOf(x.id) < 0; })[0];
-    data.pickup.push({ id: next ? next.id : KTN.P1_EX[0].id, en: '', lead: '' });
+    data.fixed.push({ id: null, type: 'pr', from: T.ymd(new Date()), to: '', en: '', lead: '' });
     renderPick();
   });
 
@@ -26281,9 +26417,13 @@ KTN.pages['p90-19'] = function () {
     var errs = [];
     data.opWeek.forEach(function (w, i) { if (!String(w.ja).trim()) errs.push(T.WEEK[i] + '曜日の見出しが未入力です。'); });
     data.opDated.forEach(function (d, i) { if (!d.date || !String(d.ja).trim()) errs.push('日付を指定した見出し（' + (i + 1) + '行目）の日付または見出しが未入力です。'); });
-    if (!data.pickup.length) errs.push('PICK UP に展覧会を1件以上入れてください。');
-    var ids = data.pickup.map(function (p) { return p.id; });
-    if (ids.some(function (id, i) { return ids.indexOf(id) !== i; })) errs.push('PICK UP に同じ展覧会が2回入っています。');
+    /* 固定枠：期間が必須・開始日≦終了日・同じ日に載るのは5件まで・同じ展覧会の期間が重ならない */
+    data.fixed.forEach(function (f, i) { if (!f.id) errs.push('固定枠（' + (i + 1) + '件目）の展覧会を探してください。'); });
+    data.fixed.forEach(function (f, i) { if (!f.from || !f.to) errs.push('固定枠（' + (i + 1) + '件目）の掲載の開始日・終了日を入れてください。'); else if (f.from > f.to) errs.push('固定枠（' + (i + 1) + '件目）の終了日が開始日より前です。'); });
+    var ok = data.fixed.filter(function (f) { return f.id && f.from && f.to && f.from <= f.to; });
+    var over = []; ok.forEach(function (f) { [f.from].concat(ok.map(function (g) { return g.from; })).forEach(function (k) { if (k < f.from || k > f.to) return; var n = ok.filter(function (g) { return g.from <= k && k <= g.to; }).length; if (n > T.MAX && over.indexOf(k) < 0) over.push(k); }); });
+    if (over.length) errs.push('固定枠が ' + T.MAX + '件を超える日があります（' + over.sort()[0].replace(/-/g, '.') + ' など）。同じ日に載る固定枠は ' + T.MAX + '件までです。');
+    ok.forEach(function (f, i) { ok.forEach(function (g, j) { if (j > i && f.id === g.id && f.from <= g.to && g.from <= f.to) errs.push('固定枠に、同じ展覧会で期間が重なるものがあります（' + exName(f.id).title + '）。'); }); });
     var box = document.getElementById('p9019Error'), list = document.getElementById('p9019ErrorList');
     if (errs.length) { list.innerHTML = errs.map(function (m) { return '<li class="ktn-form-error__item">' + esc(m) + '</li>'; }).join(''); box.hidden = false; return; }
     box.hidden = true;
@@ -26413,17 +26553,28 @@ KTN.QA_CATS = [
   { k: 'account-profile', label: 'アカウント', pages: [['p60-5', 'P60-5']] },
   { k: 'account-notify', label: '通知', pages: [['p60-5', 'P60-5']] },
   { k: 'account-security', label: 'ログインとセキュリティ', pages: [['p60-5', 'P60-5']] },
+  { k: 'account-review', label: 'レビュー', pages: [['p60-5', 'P60-5']] },   /* 2026-12-02 に P60-5 へ足した章（P8-11 のガイド） */
+  { k: 'account-withdraw', label: '退会', pages: [['p60-5', 'P60-5']] },   /* 同（P5-100 のガイド） */
   { k: 'creator-apply', label: 'クリエイター機能の申込', pages: [['p11-2', 'P11-2']] },
   { k: 'gallery-apply', label: 'ギャラリー機能の申込', pages: [['p11-3', 'P11-3']] },
   { k: 'liaisonplus-apply', label: 'LIAISON+ の申込', pages: [['p11-4', 'P11-4']] },
   { k: 'liaisonplus-listing', label: 'LIAISON+ の出品', pages: [['p2-12-1', 'P2-12-1']] },
   { k: 'liaison-txn', label: 'LIAISON+ の取引', pages: [['p3-15', 'P3-15', 'seller'], ['p3-15-1', 'P3-15-1', 'seller'], ['p3-16', 'P3-16', 'seller'], ['p4-15', 'P4-15', 'seller'], ['p4-15-1', 'P4-15-1', 'seller'], ['p4-16', 'P4-16', 'seller'], ['p70-12', 'P70-12', 'seller'], ['p5-14', 'P5-14', 'buyer'], ['p5-15', 'P5-15', 'buyer'], ['p70-11', 'P70-11', 'buyer']] },
   { k: 'liaison-settlement', label: 'LIAISON+ の販売代金', pages: [['p3-17', 'P3-17', 'seller'], ['p4-17', 'P4-17', 'seller'], ['p70-12', 'P70-12', 'seller']] },
-  { k: 'liaison', label: 'LIAISON・LIAISON+ 全般', pages: [] },
-  { k: 'watch', label: 'ウォッチ', pages: [] }
+  { k: 'liaison-about', label: 'LIAISON・LIAISON+ 全般', pages: [['p70', 'P70']] },   /* 2026-12-03 にページの直書きから Q&A のデータへ */
+  { k: 'liaison', label: 'LIAISON の出品', pages: [['p70-1', 'P70-1']] },
+  { k: 'watch', label: 'ウォッチ', pages: [['p60-5', 'P60-5']] }
 ];
 KTN.pages['p90-24'] = function () {
   var QA = KTN.QA, CATS = KTN.QA_CATS;
+  /* ページの導入文に、カテゴリと出るページの対応の表（2026-12-03 ユーザー指示＝フォームではなく導入文に）。Q&A を出すページはカテゴリで決まる */
+  (function () {
+    var box = document.getElementById('p9024CatPages'); if (!box) return;
+    var SD = { seller: '出品者', buyer: '購入者' };
+    box.innerHTML = '<details class="p909-idlegend p9024-catmap"><summary>カテゴリと、Q&amp;A が出るページ（' + CATS.length + '）</summary><div class="p909-idlegend__body"><table class="p70-table p9024-catmap__table"><thead><tr><th>カテゴリ</th><th>出るページ</th></tr></thead><tbody>' +
+      CATS.map(function (c) { return '<tr><td>' + c.label + '</td><td>' + (c.pages.length ? c.pages.map(function (p) { return '<a class="ktn-guide-link" href="./kotennavi-' + p[0] + '.html" target="_blank" rel="noopener">' + p[1] + '</a>' + (p[2] ? '（' + SD[p[2]] + '）' : ''); }).join('、') : '<span class="p902-cell--muted">どのページにも出ない</span>') + '</td></tr>'; }).join('') +
+      '</tbody></table></div></details>';
+  })();
   var listEl = document.getElementById('p9024List'); if (!listEl || !QA) return;
   var selCat = document.getElementById('p9024Cat'), selAud = document.getElementById('p9024Aud'), inQ = document.getElementById('p9024Q');
   var countEl = document.getElementById('p9024Count'), emptyEl = document.getElementById('p9024Empty');
@@ -27547,14 +27698,14 @@ KTN.CAMPAIGN = (function () {
           '<option value="grant"' + (gr ? ' selected' : '') + '>' + opt + '</option>' +
           '<option value="out"' + (ex ? ' selected' : '') + '>対象から外す</option></select></label>' + fields + '</div>' +
         (ex ? '<label class="ktn-admin-camp__field ktn-admin-camp__field--wide">理由<span class="ktn-req">必須</span><textarea class="p211-textarea" rows="2" data-ac-out="' + esc(c.id) + '" placeholder="例：同じ人が別のアカウントで申し込み、特典を重ねて受けていた（お問合わせ #1234）">' + esc(DEMO.outWhy[role][c.id] || '') + '</textarea></label>' +
-          '<div class="p211-help">このアカウントには、このキャンペーンの特典を適用しません（条件を満たしていても）。すでに始まっている取引には影響しません。理由と、操作した管理者・日時は記録に残り、料率・キャンペーン管理の「個別の適用」で一覧できます。</div>' : '') +
+          '<div class="p211-help">このアカウントには、このキャンペーンの特典を適用しません（条件を満たしていても）。すでに始まっている取引には影響しません。理由と、操作した管理者・日時は記録に残り、LIAISON+ の設定の「個別の適用」で一覧できます。</div>' : '') +
         (gr ? '<div class="p211-help">トラブルの対応のための操作です（記録の誤り・システムの不具合など）。このアカウントにだけ、決めた中身で' + (cp ? '渡します' : '適用します') + '。' +
           (cp ? '受付の人数には数えません。保存すると、本人にお知らせ（NT-13）が届きます。' : '先着の人数には数えません。適用は保存した時点からで、それより前に申込があった取引の差額は、この操作では戻りません（必要なときは振込の調整で個別に対応）。' + (c.kind === 'early' ? '保存すると、本人にお知らせ（NT-12）とメール（A-C-01）が届きます。' : '')) +
-          '理由と、操作した管理者・日時は記録に残り、料率・キャンペーン管理の「個別の適用」で一覧できます。</div>' : '') +
+          '理由と、操作した管理者・日時は記録に残り、LIAISON+ の設定の「個別の適用」で一覧できます。</div>' : '') +
       '</div>';
     }).join('') || '<div class="ktn-admin-note__desc">このアカウントに当てはまるキャンペーンはありません。</div>';
     return '<div class="ktn-admin-note__head"><span class="ktn-admin-note__badge">Admin</span><span class="ktn-admin-note__title">キャンペーンの適用状況</span></div>' +
-      '<div class="ktn-admin-note__desc">このアカウントに当てはまるキャンペーンの内容と、適用の状況です。キャンペーンの内容は料率・キャンペーン管理で変えます。ここでは、このアカウントを対象から外す・トラブルのときに個別に適用する（渡す）ができます。管理者のみが閲覧できます。　<a class="ktn-guide-link" href="./kotennavi-p90-20.html#grant">個別の適用の一覧 →</a></div>' +
+      '<div class="ktn-admin-note__desc">このアカウントに当てはまるキャンペーンの内容と、適用の状況です。キャンペーンの内容はLIAISON+ の設定で変えます。ここでは、このアカウントを対象から外す・トラブルのときに個別に適用する（渡す）ができます。管理者のみが閲覧できます。　<a class="ktn-guide-link" href="./kotennavi-p90-20.html#grant">個別の適用の一覧 →</a></div>' +
       rows + (list.length ? '<div class="ktn-admin-camp__actions"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-ac-save>保存する</button></div>' : '');
   }
   /* ニュース（P61-1）に出す「キャンペーンの内容」と、ニュースの作成（P61-11）のつなぐキャンペーン。連携の確認は保留中 */
@@ -27702,7 +27853,7 @@ KTN.CAMPAIGN = (function () {
           if (KTN.auditRecord) KTN.auditRecord('個別の適用', { t: AT[r], name: name, url: ACCT_PAGE[r].replace('./', '') }, c.name + '：' + grantText(c, g) + '（' + g.reason + '）');   /* 操作した管理者は UID で記録・表示（2026-10-26 ユーザー） */
         });
         logSave(log);
-        KTN.toast(Object.keys(DEMO.grant[r]).length || Object.keys(DEMO.out[r]).some(function (id) { return DEMO.out[r][id]; }) ? '保存しました。個別の適用・対象から外したものは、料率・キャンペーン管理の「個別の適用」で一覧できます（デモ）' : '保存しました（デモ）');
+        KTN.toast(Object.keys(DEMO.grant[r]).length || Object.keys(DEMO.out[r]).some(function (id) { return DEMO.out[r][id]; }) ? '保存しました。個別の適用・対象から外したものは、LIAISON+ の設定の「個別の適用」で一覧できます（デモ）' : '保存しました（デモ）');
       });
     });
   }
@@ -28406,7 +28557,7 @@ function P9021Data() {
       subject: 'はじめて割：対象の人数が上限の80%を超えました', sender: { name: '（自動）', email: '—', uid: '—' },
       target: null,
       fields: [['キャンペーン', 'はじめて割（C-01-01）'], ['対象の人数', '41 / 50人（82%）'], ['負担の見込み', '¥184,000 / ¥300,000']],
-      text: '上限に達すると、誘う表示は「受付は終わりました」に替わります。上限を上げるときは料率・キャンペーン管理から。' },
+      text: '上限に達すると、誘う表示は「受付は終わりました」に替わります。上限を上げるときはLIAISON+ の設定から。' },
     { id: 'C-1031', type: 'contact', status: 'done', assignee: '佐藤（事務局）', received: '2026.10.20 13:20', ss: 202610201320,
       subject: 'パスワードの再設定メールが届かない', sender: { name: '中村葵', email: 'aoi.n@example.ne.jp', uid: 'U-10398' },
       target: null,
@@ -28574,7 +28725,7 @@ KTN.pages['p90-21'] = function () {
     return '<tr class="p902-row p9013-has-trow" data-id="' + c.id + '">' +
       /* 受付日時は日付と時刻の2段、種類は折り返す（LIAISON+ のタブの長い種類〔発送期限の超過・キャンペーンの上限〕で横に送らないように・2026-11-16） */
       '<td data-label="受付日時" class="p902-cell--muted"><span class="p907-dt">' + c.received.split(' ')[0] + '</span><span class="p907-dt">' + (c.received.split(' ')[1] || '') + '</span></td>' +
-      '<td data-label="種類" class="p9021-cell--type">' + t.label + '</td>' +
+      '<td data-label="種類" class="p9021-cell--type">' + t.label + ({ txn: '<span class="p90cm-sub">取引管理で対応</span>', ship: '<span class="p90cm-sub">取引管理で対応</span>', camp: '<span class="p90cm-sub">LIAISON+ の設定で対応</span>' }[c.type] || '') + '</td>' +   /* 対応する場所（2026-12-03 ユーザー確認） */
       '<td data-label="件名" class="p902-cell--name p9021-cell--subject">' + (c.urgent && D.isOpen(c) ? D.urgentHtml(c) + ' ' : '') + c.subject + (KTN.aReq ? KTN.aReq.mark({ t: 'case', nid: c.id }) : '') + tgt + '</td>' +
       '<td data-label="送信者" class="p902-cell--muted">' + c.sender.name + '</td>' +
       '<td data-label="状態">' + D.statusHtml(c) + '</td>' +
@@ -28671,8 +28822,8 @@ KTN.pages['p90-21-1'] = function () {
     /* 問題報告：編集画面で内容を確かめ、その場で非公開・削除（P2-11・P7-11・P8-11 の「公開の状態と削除」）。終わったらこのお問合わせ・報告へ戻る（?back=・2026-11-01） */
     if (c.type === 'report' && c.target && /^(exhibition|article|review)$/.test(c.target.type)) acts.push('<a class="ktn-action-btn" href="' + D.EDIT_URL[c.target.type] + '?back=' + encodeURIComponent(location.pathname.split('/').pop() + location.search) + '">編集画面で確かめる →</a>');
     if (c.type === 'report' && c.target) acts.push('<button type="button" class="ktn-op-btn ktn-op-btn--sm ' + (c.hidden ? '' : 'ktn-op-btn--danger-outline') + '" id="p9021HideBtn">' + (c.hidden ? '公開に戻す' : '一時非公開にする') + '</button>');
-    if (c.type === 'txn' || c.type === 'ship') acts.push('<a class="ktn-action-btn" href="kotennavi-p90-13.html">取引デスクを開く →</a>');
-    if (c.type === 'camp') acts.push('<a class="ktn-action-btn" href="kotennavi-p90-20.html">料率・キャンペーン管理を開く →</a>');
+    if (c.type === 'txn' || c.type === 'ship') acts.push('<a class="ktn-action-btn" href="kotennavi-p90-13.html">取引管理を開く →</a>');
+    if (c.type === 'camp') acts.push('<a class="ktn-action-btn" href="kotennavi-p90-20.html">LIAISON+ の設定を開く →</a>');
     if (acts.length) html += '<div class="p9021-target__acts">' + acts.join('') + '</div>';
     el.innerHTML = html;
     var hb = $('p9021HideBtn');
@@ -28788,25 +28939,28 @@ function P9022Data() {
     del:     { label: '削除（オーナー・投稿者）', mail: 'A-D-07J' }   /* 作品・記事・レビューを本人が削除した（2026-12-02） */
   };
   var LOGS = [
-    { id: 'L-313', kind: 'del', at: '2026.10.28 11:20', ss: 202610281120, title: '作品《雨上がりの窓》（NID 31188）', url: '', who: '田中透',
+    { id: 'L-313', role: 'creator', uid: 'U-10003', kind: 'del', at: '2026.10.28 11:20', ss: 202610281120, title: '作品《雨上がりの窓》（NID 31188）', url: '', who: '田中透',
       detail: '作品が削除されました（作品ストックから）' },
-    { id: 'L-312', kind: 'del', at: '2026.10.28 09:05', ss: 202610280905, title: 'レビュー「また行きたい」（NID 52011）', url: '', who: '佐藤美咲',
+    { id: 'L-312', role: 'user', uid: 'U-20114', kind: 'del', at: '2026.10.28 09:05', ss: 202610280905, title: 'レビュー「また行きたい」（NID 52011）', url: '', who: '佐藤美咲',
       detail: 'レビューが削除されました・対象：色彩の対話 — 現代絵画グループ展' },
-    { id: 'L-311', kind: 'exh', at: '2026.10.27 21:10', ss: 202610272110, title: '「松田啓佑展［仮称］」', url: 'kotennavi-p2.html', who: '松田啓佑',
+    { id: 'L-311', role: 'creator', uid: 'U-10380', kind: 'exh', at: '2026.10.27 21:10', ss: 202610272110, title: '「松田啓佑展［仮称］」', url: 'kotennavi-p2.html', who: '松田啓佑',
       detail: '会期：2026.06.20〜07.20 → 2026.06.20〜07.27<br>展覧会の説明：（変わりました）' },
-    { id: 'L-310', kind: 'article', at: '2026.10.27 17:42', ss: 202610271742, title: '「制作日記 vol.3」', url: 'kotennavi-p7.html', who: '田中透',
+    { id: 'L-310', role: 'creator', uid: 'U-10003', kind: 'article', at: '2026.10.27 17:42', ss: 202610271742, title: '「制作日記 vol.3」', url: 'kotennavi-p7.html', who: '田中透',
       detail: '公開・掲載先：作品《オノマトペの庭》' },
-    { id: 'L-309', kind: 'leave', at: '2026.10.27 10:05', ss: 202610271005, title: '中村 葵（U-10398）', url: '', who: '—',
+    { id: 'L-309', role: 'user', uid: 'U-10398', kind: 'leave', at: '2026.10.27 10:05', ss: 202610271005, title: '中村 葵（U-10398）', url: '', who: '中村 葵',
       detail: '退会の理由：利用する機会が少なかった<br>持っていた機能：ユーザー' },
-    { id: 'L-308', kind: 'review', at: '2026.10.26 20:31', ss: 202610262031, title: '「静かな熱量」', url: 'kotennavi-p8.html', who: '伊藤さくら',
+    { id: 'L-308', role: 'user', uid: 'U-20116', kind: 'review', at: '2026.10.26 20:31', ss: 202610262031, title: '「静かな熱量」', url: 'kotennavi-p8.html', who: '伊藤さくら',
       detail: '更新・対象：松田啓佑展［仮称］' },
-    { id: 'L-307', kind: 'exh', at: '2026.10.26 14:00', ss: 202610261400, title: '「色彩の対話 — 現代絵画グループ展」', url: 'kotennavi-p2.html', who: 'Gallery SOIL 渋谷',
+    { id: 'L-307', role: 'gallery', uid: 'U-10155', kind: 'exh', at: '2026.10.26 14:00', ss: 202610261400, title: '「色彩の対話 — 現代絵画グループ展」', url: 'kotennavi-p2.html', who: 'Gallery SOIL 渋谷',
       detail: '開催時間：11:00〜19:00 → 12:00〜19:00' },
-    { id: 'L-306', kind: 'leave', at: '2026.10.25 09:12', ss: 202610250912, title: '高橋 蓮（U-10240）', url: '', who: '—',
+    { id: 'L-306', role: 'creator', uid: 'U-10240', kind: 'leave', at: '2026.10.25 09:12', ss: 202610250912, title: '高橋 蓮（U-10240）', url: '', who: '高橋 蓮',
       detail: '退会の理由：その他<br>持っていた機能：クリエイター<br>残ったページ：<a href="kotennavi-p3.html">高橋蓮</a>（オーナーのいないページ）' },
-    { id: 'L-305', kind: 'article', at: '2026.10.24 19:50', ss: 202610241950, title: '「展示レポート — 音と色が交差する空間へ」', url: 'kotennavi-p7.html', who: 'YUGEN Gallery',
+    { id: 'L-305', role: 'gallery', uid: 'U-10120', kind: 'article', at: '2026.10.24 19:50', ss: 202610241950, title: '「展示レポート — 音と色が交差する空間へ」', url: 'kotennavi-p7.html', who: 'YUGEN Gallery',
       detail: '公開・掲載先：YUGEN Gallery' }
   ];
+  /* ページ送りを確かめるための見本（2026-12-03） */
+  (function () { var K = ['exh', 'article', 'review', 'del'], N = [['松本 涼', 'creator', 'U-10501'], ['Gallery SOIL 渋谷', 'gallery', 'U-10155'], ['佐藤 美咲', 'user', 'U-20120'], ['YUGEN Gallery', 'gallery', 'U-10120']];
+    for (var i = 0; i < 24; i++) { var k = K[i % 4], n = N[i % 4], d = 23 - (i % 20), dd = (d < 10 ? '0' : '') + d; LOGS.push({ id: 'L-2' + (50 + i), role: n[1], uid: n[2], kind: k, at: '2026.10.' + dd + ' 1' + (i % 10) + ':00', ss: Number('202610' + dd + '1' + (i % 10) + '00'), title: '見本の記録 ' + (i + 1), url: '', who: n[0], detail: '（見本）' }); } })();
   /* 「見た」はメモリに持ち、使えれば sessionStorage にも残す（使えない環境でもその場の切り替えは効く） */
   var KEY = 'ktn-p9022-seen', mem = null;
   function readSeen() {
@@ -28829,37 +28983,42 @@ KTN.pages['p90-22'] = function () {
   var D = P9022Data();
   var list = document.getElementById('p9022List');
   if (!list) return;
-  var kindSel = document.getElementById('p9022FilterKind'), seenSel = document.getElementById('p9022FilterSeen');
+  var kindSel = document.getElementById('p9022FilterKind');   /* 「見た／まだ」はやめた（2026-12-03 ユーザー指示） */
   Object.keys(D.KIND).forEach(function (k) { kindSel.insertAdjacentHTML('beforeend', '<option value="' + k + '">' + D.KIND[k].label + '</option>'); });
+  var fromIn = document.getElementById('p9022From'), toIn = document.getElementById('p9022To');
+  var perSel = document.getElementById('p9022FilterPeriod'), roleSel = document.getElementById('p9022FilterRole'), whoIn = document.getElementById('p9022FilterWho'), pager = document.getElementById('p9022Pager');
+  var PAGE = 1, PER = 20, RL = { user: ['ユーザー', 'cb-user'], creator: ['クリエイター', 'cb-creator'], gallery: ['ギャラリー', 'cb-gallery'] };
   function render() {
-    var seen = D.readSeen(), fk = kindSel.value, fs = seenSel.value;
-    var rows = D.LOGS.filter(function (l) {
+    var fk = kindSel.value, fp = perSel ? +perSel.value : 0, fr = roleSel ? roleSel.value : '', fw = whoIn ? whoIn.value.trim().toLowerCase() : '';
+    var now = new Date(); now.setHours(0, 0, 0, 0); var from = fp ? new Date(now.getTime() - (fp - 1) * 86400000) : null;
+    var all = D.LOGS.filter(function (l) {
       if (fk && l.kind !== fk) return false;
-      if (fs === 'unseen' && seen[l.id]) return false;
-      if (fs === 'seen' && !seen[l.id]) return false;
+      if (fr && l.role !== fr) return false;
+      if (fw && ((l.who || '') + ' ' + (l.uid || '')).toLowerCase().indexOf(fw) < 0) return false;
+      var m = String(l.ss).match(/^(\d{4})(\d{2})(\d{2})/), day = m ? m[1] + '-' + m[2] + '-' + m[3] : '';
+      if (from && (!m || new Date(+m[1], +m[2] - 1, +m[3]) < from)) return false;
+      if (fromIn && fromIn.value && day < fromIn.value) return false;   /* カレンダーで選んだ期間（2026-12-03） */
+      if (toIn && toIn.value && day > toIn.value) return false;
       return true;
     }).sort(function (a, b) { return b.ss - a.ss; });
+    var pages = Math.max(1, Math.ceil(all.length / PER)); if (PAGE > pages) PAGE = pages;
+    var rows = all.slice((PAGE - 1) * PER, PAGE * PER);
     list.innerHTML = rows.map(function (l) {
-      var on = !!seen[l.id];
       var title = l.url ? '<a class="p9022-title" href="' + l.url + '" target="_blank" rel="noopener">' + l.title + '</a>' : '<span class="p9022-title">' + l.title + '</span>';
-      return '<tr class="' + (on ? 'is-seen' : '') + '">' +
+      return '<tr>' +
         '<td data-label="日時" class="p902-cell--muted">' + ktnAppWhen(l.at) + '</td>' +
         '<td data-label="種類">' + D.KIND[l.kind].label + '</td>' +
         '<td data-label="対象">' + title + '<div class="p9022-detail">' + l.detail + '</div></td>' +
-        '<td data-label="投稿者" class="p902-cell--muted">' + l.who + '</td>' +
-        '<td data-label="見た"><button type="button" class="ktn-op-btn ktn-op-btn--sm p9022-seen' + (on ? ' is-on' : '') + '" data-id="' + l.id + '" aria-pressed="' + on + '">' + (on ? '見た' : 'まだ') + '</button></td></tr>';
+        '<td data-label="投稿者">' + (RL[l.role] ? '<span class="cb cb-person ' + RL[l.role][1] + '">' + l.role + '</span>' : '') + '<span class="p905-who">' + (l.who || '—') + '</span>' + (l.uid ? '<span class="p905-who__meta">' + l.uid + '</span>' : '') + '</td></tr>';   /* 投稿者＝操作した人。ロールのバッジ・UID（退会は退会したユーザー本人・2026-12-03） */
     }).join('');
-    document.getElementById('p9022Empty').hidden = rows.length !== 0;
-    document.getElementById('p9022Count').innerHTML = '<strong>' + rows.length + '</strong>件該当';
+    document.getElementById('p9022Empty').hidden = all.length !== 0;
+    document.getElementById('p9022Count').innerHTML = '<strong>' + all.length + '</strong>件該当';
+    if (KTN.pagination) KTN.pagination.render(pager, { page: PAGE, totalPages: pages, onGoto: function (p) { PAGE = p; render(); } });
   }
-  list.addEventListener('click', function (e) {
-    var b = e.target.closest('.p9022-seen');
-    if (!b) return;
-    D.setSeen(b.dataset.id, b.getAttribute('aria-pressed') !== 'true');
-    render();
-  });
-  kindSel.addEventListener('change', render);
-  seenSel.addEventListener('change', render);
+  [kindSel, perSel, roleSel].forEach(function (el) { if (el) el.addEventListener('change', function () { PAGE = 1; render(); }); });
+  [fromIn, toIn].forEach(function (el) { if (el) el.addEventListener('change', function () { if (perSel) perSel.value = ''; PAGE = 1; render(); }); });   /* 日付を選んだら、決まった期間（今日・過去7日…）は外す */
+  if (perSel) perSel.addEventListener('change', function () { if (perSel.value) { if (fromIn) fromIn.value = ''; if (toIn) toIn.value = ''; } });
+  if (whoIn) whoIn.addEventListener('input', function () { PAGE = 1; render(); });
   render();
   window.ktnRender = function () {};
 };
@@ -29352,7 +29511,7 @@ KTN.pages['p90-4'] = function () {
   function render() {
     var rows = items(kind);
     /* Instagram：投稿ごとのリンクは付けられないので、プロフィールに置く一覧のリンクを見せる */
-    var ig = document.getElementById('p904Ig'), isIg = document.getElementById('p904Sns').value === 'ig';
+    var ig = document.getElementById('p904Ig'), isIg = false;   /* Instagram の文の形はやめた（Threads の投稿から Instagram のリールを自動で作るため・2026-12-03 ユーザー指示） */
     ig.hidden = !isIg;
     if (isIg) ig.innerHTML = '<p class="p904-ig__title">Instagram のプロフィールに置くリンク</p><p class="p904-ig__note">説明文の URL は押せないため、展覧会への案内はプロフィールのリンクから。リンクはその日の一覧なので、毎日替えなくて済みます。</p><ul class="p904-ig__list">' +
       KTN.SNS_PROFILE_LINKS.map(function (l) { return '<li><span class="p904-ig__label">' + l.label + '</span><code>' + l.url + '</code></li>'; }).join('') + '</ul>';
@@ -29362,7 +29521,7 @@ KTN.pages['p90-4'] = function () {
       return '<div class="p904-item"><div class="p904-item__head"><a class="p904-item__title" href="kotennavi-p2.html" target="_blank" rel="noopener">' + e.title + '</a>' +
         '<span class="ktn-review-status ktn-review-status--' + (e.confirmed ? 'granted">確認済み' : 'pending">確認待ち') + '</span><span class="ktn-review-status ktn-review-status--granted">公開</span>' +
         '<button type="button" class="ktn-op-btn ktn-op-btn--sm p904-item__copy" data-i="' + i + '">コピー</button></div>' +
-        '<textarea class="p211-textarea p904-item__ta" rows="3" data-i="' + i + '">' + KTN.snsText(e, kind, document.getElementById('p904Sns').value) + '</textarea></div>';
+        '<textarea class="p211-textarea p904-item__ta" rows="3" data-i="' + i + '">' + KTN.snsText(e, kind, '') + '</textarea></div>';
     }).join('');
     document.getElementById('p904Empty').hidden = rows.length !== 0;
     document.querySelectorAll('.p902-tab-btn').forEach(function (b) { var el = b.querySelector('.ktn-count'); if (el) el.textContent = items(b.dataset.kind).length; });
@@ -29375,7 +29534,7 @@ KTN.pages['p90-4'] = function () {
     });
   });
   dateEl.addEventListener('change', render);
-  document.getElementById('p904Sns').addEventListener('change', render);
+
   document.getElementById('p904Today').addEventListener('click', function () { dateEl.value = iso(new Date()); render(); });
   list.addEventListener('click', function (e) {
     var b = e.target.closest('.p904-item__copy'); if (!b) return;
@@ -29575,8 +29734,8 @@ KTN.pages['p90-1'] = function () {
   ktnAdminContentPage({
     kind: 'ユーザー', kwPlaceholder: '名前・メール', idLabel: 'UID', idPlaceholder: '例：U-10003・user/U-10003', cols: ['ユーザー', 'ロール', '登録日時', '最終アクセス', '規約の同意'],
     /* ロールで絞る（2026-11-18 ユーザー指示） */
-    extraFilter: { label: 'ロール', options: [['', 'すべて'], ['user', 'ユーザーだけ'], ['creator', 'クリエイター'], ['gallery', 'ギャラリー'], ['lp', 'LIAISON+ 利用中'], ['admin', '管理者']],
-      match: function (r, v) { return v === 'admin' ? !!r.admin : r.admin ? false : v === 'user' ? !r.role : v === 'lp' ? r.lpApp === 'granted' : r.role === v; } },
+    extraFilter: { label: 'ロール', options: [['', 'すべて'], ['user', 'ユーザーだけ'], ['creator', 'クリエイター'], ['gallery', 'ギャラリー'], ['lp', 'LIAISON+ 利用可能'], ['admin', '管理者']],
+      match: function (r, v) { return v === 'admin' ? !!r.admin : r.admin ? false : v === 'user' ? !r.role : v === 'lp' ? (r.lpApp === 'active' || r.lpApp === 'granted') : r.role === v; } },
     /* 全件を登録日の新しい順に20件ずつ（ページ送り・2026-11-01 ユーザー指示）。状態の絞り込みは置かない（停止の印は行に出る） */
     lookup: { all: true, who: false, dateWord: '登録日' },
     statusHtml: function (r) { return r.status === 'hidden' ? '<span class="ktn-review-status ktn-review-status--cancelled">ブロック中</span>' : '<span class="ktn-review-status ktn-review-status--granted">有効</span>'; },
@@ -29587,12 +29746,16 @@ KTN.pages['p90-1'] = function () {
       { id: 'm2', title: '鈴木', admin: 'L', mail: 'suzuki@koten-navi.com', uid: 'U-90002', date: '2025.06.01 10:00', last: '2026.11.17 18:40', status: 'public' },
       { id: 'm3', title: '佐藤', admin: 'E', mail: 'sato@koten-navi.com', uid: 'U-90003', date: '2025.09.15 10:00', last: '2026.11.18 08:30', status: 'public' },
       { id: 'u1', title: '山田 花子', cgApp: { role: 'gallery', st: 'pending', id: 'a3' }, mail: 'hanako.y@example.com', uid: 'U-10007', date: '2024.04.02 10:15', last: '2026.10.31 21:40', terms: { site: ['2026.04.01', '2026.04.08'] }, status: 'public' },
-      { id: 'u2', title: '田中 透', role: 'creator', lpApp: 'granted', mail: 'toru.t@example.com', uid: 'U-10003', date: '2024.05.12 14:02', last: '2026.11.01 08:12', terms: { site: ['2026.04.01', '2026.04.03'], lp: ['2026.04.01', '2026.05.20'] }, status: 'public' },
-      { id: 'u3', title: 'YUGEN Gallery', role: 'gallery', lpApp: 'granted', mail: 'info@yugen.example.com', uid: 'U-10120', date: '2024.03.02 09:30', last: '2026.10.30 18:55', terms: { site: ['2026.04.01', '2026.04.02'], lp: ['2026.04.01', '2026.04.15'] }, status: 'public' },
+      { id: 'u2', title: '田中 透', role: 'creator', lpApp: 'active', mail: 'toru.t@example.com', uid: 'U-10003', date: '2024.05.12 14:02', last: '2026.11.01 08:12', terms: { site: ['2026.04.01', '2026.04.03'], lp: ['2026.04.01', '2026.05.20'] }, status: 'public' },
+      { id: 'u3', title: 'YUGEN Gallery', role: 'gallery', lpApp: 'active', mail: 'info@yugen.example.com', uid: 'U-10120', date: '2024.03.02 09:30', last: '2026.10.30 18:55', terms: { site: ['2026.04.01', '2026.04.02'], lp: ['2026.04.01', '2026.04.15'] }, status: 'public' },
       { id: 'u4', title: '中村 葵', cgApp: { role: 'creator', st: 'new', id: 'a2' }, mail: 'aoi.n@example.ne.jp', uid: 'U-10398', date: '2025.02.14 20:48', last: '2026.10.12 12:03', terms: { site: ['2026.04.01', '2026.04.21'] }, status: 'public' },
-      { id: 'u6', title: '小林 ゆう', role: 'creator', lpApp: 'pending', mail: 'yu.k@example.com', uid: 'U-10530', date: '2025.08.03 16:21', last: '2026.10.28 10:44', terms: { site: ['2026.04.01', '2026.04.11'], lp: ['2026.04.01', '2026.10.24'] }, status: 'public' },
+      /* LIAISON+ の5つの状態（申込中・確認中・承認済・Stripe設定中・利用可能・取消）を P90-1-1 のデモのユーザーとそろえる（2026-12-03） */
+      { id: 'u7', title: '小林 ゆう', role: 'creator', lpApp: 'pending', mail: 'yu.k@example.com', uid: 'U-10531', date: '2025.08.03 16:21', last: '2026.10.28 10:44', terms: { site: ['2026.04.01', '2026.04.11'], lp: ['2026.04.01', '2026.10.24'] }, status: 'public' },
+      { id: 'u8', title: '石川 遥', role: 'creator', lpApp: 'cancelled', mail: 'ishikawa.haruka@example.com', uid: 'U-10640', date: '2025.06.20 11:05', last: '2026.11.20 21:14', terms: { site: ['2026.04.01', '2026.06.20'] }, status: 'public' },
+      { id: 'u9', title: '森 さくら', role: 'gallery', lpApp: 'new', mail: 'mori.sakura@example.com', uid: 'U-10655', date: '2025.09.10 13:40', last: '2026.11.29 10:02', terms: { site: ['2026.04.01', '2026.09.10'], lp: ['2026.04.01', '2026.11.28'] }, status: 'public' },
+      { id: 'u6', title: '早坂 美緒', role: 'creator', lpApp: 'stripe', mail: 'hayasaka.mio@example.com', uid: 'U-10530', date: '2025.08.03 16:21', last: '2026.10.28 10:44', terms: { site: ['2026.04.01', '2026.04.11'], lp: ['2026.04.01', '2026.10.24'] }, status: 'public' },
       { id: 'u5', title: 'spam_account_77', mail: 'xx77@example.net', uid: 'U-10712', date: '2026.10.27 03:12', last: '2026.10.27 03:40', terms: { site: ['2026.04.01', '2026.10.27'] }, status: 'hidden' }
-    ].concat(ktnCmSamples('u', 0, 24, function (i) { return { title: '見本のユーザー ' + (i + 1), mail: 'sample' + (i + 1) + '@example.com', uid: 'U-' + (10800 + i), role: i % 5 === 1 ? 'creator' : i % 7 === 3 ? 'gallery' : '', lpApp: i % 10 === 1 ? 'granted' : i % 10 === 6 ? 'cancelled' : '' }; }).map(function (r) { r.date = r.date + ' 1' + (r.id.length % 10) + ':00'; r.last = '2026.10.31 09:00'; var td = r.date.slice(0, 10); r.terms = { site: ['2026.04.01', td] }; if (r.lpApp) r.terms.lp = ['2026.04.01', td]; return r; })),
+    ].concat(ktnCmSamples('u', 0, 24, function (i) { return { title: '見本のユーザー ' + (i + 1), mail: 'sample' + (i + 1) + '@example.com', uid: 'U-' + (10800 + i), role: i % 5 === 1 ? 'creator' : i % 7 === 3 ? 'gallery' : '', lpApp: i % 10 === 1 ? 'active' : i % 10 === 6 ? 'cancelled' : '' }; }).map(function (r) { r.date = r.date + ' 1' + (r.id.length % 10) + ':00'; r.last = '2026.10.31 09:00'; var td = r.date.slice(0, 10); r.terms = { site: ['2026.04.01', td] }; if (r.lpApp) r.terms.lp = ['2026.04.01', td]; return r; })),
     cells: function (r) {
       /* ロール：1段目 ユーザー／2段目 クリエイター・ギャラリー／3段目 LIAISON+（2026-11-01 ユーザー指示）。日時：登録日時と最終アクセス日時 */
       var roles = r.admin ? '<span class="p901-role">管理者（' + KTN.ADMIN_LEVELS[r.admin].label + '）</span>' : '<span class="p901-role">ユーザー</span>' + (r.role ? '<span class="p901-role">' + (r.role === 'creator' ? 'クリエイター' : 'ギャラリー') + '</span>' : '') + ktnCgAppLine(r.cgApp) + ktnLpAppLine(r.lpApp);   /* 申込中のクリエイター・ギャラリー機能は状況を添える（2026-11-18） */
@@ -31892,3 +32055,253 @@ function ktnTxnDeadlines() {
     KTN.toast('取引の期限を保存しました（このあとその状態になった取引から使います・デモ）');
   });
 }
+
+
+/* ══ 招待券プレゼント（2026-12-04 ユーザー決定）══
+   個展なびだけが応募の受け付け・抽選・発送をする。応募は1人1つの展覧会につき1回まで。応募で集めるのは氏名（本名）だけ（メールはログインのアドレス）。
+   抽選はオフラインで行い、管理者が当選者に印を付けて確定する。当選者にだけ S-G-01 を送り（手で）、メールの返信で送付先（住所・電話番号）を受け取った人にだけ発送する＝住所・電話番号はサイトに残さない。
+   P2-11 は有無と、この招待券の設定へのリンクだけ。設定（応募期間・当選数・応募資格・フォーム）と応募の一覧は P90-31／P90-31-1。トップの PICK UP の候補にもなる（追174-515）。
+   デモは sessionStorage（ktnInvites4）に残す（2026-12-06 にデモの応募者・当選の確定〔fixed〕を作り直したので名前を変えた＝前の形のデータを読まない） */
+KTN.INVITE = (function () {
+  var KEY = 'ktnInvites4';
+  function d(off) { var t = new Date(); t.setDate(t.getDate() + off); var z = function (n) { return (n < 10 ? '0' : '') + n; }; return t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate()); }
+  /* アンケート（固定の2問・任意・抽選に影響しない・2026-12-04）。2026-12-06 に設問を替えた：同じ人が何度も応募するので、毎回ちがう答えになる問いに
+     ＝①最近ご覧になったおすすめの展覧会（展覧会名とひとこと・100字まで）②個展なびへのご要望（200字まで）。旧「どこで知ったか・感想」は1人1回で答えが変わらないためやめた */
+  var REC = ['「光の層」展（GALLERY ASK）。色の重なりがきれいでした。', '陶芸のグループ展。若手の作家さんの器がよかったです。', '銀座の版画展。小さな作品が多く見やすかったです。'], TXT = ['エリアと会期で絞り込めると助かります。', '展覧会の写真をもっと見たいです。', '在廊の日が分かるとうれしいです。'];
+  /* デモの応募者（2026-12-06）：同じ人が何度も応募するので、決まった人たちから選ぶ（P90-31 の「応募者」で横断して見られるように）。off＝選び始める位置・dayOff＝応募日をずらす日数 */
+  var PEOPLE = [['山田 花子', 'U-21001'], ['中村 美咲', 'U-21008'], ['伊藤 直樹', 'U-21015'], ['鈴木 一郎', 'U-21022'], ['渡辺 由紀', 'U-21029'], ['小林 健太', 'U-21036'], ['高橋 真理', 'U-21043'], ['田村 光', 'U-21050'], ['森 さやか', 'U-21057'], ['石井 翔', 'U-21064'], ['前田 結衣', 'U-21071'], ['藤田 大輔', 'U-21078'], ['岡本 綾', 'U-21085'], ['松井 拓海', 'U-21092']];
+  function apps(n, seed, off, dayOff) { var out = [];
+    for (var i = 0; i < n; i++) { var p = PEOPLE[(i + off) % PEOPLE.length], k = i + seed.length;
+      out.push({ id: seed + '-' + i, at: d(dayOff - (n - i)) + ' 1' + (i % 10) + ':0' + (i % 6), name: p[0], uid: p[1], mail: 'user' + p[1].slice(2) + '@example.com', survey: k % 3 === 2 ? null : { rec: k % 2 ? REC[k % REC.length] : '', wish: TXT[k % TXT.length] }, win: false, replied: false, shipped: false }); }
+    return out; }
+  var DEF = [
+    { id: 'iv1', ex: { nid: '198650', title: '松田啓佑展 vol.2', venue: 'YUGEN Gallery', term: '2026.11.01 〜 2026.11.20', url: 'kotennavi-p2.html' }, from: d(-5), to: d(9), groups: 5, per: 2, roles: ['user', 'creator', 'gallery'], apps: apps(8, 'a', 0, 0), confirmed: false },
+    { id: 'iv2', ex: { nid: '185220', title: 'あなたが知らないオノマトペ', venue: 'Gallery SOIL 渋谷', term: '2026.02.18 〜 2026.03.05', url: 'kotennavi-p2.html' }, from: d(-20), to: d(-2), groups: 3, per: 2, roles: ['user'], apps: apps(12, 'bb', 2, -2), confirmed: false },
+    { id: 'iv3', ex: { nid: '197802', title: '金子靖 作品展 -或は光の中で-', venue: 'ギャラリーみなと', term: '2026.10.29 〜 2026.11.04', url: 'kotennavi-p2.html' }, from: d(-40), to: d(-25), groups: 2, per: 2, roles: ['user', 'creator', 'gallery'], apps: apps(6, 'ccc', 0, -25), confirmed: true },
+    { id: 'iv4', ex: { nid: '198612', title: '色彩の対話 — 現代絵画グループ展', venue: 'Gallery SOIL 渋谷', term: '2026.11.20 〜 2026.12.10', url: 'kotennavi-p2.html' }, from: d(6), to: d(20), groups: 5, per: 2, roles: ['user', 'creator', 'gallery'], apps: [], confirmed: false }
+  ];
+  DEF[2].apps[1].win = DEF[2].apps[4].win = DEF[2].apps[1].fixed = DEF[2].apps[4].fixed = true; DEF[2].apps[1].replied = DEF[2].apps[1].shipped = true;
+  /* 終わった招待券（デモ・2026-12-06）：何度も応募する人を見せるため。応募者は決まった人たちの先頭から選ぶので、山田 花子は全部に応募して合計10回になる。
+     w＝当選者（応募の何番目か）。当選者は返信・発送まで済み */
+  [['177410', '線と余白 — 版画の現在', 'ギャラリーみなと', 5, [2]], ['178035', '小さな器の展覧会', 'Gallery SOIL 渋谷', 4, [3]], ['179120', '夜の色 — 若手絵画展', 'YUGEN Gallery', 6, [0, 5]], ['180244', '紙の仕事', 'ギャラリーみなと', 3, [1]],
+   ['181306', '光をあつめる — ガラス作品展', 'Gallery SOIL 渋谷', 5, [4]], ['182517', '木と手 — 木工の展示', 'YUGEN Gallery', 2, [1]], ['183690', '旅のスケッチ展', 'ギャラリーみなと', 4, [2]], ['184802', '布のかたち', 'Gallery SOIL 渋谷', 7, [6]]
+  ].forEach(function (x, i) {
+    var back = -60 - (8 - i) * 30, a = apps(x[3], 'p' + i + 'x', 0, back);
+    x[4].forEach(function (k) { a[k].win = a[k].fixed = a[k].replied = a[k].shipped = true; });
+    DEF.push({ id: 'ivp' + i, ex: { nid: x[0], title: x[1], venue: x[2], term: '—', url: 'kotennavi-p2.html' }, from: d(back - 20), to: d(back), groups: x[4].length, per: 2, roles: ['user', 'creator', 'gallery'], apps: a, confirmed: true });
+  });
+  function load() { try { var v = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (v && v.length) return v; } catch (e) {} return JSON.parse(JSON.stringify(DEF)); }
+  function save(list) { try { sessionStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  function status(iv) {
+    var t = d(0);
+    if (t < iv.from) return 'before';
+    if (t <= iv.to) return 'open';
+    /* 当選者は何回かに分けて確定できる（2026-12-06 ユーザー指示・A の操作なのでゆるく）。a.fixed＝確定した当選者。組数（応募が少なければ応募の数）に届くまでは「当選者を確定中」 */
+    var w = iv.apps.filter(function (a) { return a.win && a.fixed; });
+    if (!w.length) return 'draw';
+    if (w.length < Math.min(iv.groups, iv.apps.length)) return 'part';
+    /* 返信がない当選者の代わりに、組数を超えて当選者を足すことがある（2026-12-06）。発送が組数に届いたら（または確定した全員に発送したら）発送済み */
+    var sh = w.filter(function (a) { return a.shipped; }).length;
+    return sh >= Math.min(iv.groups, iv.apps.length) || sh === w.length ? 'done' : 'notified';
+  }
+  var ST = { before: ['受付前', 'new'], open: ['受付中', 'granted'], draw: ['抽選待ち', 'returned'], part: ['当選者を確定中', 'returned'], notified: ['当選の連絡済み', 'pending'], done: ['発送済み', 'cancelled'] };
+  var ROLE = { user: 'ユーザー', creator: 'クリエイター', gallery: 'ギャラリー' };
+  function fmt(x) { return String(x || '').replace(/-/g, '.'); }
+  /* 応募者ごとにまとめる（P90-31「応募者」・P90-31-1 の「応募 N回・当選 N回」）。当選は当選者を確定した招待券だけ数える。
+     本番は応募のデータを UID で集計する（ユーザー×招待券で1件） */
+  function people(list) { var m = {};
+    (list || load()).forEach(function (iv) { iv.apps.forEach(function (a) {
+      var p = m[a.uid] || (m[a.uid] = { uid: a.uid, name: a.name, mail: a.mail, apps: [], wins: 0, last: '' });
+      p.apps.push({ iv: iv, a: a }); if (a.win && a.fixed) p.wins++;
+      if (a.at > p.last) { p.last = a.at; p.name = a.name; p.mail = a.mail; } }); });
+    return Object.keys(m).map(function (k) { var p = m[k]; p.apps.sort(function (x, y) { return x.a.at < y.a.at ? 1 : -1; }); return p; }); }
+  /* CSV（アンケートの回答）。氏名・メールは入れず UID で同じ人をまとめる（2026-12-06）。rows＝[{iv, a}] */
+  function surveyCsv(rows, file) {
+    var q = function (v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; };
+    var out = [['UID', '応募日時', '展覧会', 'おすすめの展覧会', 'ご要望']].concat(rows.filter(function (r) { return r.a.survey; }).map(function (r) { return [r.a.uid, r.a.at, r.iv.ex ? r.iv.ex.title : '', r.a.survey.rec || '', r.a.survey.wish || '']; }));
+    var blob = new Blob(['\ufeff' + out.map(function (r) { return r.map(q).join(','); }).join('\r\n')], { type: 'text/csv' }), u = URL.createObjectURL(blob), el = document.createElement('a');
+    el.href = u; el.download = file; document.body.appendChild(el); el.click(); el.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+  }
+  return { people: people, surveyCsv: surveyCsv, load: load, save: save, status: status, ST: ST, ROLE: ROLE, fmt: fmt, today: function () { return d(0); }, byEx: function (nid) { return load().filter(function (iv) { return iv.ex.nid === nid; })[0] || null; } };
+})();
+
+/* P90-31 招待券プレゼント管理（一覧） */
+KTN.pages['p90-31'] = function () {
+  var I = KTN.INVITE, list = I.load(), tb = document.getElementById('p9031List'); if (!tb) return;
+  var stSel = document.getElementById('p9031St'), q = document.getElementById('p9031Q');
+  function render() {
+    var fs = stSel.value, fq = (q.value || '').trim();
+    var rows = list.filter(function (iv) { return (!fs || I.status(iv) === fs) && (!fq || (iv.ex.title + ' ' + iv.ex.nid).indexOf(fq) >= 0); }).sort(function (a, b) { return a.to < b.to ? 1 : -1; });
+    tb.innerHTML = rows.map(function (iv) {
+      var st = I.ST[I.status(iv)], win = iv.apps.filter(function (a) { return a.win && a.fixed; }).length;
+      return '<tr><td data-label="展覧会"><a class="p90cm-title" href="' + iv.ex.url + '" target="_blank" rel="noopener">' + iv.ex.title + '</a><span class="p90cm-sub">NID ' + iv.ex.nid + '・' + iv.ex.venue + '</span></td>' +
+        '<td data-label="応募期間"><span class="p907-dt">' + I.fmt(iv.from) + ' 〜</span><span class="p907-dt">' + I.fmt(iv.to) + '</span></td>' +
+        '<td data-label="当選数">' + iv.groups + '組' + (iv.groups * iv.per) + '名</td>' +
+        '<td data-label="応募">' + iv.apps.length + '件' + (win ? '<span class="p90cm-sub">当選 ' + win + '</span>' : '') + '</td>' +
+        '<td data-label="状態"><span class="ktn-review-status ktn-review-status--' + st[1] + '">' + st[0] + '</span></td>' +
+        '<td data-label="操作"><a class="ktn-action-btn" href="kotennavi-p90-31-1.html?id=' + iv.id + '">' + (I.status(iv) === 'draw' || I.status(iv) === 'part' ? '当選者を決める →' : '開く →') + '</a></td></tr>';
+    }).join('');
+    document.getElementById('p9031Count').innerHTML = '<strong>' + rows.length + '</strong>件該当';
+    document.getElementById('p9031Empty').hidden = rows.length > 0;
+  }
+  stSel.addEventListener('change', render); q.addEventListener('input', render);
+  render();
+
+  /* タブ（招待券の一覧／応募者・2026-12-06） */
+  var tabs = document.getElementById('p9031Tabs');
+  function showTab(k) {
+    tabs.querySelectorAll('[data-panel]').forEach(function (b) { var on = b.dataset.panel === k; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    document.querySelectorAll('.p9031-panel').forEach(function (p) { p.hidden = p.id !== 'p9031Panel-' + k; });
+  }
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('[data-panel]'); if (b) showTab(b.dataset.panel); });
+
+  /* 応募者（招待券を横断して、1人1行・2026-12-06 ユーザー指示＝同じ人が何度も応募する）。行の下の「応募の履歴」で、応募ごとの展覧会・当選・アンケートの回答 */
+  var esc = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var pq = document.getElementById('p9031PQ'), psort = document.getElementById('p9031PSort'), ptb = document.getElementById('p9031PList');
+  function renderPeople() {
+    var fq = (pq.value || '').trim(), all = I.people(list);
+    var rows = all.filter(function (p) { return !fq || (p.name + ' ' + p.uid).indexOf(fq) >= 0; })
+      .sort(psort.value === 'last' ? function (a, b) { return a.last < b.last ? 1 : -1; } : function (a, b) { return b.apps.length - a.apps.length || (a.last < b.last ? 1 : -1); });
+    ptb.innerHTML = rows.map(function (p) {
+      var bid = 'p9031P-' + p.uid;
+      var hist = '<ul class="p9031-hist">' + p.apps.map(function (r) {
+        var res = r.a.win && r.a.fixed ? '<span class="ktn-review-status ktn-review-status--granted">当選</span>' : !r.iv.confirmed ? '<span class="p902-cell--muted">' + I.ST[I.status(r.iv)][0] + '</span>' : r.a.win ? '<span class="ktn-review-status ktn-review-status--granted">当選</span>' : '<span class="p902-cell--muted">落選</span>';
+        return '<li class="p9031-hist__item"><div class="p9031-hist__head"><span class="p907-dt">' + I.fmt(r.a.at.slice(0, 10)) + '</span><a class="p90cm-title" href="kotennavi-p90-31-1.html?id=' + r.iv.id + '">' + esc(r.iv.ex ? r.iv.ex.title : '') + '</a>' + res + '</div>' +
+          (r.a.survey ? '<dl class="p9031-hist__survey"><dt>最近ご覧になったおすすめの展覧会</dt><dd>' + esc(r.a.survey.rec || '—') + '</dd><dt>個展なびへのご要望</dt><dd>' + esc(r.a.survey.wish || '—') + '</dd></dl>' : '<p class="p902-cell--muted p9031-hist__none">アンケートの回答なし</p>') + '</li>';
+      }).join('') + '</ul>';
+      return '<tr class="p9013-has-trow"><td data-label="応募者"><span class="p905-who">' + esc(p.name) + '</span><span class="p905-who__meta">' + p.uid + '・' + esc(p.mail) + '</span></td>' +
+        '<td data-label="応募">' + p.apps.length + '回</td><td data-label="当選">' + p.wins + '回</td>' +
+        '<td data-label="最後の応募"><span class="p907-dt">' + I.fmt(p.last.slice(0, 10)) + '</span></td></tr>' +
+        ktnRowFold(4, bid, '応募の履歴') + '<tr class="p9013-bd-row" id="' + bid + '"' + (window.ktnFoldOpen[bid] ? '' : ' hidden') + '><td colspan="4">' + hist + '</td></tr>';
+    }).join('');
+    document.getElementById('p9031PCount').innerHTML = '<strong>' + rows.length + '</strong>人該当';
+    document.getElementById('p9031PEmpty').hidden = rows.length > 0;
+  }
+  ktnSearchOn(pq, renderPeople); psort.addEventListener('change', renderPeople);
+  document.getElementById('p9031Csv').addEventListener('click', function () {
+    var rows = []; list.forEach(function (iv) { iv.apps.forEach(function (a) { rows.push({ iv: iv, a: a }); }); });
+    rows.sort(function (x, y) { return x.a.uid < y.a.uid ? -1 : x.a.uid > y.a.uid ? 1 : (x.a.at < y.a.at ? -1 : 1); });
+    I.surveyCsv(rows, 'invite-survey-all.csv');
+  });
+  /* P90-31-1 の「応募 N回・当選 N回」から来たとき（?q=UID#people）は、その人を開いた状態で */
+  var uq = (location.search.match(/[?&]q=([^&#]+)/) || [])[1];
+  if (uq) { pq.value = decodeURIComponent(uq); window.ktnFoldOpen['p9031P-' + pq.value] = true; }
+  renderPeople();
+  if (location.hash === '#people' || uq) showTab('people');
+};
+
+/* P90-31-1 招待券プレゼント（1件ずつ：設定と応募の一覧） */
+KTN.pages['p90-31-1'] = function () {
+  var I = KTN.INVITE, list = I.load(), $ = function (id) { return document.getElementById(id); };
+  var id = (location.search.match(/[?&]id=([^&]+)/) || [])[1], exq = (location.search.match(/[?&]ex=(\d+)/) || [])[1];
+  var iv = list.filter(function (x) { return x.id === id || (exq && x.ex.nid === exq); })[0];
+  var isNew = !iv;
+  if (isNew) { iv = { id: 'iv' + Date.now(), ex: exq ? { nid: exq, title: '松田啓佑展 vol.2', venue: 'YUGEN Gallery', term: '2026.11.01 〜 2026.11.20', url: 'kotennavi-p2.html' } : null, from: I.today(), to: I.today(), groups: 5, per: 2, roles: ['user', 'creator', 'gallery'], apps: [], confirmed: false }; }
+  var esc = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var me = ({ A: 'U-90001', L: 'U-90002', E: 'U-90003' })[KTN.adminLevel()] || 'U-90001';
+  iv.log = iv.log || [];
+  function log(what) { var t = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; iv.log.unshift({ at: t.getFullYear() + '.' + z(t.getMonth() + 1) + '.' + z(t.getDate()) + ' ' + z(t.getHours()) + ':' + z(t.getMinutes()), who: me, what: what }); if (KTN.auditRecord) KTN.auditRecord('招待券プレゼント', { t: 'exhibition', nid: iv.ex ? iv.ex.nid : '', name: iv.ex ? iv.ex.title : '' }, what); }
+  function persist() { var i = list.indexOf(iv); if (i < 0) list.push(iv); I.save(list); }
+  // 設定
+  function renderHead() {
+    $('p90311Title').textContent = iv.ex ? '招待券プレゼント：' + iv.ex.title : '招待券プレゼントを作る';
+    var st = I.ST[I.status(iv)];
+    $('p90311Status').innerHTML = isNew ? '' : '<span class="ktn-review-status ktn-review-status--' + st[1] + '">' + st[0] + '</span>';
+    $('p90311Ex').innerHTML = iv.ex ? '<a class="p90cm-title" href="' + iv.ex.url + '" target="_blank" rel="noopener">' + esc(iv.ex.title) + '</a><span class="p90cm-sub">NID ' + iv.ex.nid + '・' + esc(iv.ex.venue) + '・会期 ' + esc(iv.ex.term) + '</span>' : '<span class="p902-cell--muted">展覧会の NID・URL を入れてください</span>';
+  }
+  $('p90311From').value = iv.from; $('p90311To').value = iv.to; $('p90311Groups').value = iv.groups; $('p90311Per').value = iv.per;
+  document.querySelectorAll('[data-iv-role]').forEach(function (c) { c.checked = iv.roles.indexOf(c.dataset.ivRole) >= 0; });
+  if (!isNew) $('p90311ExFind').hidden = true;
+  $('p90311ExBtn').addEventListener('click', function () { var v = ($('p90311ExNid').value || '').replace(/\D/g, ''); if (!v) { KTN.toast('展覧会の NID を入れてください'); return; } iv.ex = { nid: v, title: '（デモ）展覧会 NID ' + v, venue: '—', term: '—', url: 'kotennavi-p2.html' }; renderHead(); });
+  $('p90311Save').addEventListener('click', function () {
+    var roles = [].filter.call(document.querySelectorAll('[data-iv-role]'), function (c) { return c.checked; }).map(function (c) { return c.dataset.ivRole; });
+    var err = [];
+    if (!iv.ex) err.push('展覧会'); if (!$('p90311From').value || !$('p90311To').value || $('p90311From').value > $('p90311To').value) err.push('応募期間');
+    if (!(+$('p90311Groups').value > 0) || !(+$('p90311Per').value > 0)) err.push('当選数'); if (!roles.length) err.push('応募資格');
+    if (err.length) { KTN.toast(err.join('・') + 'を確かめてください'); return; }
+    iv.from = $('p90311From').value; iv.to = $('p90311To').value; iv.groups = +$('p90311Groups').value; iv.per = +$('p90311Per').value; iv.roles = roles;
+    log(isNew ? '招待券を作った（応募期間 ' + I.fmt(iv.from) + '〜' + I.fmt(iv.to) + '・' + iv.groups + '組' + iv.groups * iv.per + '名）' : '設定を変えた（応募期間 ' + I.fmt(iv.from) + '〜' + I.fmt(iv.to) + '・' + iv.groups + '組' + iv.groups * iv.per + '名・応募資格 ' + roles.map(function (r) { return I.ROLE[r]; }).join('・') + '）');
+    persist(); isNew = false; $('p90311ExFind').hidden = true; renderAll(); KTN.toast('保存しました（デモ）');
+  });
+  // 応募の一覧
+  function renderApps() {
+    var ppl = {}; I.people(list.indexOf(iv) < 0 ? list.concat([iv]) : list).forEach(function (p) { ppl[p.uid] = p; });   /* 応募 N回・当選 N回（すべての招待券・2026-12-06） */
+    var st = I.status(iv), canDraw = st !== 'before' && st !== 'open' && st !== 'done', fxN = iv.apps.filter(function (a) { return a.win && a.fixed; }).length, after = fxN > 0, full = st === 'notified' || st === 'done';
+    $('p90311AppsNote').textContent = st === 'before' || st === 'open' ? '応募期間が終わると、当選者を決められます（抽選はサイトの外で行います）。' : !full ? (fxN ? '確定した当選：' + fxN + '組／' + iv.groups + '組。残りは、別の日でも、当選した人に印を付けて「当選者を確定する」を押すと追加で確定できます。' : '抽選（サイトの外）の結果を見て、当選した人に印を付け、「当選者を確定する」を押してください（' + iv.groups + '組まで・何回かに分けて確定できます）。') + 'その回に確定した人にだけ、当選のお知らせ（S-G-01）を送ります。確定した当選者は変えられません。落選した人には送りません。' + (fxN ? '確定した当選者は、送付先の返信を受け取ったら「返信あり」に、発送したら「発送済み」にしてください。' : '') : 'メールの返信で送付先（住所・電話番号）を受け取ったら「返信あり」に、発送したら「発送済み」にしてください。住所・電話番号はここに残しません。返信がない当選者の代わりに当選者を足すときは、「当選していない応募も出す」で応募を出して印を付け、「当選者を確定する」を押してください（組数を超えて確定できます）。';
+    var rows = iv.apps.filter(function (a) { return !full || a.win || $('p90311ShowAll').checked; });
+    $('p90311AppsList').innerHTML = rows.length ? rows.map(function (a) {
+      return '<tr' + (a.win ? ' class="is-win"' : '') + '><td data-label="応募日時">' + ktnAppWhen(a.at.replace(/-/g, '.')) + '</td>' +
+        '<td data-label="氏名（本名）"><span class="p905-who">' + esc(a.name) + '</span><span class="p905-who__meta">' + a.uid + '・' + esc(a.mail) + '</span>' + (ppl[a.uid] ? '<a class="p90311-tally" href="kotennavi-p90-31.html?q=' + a.uid + '#people">応募 ' + ppl[a.uid].apps.length + '回・当選 ' + ppl[a.uid].wins + '回</a>' : '') + '</td>' +
+        '<td data-label="アンケート">' + (a.survey ? '<details class="p90311-survey"><summary>見る</summary><dl><dt>最近ご覧になったおすすめの展覧会</dt><dd>' + esc(a.survey.rec || '—') + '</dd><dt>個展なびへのご要望</dt><dd>' + esc(a.survey.wish || '—') + '</dd></dl></details>' : '<span class="p902-cell--muted">回答なし</span>') + '</td>' +
+        '<td data-label="当選">' + (a.win && a.fixed ? '<span class="ktn-review-status ktn-review-status--granted">当選</span>' : canDraw ? '<label class="p211-check"><input type="checkbox" data-win="' + a.id + '"' + (a.win ? ' checked' : '') + '> 当選</label>' : '<span class="p902-cell--muted">—</span>') + '</td>' +
+        '<td data-label="送付先の返信">' + (a.win && a.fixed ? '<label class="p211-check"><input type="checkbox" data-replied="' + a.id + '"' + (a.replied ? ' checked' : '') + '> 返信あり</label>' : '<span class="p902-cell--muted">—</span>') + '</td>' +
+        '<td data-label="発送">' + (a.win && a.fixed ? '<label class="p211-check"><input type="checkbox" data-shipped="' + a.id + '"' + (a.shipped ? ' checked' : '') + (a.replied ? '' : ' disabled') + '> 発送済み</label>' : '<span class="p902-cell--muted">—</span>') + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="p902-cell--muted">まだ応募はありません。</td></tr>';
+    $('p90311AppsCount').textContent = '応募 ' + iv.apps.length + '件' + (after ? '・当選（確定）' + fxN + '件' : '');
+    $('p90311Confirm').hidden = !canDraw; $('p90311ShowAllWrap').hidden = !full;
+    $('p90311Log').innerHTML = iv.log.length ? iv.log.map(function (h) { return '<li class="p9021-history__item"><span class="p9021-history__at">' + h.at + '</span><span class="p9021-history__who">' + h.who + '</span><span class="p9021-history__what">' + esc(h.what) + '</span></li>'; }).join('') : '<li class="p902-cell--muted">まだ記録はありません。</li>';
+  }
+  $('p90311AppsList').addEventListener('change', function (e) {
+    var t = e.target, a = function (k) { return iv.apps.filter(function (x) { return x.id === t.dataset[k]; })[0]; };
+    if (t.dataset.win) { var x = a('win'); x.win = t.checked; if (t.checked && iv.apps.filter(function (y) { return y.win; }).length > iv.groups) KTN.toast('組数（' + iv.groups + '組）を超えています。返信がない当選者の代わりなどのときだけにしてください'); }
+    if (t.dataset.replied) { var r = a('replied'); r.replied = t.checked; if (!t.checked) r.shipped = false; log((t.checked ? '送付先の返信を受け取った（' : '送付先の返信を取り消した（') + r.uid + '）'); }
+    if (t.dataset.shipped) { var sh = a('shipped'); sh.shipped = t.checked; log((t.checked ? '発送した（' : '発送の記録を取り消した（') + sh.uid + '）'); }
+    persist(); renderAll();
+  });
+  $('p90311ShowAll').addEventListener('change', renderApps);
+  /* アンケートの CSV は P90-31「応募者」のタブの1か所だけ（すべての招待券・2026-12-06 ユーザー指示で P90-31-1 からは外した） */
+  $('p90311Confirm').addEventListener('click', function () {
+    var w = iv.apps.filter(function (a) { return a.win && !a.fixed; }), fx = iv.apps.filter(function (a) { return a.win && a.fixed; }).length;
+    if (!w.length) { KTN.toast('当選した人に印を付けてください'); return; }
+    KTN.opConfirm({ title: '当選者を確定しますか？', okLabel: '確定する', doneLabel: '確定しました', done: '当選者を確定しました（デモ）',
+      note: '今回の当選：' + w.length + '件（' + w.map(function (a) { return a.name; }).join('・') + '）' + (fx ? '。確定済みの ' + fx + '組と合わせて ' + (fx + w.length) + '組／' + iv.groups + '組' : '（' + iv.groups + '組まで）') + (fx + w.length > iv.groups ? '。組数（' + iv.groups + '組）を超えます（返信がない当選者の代わりなど）' : '') + '。確定すると、この人たちの当選の印は変えられません。今回確定した人にだけ、当選のお知らせ（S-G-01）を送ります（下の欄から・落選した人には送りません）。' + (fx + w.length < iv.groups ? '残りの組は、あとで追加で確定できます。' : ''),
+      onDone: function () { w.forEach(function (a) { a.fixed = true; }); iv.confirmed = fx + w.length >= Math.min(iv.groups, iv.apps.length); log('当選者を確定した（' + w.length + '件：' + w.map(function (a) { return a.uid; }).join('・') + '・確定済み ' + (fx + w.length) + '／' + iv.groups + '組）'); persist(); renderAll(); },
+      mail: { screen: 'p90-31', keys: ['invite-win'], heading: '当選者へのご連絡（当選のお知らせ・送付先のご返信のお願い）', tokens: { userName: '（当選者の氏名）', exhibitionName: iv.ex ? iv.ex.title : '', venueName: iv.ex ? iv.ex.venue : '', exhibitionTerm: iv.ex ? iv.ex.term : '', ticketCount: iv.per + '名さま分', replyDeadline: '（返信の期限）', commonFooter: '（共通のフッター）' },
+        done: '当選した ' + w.length + '人に送りました（デモ）', onSent: function () { log('当選のお知らせを送った（' + w.length + '人・' + KTN.mailRef('S-G-01') + '）'); persist(); renderApps(); } } });
+  });
+  function renderAll() { renderHead(); renderApps(); $('p90311AppsSec').hidden = isNew; }
+  renderAll();
+};
+
+/* P2：招待券プレゼントの欄（右カラムの CTA の下）。応募期間中だけ「応募する」。1人1つの展覧会につき1回・ログインしている人だけ（応募資格のロール） */
+function ktnInviteP2() {
+  var box = document.getElementById('p2InviteBox'); if (!box || !KTN.INVITE) return;
+  var demo = 'open'; try { demo = sessionStorage.getItem('ktnInviteDemo') || 'open'; } catch (e) {}
+  var iv = KTN.INVITE.byEx('198650'); if (!iv || demo === 'none') { box.hidden = true; return; }
+  var st = demo === 'before' ? 'before' : demo === 'end' ? 'draw' : 'open';
+  var role = KTN.role || (window.ktnState && window.ktnState.role) || 'guest';
+  var KEYA = 'ktnInviteApplied:' + iv.id, applied = false; try { applied = sessionStorage.getItem(KEYA) === '1'; } catch (e) {}
+  var r = role === 'user+creator' || role === 'creator' ? 'creator' : role === 'user+gallery' || role === 'gallery' ? 'gallery' : 'user';
+  var ok = iv.roles.indexOf(r) >= 0;
+  var act = st !== 'open' ? '<p class="p2-invite__note">' + (st === 'before' ? '応募の受け付けは ' + KTN.INVITE.fmt(iv.from) + ' からです。' : '応募の受け付けは終わりました。当選された方には、メールでお知らせします。') + '</p>'
+    : applied ? '<p class="p2-invite__done"><span class="ktn-review-status ktn-review-status--granted">応募済み</span> 受付のメールをお送りしました。</p>'
+    : role !== 'guest' && role !== 'admin' && !ok ? '<p class="p2-invite__note">この招待券は、' + iv.roles.map(function (x) { return KTN.INVITE.ROLE[x]; }).join('・') + 'の方が応募できます。</p>'
+    : '<button type="button" class="ktn-op-btn ktn-op-btn--primary p2-invite__btn" data-invite-apply>応募する</button>';
+  box.hidden = false;
+  box.innerHTML = '<div class="p2-invite__head"><span class="p2-ic__head-title">招待券プレゼント<span class="ktn-sec-en">Invitation</span></span></div>' +
+    '<p class="p2-invite__lead">' + iv.groups + '組' + iv.groups * iv.per + '名さまに、招待券をプレゼントします。</p>' +
+    '<p class="p2-invite__term">応募期間：' + KTN.INVITE.fmt(iv.from) + ' 〜 ' + KTN.INVITE.fmt(iv.to) + '</p>' + act;
+  var b = box.querySelector('[data-invite-apply]'); if (!b) return;
+  b.onclick = function () {
+    if (role === 'guest') { if (KTN.action && KTN.action.show) KTN.action.show('invite'); return; }
+    if (KTN.adminBlocked && KTN.adminBlocked()) return;
+    KTN.opConfirm({ title: '招待券プレゼントに応募する', okLabel: '応募する', done: false,
+      note: '<span style="display:block;margin-bottom:8px">' + iv.ex.title + '</span>' +
+        '<label class="p211-label" for="p2InviteName" style="display:block">氏名（本名）<span class="ktn-req">必須</span></label><input class="p211-input" id="p2InviteName" maxlength="40" autocomplete="name">' +
+        '<span class="p211-help" style="display:block;margin-top:6px">ご入力いただいたお名前は、招待券プレゼントの抽選と発送にのみ、アンケートはサービスの改善にのみ使用いたします。詳しくは、<a class="ktn-guide-link" href="./kotennavi-p60-10.html" target="_blank" rel="noopener">プライバシーポリシー</a>をご確認ください。</span>' +
+        '<span class="p211-help" style="display:block;margin-top:8px">当選者の発表は、当選された方へのメール（ログインのメールアドレス）をもってかえさせていただきます。当選のメールに送付先（ご住所・お電話番号）をご返信いただいた方に、招待券をお送りします。期限までにご返信がない場合は、当選を取り消させていただくことがあります。応募は、1つの展覧会につき1回までです。</span>' +
+        '<span class="p2-invite-survey" role="group" aria-label="アンケート（任意）"><span class="p2-invite-survey__head">アンケート（任意）</span><span class="p211-help" style="display:block">ご回答は任意です。抽選の結果には影響しません。</span>' +
+        '<label class="p211-label" for="p2InviteRec" style="display:block;margin-top:8px">最近ご覧になった展覧会で、おすすめのものがあれば教えてください（展覧会名とひとこと）</label><textarea class="p211-textarea" id="p2InviteRec" rows="2" maxlength="100" data-count></textarea>' +
+        '<label class="p211-label" for="p2InviteText" style="display:block;margin-top:8px">個展なびへのご要望があれば教えてください</label><textarea class="p211-textarea" id="p2InviteText" rows="3" maxlength="200" data-count></textarea></span>',
+      check: function (m) { var n = m.querySelector('#p2InviteName'); var v = n && n.value.trim(); n.classList.toggle('is-error', !v); if (!v) { KTN.toast('氏名（本名）を入れてください'); return false; } },
+      onDone: function (m) {
+        /* デモ：応募を P90-31-1 の一覧に足す（アンケートの回答も） */
+        try { var q = function (id) { var e = (m || document).querySelector(id); return e ? e.value.trim() : ''; }, L = KTN.INVITE.load(), x = L.filter(function (y) { return y.id === iv.id; })[0];
+          var rec = q('#p2InviteRec'), tx = q('#p2InviteText');
+          if (x) { x.apps.push({ id: 'me-' + Date.now(), at: KTN.INVITE.today() + ' 12:00', name: q('#p2InviteName') || '（応募者）', uid: 'U-21001', mail: 'hanako@example.com', survey: rec || tx ? { rec: rec, wish: tx } : null, win: false, replied: false, shipped: false }); KTN.INVITE.save(L); }
+          sessionStorage.setItem(KEYA, '1'); } catch (e) {}
+        KTN.toast('応募を受け付けました。確認のメールをお送りしました'); ktnInviteP2(); } });   /* 応募の受付のメール A-G-01（自動） */
+  };
+}
+window.ktnInviteDemo = function (v, btn) { try { sessionStorage.setItem('ktnInviteDemo', v); sessionStorage.removeItem('ktnInviteApplied:iv1'); } catch (e) {} document.querySelectorAll('[data-invite-demo]').forEach(function (x) { x.classList.toggle('on', x === btn); }); ktnInviteP2(); };
+(function () { var orig = KTN.pages['p2']; if (typeof orig !== 'function') return; KTN.pages['p2'] = function () { var r = orig.apply(this, arguments); ktnInviteP2(); return r; }; })();

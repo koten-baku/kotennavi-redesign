@@ -53,6 +53,13 @@
   <button class="dbtn" data-opday onclick="KTN.opDay('dated',this)">日付指定</button>
   <button class="dbtn" onclick="KTN.opReopen()">開き直す</button>
   <!-- エリアから探す（C3）＝軸ページの入口。固定枠＋日替わりローテなので日付を送って確認する -->
+  <!-- PICK UP（P90-19 の固定枠＋自動・日替わり・2026-12-07）。Fix時に削除 -->
+  <span class="dbar-sep">PICK UP：</span>
+  <button class="dbtn on" data-pick-case onclick="p1PickCase('today',this)">今日</button>
+  <button class="dbtn" data-pick-case onclick="p1PickCase('d1',this)">明日</button>
+  <button class="dbtn" data-pick-case onclick="p1PickCase('d2',this)">明後日</button>
+  <button class="dbtn" data-pick-case onclick="p1PickCase('nofixed',this)">固定枠なし</button>
+  <button class="dbtn" data-pick-case onclick="p1PickCase('allfixed',this)">固定枠5件</button>
   <span class="dbar-sep">エリアから探す：</span>
   <button class="dbtn on" data-axis-day onclick="setAxisDay(0,this)">今日</button>
   <button class="dbtn" data-axis-day onclick="setAxisDay(1,this)">明日</button>

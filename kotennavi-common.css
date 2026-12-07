@@ -13755,6 +13755,17 @@ a.p10-preset{text-decoration:none}
 .p9019-pick__meta{margin:6px 0 4px 34px;font-family:var(--fn);font-size:.72rem;color:var(--muted)}
 .p9019-pick .p211-label{margin-top:10px}
 .p9019-pick .p211-input,.p9019-pick .p211-textarea{width:100%;box-sizing:border-box}
+/* 固定枠の種類・掲載期間（2026-12-07） */
+.p9019-pick__row{display:flex;flex-wrap:wrap;gap:8px 12px}
+.p9019-score{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.p9019-pick__ex{flex:1;min-width:200px;display:flex;flex-direction:column}
+.p9019-pick__find{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px 34px}
+.p9019-pick__find .p211-input{max-width:280px}
+@media (max-width:540px){.p9019-pick__find{margin-left:0}}
+.p9019-pick__f{display:flex;flex-direction:column;flex:1 1 150px;min-width:0}
+/* P1 の PICK UP：固定枠（PR・広告）の表示（2026-12-07） */
+.p1-hero__pr{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid currentColor;border-radius:2px;font-family:var(--fm);font-size:.58rem;font-weight:600;letter-spacing:.1em;line-height:1;opacity:.85}
+.p1-hero__en[hidden]{display:none}
 
 /* ══ P90-18 お知らせ・やることの文言管理（P90-9 の表・タブ・編集モーダルの部品を再利用）══ */
 /* 列幅：ID・立場（誰に）・メール・操作は固定で狭く、残りを「いつ」と「表示する文言」で分ける（表示の見やすさ・ユーザー指示） */
@@ -14303,7 +14314,7 @@ a.p90cm-sub{color:var(--accent)}
 .p90cm-mark{display:inline-block;margin:4px 0 0 0;padding:1px 7px;font-family:var(--fn);font-size:.66rem;font-weight:600;color:#a06010;background:rgba(160,96,16,.08);border-radius:3px}
 .p90cm-title + .p90cm-mark{margin-left:6px}
 .p90cm-acts{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-.p90cm-kw{min-width:160px}
+.p90cm-kw{min-width:160px;width:280px;max-width:100%}   /* 探す欄を広く（2026-12-03 ユーザー指摘） */
 .p90cm-err{margin:0 0 12px;font-family:var(--fn);font-size:.76rem;font-weight:600;color:#b43c14}
 .p90cm-err[hidden]{display:none}
 /* 事務局が手で送るメールの送信の欄（KTN.mailSend・P90-5 など・2026-11-14）。本文を直しやすいように広め */
@@ -15120,3 +15131,35 @@ body.is-txn-paused .p515-comments__form{display:none}
 .ktn-admin-hidden-tag{align-self:flex-start;flex:0 0 auto}
 /* P90-9 のスマホ：手動送信の操作（編集・削除など）を横に並べる（2026-12-02） */
 @media(max-width:640px){.p909-actions-stack{flex-direction:row;flex-wrap:wrap}}
+.p9024-catmap{margin-top:10px}.p9024-catmap summary{cursor:pointer;font-size:.8rem;font-weight:600}.p9024-catmap__table{width:100%;font-size:.78rem}.p9024-catmap__table tbody td:last-child{white-space:normal;font-family:var(--fn);font-weight:400}   /* P90-24 の導入文のカテゴリとページの表（2026-12-03） */
+/* 招待券プレゼント（P2 の右カラム・P90-31-1・2026-12-04） */
+.p2-invite{display:flex;flex-direction:column;gap:6px}
+.p2-invite__lead{margin:4px 0 0;font-size:.86rem;color:var(--ink)}
+.p2-invite__term{margin:0;font-size:.76rem;color:var(--muted);font-family:var(--fm)}
+.p2-invite__note{margin:6px 0 0;font-size:.78rem;color:var(--muted);line-height:1.7}
+.p2-invite__done{margin:6px 0 0;font-size:.78rem;line-height:1.7;color:var(--ink)}
+.p2-invite__btn{align-self:flex-start;margin-top:6px}
+.p90311-row{display:flex;gap:12px;flex-wrap:wrap}.p90311-row > *{flex:1 1 160px}
+.p90311-apps tr.is-win td{background:rgba(0,93,167,.05)}
+.p211-field[hidden]{display:none}   /* P2-11 の招待券「なし」のときのリンクなど（2026-12-04） */
+.p2-invite[hidden]{display:none}   /* P2 の招待券プレゼントの欄：「なし」・応募期間の外のとき（display:flex が hidden より強いため・2026-12-04） */
+/* 招待券プレゼントのアンケート（応募のモーダル・P90-31-1・2026-12-04） */
+.p2-invite-survey{display:block;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--border)}   /* p の中に置くので span（fieldset は p を閉じてしまう） */
+.p2-invite-survey__head{display:block;font-size:.8rem;font-weight:700;color:var(--ink)}
+.p90311-survey summary{cursor:pointer;color:var(--accent);font-size:.78rem}
+.p90311-survey dl{margin:6px 0 0;font-size:.76rem;line-height:1.6}
+.p90311-survey dt{color:var(--muted);font-size:.7rem}
+.p90311-survey dd{margin:0 0 4px}
+/* P90-31「応募者」（招待券を横断・2026-12-06）と、P90-31-1 の「応募 N回・当選 N回」 */
+.p9031-panel[hidden]{display:none}
+.p9031-csv-note{margin:-6px 0 0}
+.p9031-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.p9031-hist__item{padding:0 0 10px;border-bottom:1px solid var(--border)}
+.p9031-hist__item:last-child{padding-bottom:0;border-bottom:0}
+.p9031-hist__head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.8rem}
+.p9031-hist__survey{margin:6px 0 0;font-size:.76rem;line-height:1.6}
+.p9031-hist__survey dt{color:var(--muted);font-size:.7rem}
+.p9031-hist__survey dd{margin:0 0 4px}
+.p9031-hist__none{margin:4px 0 0;font-size:.74rem}
+.p90311-tally{display:block;margin-top:2px;font-size:.72rem;color:var(--accent)}
+.p90311-tally:hover{color:var(--accent-d)}

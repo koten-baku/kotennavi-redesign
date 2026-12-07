@@ -111,22 +111,34 @@
         <div class="ktn-mgmt-head">
           <h2 class="ktn-mgmt-head__title">更新の記録</h2>
           <p class="ktn-mgmt-head__en">UPDATES</p>
-          <p class="ktn-mgmt-head__desc">確認済みの展覧会の更新・記事とレビューの公開と更新・退会です。対応は要りません。抜き打ちで見たものに「見た」を付けられます。</p>
+          <p class="ktn-mgmt-head__desc">確認済みの展覧会の更新・記事とレビューの公開と更新・作品・記事・レビューの削除・退会の記録です。対応は要りません（抜き打ちで内容を確かめるときに使います）。</p>
         </div>
 
         <div class="p319-toolbar">
           <div class="p319-toolbar__filters">
             <label class="p319-filter">
+              <span class="p319-filter__label">期間</span>
+              <select class="p319-filter__sel" id="p9022FilterPeriod"><option value="">すべて</option><option value="1">今日</option><option value="7">過去7日</option><option value="30">過去30日</option></select>
+            </label>
+            <label class="p319-filter">
+              <span class="p319-filter__label">開始日</span>
+              <input class="p319-filter__sel" type="date" id="p9022From">
+            </label>
+            <label class="p319-filter">
+              <span class="p319-filter__label">終了日</span>
+              <input class="p319-filter__sel" type="date" id="p9022To">
+            </label>
+            <label class="p319-filter">
               <span class="p319-filter__label">種類</span>
               <select class="p319-filter__sel" id="p9022FilterKind"><option value="">すべて</option></select>
             </label>
             <label class="p319-filter">
-              <span class="p319-filter__label">見た</span>
-              <select class="p319-filter__sel" id="p9022FilterSeen">
-                <option value="">すべて</option>
-                <option value="unseen">まだ</option>
-                <option value="seen">見た</option>
-              </select>
+              <span class="p319-filter__label">投稿者のロール</span>
+              <select class="p319-filter__sel" id="p9022FilterRole"><option value="">すべて</option><option value="user">ユーザー</option><option value="creator">クリエイター</option><option value="gallery">ギャラリー</option></select>
+            </label>
+            <label class="p319-filter p319-filter--q">
+              <span class="p319-filter__label">投稿者</span>
+              <input class="p319-filter__sel" type="search" id="p9022FilterWho" placeholder="名前・UID の一部">
             </label>
           </div>
           <p class="ktn-count ktn-count--result" id="p9022Count"></p>
@@ -134,10 +146,11 @@
 
         <div class="p315-archive-table-wrap">
           <table class="p315-archive-table p9022-table" aria-label="更新の記録">
-            <thead><tr><th>日時</th><th>種類</th><th>対象・内容</th><th>投稿者</th><th>見た</th></tr></thead>
+            <thead><tr><th>日時</th><th>種類</th><th>対象・内容</th><th>投稿者</th></tr></thead>
             <tbody id="p9022List"></tbody>
           </table>
         </div>
+        <nav class="ktn-pagination" id="p9022Pager" aria-label="ページ送り" hidden></nav>
         <div class="p319-empty" id="p9022Empty" hidden><p class="p319-empty__msg">該当する記録はありません。</p></div>
 
       </div><!-- /.ktn-mgmt-wrap -->

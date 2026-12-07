@@ -85,7 +85,8 @@
     <span class="dbar-sep" style="margin-left:8px">出展者：</span>
     <button class="dbtn dbtn-p2exh on" onclick="setP2Exhibitors(false,this)">1人</button>
     <button class="dbtn dbtn-p2exh" onclick="setP2Exhibitors(true,this)">120人</button>
-  </div>
+    <span class="dbar-sep" style="margin-left:12px">招待券：</span><button class="dbtn on" data-invite-demo onclick="ktnInviteDemo('open',this)">受付中</button><button class="dbtn" data-invite-demo onclick="ktnInviteDemo('before',this)">受付前</button><button class="dbtn" data-invite-demo onclick="ktnInviteDemo('end',this)">受付終了</button><button class="dbtn" data-invite-demo onclick="ktnInviteDemo('none',this)">なし</button>
+</div>
 
 
   <div class="shell">
@@ -736,6 +737,9 @@
                   <div class="p2-action-widget__qr-text">この展覧会をシェア<br><span class="p2-action-widget__qr-sub">QRコードを表示</span></div>
                 </button>
               </div>
+
+              <!-- 招待券プレゼント（応募期間中・2026-12-04）。中身は pages.js ktnInviteP2（データは KTN.INVITE＝P90-31 で設定） -->
+              <div class="p2-side-card p2-invite" id="p2InviteBox" hidden></div>
 
               <!-- 掲載・お問合せ -->
               <div class="p2-ic is-open p2-side-contact">

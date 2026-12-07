@@ -419,44 +419,8 @@
         <h2 class="p70-section__title">よくある質問</h2>
         <span class="p70-section__en">FAQ</span>
       </div>
-      <div class="p70-faq">
-
-        <details class="p70-faq-item">
-          <summary>リエゾンとリエゾン+は同時に使えますか</summary>
-          <div class="p70-faq-item__body">
-            展覧会ごとにいずれかを選べます。複数の展覧会を持つ方が、ある展覧会はリエゾン、別の展覧会はリエゾン+で運用することも可能です。
-          </div>
-        </details>
-
-        <details class="p70-faq-item">
-          <summary>料金は本当に無料ですか</summary>
-          <div class="p70-faq-item__body">
-            リエゾンは完全に無料です。リエゾン+も出展そのものは無料で、販売が成立した時のみサービス利用料（<span data-fee-rate>10</span>%・作品代金と送料・梱包費の合計に対して）が発生します。月会費や登録料はいただいておりません。
-          </div>
-        </details>
-
-        <details class="p70-faq-item">
-          <summary>個展なびのアカウントがあれば、すぐに出展できますか</summary>
-          <div class="p70-faq-item__body">
-            アカウントに加えて、クリエイター機能またはギャラリー機能のお申込みが必要です。リエゾン+のご利用には、さらにリエゾン+機能の利用申請を行っていただきます。
-          </div>
-        </details>
-
-        <details class="p70-faq-item">
-          <summary>ギャラリーが作品を出展するのに事前の申請は必要ですか</summary>
-          <div class="p70-faq-item__body">
-            クリエイターと同じ流れで、追加の申請は不要です。展覧会を登録すると個展なびが内容を確認し、出展クリエイターのページをリンク付けして公開します。公開後、その展覧会の出展クリエイターの作品を出品できます。登録済みクリエイターの作品を出品登録すると、当該クリエイターへ通知が送られます。
-          </div>
-        </details>
-
-        <details class="p70-faq-item">
-          <summary>スマートフォンからでも利用できますか</summary>
-          <div class="p70-faq-item__body">
-            はい。個展なびはスマートフォン・タブレット・PCすべてに最適化されています。出展者の方は会場でのリアルタイム操作が必要な場面もあるため、スマートフォンでのご利用を推奨しています。
-          </div>
-        </details>
-
-      </div>
+      <div id="p70Qa"></div>   <!-- よくある質問は Q&A のデータ（KTN.QA・カテゴリ liaison-about）から（P90-24 で直す・2026-12-03） -->
+    
     </section>
 
   </div>
@@ -477,6 +441,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   KTN.init({ page: 'p70' });
+  KTN.renderQA('#p70Qa', { category: 'liaison-about', hideGroup: true });
 
   var dbarView = document.getElementById('dbarView');
   if (dbarView) {

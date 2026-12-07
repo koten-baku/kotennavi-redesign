@@ -141,10 +141,29 @@
 
         <!-- PICK UP -->
         <div class="p9019-panel" id="p9019Panel-pickup" role="tabpanel" hidden>
-          <p class="p909-auto-intro">トップの最初に、6秒ごとに切り替わって出る展覧会です（5件まで・上から順に表示）。会期が終わった展覧会は表示されません。欧文サブとリード文は、スマホでは表示しません。</p>
+          <p class="p909-auto-intro">トップの最初に、6秒ごとに切り替わって出る5件の展覧会です。その日の5件は 0:00 に決まり、その日はだれが開いても同じです。①固定枠（PR・広告）、②招待券プレゼントの応募を受け付けている展覧会、③人気の順に埋めます。②③は、自動の候補（約20件）から日ごとに選びます。会期が終わった展覧会・公開していない展覧会は出ません。</p>
+          <h3 class="p9019-sub">固定枠（PR・広告）<span class="ktn-sec-en">Fixed</span></h3>
+          <p class="p211-help">有料会員の PR と広告枠の展覧会を、掲載期間を決めて載せます。展覧会は NID・URL で探します（会期が終わった展覧会・公開していない展覧会は載せられません）。同じ日に載るのは5件までで、上から順に出ます。トップでは、どちらも「PR」と表示されます（広告であることが分かるように）。欧文サブ・リード文は、空なら展覧会の英語のタイトル・説明の冒頭を使います。</p>
           <p class="p9019-count"><span class="ktn-count" id="p9019PickCount"></span></p>
           <div id="p9019Pick"></div>
-          <div class="p909-toolbar-row"><button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9019AddPick">＋ 展覧会を追加</button></div>
+          <div class="p909-toolbar-row"><button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9019AddPick">＋ 固定枠を追加</button></div>
+          <h3 class="p9019-sub">今日の5件<span class="ktn-sec-en">Today</span></h3>
+          <p class="p211-help">保存する前の固定枠も反映して表示します。</p>
+          <div class="p315-archive-table-wrap">
+            <table class="p315-archive-table p909-table p9019-table" aria-label="今日の5件">
+              <thead><tr><th>順</th><th>展覧会</th><th>入った理由</th></tr></thead>
+              <tbody id="p9019TodayPick"></tbody>
+            </table>
+          </div>
+          <h3 class="p9019-sub">自動の候補<span class="ktn-sec-en">Candidates</span></h3>
+          <p class="p211-help">招待券プレゼントの応募を受け付けている展覧会と、人気の上位です（見るだけ）。招待券プレゼントは P90-31 で設定します。</p>
+          <p class="p211-help"><strong>人気の点数</strong>＝直近30日の PV ＋ 興味あり！の数 × 5 ＋ チェックインの数 × 10（どれも直近30日の数）。ひとつの数字だけで決めないように合わせています。これは暫定の決め方で、最終の決め方は後工程（本番の実装）で決めます。</p>
+          <div class="p315-archive-table-wrap">
+            <table class="p315-archive-table p909-table p9019-table" aria-label="自動の候補">
+              <thead><tr><th>展覧会</th><th>候補の理由</th><th>人気の点数<span class="p9021-th-sub">直近30日</span></th><th>今日</th></tr></thead>
+              <tbody id="p9019Auto"></tbody>
+            </table>
+          </div>
         </div>
 
         <!-- 保存エラーパネル（共通） -->

@@ -111,7 +111,7 @@
         <div class="ktn-mgmt-head">
           <h2 class="ktn-mgmt-head__title">メールテンプレート管理</h2>
           <p class="ktn-mgmt-head__en">MAIL TEMPLATES</p>
-          <p class="ktn-mgmt-head__desc">管理者が送信する通知・確認メールの文面を、使用する管理画面ごとに一元管理します。各画面の送信パネルはここで登録したテンプレートを選択して使用します（<a class="ktn-guide-link" href="docs/mail-template-system.md" target="_blank" rel="noopener">仕様</a>）。</p>
+          <p class="ktn-mgmt-head__desc">管理者が送信する通知・確認メールの文面を、使用する管理画面ごとに一元管理します。各画面の送信パネルはここで登録したテンプレートを選択して使用します（使い方は管理者マニュアルの <a class="ktn-guide-link" href="./kotennavi-p90-29.html#a-mail">A7-2 メールのテンプレート</a>）。</p>
           <!-- メールの番号の見方（2026-11-13・正本は docs/email-templates.md「メールの番号の付け方」） -->
           <details class="p909-idlegend"><summary>メールの番号の見方</summary><div class="p909-idlegend__body"><p>番号は「送り方-系統-番号」です（例：A-T-08）。<strong>A-＝自動</strong>（システムが状態の変化で送る）、<strong>S-＝事務局が手で送る</strong>（このページのテンプレートから始め、送る前に直せる）。末尾の J は事務局あて、丸数字（①〜）は理由ごとに書き分けた文面です。</p><table class="p70-table"><thead><tr><th>送り方</th><th>系統</th><th>名前</th><th>主な中身</th></tr></thead><tbody><tr><td>A（自動）</td><td>U</td><td>アカウント</td><td>登録・パスワード・メールアドレスの変更・退会</td></tr><tr><td>A（自動）</td><td>F</td><td>フォームの受付</td><td>お問い合わせ・ご要望・問題の報告・修正依頼・作品へのお問合わせ・取引の相談の受付</td></tr><tr><td>A（自動）</td><td>M</td><td>機能の申込</td><td>クリエイター・ギャラリー・LIAISON+ の申込の受付・利用開始</td></tr><tr><td>A（自動）</td><td>E</td><td>展覧会</td><td>展覧会の確認</td></tr><tr><td>A（自動）</td><td>T</td><td>取引</td><td>LIAISON+ の取引の進みぐあい・期限・キャンセル・振込など</td></tr><tr><td>A（自動）</td><td>C</td><td>キャンペーン</td><td>特典・クーポン</td></tr><tr><td>A（自動）</td><td>R</td><td>リマインダー</td><td>毎朝のリマインダー</td></tr><tr><td>A（自動）</td><td>N</td><td>お知らせ・ニュース</td><td>ウォッチ新着・コメント・ニュース・おすすめ</td></tr><tr><td>A（自動）</td><td>I</td><td>インサイト</td><td>月次レポート</td></tr><tr><td>A（自動）</td><td>O</td><td>見守り</td><td>展覧会の更新・退会などを事務局に知らせる</td></tr><tr><td>A（自動）</td><td>D</td><td>削除</td><td>削除・削除の依頼</td></tr><tr><td>S（手動）</td><td>T</td><td>取引</td><td>取引管理（P90-13）の督促・期限の延長・一時停止・連絡など</td></tr><tr><td>S（手動）</td><td>D</td><td>削除</td><td>削除の依頼への対応（P90-5）</td></tr><tr><td>S（手動）</td><td>U</td><td>アカウント</td><td>管理者が作成したアカウントの本人へのパスワードの設定の案内（P90-1-1）</td></tr><tr><td>S（手動）</td><td>M</td><td>機能の申込</td><td>審査の結果・確認依頼・取消・LIAISON+ の利用の取消・購入の停止</td></tr><tr><td>S（手動）</td><td>E</td><td>展覧会</td><td>展覧会情報の掲載のお知らせ</td></tr><tr><td>S（手動）</td><td>FQ</td><td>お問い合わせへの回答</td><td>お問い合わせ（F の下）への回答</td></tr><tr><td>S（手動）</td><td>FW</td><td>ご要望への回答</td><td>ご要望（F の下）への回答</td></tr><tr><td>S（手動）</td><td>FR</td><td>問題の報告への対応</td><td>問題の報告（F の下）への対応・一時非公開・再公開のご連絡</td></tr><tr><td>S（手動）</td><td>FX</td><td>修正依頼への回答</td><td>修正依頼（F の下）への回答</td></tr><tr><td>S（手動）</td><td>P</td><td>費用の請求</td><td>出品者への費用の請求（P90-14）</td></tr><tr><td>S（手動）</td><td>W</td><td>作品</td><td>作品のことで出品者に送る確認（P90-12）</td></tr><tr><td>S（手動）</td><td>K</td><td>注意</td><td>キャンセルなどが重なる人への連絡（P90-15・P90-16）</td></tr></tbody></table></div></details>
         </div>
@@ -192,7 +192,7 @@
 
         <!-- 自動送信タブ（可視化・読み取り専用） -->
         <div class="p909-tab-panel" id="p909PanelAuto" role="tabpanel" hidden>
-          <p class="p909-auto-intro">Drupal がシステムの状態変化にあわせて自動送出するメールの発火点一覧です。送信画面のピックリストは経由しませんが、件名・本文はここで起草・編集できます（Drupal実装フェーズへの入力仕様。詳細は <a class="ktn-guide-link" href="docs/email-templates.md" target="_blank" rel="noopener">docs/email-templates.md</a> を参照）。左の青い線でつながっている行は、同じ契機で送るメールです。</p>
+          <p class="p909-auto-intro">Drupal がシステムの状態変化にあわせて自動送出するメールの発火点一覧です。送信画面のピックリストは経由しませんが、件名・本文はここで起草・編集できます（Drupal実装フェーズへの入力仕様。）。左の青い線でつながっている行は、同じ契機で送るメールです。</p>
 
           <div class="p909-toolbar-row">
             <button type="button" class="ktn-op-btn ktn-op-btn--primary ktn-op-btn--sm" id="p909AutoNewBtn">＋ 発火点を追加</button>
@@ -233,7 +233,7 @@
         <!-- 全メール一覧（読み取り専用・2026-10-05）：サイトで送るメールを自動・手動あわせて、分類ごとに1種類1行で並べる。
              中身は自動送信・手動送信のデータから毎回作る（別に持たない）。番号を押すと、そのタブの該当行へ移る -->
         <div class="p909-tab-panel" id="p909PanelAll" role="tabpanel" hidden>
-          <p class="p909-auto-intro">サイトで送るメールの全体の一覧です（読み取り専用）。<strong>自動</strong>＝システムの状態の変化で送る（文面は「自動送信」タブ）、<strong>手動</strong>＝事務局が管理画面で選んで送る（文面は「手動送信」タブのテンプレート）、<strong>公開時に自動</strong>＝お知らせを公開すると送る（文面は作成時に P61-11 で編集・元は「手動送信」タブ）。番号を押すと、そのタブの該当する行へ移ります。番号の付け方と細則は <a class="ktn-guide-link" href="docs/email-templates.md" target="_blank" rel="noopener">メール文面の仕様</a>。左の青い線でつながっている行は、同じ契機で送るメールです。</p>
+          <p class="p909-auto-intro">サイトで送るメールの全体の一覧です（読み取り専用）。<strong>自動</strong>＝システムの状態の変化で送る（文面は「自動送信」タブ）、<strong>手動</strong>＝事務局が管理画面で選んで送る（文面は「手動送信」タブのテンプレート）、<strong>公開時に自動</strong>＝お知らせを公開すると送る（文面は作成時に P61-11 で編集・元は「手動送信」タブ）。番号を押すと、そのタブの該当する行へ移ります。番号の付け方は、上の「メールの番号の見方」を開いてください。左の青い線でつながっている行は、同じ契機で送るメールです。</p>
           <p class="p909-all-summary" id="p909AllSummary"></p>
           <div class="p319-toolbar">
             <div class="p319-toolbar__filters">
@@ -248,6 +248,15 @@
                   <option value="auto">自動</option>
                   <option value="manual">手動</option>
                   <option value="publish">公開時に自動</option>
+                </select>
+              </label>
+              <label class="p319-filter">
+                <span class="p319-filter__label">受け取る人の設定</span>
+                <select class="p319-filter__sel" id="p909AllFilterStop">
+                  <option value="">すべて</option>
+                  <option value="stop">止められる</option>
+                  <option value="nostop">止められない</option>
+                  <option value="office">対象外（事務局あて）</option>
                 </select>
               </label>
             </div>
@@ -287,7 +296,7 @@
 
           <!-- 出す場面（2026-11-22）：送信の画面のどの選択肢に並べるか。選ぶと E・L もその選択肢から選べる。場面の一覧は pages.js KTN.TPL_SCENES -->
           <div class="p211-field" id="p909FormSceneField">
-            <label class="p211-label" for="p909FormScene">出す場面</label>
+            <label class="p211-label" for="p909FormScene">使う操作</label>
             <select class="p211-select" id="p909FormScene"></select>
             <p class="p211-help" id="p909FormSceneHelp">送信の画面で、この選択肢に並びます（E・L も選べます）。選ばないときは、A が「ほかのテンプレートを番号で選ぶ」で使います。</p>
           </div>
@@ -354,7 +363,7 @@
           <div class="p211-field">
             <label class="p211-label">本文<span class="ktn-req">必須</span></label>
             <textarea class="p211-textarea p211-textarea--tall" id="p909AutoFormBody" rows="12" placeholder="本文を入力してください"></textarea>
-            <p class="p211-help">状態名・期限呼称・ページ呼称は CLAUDE.md / docs/transaction-states.md に合わせてください（メール独自の言い換えをしない）。末尾に <code>{{commonFooter}}</code> を置く共通フッターは記載不要です。</p>
+            <p class="p211-help">取引の状態の名前・期限の呼び方・ページの呼び方は、画面と同じ言葉にしてください（メールだけの言い換えをしない）。末尾に <code>{{commonFooter}}</code> を置く共通フッターは記載不要です。</p>
             <!-- 送られるメールのプレビュー（{{トークン}} を例の値に置き換えて表示・KTN.mailPreview） -->
             <div class="ktn-mail-preview" id="p909AutoFormPreview">
               <p class="ktn-mail-preview__label">送られるメールのプレビュー（例）</p>
@@ -385,7 +394,7 @@
           <div class="p211-field">
             <label class="p211-label">ID<span class="ktn-req">必須</span></label>
             <input class="p211-input" type="text" id="p909AutoNewId" placeholder="例：A-T-11">
-            <p class="p211-help">docs/email-templates.md の発火点インベントリと対応させるIDです。他と重複しない値にしてください。</p>
+            <p class="p211-help">自動のメールの番号です（例：A-T-08）。ほかと重ならない番号にしてください。</p>
           </div>
 
           <div class="p211-field">

@@ -379,44 +379,8 @@
         <h2 class="p70-section__title">よくある質問</h2>
         <span class="p70-section__en">FAQ</span>
       </div>
-      <div class="p70-faq">
-
-        <details class="p70-faq-item">
-          <summary>リエゾンは本当に無料ですか</summary>
-          <div class="p70-faq-item__body">
-            はい、ご利用に費用は一切かかりません。出展料・月会費・登録料、すべて無料です。
-          </div>
-        </details>
-
-        <details class="p70-faq-item">
-          <summary>会期の途中から公開することはできますか</summary>
-          <div class="p70-faq-item__body">
-            可能です。「公開する」を実行したタイミングから展示が始まります。ただしリエゾンは展覧会と連動する性質のため、会期初日からの公開を推奨いたします。
-          </div>
-        </details>
-
-        <details class="p70-faq-item">
-          <summary>作品画像はどんなサイズが適していますか</summary>
-          <div class="p70-faq-item__body">
-            長辺2,000px以上、JPEG（品質80以上）またはPNG形式、ファイルサイズ10MB以下を推奨します。アップロード後は自動的に長辺1,200pxにリサイズされ、ウォーターマークが付与されます。
-          </div>
-        </details>
-
-        <details class="p70-faq-item">
-          <summary>画像の著作権はどうなりますか</summary>
-          <div class="p70-faq-item__body">
-            著作権はクリエイターに帰属します。個展なびは展示目的での利用のみ行います。アップロード時の自動ウォーターマーク付与と長辺1,200pxへのリサイズにより、二次利用への対策を行っています。
-          </div>
-        </details>
-
-        <details class="p70-faq-item">
-          <summary>あとからリエゾン+（販売あり）に切り替えられますか</summary>
-          <div class="p70-faq-item__body">
-            可能です。リエゾン+の利用申請が承認されると、展覧会編集画面で切り替えができます。すでに公開中の作品は一度非公開にしてから、販売情報（価格・送料設定）をご入力ください。
-          </div>
-        </details>
-
-      </div>
+      <div id="p701Qa"></div>   <!-- よくある質問は Q&A のデータ（KTN.QA・カテゴリ liaison）から（P90-24 で直す・2026-12-03） -->
+    
     </section>
 
   </div>
@@ -449,6 +413,7 @@ function setP70Role(role, btn) {
 
 document.addEventListener('DOMContentLoaded', function() {
   KTN.init({ page: 'p70-1' });
+  KTN.renderQA('#p701Qa', { category: 'liaison', hideGroup: true });
   // 初期表示：creator
   setP70Role('creator', document.querySelector('#dbar .dbtn'));
 });

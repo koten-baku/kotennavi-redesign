@@ -123,10 +123,11 @@
         <li class="p70-toc__item"><span class="p70-toc__num">1</span><a class="p70-toc__link" href="#profile-edit">プロフィール編集</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">2</span><a class="p70-toc__link" href="#password">パスワード管理</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">3</span><a class="p70-toc__link" href="#notification">通知設定</a></li>
-        <li class="p70-toc__item"><span class="p70-toc__num">4</span><a class="p70-toc__link" href="#inquiry">作品へのお問合わせ</a></li>
-        <li class="p70-toc__item"><span class="p70-toc__num">5</span><a class="p70-toc__link" href="#review">レビュー</a></li>
-        <li class="p70-toc__item"><span class="p70-toc__num">6</span><a class="p70-toc__link" href="#withdraw">退会</a></li>
-        <li class="p70-toc__item"><span class="p70-toc__num">7</span><a class="p70-toc__link" href="#contact">解決しない場合</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">4</span><a class="p70-toc__link" href="#watch">ウォッチ</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">5</span><a class="p70-toc__link" href="#inquiry">作品へのお問合わせ</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">6</span><a class="p70-toc__link" href="#review">レビュー</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">7</span><a class="p70-toc__link" href="#withdraw">退会</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">8</span><a class="p70-toc__link" href="#contact">解決しない場合</a></li>
       </ol>
     </nav>
 
@@ -160,40 +161,50 @@
       <div id="p605QaNotify"></div>
     </section>
 
-    <!-- 4. 作品へのお問合わせ（KTN.QA から描画・2026-09-28） -->
-    <section class="p70-section" id="inquiry">
+    <!-- 4. ウォッチ（KTN.QA から描画・2026-12-03） -->
+    <section class="p70-section" id="watch">
       <div class="p70-section__head">
         <span class="p70-section__num">4</span>
+        <h2 class="p70-section__title">ウォッチ</h2>
+        <span class="p70-section__en">Watch</span>
+      </div>
+      <div id="p605QaWatch"></div>
+    </section>
+
+    <!-- 5. 作品へのお問合わせ（KTN.QA から描画・2026-09-28） -->
+    <section class="p70-section" id="inquiry">
+      <div class="p70-section__head">
+        <span class="p70-section__num">5</span>
         <h2 class="p70-section__title">作品へのお問合わせ</h2>
         <span class="p70-section__en">Inquiries</span>
       </div>
       <div id="p605QaInquiry"></div>
     </section>
 
-    <!-- 5. レビュー（P8-11 のガイド・2026-12-02） -->
+    <!-- 6. レビュー（P8-11 のガイド・2026-12-02） -->
     <section class="p70-section" id="review">
       <div class="p70-section__head">
-        <span class="p70-section__num">5</span>
+        <span class="p70-section__num">6</span>
         <h2 class="p70-section__title">レビュー</h2>
         <span class="p70-section__en">Reviews</span>
       </div>
       <div id="p605QaReview"></div>
     </section>
 
-    <!-- 6. 退会（P5-100 のガイド・2026-12-02） -->
+    <!-- 7. 退会（P5-100 のガイド・2026-12-02） -->
     <section class="p70-section" id="withdraw">
       <div class="p70-section__head">
-        <span class="p70-section__num">6</span>
+        <span class="p70-section__num">7</span>
         <h2 class="p70-section__title">退会</h2>
         <span class="p70-section__en">Leaving</span>
       </div>
       <div id="p605QaWithdraw"></div>
     </section>
 
-    <!-- 7. 解決しない場合 -->
+    <!-- 8. 解決しない場合 -->
     <section class="p70-section" id="contact">
       <div class="p70-section__head">
-        <span class="p70-section__num">7</span>
+        <span class="p70-section__num">8</span>
         <h2 class="p70-section__title">解決しない場合</h2>
         <span class="p70-section__en">Still need help?</span>
       </div>
@@ -224,6 +235,7 @@ document.addEventListener('DOMContentLoaded', function () {
   KTN.renderQA('#p605QaProfile', { audience: 'user', category: 'account-profile', hideGroup: true });
   KTN.renderQA('#p605QaSecurity', { audience: 'user', category: 'account-security', hideGroup: true });
   KTN.renderQA('#p605QaNotify', { audience: 'user', category: 'account-notify', hideGroup: true });
+  KTN.renderQA('#p605QaWatch', { audience: 'user', category: 'watch', hideGroup: true });
   KTN.renderQA('#p605QaInquiry', { audience: 'user', category: 'inquiry-send', hideGroup: true });
   KTN.renderQA('#p605QaReview', { audience: 'user', category: 'account-review', hideGroup: true });
   KTN.renderQA('#p605QaWithdraw', { audience: 'user', category: 'account-withdraw', hideGroup: true });
