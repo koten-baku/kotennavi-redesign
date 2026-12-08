@@ -2480,6 +2480,8 @@ const PAGES = {
   'p90-31-1': { n: '管理者-招待券プレゼント', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['招待券プレゼント管理', 'kotennavi-p90-31.html'], ['招待券プレゼント', null]] },
   'p90-24': { n: '管理者-Q&A 管理', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['Q&A 管理', null]] },
   'p90-21': { n: '管理者-お問合わせ・報告', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['お問合わせ・報告', null]] },
+  'p90-13-1': { n: '管理者-取引の対応待ちの件の詳細', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['取引管理', 'kotennavi-p90-13.html'], ['対応待ちの件の詳細', null]] },   /* 2026-12-08 新設（中身は P90-21-1 と同じ） */
+  'p90-25': { n: '管理者-A への依頼', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['A への依頼', null]] },   /* 2026-12-07 に P90-21 のタブから独立（欠番の P90-25 を使う） */
   'p90-21-1': { n: '管理者-お問合わせ・報告の詳細', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['お問合わせ・報告', 'kotennavi-p90-21.html'], ['お問合わせ・報告の詳細', null]] },
   'p90-22': { n: '管理者-更新の記録', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['更新の記録', null]] },
   'p90-29': { n: '管理者-管理者マニュアル', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['管理者マニュアル', null]] },
@@ -4025,7 +4027,7 @@ function getActions(page, role) {
 
   if (['p90-2', 'p90-2-1', 'p90-9', 'p90-10', 'p90-11', 'p90-11-1', 'p90-13', 'p90-14', 'p90-17', 'p90-18', 'p90-20', 'p90-24', 'p90-31', 'p90-31-1'].includes(page)) {
     /* 「マニュアル」＝P90-29 管理者マニュアル（サイト全体・業務ごと。開いたページの業務の箇所へ・2026-11-09） */
-    var MANUAL_AT = { 'p90-31': 'a-invite', 'p90-31-1': 'a-invite', 'p90-30': 'a-texts', 'p90-2': 'e-apply', 'p90-2-1': 'e-apply', 'p90-9': 'a-texts', 'p90-10': 'l-txn', 'p90-11': 'a-lp-apply', 'p90-11-1': 'a-lp-apply', 'p90-13': 'refund', 'p90-14': 'l-payout', 'p90-17': 'a-site', 'p90-18': 'a-texts', 'p90-20': 'a-campaign', 'p90-24': 'a-texts' };
+    var MANUAL_AT = { 'p90-13-1': 'l-txn', 'p90-31': 'a-invite', 'p90-31-1': 'a-invite', 'p90-30': 'a-texts', 'p90-2': 'e-apply', 'p90-2-1': 'e-apply', 'p90-9': 'a-texts', 'p90-10': 'l-txn', 'p90-11': 'a-lp-apply', 'p90-11-1': 'a-lp-apply', 'p90-13': 'refund', 'p90-14': 'l-payout', 'p90-17': 'a-site', 'p90-18': 'a-texts', 'p90-20': 'a-campaign', 'p90-24': 'a-texts' };
     if (role === 'admin') return owbtn('info', 'マニュアル', "location.href='./kotennavi-p90-29.html" + (MANUAL_AT[page] ? '#' + MANUAL_AT[page] : '') + "'");
     return '';
   }
@@ -4147,9 +4149,9 @@ KTN.P10_PREF_SLUGS = {
 KTN.ADMIN_LEVELS = { E: { n: 1, label: '編集・問合せ' }, L: { n: 2, label: 'LIAISON+ 対応' }, A: { n: 3, label: 'admin' } };
 KTN.ADMIN_PAGE = {
   'p90': 'E', 'p90-29': 'E', 'p90-2': 'E', 'p90-2-1': 'E', 'p90-4': 'E', 'p90-5': 'E', 'p90-7': 'E', 'p90-8': 'E', 'p90-21': 'E', 'p90-21-1': 'E',
-  'p90-12': 'L', 'p90-13': 'L', 'p90-14': 'L', 'p90-15': 'L', 'p90-16': 'L', 'p90-20': { view: 'L', edit: 'A' },
+  'p90-12': 'L', 'p90-13': 'L', 'p90-13-1': 'L', 'p90-14': 'L', 'p90-15': 'L', 'p90-16': 'L', 'p90-20': { view: 'L', edit: 'A' },
   'p90-3': 'E',
-  'p90-1': 'A', 'p90-10': 'A', 'p90-1-1': 'A', 'p90-23': 'A', 'p90-6': 'A', 'p90-9': 'A', 'p90-11': 'A', 'p90-11-1': 'A', 'p90-17': 'A', 'p90-18': 'A', 'p90-24': 'A', 'p90-30': 'A', 'p90-31': 'A', 'p90-31-1': 'A', 'p90-19': 'A', 'p90-22': 'A', 'p90-28': 'A', 'p60-21': 'A', 'p61-11': 'A'
+  'p90-1': 'A', 'p90-10': 'A', 'p90-1-1': 'A', 'p90-23': 'A', 'p90-6': 'A', 'p90-9': 'A', 'p90-11': 'A', 'p90-11-1': 'A', 'p90-17': 'A', 'p90-18': 'A', 'p90-24': 'A', 'p90-30': 'A', 'p90-25': 'A', 'p90-31': 'A', 'p90-31-1': 'A', 'p90-19': 'A', 'p90-22': 'A', 'p90-28': 'A', 'p60-21': 'A', 'p61-11': 'A'
 };
 KTN.adminLevel = function () {
   try { var v = sessionStorage.getItem('ktn-admin-level'); if (KTN.ADMIN_LEVELS[v]) return v; } catch (e) {}

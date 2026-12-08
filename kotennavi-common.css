@@ -9648,6 +9648,13 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .p211-admin-group__label{font-family:var(--fn);font-size:.82rem;font-weight:700;letter-spacing:.04em;color:#3a4a5a;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid rgba(58,74,90,.18)}
 .p211-admin-pubdate{margin:8px 0 0;padding:8px 10px;background:rgba(58,74,90,.06);border-radius:4px;font-size:.78rem;line-height:1.6;color:var(--ink)}
 .p211-admin-pubdate strong{font-family:var(--fm);font-weight:600}
+/* P2-11 の完了の画面：送られるメールの文面を開く（2026-12-07） */
+.p211-mailviews{display:block;margin-top:6px;text-align:left}
+.p211-mailview{margin:6px 0 0;border:1px solid var(--border);border-radius:4px;background:#fff}
+.p211-mailview summary{cursor:pointer;padding:6px 10px;font-size:.76rem;color:var(--accent)}
+.p211-mailview .ktn-mail-preview{margin:0;padding:8px 10px;border-top:1px solid var(--border)}
+.p211-mailview .ktn-mail-preview__subject{margin:0 0 6px;font-size:.78rem;font-weight:700}
+.p211-mailview .ktn-mail-preview__body{margin:0;max-height:240px;overflow:auto;white-space:pre-wrap;font-family:var(--fn);font-size:.74rem;line-height:1.7}
 
 /* ── 保存確認モーダル（主要項目サマリー） ── */
 .p211-modal{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center}
@@ -10036,6 +10043,8 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
 .p902-table th:last-child,.p902-table td:last-child{padding-right:16px}
 /* 処理完了タブ等、列数の多い行で項目（ログインメールアドレス・処理内容等）が2行に折り返され行の高さがバラつくのを防ぐ。表全体は .p315-archive-table-wrap の横スクロールで対応するためラップさせない（モバイルのカード折返しでは通常どおり折返し可） */
 .p902-table td{white-space:nowrap}
+/* 行の下の開け閉めの中身は折り返す（P90-25 の「依頼の内容」などが1行のまま横に送られていた・2026-12-08） */
+.p902-table .p9013-bd-row > td{white-space:normal}
 /* P90-11処理完了タブの「処理内容」列（Stripeステータス／差し戻し理由）は文言が長くなりうるため、この列のみ折返しを許可し
    他列はnowrapのまま760px枠に収まるようにする（2026-08-10） */
 /* ログインメールアドレス列（両タブ・P90-2/P90-11共通で5列目）も長いアドレスで表がはみ出すため折返しを許可。
@@ -14472,6 +14481,8 @@ a.p905-who--link{color:var(--accent);text-decoration:underline;text-underline-of
 .p90cm-acts__more{white-space:nowrap}
 /* 管理の一覧（P90-1・P90-7・P90-8）：探す欄と表の見出しの行のあいだを空ける（2026-11-01 ユーザー指摘） */
 .p90cm-block .p319-toolbar{margin-bottom:16px}
+/* P90-21（タブの中の一覧）・P90-12／P90-13 の対応待ち：絞り込みと表のあいだ（2026-12-07 ユーザー指示・P90 の一覧と同じ 16px） */
+#p9021CasePanel > .p319-toolbar{margin-bottom:16px}
 /* P90-1-1 ユーザー新規/編集/クローン（2026-11-01）：ロール（訂正のために変えられる）・通知設定のスイッチ・管理の項目 */
 .p9011-sws{display:flex;flex-direction:column;gap:8px}
 .p9011-sws + .p9011-sws{margin-top:14px}
@@ -14512,6 +14523,9 @@ a.p905-who--link{color:var(--accent);text-decoration:underline;text-underline-of
 .p901-lp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:2px;text-decoration:none;color:inherit}
 .p901-lp .p901-role{display:block}
 .p901-lp:hover .p901-role{text-decoration:underline}
+/* 長いメールアドレス・長い状態（承認済・Stripe設定中）で列が広がり、表が横に送られないように（P90-1 の2ページ目・2026-12-07 ユーザー指摘）：メール・UID の行は「・」のあとで折り返し、状態のチップも中で折り返す */
+.p902-table td .p90cm-sub{white-space:normal}
+.p901-lp .ktn-review-status{white-space:normal;border-radius:10px;line-height:1.3}
 /* P90-7 クリエイター管理・P90-8 ギャラリー管理の列（2026-11-02）：名前の列を少し狭く、日時は小さな文字で1行ずつ（見出しが「作成／最終更新」） */
 body.p90-7-page .p90cm-table td:nth-child(1),body.p90-7-page .p90cm-table th:nth-child(1),body.p90-8-page .p90cm-table td:nth-child(1),body.p90-8-page .p90cm-table th:nth-child(1){width:11em}
 .p907-dt{display:block;font-family:var(--fm);font-size:.72rem;line-height:1.7;white-space:nowrap;color:var(--ink)}
@@ -14522,8 +14536,6 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 /* P90-7・P90-8 の申込の NID（押すと審査の画面・2026-11-02） */
 .p907-nid{display:block;margin-top:2px;font-family:var(--fm);font-size:.72rem;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .p907-nid:hover{color:var(--accent-d)}
-/* P90-12 リエゾンプラスコンソール（2026-11-02）：要対応の数を赤で */
-.p9012-alert{display:block;font-size:.8rem;font-weight:700;color:#b43c14}
 /* P90-20 のキャンペーンの告知のニュース（保存の直前・2026-11-02） */
 .p9020-camp__news{margin-top:16px;padding-top:12px;border-top:1px dashed var(--border)}
 .p9020-news__wait{display:block;font-size:.78rem;color:#b43c14}
@@ -15163,3 +15175,26 @@ body.is-txn-paused .p515-comments__form{display:none}
 .p9031-hist__none{margin:4px 0 0;font-size:.74rem}
 .p90311-tally{display:block;margin-top:2px;font-size:.72rem;color:var(--accent)}
 .p90311-tally:hover{color:var(--accent-d)}
+
+/* 行き違いを防ぐ：P90-12 の作品・P90-13 の取引に出す、終わっていない件と、操作の前の知らせ（2026-12-07） */
+.ktn-case-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ktn-case-chip{display:inline-block;padding:2px 7px;border:1px solid #b43c14;border-radius:3px;background:#fdf3ef;color:#7a1800;font-size:.68rem;line-height:1.5;text-decoration:none;white-space:normal}
+.ktn-case-chip:hover{background:#fbeae5}
+.ktn-case-warn{margin:0 0 12px;padding:10px 12px;border-left:3px solid #b43c14;background:#fbeae5;font-size:.78rem;line-height:1.6;color:var(--ink)}
+.ktn-case-warn__head{margin:0 0 4px;font-weight:700;color:#7a1800}
+.ktn-case-warn ul{margin:0;padding-left:18px}
+.ktn-case-warn__last{display:block;font-size:.72rem;color:var(--muted)}
+
+
+
+
+/* P90-12 の作品の行：要対応の取引の「取引管理で操作 →」（2026-12-08） */
+.p9012-txgo{display:table;margin-top:4px;white-space:nowrap}
+
+/* P90-12 の要対応（2026-12-08）：出品作品の開け閉めの名前に「要対応 N」、作品の行の「取引管理で操作 →」の前に「要対応：種類」 */
+.p9012-wbtn__case{margin-left:8px;padding:1px 6px;border-radius:3px;background:#fbeae5;color:#7a1800;font-size:.68rem;font-weight:700}
+.p9012-need{display:block;margin-top:6px;font-size:.72rem;font-weight:700;line-height:1.5;color:#b43c14}
+
+/* P2-11 の管理者の欄の「公開（事務局）」（2026-12-08） */
+.p211-admin-pubctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:2px 0 6px}
+.p211-admin-pubctl__st{font-size:.8rem}

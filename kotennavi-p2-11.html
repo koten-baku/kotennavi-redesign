@@ -1054,9 +1054,9 @@
             </div>
           </div>
 
-          <!-- ── グループ2：招待券・おすすめ ── -->
-          <div class="p211-admin-group">
-            <div class="p211-admin-group__label">招待券・おすすめ</div>
+          <!-- ── グループ2：招待券プレゼント（A だけ・2026-12-07 に「オススメ設定」を消した＝リデザインでは読む場所が無い） ── -->
+          <div class="p211-admin-group" data-admin-lv="A">
+            <div class="p211-admin-group__label">招待券プレゼント</div>
 
             <!-- 招待券プレゼント有無（A だけ・2026-12-06。担当は A だけ＝E・L には出さない） -->
             <div data-admin-lv="A">
@@ -1074,13 +1074,6 @@
               <p class="p211-help">「あり」にした展覧会は、トップの PICK UP の候補にもなります。</p>
             </div>
             </div>
-
-            <!-- オススメ設定 -->
-            <div class="p211-field">
-              <label class="p211-label">オススメ設定</label>
-              <p class="p211-help" style="margin-bottom:6px">チェックすると、公開期間中、トップページ・検索ページのおすすめ枠に表示されます。</p>
-              <label class="p211-check"><input type="checkbox"> オススメに設定する</label>
-            </div>
           </div>
 
           <!-- ── グループ3：公開ステータス ── -->
@@ -1096,7 +1089,7 @@
             <!-- 確認済み -->
             <div class="p211-field">
               <label class="p211-label">確認済み</label>
-              <p class="p211-help" style="margin-bottom:6px">審査が済んだらチェックしてください。確認済みでない投稿は、「公開」にしても公開されません。</p>
+              <p class="p211-help" style="margin-bottom:6px">審査が済んだらチェックしてください。確認済みにすると、投稿者が選んだ公開の仕方（すぐに公開／公開日を指定）で公開されます。公開をやめるときは、下の「公開の状態と削除」で非公開にします。</p>
               <label class="p211-check"><input type="checkbox" id="p211AdminConfirmChk"> Admin確認済み</label>
               <!-- 確認した管理者（UID）と日時（2026-10-29 ユーザー指示）。確認済みにして保存した管理者を記録する。本番は保存の時点で記録 -->
               <p class="p211-help p211-confirm-by" id="p211ConfirmBy"></p>
@@ -1113,11 +1106,12 @@
               </div>
             </div>
 
-            <!-- 公開 -->
+            <!-- 公開（2026-12-08 ユーザー指示で、管理者が操作する公開を戻した）。上の「公開設定」（すぐに公開／公開日）はオーナーが見て操作するもの。ここは事務局の公開＝非公開にするとオーナーも見られなくなる。操作はページの下の「公開の状態と削除」と同じ処理（同じ確認・同じ記録）を呼ぶ。下の注記は、確認済みにしたときにオーナーの公開の仕方でいつ公開されるか -->
             <div class="p211-field">
-              <label class="p211-label">公開</label>
-              <label class="p211-check"><input type="checkbox"> 公開</label>
-              <p class="p211-admin-pubdate" id="p211AdminPubDate">投稿者が公開日を設定しています：<strong>2026-06-10</strong>（この日付で自動公開されます）</p>
+              <span class="p211-label">公開（事務局）</span>
+              <div class="p211-admin-pubctl" id="p211AdminPubCtl"></div>
+              <p class="p211-help">事務局が非公開にすると、閲覧者だけでなくオーナーも見られなくなります（上の「公開設定」はオーナーの設定で、別のものです）。操作は、このページの下の「公開の状態と削除」と同じで、記録もそこに残ります。</p>
+              <p class="p211-admin-pubdate" id="p211AdminPubDate"></p>
             </div>
 
             <!-- 管理者コメント -->
@@ -2155,7 +2149,32 @@ function togglePublishDate() {
   radios.forEach(function (r) {
     if (r.checked) datetime.hidden = (r.value !== 'scheduled');
   });
+  p211AdminPubSync();
 }
+/* 管理者の欄の「公開」の下の注記は、投稿者が選んだ公開の仕方に合わせる（2026-12-07 ユーザー指摘＝すぐに公開を選んでも「公開日を設定しています」が出ていた） */
+function p211AdminPubSync() {
+  var el = document.getElementById('p211AdminPubDate'); if (!el) return;
+  var sel = document.querySelector('input[name=p211publish]:checked'), dt = document.querySelector('#p211PublishDatetime input');
+  el.innerHTML = sel && sel.value === 'scheduled'
+    ? '投稿者が公開日を設定しています：<strong>' + ((dt && dt.value) || '（未入力）').replace(/-/g, '.') + '</strong>（確認済みにすると、この日に自動で公開されます）'
+    : '投稿者は「すぐに公開」を選んでいます（確認済みにすると、保存した時点で公開されます）';
+}
+document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('#p211PublishDatetime')) p211AdminPubSync(); });
+document.addEventListener('DOMContentLoaded', p211AdminPubSync);
+/* 管理者の欄の「公開（事務局）」：下の「公開の状態と削除」（common.js ktnAdminOps）の状態とボタンを、ここにも出す（2026-12-08） */
+function p211AdminPubCtl() {
+  var box = document.getElementById('p211AdminPubCtl'), ops = document.querySelector('[data-admin-ops="展覧会"]'); if (!box || !ops) return;
+  var vis = ops.querySelector('[data-ops="vis"]'), st = ops.dataset.status || 'public';
+  if (ops.hasAttribute('data-status-confirm') && window.demoConfirmed === false) st = 'review';
+  var chip = st === 'hidden' ? '<span class="ktn-review-status ktn-review-status--cancelled">非公開（事務局）</span>' : st === 'review' ? '<span class="ktn-review-status ktn-review-status--pending">確認待ち</span>' : '<span class="ktn-review-status ktn-review-status--granted">公開中</span>';
+  box.innerHTML = '<span class="p211-admin-pubctl__st">今の状態：' + chip + '</span>' + (vis ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-pub-proxy>' + vis.textContent + '</button>' : st === 'review' ? '<span class="p211-help">確認済みにすると操作できます。</span>' : '');
+}
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-pub-proxy]')) { var v = document.querySelector('[data-admin-ops="展覧会"] [data-ops="vis"]'); if (v) v.click(); } });
+document.addEventListener('DOMContentLoaded', function () {
+  p211AdminPubCtl();
+  var ops = document.querySelector('[data-admin-ops="展覧会"]');
+  if (ops && window.MutationObserver) new MutationObserver(p211AdminPubCtl).observe(ops, { attributes: true, childList: true, subtree: true });   /* 下の欄が描き直されたら合わせる */
+});
 
 /* ── 保存確認モーダル（主要項目のサマリーのみ表示） ── */
 function fmtDate(v) { return v ? v.replace(/-/g, '.') : ''; }
@@ -2193,10 +2212,27 @@ function adminSaveMailNote() {
   var nowConfirmed = !!(chk && chk.checked), first = nowConfirmed && !demoConfirmed;
   var sched = document.querySelector('input[name="p211publish"]:checked'), dt = document.querySelector('#p211PublishDatetime input');
   var lines;
+  /* 送られるメールの文面をその場で開けるように（2026-12-07 ユーザー指示＝すぐに公開と公開日の指定でオーナーに届く文が違うので、確かめられるように）。
+     文面は P90-9 の自動送信のテンプレート（ktnAutoMails）を、この展覧会の値で埋めて出す（デモの値） */
+  var pubDate = ((dt && dt.value) || '').replace(/-/g, '.'), sch = sched && sched.value === 'scheduled';
+  var V = { userName: 'YUGEN Gallery', exhibitionName: '松田啓佑展 vol.2', watcherCount: '24', publishDate: pubDate || '（公開日）', pageUrl: 'https://koten-navi.com/exhibition/198650',
+    publishNote: sch ? '展覧会は ' + (pubDate || '（公開日）') + ' に公開されます。公開した日に、あなたのページをウォッチしている方にお知らせします。'
+      : '展覧会を公開し、あなたのページをウォッチしている 24人に、\n新しい展覧会が掲載されたことをメールでお知らせしました。',
+    personName: 'YUGEN Gallery', contentKind: '展覧会', newItems: '「松田啓佑展 vol.2」\n　会期：2026.11.01〜2026.11.20\n　会場：YUGEN Gallery\n　https://koten-navi.com/exhibition/198650' };
+  var AM = typeof ktnAutoMails === 'function' ? ktnAutoMails() : [];
+  function mailView(id, who, when) {
+    var t = AM.filter(function (x) { return x.id === id; })[0]; if (!t) return '';
+    var f = function (x) { return KTN.mailPreview ? KTN.mailPreview.fill(x, Object.assign({}, V, id === 'A-N-01' ? { userName: '（ウォッチャーの名前）' } : {})) : x; };
+    var e = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    return '<details class="p211-mailview"><summary>' + id + '「' + e(t.event) + '」 → ' + who + '（' + when + '）</summary>' +
+      '<div class="ktn-mail-preview"><p class="ktn-mail-preview__subject">' + e(f(t.subject)) + '</p><pre class="ktn-mail-preview__body">' + e(f(t.body)) + '</pre></div></details>';
+  }
   if (!first) lines = ['メールは送りません（管理者の保存では、オーナーにも事務局にもメールは出ません）。'];
-  else if (sched && sched.value === 'scheduled') lines = ['オーナーに「内容を確認しました」（A-E-01・公開日に公開すると書く）を送ります。', '公開日（' + ((dt && dt.value) || '指定した日').replace(/-/g, '.') + '）に公開し、そのとき、ウォッチャーに新しい展覧会のお知らせ（A-N-01）を、オーナーに「公開しました」（A-E-04・mod-event@ にコピー）を送ります。'];
-  else lines = ['展覧会を公開し、オーナーに「内容を確認しました」（A-E-01・公開とウォッチャーに知らせた人数を書く）を、ウォッチャーに新しい展覧会のお知らせ（A-N-01）を送ります。'];
-  return '<br><br><strong>送られるメール</strong><br>' + lines.join('<br>') + '<br>デモでは実際には送りません。文面は <a class="ktn-guide-link" href="kotennavi-p90-9.html" target="_blank" rel="noopener">メールテンプレート管理（P90-9） →</a> で確かめられます。';
+  else if (sched && sched.value === 'scheduled') lines = ['オーナーに「内容を確認しました（公開日に公開）」（A-E-05）を送ります。', '公開日（' + ((dt && dt.value) || '指定した日').replace(/-/g, '.') + '）に公開し、そのとき、ウォッチャーに新しい展覧会のお知らせ（A-N-01）を、オーナーに「公開しました」（A-E-04・mod-event@ にコピー）を送ります。'];
+  else lines = ['展覧会を公開し、オーナーに「内容を確認し、公開しました」（A-E-01）を、ウォッチャーに新しい展覧会のお知らせ（A-N-01）を送ります。'];
+  var views = !first ? '' : sch ? mailView('A-E-05', 'オーナー', 'いま') + mailView('A-N-01', 'ウォッチャー', '公開日') + mailView('A-E-04', 'オーナー', '公開日')
+    : mailView('A-E-01', 'オーナー', 'いま') + mailView('A-N-01', 'ウォッチャー', 'いま');
+  return '<br><br><strong>送られるメール</strong><br>' + lines.join('<br>') + (views ? '<span class="p211-mailviews">' + views + '</span>' : '') + '<br>デモでは実際には送りません。押すと文面を開けます（この展覧会の値を入れた見本）。';
 }
 function confirmSave() {
   closeConfirmModal();
