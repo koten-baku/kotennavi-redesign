@@ -28715,7 +28715,7 @@ function P9021Data() {
     if (c.assignee) c.history.push({ at: c.received, who: c.assignee, what: '内容を確認した' });   /* デモ：前に操作した管理者 */
   });
 
-  /* 画面での操作（状態・担当・履歴・メモ・一時非公開）は sessionStorage に残す＝一覧と詳細を行き来しても変わらない（デモ） */
+  /* 画面での操作（状態・履歴・メモ・対応の手順の段・ひも付けたページ）は sessionStorage に残す＝一覧と詳細・編集画面を行き来しても変わらない（デモ・2026-12-18 に段とページを足した） */
   var KEY = 'ktn-p9021-cases';
   function readOv() { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function writeOv(o) { try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
@@ -28723,7 +28723,7 @@ function P9021Data() {
   CASES.forEach(function (c) { if (ov[c.id]) Object.keys(ov[c.id]).forEach(function (k) { c[k] = ov[c.id][k]; }); });
   function save(c) {
     var o = readOv();
-    o[c.id] = { status: c.status, history: c.history, memo: c.memo || '', hidden: !!c.hidden };
+    o[c.id] = { status: c.status, history: c.history, memo: c.memo || '', steps: c.steps || {}, target: c.target || null };
     writeOv(o);
   }
   function find(id) { for (var i = 0; i < CASES.length; i++) if (CASES[i].id === id) return CASES[i]; return null; }
@@ -28946,7 +28946,9 @@ KTN.pages['p90-21-1'] = function () {
      ① 内容を見る（開いた時点で済み）→ ② 該当ページを開いて確かめる → ③ 対応する（必要なときだけ）→ ④ 依頼主に知らせる。
      段の済み／要らないは c.steps に持ち、どれも「戻す」で未了に戻せる（戻したことも履歴に残る）。
      「完了にする」はいつでも押せ、済んでいない段は履歴に書き残すだけ（押せなくしない＝がちがちにしない）。
-     白紙からのメールは A だけ（E・L はテンプレートから・2026-12-18 ユーザー判断）。取り消せない操作（返金・強制キャンセル・削除）はこの画面に置かず、②で開いた先の画面で確認と権限つきで行う */
+     白紙からのメールは A だけ（E・L はテンプレートから・2026-12-18 ユーザー判断）。
+     対象ごとの操作（非公開・削除・取引の操作など）はこの画面に置かない＝②で開いた先の画面（編集画面の管理者の欄・取引管理）で行う。
+     この画面はどの対象にも共通の操作だけ（開く・記録する・知らせる）にし、機能を足したり変えたりしても直さなくて済むようにする（2026-12-18 ユーザー指示） */
   c.steps = c.steps || {};
   var NUM = ['', '①', '②', '③', '④'];
   var noPeer = !c.sender || c.sender.email === '—';   /* メールアドレスの無い件＝自動で届いた件（発送期限の超過・止めている申込・支払いの異議・キャンペーンの上限）＝知らせる相手がいない */
@@ -28975,22 +28977,21 @@ KTN.pages['p90-21-1'] = function () {
   function renderTarget() {
     var html = '';
     if (c.target) {
-      html += '<p class="p9021-target__name"><span class="p9021-target__type">' + (D.TARGET_LABEL[c.target.type] || 'ページ') + '</span>' + esc(c.target.name) +
-        (c.hidden ? '<span class="ktn-review-status ktn-review-status--cancelled">一時非公開</span>' : '') + '</p>' +
+      html += '<p class="p9021-target__name"><span class="p9021-target__type">' + (D.TARGET_LABEL[c.target.type] || 'ページ') + '</span>' + esc(c.target.name) + '</p>' +
         /* NID と URL（ドメインのあと）＝ほかの管理画面で探すときに使う（2026-11-16） */
         (c.target.nid || c.target.path ? '<p class="p9021-target__ids">' + (c.target.nid ? '<span>NID ' + esc(c.target.nid) + '</span>' : '') + (c.target.path ? '<span>URL /' + esc(c.target.path) + '</span>' : '') + '</p>' : '');
-    } else html += '<p class="p902-review-section__note">ページの指定なしで送られました（フッターのお問合わせなど）。関係するページがあれば、下の「ページをひも付ける」で足してください。</p>';
+    } else html += '<p class="p902-review-section__note">ページの指定なしで送られました（フッターのお問合わせなど）。関係するページがあれば、下の「この件の対象ページを登録する」で足してください。</p>';
     var acts = [], back = '?back=' + encodeURIComponent(location.pathname.split('/').pop() + location.search);
     if (c.target && c.target.url) acts.push('<a class="ktn-action-btn" href="' + c.target.url + '" target="_blank" rel="noopener">送信元のページを開く →</a>');
-    /* 編集画面（P2-11・P7-11・P8-11 などの「公開の状態と削除」もここから。終わったらこの件へ戻る＝?back・2026-11-01） */
+    /* 編集画面（対象の非公開・削除は、編集画面の管理者の欄「公開の状態と削除」で行う＝この画面に対象ごとの操作を置かない・2026-12-18。終わったらこの件へ戻る＝?back） */
     if (c.target && D.EDIT_URL[c.target.type]) acts.push('<a class="ktn-action-btn" href="' + D.EDIT_URL[c.target.type] + back + '">編集画面を開く →</a>');
     if (/^(txn|ship|hold|dispute)$/.test(c.type)) acts.push('<a class="ktn-action-btn" href="kotennavi-p90-13.html' + (c.txn ? '?q=' + c.txn : '') + '">' + (c.type === 'hold' ? 'この申込を取引管理で開く →' : 'この取引を取引管理で開く →') + '</a>');   /* その取引を開いた状態で（2026-12-07） */
     if (c.type === 'camp') acts.push('<a class="ktn-action-btn" href="kotennavi-p90-20.html">LIAISON+ の設定を開く →</a>');
     if (acts.length) html += '<div class="p9021-target__acts">' + acts.join('') + '</div>';
     $('p9021Target').innerHTML = html;
-    $('p9021Link').querySelector('.p9021-link__sum').textContent = c.target ? 'ひも付けるページを変える（違うとき）' : 'ページをひも付ける（無いとき）';
+    $('p9021Link').querySelector('.p9021-link__sum').textContent = c.target ? 'この件の対象ページを直す（違うとき）' : 'この件の対象ページを登録する（無いとき）';
   }
-  /* ページをひも付ける（NID・URL のドメインのあと）。前のひも付けは履歴に残す */
+  /* この件の対象ページを登録する・直す（NID・URL のドメインのあと）＝件の側の控えだけを変える（対象のページの中身は変えない）。前のページは履歴に残す */
   var PREFIX = { exhibition: 'kotennavi-p2.html', artwork: 'kotennavi-p6.html', creator: 'kotennavi-p3.html', gallery: 'kotennavi-p4.html', article: 'kotennavi-p7.html', review: 'kotennavi-p8.html' };
   $('p9021LinkBtn').addEventListener('click', function () {
     var v = KTN.sitePath ? KTN.sitePath($('p9021LinkIn').value) : $('p9021LinkIn').value.trim(), err = $('p9021LinkErr');
@@ -29000,26 +29001,9 @@ KTN.pages['p90-21-1'] = function () {
     var prev = c.target ? c.target.name : '';
     c.target = { type: ty, name: 'ひも付けたページ', nid: nid, path: onlyNid ? '' : v, url: ty ? PREFIX[ty] : '' };
     $('p9021LinkIn').value = ''; $('p9021Link').open = false;
-    touch(); log('ページをひも付けた（' + (nid ? 'NID ' + nid : '') + (nid && c.target.path ? '・' : '') + (c.target.path ? 'URL /' + c.target.path : '') + (prev ? '・前：' + prev : '') + '）');
-    D.save(c); renderAll(); KTN.toast('ページをひも付けました（デモ）');
+    touch(); log('この件の対象ページを' + (prev ? '直した' : '登録した') + '（' + (nid ? 'NID ' + nid : '') + (nid && c.target.path ? '・' : '') + (c.target.path ? 'URL /' + c.target.path : '') + (prev ? '・前：' + prev : '') + '）');
+    D.save(c); renderAll(); KTN.toast('この件の対象ページを' + (prev ? '直しました' : '登録しました') + '（デモ）');
   });
-
-  /* ── ③ この画面でできる操作（問題報告の一時非公開）。ほかは②で開いた画面で ── */
-  function renderHere() {
-    var h = '';
-    if (c.type === 'report' && c.target) h += '<button type="button" class="ktn-op-btn ktn-op-btn--sm ' + (c.hidden ? '' : 'ktn-op-btn--danger-outline') + '" id="p9021HideBtn">' + (c.hidden ? '公開に戻す' : '一時非公開にする') + '</button>';
-    $('p9021Here').innerHTML = h; $('p9021Here').hidden = !h;
-    var hb = $('p9021HideBtn');
-    if (hb) hb.addEventListener('click', function () {
-      c.hidden = !c.hidden;
-      log(c.hidden ? '対象を一時非公開にした' : '対象を公開に戻した');
-      /* 操作の記録：理由はお問合わせ・報告から自動で（受付番号と報告の理由・2026-11-01） */
-      var TT = { exhibition: 'exh', article: 'article', review: 'review', artwork: 'work', creator: 'creator', gallery: 'gallery', comment: 'comment' };
-      KTN.auditRecord(c.hidden ? '非公開' : '公開に戻す', { t: TT[c.target.type] || '', name: c.target.name, url: c.target.url }, c.hidden ? '問題報告への対応（' + c.id + '・' + c.subject + '）' : '');
-      touch(); D.save(c); renderAll();
-      KTN.toast(c.hidden ? '一時非公開にしました（デモ）' : '公開に戻しました（デモ）');
-    });
-  }
 
   /* ── 段の状態と、段の下のボタン（済み・要らない＝中身と「戻す」／まだ＝その段を済ませるボタン） ── */
   function stepDone(n) { return n === 4 && noPeer ? true : !!c.steps[n]; }
@@ -29141,7 +29125,7 @@ KTN.pages['p90-21-1'] = function () {
   }
 
   function renderAll() {
-    renderHead(); renderTarget(); renderHere(); renderSteps(); renderHistory();
+    renderHead(); renderTarget(); renderSteps(); renderHistory();
     statSel.value = c.status;
     var hs = D.handlers(c); $('p9021Handlers').textContent = hs.length ? hs.join('・') : 'まだいません';
     $('p9021ReplyOpenBtn').hidden = !TPL.length;

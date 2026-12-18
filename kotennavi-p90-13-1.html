@@ -130,13 +130,13 @@
           <div class="p9021-step__body"><div id="p9021Body"></div></div>
         </section>
 
-        <!-- ② 該当ページを開いて確かめる（ページが無い・違うときは NID・URL でひも付ける） -->
+        <!-- ② 該当ページを開いて確かめる（ページが無い・違うときは、この件の対象ページを NID・URL で登録する・直す＝件の側の控えだけ） -->
         <section class="p9021-step" id="p9021Step2" data-step="2">
           <div class="p9021-step__head"><span class="p9021-step__num">2</span><h4 class="p9021-step__title">該当ページを開いて確かめる</h4><span class="p9021-step__state" data-step-state></span></div>
           <div class="p9021-step__body">
             <div class="p9021-target" id="p9021Target"></div>
             <details class="p9021-link" id="p9021Link">
-              <summary class="p9021-link__sum">ページをひも付ける（無いとき・違うとき）</summary>
+              <summary class="p9021-link__sum">この件の対象ページを登録する（無いとき）</summary>
               <div class="p9021-link__row">
                 <input type="text" class="p211-input p90cm-nid" id="p9021LinkIn" placeholder="例：198650・exhibition/198650">
                 <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021LinkBtn">ひも付ける</button>
@@ -147,12 +147,11 @@
           </div>
         </section>
 
-        <!-- ③ 対応する（実際の操作は②で開いた画面で。権限が無ければ A に依頼。何をしたかをここに残す） -->
+        <!-- ③ 対応する（実際の操作は②で開いた画面で＝この画面に対象ごとの操作を置かない・2026-12-18。権限が無ければ A に依頼。何をしたかをここに残す） -->
         <section class="p9021-step" id="p9021Step3" data-step="3">
           <div class="p9021-step__head"><span class="p9021-step__num">3</span><h4 class="p9021-step__title">対応する<span class="p9021-step__opt">必要なときだけ</span></h4><span class="p9021-step__state" data-step-state></span></div>
           <div class="p9021-step__body">
-            <p class="p902-review-section__note">実際の操作は、②で開いた画面で行います。この画面でできる操作はここに出します。自分ではできない操作は A に依頼してください。</p>
-            <div class="p9021-target__acts" id="p9021Here"></div>
+            <p class="p902-review-section__note">実際の操作（非公開・削除・取引の操作など）は、②で開いた画面で行います。自分ではできない操作は A に依頼してください。</p>
             <!-- A への依頼（L・E が、自分ではできない操作を A に頼む・A には出さない・2026-11-18） -->
             <div class="p9021-areq" id="p9021AreqBlock" hidden>
               <p class="p902-review-section__note">取引の強制キャンセル・完了後の返金・作品の削除・ロールの取消など（admin@ にメールが届きます）。</p>

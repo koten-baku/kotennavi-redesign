@@ -2142,12 +2142,25 @@ function ktnAdminOwnerGate(deny) {
     '操作する権限がありません。</p><a class="ktn-action-btn" href="kotennavi-p90.html">管理者メニューへ →</a></div>');
 }
 
-/* ── 編集画面の「公開の状態と削除」（data-admin-ops・P2-11・P7-11・P8-11・2026-11-01 ユーザー提案）──
+/* ── 編集画面の「公開の状態と削除」（data-admin-ops・P2-11・P3-11・P4-11・P6-11・P7-11・P8-11・2026-11-01 ユーザー提案／2026-12-18 に P3-11・P4-11・P6-11 へ広げた）──
+   対象ごとの非公開・削除は、この編集画面の管理者の欄で行う（P90-21-1 などの件の詳細には置かない＝機能を足しても件の詳細を直さなくて済む・2026-12-18 ユーザー指示）。
    管理者（E 以上＝編集画面を開ける人）が、内容を確かめたその場で非公開・公開に戻す・削除できる（P90-3 の一覧へ戻らなくてよい）。
    <div class="ktn-admin-note ktn-admin-ops" data-admin-ops="展覧会" data-name="…" data-status="public" data-back="…" hidden></div>
    data-status＝public／hidden（data-status-confirm があれば、P2-11 のデモの「確認前」＝確認待ちとして非公開を出さない）。
    出すのは編集のときだけ（新規・クローンでは出さない）。削除は理由のモーダル（KTN.adminDelete＝A-D-01J）のあと、元の画面へ戻る
-   （?back=…＝P90-21 のお問合わせ・報告などから来たとき／無ければ data-back＝P90-3 のそのタブ）。保存していない変更があるときは先に知らせる。 */
+   （?back=…＝P90-21 のお問合わせ・報告などから来たとき／無ければ data-back＝P90-3 のそのタブ）。保存していない変更があるときは先に知らせる。
+   削除の決まりは P90 の一覧と同じ1か所から読む：data-cm＝KTN.CM_CFG のキー（creator・gallery）と data-cm-row＝その行の id で、deleteLevel（A だけ）・beforeDelete（LIAISON+ の状態の確かめ）・deleteNote を使う。
+   一覧の設定が無い種類は data-del-level（例：作品＝A）。削除できない管理者には削除のボタンを出さない（一覧と同じ）。 */
+function ktnOpsCm(el) {
+  var f = el.dataset.cm && KTN.CM_CFG && KTN.CM_CFG[el.dataset.cm]; if (!f) return null;
+  var cfg = f(), row = (cfg.rows || []).filter(function (r) { return r.id === el.dataset.cmRow; })[0];
+  return { cfg: cfg, row: row || { title: el.dataset.name } };
+}
+function ktnOpsCanDelete(el) {
+  var cm = ktnOpsCm(el), need = el.dataset.delLevel || (cm && cm.cfg.deleteLevel) || 'E';
+  if (!KTN.ADMIN_LEVELS || !KTN.adminLevel) return true;
+  return KTN.ADMIN_LEVELS[KTN.adminLevel()].n >= KTN.ADMIN_LEVELS[need].n;
+}
 var ktnEditDirty = false;
 document.addEventListener('input', function (e) {
   if (e.target.closest && e.target.closest('.ktn-mgmt-wrap') && !e.target.closest('[data-admin-ops]')) ktnEditDirty = true;
@@ -2176,7 +2189,7 @@ function ktnAdminOps() {
         (st === 'review' ? '' : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-ops="vis">' + (st === 'hidden' ? '公開に戻す' : '非公開にする') + '</button>') +
         /* 確認待ちの展覧会：オーナーに内容を問い合わせる（S-E-03・P90-5 と同じ・2026-11-14 ユーザー指示） */
         (st === 'review' && el.dataset.adminOps === '展覧会' && KTN.mailSend ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-ops="ask">内容を問い合わせる</button>' : '') +
-        '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-ops="del"' + (ktnOpsApply(el) ? ' disabled' : '') + '>削除</button></span></div>' +
+        (ktnOpsCanDelete(el) ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-ops="del"' + (ktnOpsApply(el) ? ' disabled' : '') + '>削除</button>' : '') + '</span></div>' +
         ktnOpsApplyNote(el) +
         (st === 'review' && KTN.exhAsk ? KTN.exhAsk.html(el.dataset.nid) : '') +
       ktnAdminOpsLog(el);
@@ -2230,6 +2243,9 @@ document.addEventListener('click', function (e) {
     }
   } else {
     if (ktnOpsApply(el)) return;   /* 申込があるあいだは削除しない */
+    var cm = ktnOpsCm(el);
+    if (cm && cm.cfg.beforeDelete && cm.cfg.beforeDelete(cm.row) === false) return;   /* クリエイター・ギャラリー：LIAISON+ が申込なしか取消のときだけ（P90-7・P90-8 と同じ） */
+    var cmNote = cm && cm.cfg.deleteNote ? cm.cfg.deleteNote(cm.row) : '';
     var back = ktnAdminOpsBack(el);
     /* 確認待ちの展覧会＝確認の結果としての削除。理由を選ぶと、オーナーに A-D-06 が自動で届く（2026-11-14） */
     var review = kind === '展覧会' && el.hasAttribute('data-status-confirm') && window.demoConfirmed === false;
@@ -2240,7 +2256,7 @@ document.addEventListener('click', function (e) {
     KTN.adminDelete({ kind: kind, name: name, reasons: review ? KTN.REVIEW_DELETE_REASONS : reqOpen ? ['オーナーの依頼による削除'].concat(KTN.DELETE_REASONS || []) : null,
       mail: reqOpen ? { screen: 'p90-5', keys: ['delreq-done'], heading: 'オーナーへのお知らせ（任意）', lead: 'オーナー（' + owner + '）に、展覧会を削除したことを知らせます。',
         tokens: function () { return { userName: owner, exhibitionName: name, requestedAt: dq.at || '', commonFooter: '（共通のフッター）' }; }, done: 'オーナーにお知らせを送りました（デモ）' } : null,
-      note: (reqOpen ? 'オーナーから削除の依頼（' + (dq.at || '') + '・' + (dq.reason || '') + '）が出ています。ここで削除すると、その依頼を処理したことになり、P90-5 の「管理者の処理結果」に残ります。' : '') + (ktnEditDirty ? '保存していない変更があります（保存されません）。' : '') + (review ? KTN.REVIEW_DELETE_NOTE : '削除すると元に戻せません。理由は、削除の通知として管理者あてのメールで届き、記録に残ります。') + '削除のあと、元の画面へ戻ります。',
+      note: cmNote + (reqOpen ? 'オーナーから削除の依頼（' + (dq.at || '') + '・' + (dq.reason || '') + '）が出ています。ここで削除すると、その依頼を処理したことになり、P90-5 の「管理者の処理結果」に残ります。' : '') + (ktnEditDirty ? '保存していない変更があります（保存されません）。' : '') + (review ? KTN.REVIEW_DELETE_NOTE : '削除すると元に戻せません。理由は、削除の通知として管理者あてのメールで届き、記録に残ります。') + '削除のあと、元の画面へ戻ります。',
       done: review ? '削除しました。オーナーに理由をお知らせしました（デモ）' : null,
       onDone: function (r) { if (review && KTN.exhAsk) KTN.exhAsk.clear(el.dataset.nid); ktnAdminOpsRecord(el, '削除', KTN.reasonText(r));
         if (reqOpen) { KTN.exhDelReq.remove(el.dataset.nid); KTN.exhDelReq.done({ nid: el.dataset.nid, title: name, who: dq.who || owner, role: dq.role || '', uid: dq.uid || '', term: (dq.start || '') + ' 〜 ' + (dq.end || ''), reqAt: dq.at, reqReason: dq.reason, result: 'deleted', why: KTN.reasonText(r) + '（P2-11 から削除）', by: KTN.adminMeText ? KTN.adminMeText() : '' }); return; }   /* オーナーへのお知らせを送れるように、ページは移らない */

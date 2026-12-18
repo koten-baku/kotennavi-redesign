@@ -488,6 +488,9 @@
         <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p611AdminComment" placeholder="例：2026-07-20 メイン画像の解像度が低いため差し替えを依頼。"></textarea>
       </div>
 
+      <!-- 公開の状態と削除（管理者・編集のときだけ。common.js ktnAdminOps が描く。削除は A だけ＝P90-23 と同じ・2026-12-18） -->
+      <div class="ktn-admin-note ktn-admin-ops" data-admin-ops="作品" data-audit-type="work" data-mode-var="P611_MODE" data-name="オノマトペの庭" data-nid="31024" data-status="public" data-del-level="A" data-back="kotennavi-p90-23.html" hidden></div>
+
       <!-- 送信バー（sticky） -->
       <div class="p211-submit-bar p211-submit-bar--stacked">
         <div class="p211-submit-bar__row">
@@ -520,7 +523,9 @@ KTN.init({ page: 'p6-11', role: 'creator' });
 var MODE_TITLES = { new: '新規作品を投稿', edit: '作品を編集', clone: '作品をクローンで作成' };
 var MODE_SUBMIT = { new: '保存する', edit: '保存する', clone: '保存する' };
 
+var P611_MODE = 'edit';   /* 管理者の「公開の状態と削除」を編集のときだけ出すため（common.js ktnAdminOps の data-mode-var） */
 function setDemoMode(mode) {
+  P611_MODE = mode;
   ['new', 'edit', 'clone'].forEach(function (m) {
     var btn = document.getElementById('dbar' + m.charAt(0).toUpperCase() + m.slice(1));
     if (btn) btn.classList.toggle('on', m === mode);
