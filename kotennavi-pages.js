@@ -29809,8 +29809,8 @@ KTN.pages['p90-5'] = function () {
   function doneRender() {
     if (!doneBox || !KTN.exhDelReq) return;
     var h = KTN.exhDelReq.history(30), e = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-    doneBox.innerHTML = '<h3 class="p905-ownerdel__title">処理した依頼<span class="ktn-count">直近30日・' + h.length + '件</span></h3>' +
-      (h.length ? '<div class="p315-archive-table-wrap"><table class="p315-archive-table p905-deldone__table" aria-label="処理した依頼"><thead><tr><th>展覧会名</th><th>オーナー</th><th>処理</th><th>処理の理由</th><th>処理した管理者</th><th>処理した日時</th></tr></thead><tbody>' +
+    doneBox.innerHTML = '<h3 class="p905-ownerdel__title">管理者の処理結果<span class="ktn-count">直近30日・' + h.length + '件</span></h3>' +
+      (h.length ? '<div class="p315-archive-table-wrap"><table class="p315-archive-table p905-deldone__table" aria-label="管理者の処理結果"><thead><tr><th>展覧会名</th><th>オーナー</th><th>処理</th><th>処理の理由</th><th>処理した管理者</th><th>処理した日時</th></tr></thead><tbody>' +
         h.map(function (x) {
           return '<tr><td data-label="展覧会名"><span class="p90cm-title">' + e(x.title) + '</span><span class="p905-who__meta">NID ' + e(x.nid) + '・会期 ' + e(x.term) + '</span></td>' +
             '<td data-label="オーナー"><span class="cb cb-person cb-' + x.role + '">' + x.role + '</span><span class="p905-who">' + e(x.who) + '</span><span class="p905-who__meta">' + e(x.uid) + '</span><span class="p905-who__meta">依頼 ' + e(x.reqAt) + '・' + e(x.reqReason) + '</span></td>' +
@@ -29819,7 +29819,7 @@ KTN.pages['p90-5'] = function () {
             '<td data-label="処理した管理者">' + e(x.by || '—') + '</td>' +
             '<td data-label="処理した日時">' + e(x.at) + '</td></tr>';
         }).join('') + '</tbody></table></div>'
-        : '<p class="p905-ownerdel__none">直近30日に処理した依頼はありません。</p>');
+        : '<p class="p905-ownerdel__none">直近30日の処理結果はありません。</p>');
   }
   doneRender();
   if (drBox) drBox.addEventListener('click', function (e) {

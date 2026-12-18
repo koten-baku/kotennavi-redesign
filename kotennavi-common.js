@@ -2233,10 +2233,18 @@ document.addEventListener('click', function (e) {
     var back = ktnAdminOpsBack(el);
     /* 確認待ちの展覧会＝確認の結果としての削除。理由を選ぶと、オーナーに A-D-06 が自動で届く（2026-11-14） */
     var review = kind === '展覧会' && el.hasAttribute('data-status-confirm') && window.demoConfirmed === false;
-    KTN.adminDelete({ kind: kind, name: name, reasons: review ? KTN.REVIEW_DELETE_REASONS : null,
-      note: (ktnEditDirty ? '保存していない変更があります（保存されません）。' : '') + (review ? KTN.REVIEW_DELETE_NOTE : '削除すると元に戻せません。理由は、削除の通知として管理者あてのメールで届き、記録に残ります。') + '削除のあと、元の画面へ戻ります。',
+    /* オーナーから削除の依頼が出ている展覧会を、ここ（P2-11）で削除したとき（2026-12-08 ユーザーの問い）：P90-5 で削除したのと同じに扱う＝
+       依頼を処理したことにして P90-5 の「管理者の処理結果」に残し、オーナーへのお知らせ（S-D-01）の欄を出す（前は依頼が「依頼中」のまま残っていた） */
+    var dq = kind === '展覧会' && KTN.exhDelReq ? KTN.exhDelReq.get(el.dataset.nid) : null, reqOpen = !!(dq && dq.status === 'requested');
+    var owner = (document.querySelector('.ktn-mgmt-context__owner a') || {}).textContent || (dq && dq.who) || '';
+    KTN.adminDelete({ kind: kind, name: name, reasons: review ? KTN.REVIEW_DELETE_REASONS : reqOpen ? ['オーナーの依頼による削除'].concat(KTN.DELETE_REASONS || []) : null,
+      mail: reqOpen ? { screen: 'p90-5', keys: ['delreq-done'], heading: 'オーナーへのお知らせ（任意）', lead: 'オーナー（' + owner + '）に、展覧会を削除したことを知らせます。',
+        tokens: function () { return { userName: owner, exhibitionName: name, requestedAt: dq.at || '', commonFooter: '（共通のフッター）' }; }, done: 'オーナーにお知らせを送りました（デモ）' } : null,
+      note: (reqOpen ? 'オーナーから削除の依頼（' + (dq.at || '') + '・' + (dq.reason || '') + '）が出ています。ここで削除すると、その依頼を処理したことになり、P90-5 の「管理者の処理結果」に残ります。' : '') + (ktnEditDirty ? '保存していない変更があります（保存されません）。' : '') + (review ? KTN.REVIEW_DELETE_NOTE : '削除すると元に戻せません。理由は、削除の通知として管理者あてのメールで届き、記録に残ります。') + '削除のあと、元の画面へ戻ります。',
       done: review ? '削除しました。オーナーに理由をお知らせしました（デモ）' : null,
-      onDone: function (r) { if (review && KTN.exhAsk) KTN.exhAsk.clear(el.dataset.nid); ktnAdminOpsRecord(el, '削除', KTN.reasonText(r)); setTimeout(function () { location.href = back; }, 700); } });
+      onDone: function (r) { if (review && KTN.exhAsk) KTN.exhAsk.clear(el.dataset.nid); ktnAdminOpsRecord(el, '削除', KTN.reasonText(r));
+        if (reqOpen) { KTN.exhDelReq.remove(el.dataset.nid); KTN.exhDelReq.done({ nid: el.dataset.nid, title: name, who: dq.who || owner, role: dq.role || '', uid: dq.uid || '', term: (dq.start || '') + ' 〜 ' + (dq.end || ''), reqAt: dq.at, reqReason: dq.reason, result: 'deleted', why: KTN.reasonText(r) + '（P2-11 から削除）', by: KTN.adminMeText ? KTN.adminMeText() : '' }); return; }   /* オーナーへのお知らせを送れるように、ページは移らない */
+        setTimeout(function () { location.href = back; }, 700); } });
   }
 });
 /* デモバーの切替（新規・編集・クローン・確認前／確認済）のあとに描き直す */
@@ -3703,7 +3711,7 @@ function getActions(page, role) {
     if (role === 'creator' || role === 'gallery')
       return cmn + p26Guide + editBtn + dd('オーナーメニュー', p2OwnerMenuItems());
     if (role === 'admin')
-      return cmn + p26Guide + editBtn + dd('オーナーメニュー', p2OwnerMenuItems()) + dd('管理者', p2AdminMenuItems());
+      return cmn + p26Guide + editBtn + dd('オーナーメニュー', p2OwnerMenuItems()) + dd('管理者メニュー', p2AdminMenuItems());
     return cmn;
   }
 
@@ -3719,11 +3727,11 @@ function getActions(page, role) {
     const guideUrl = page === 'p2-12' ? './kotennavi-p70-1.html#listing-flow' : page === 'p2-121' ? './kotennavi-p70-2.html#setup' : guideAnchor ? guideFile + guideAnchor : '';
     const guideBtn = owbtn('info', 'ガイド', guideUrl ? `window.open('${guideUrl}','_blank')` : '');
     /* P2-11（展覧会の編集）はオーナーメニューを出さない（2026-11-04 ユーザー指示）：編集の画面からほかの管理へ移る必要はなく、削除はページの下の「削除」で行う */
-    if (page === 'p2-11') return guideBtn + (role === 'admin' ? dd('管理者', p2AdminMenuItems(page)) : '');
+    if (page === 'p2-11') return guideBtn + (role === 'admin' ? dd('管理者メニュー', p2AdminMenuItems(page)) : '');
     if (role === 'creator' || role === 'gallery')
       return guideBtn + dd('オーナーメニュー', p2OwnerMenuItems(page));
     if (role === 'admin')
-      return guideBtn + dd('オーナーメニュー', p2OwnerMenuItems(page)) + dd('管理者', p2AdminMenuItems(page));
+      return guideBtn + dd('オーナーメニュー', p2OwnerMenuItems(page)) + dd('管理者メニュー', p2AdminMenuItems(page));
     return '';
   }
 
@@ -3735,7 +3743,7 @@ function getActions(page, role) {
     if (role === 'creator')
       return cmn + dd('オーナーメニュー', p3OwnerMenuItems());
     if (role === 'admin')
-      return cmn + dd('オーナーメニュー', p3OwnerMenuItems()) + dd('管理者', p3AdminMenuItems());
+      return cmn + dd('オーナーメニュー', p3OwnerMenuItems()) + dd('管理者メニュー', p3AdminMenuItems());
     return cmn;
   }
 
@@ -3761,7 +3769,7 @@ function getActions(page, role) {
     const guideUrl = P3_GUIDE[page] || '';
     const guideBtn = owbtn('info', 'ガイド', guideUrl ? `window.open('${guideUrl}','_blank')` : '');
     if (role === 'creator') return guideBtn + dd('オーナーメニュー', p3OwnerMenuItems(page));
-    if (role === 'admin') return guideBtn + dd('オーナーメニュー', p3OwnerMenuItems(page)) + dd('管理者', p3AdminMenuItems(page));
+    if (role === 'admin') return guideBtn + dd('オーナーメニュー', p3OwnerMenuItems(page)) + dd('管理者メニュー', p3AdminMenuItems(page));
     return '';
   }
 
@@ -3773,7 +3781,7 @@ function getActions(page, role) {
     if (role === 'gallery')
       return cmn + dd('オーナーメニュー', p4OwnerMenuItems());
     if (role === 'admin')
-      return cmn + dd('オーナーメニュー', p4OwnerMenuItems()) + dd('管理者', p4AdminMenuItems());
+      return cmn + dd('オーナーメニュー', p4OwnerMenuItems()) + dd('管理者メニュー', p4AdminMenuItems());
     return cmn;
   }
 
@@ -3799,7 +3807,7 @@ function getActions(page, role) {
     const guideUrl = P4_GUIDE[page] || '';
     const guideBtn = owbtn('info', 'ガイド', guideUrl ? `window.open('${guideUrl}','_blank')` : '');
     if (role === 'gallery') return guideBtn + dd('オーナーメニュー', p4OwnerMenuItems(page));
-    if (role === 'admin') return guideBtn + dd('オーナーメニュー', p4OwnerMenuItems(page)) + dd('管理者', p4AdminMenuItems(page));
+    if (role === 'admin') return guideBtn + dd('オーナーメニュー', p4OwnerMenuItems(page)) + dd('管理者メニュー', p4AdminMenuItems(page));
     return '';
   }
 
@@ -3836,7 +3844,7 @@ function getActions(page, role) {
     if (role === 'user+' || role === 'creator' || role === 'gallery')
       return cmn + guideBtn + dd('myメニュー', p5SettingsMenuItems());
     if (role === 'admin')
-      return cmn + guideBtn + dd('myメニュー', p5SettingsMenuItems()) + dd('管理者', p5AdminMenuItems());
+      return cmn + guideBtn + dd('myメニュー', p5SettingsMenuItems()) + dd('管理者メニュー', p5AdminMenuItems());
     return '';
   }
 
@@ -3852,7 +3860,7 @@ function getActions(page, role) {
     if (role === 'creator' || role === 'gallery')
       return cmn + editBtn + dd('オーナーメニュー', p6OwnerItems(page, role));
     if (role === 'admin')
-      return cmn + editBtn + dd('オーナーメニュー', p6OwnerItems(page, 'admin')) + dd('管理者', p6AdminItems(page));
+      return cmn + editBtn + dd('オーナーメニュー', p6OwnerItems(page, 'admin')) + dd('管理者メニュー', p6AdminItems(page));
     return cmn;
   }
 
@@ -3874,7 +3882,7 @@ function getActions(page, role) {
     const guideAnchor = P6_GUIDE_ANCHOR[page] || '';
     const guideBtn = owbtn('info', 'ガイド', guideAnchor ? `window.open('${guideFile}${guideAnchor}','_blank')` : '');
     if (role === 'creator' || role === 'gallery') return guideBtn + dd('オーナーメニュー', p6OwnerItems(page, role));
-    if (role === 'admin') return guideBtn + dd('オーナーメニュー', p6OwnerItems(page, 'admin')) + dd('管理者', p6AdminItems(page));
+    if (role === 'admin') return guideBtn + dd('オーナーメニュー', p6OwnerItems(page, 'admin')) + dd('管理者メニュー', p6AdminItems(page));
     return '';
   }
 
@@ -3886,13 +3894,13 @@ function getActions(page, role) {
     if (role === 'creator' || role === 'gallery')
       return cmn + owbtn('edit', '編集') + dd('オーナーメニュー', p7OwnerItems());
     if (role === 'admin')
-      return cmn + owbtn('edit', '編集') + dd('オーナーメニュー', p7OwnerItems()) + dd('管理者', p7AdminItems());
+      return cmn + owbtn('edit', '編集') + dd('オーナーメニュー', p7OwnerItems()) + dd('管理者メニュー', p7AdminItems());
     return cmn;
   }
 
   if (page === 'p7-11') {
     if (role === 'creator' || role === 'gallery') return owbtn('info', 'ガイド');
-    if (role === 'admin') return owbtn('info', 'ガイド') + sep() + dd('管理者', ddi('info', '詳細'));
+    if (role === 'admin') return owbtn('info', 'ガイド') + sep() + dd('管理者メニュー', ddi('info', '詳細'));
     return '';
   }
 
@@ -3902,34 +3910,34 @@ function getActions(page, role) {
     if (role === 'guest' || role === 'login')
       return cmn + ddMore(reportItem(page));
     if (role === 'admin')   /* 編集＝P8-11 を開く（行き先が無く動かなかった・2026-11-01） */
-      return cmn + dd('管理者', ddi('edit', '編集', false, "location.href='./kotennavi-p8-11.html'") + ddSep() + ddi('trash', '削除', true));
+      return cmn + dd('管理者メニュー', ddi('edit', '編集', false, "location.href='./kotennavi-p8-11.html'") + ddSep() + ddi('trash', '削除', true));
     return cmn;
   }
 
   if (page === 'p8-11') {
     /* 編集画面の中なので「編集」は出さない（P61-11 と同じ）。非公開・削除は管理者の欄「公開の状態と削除」にもある。ガイド＝P60-5 のレビュー（2026-12-02） */
     var p811Guide = owbtn('info', 'ガイド', "window.open('./kotennavi-p60-5.html#review','_blank')");
-    if (role === 'admin') return p811Guide + dd('管理者', ddi('trash', '削除', true));
+    if (role === 'admin') return p811Guide + dd('管理者メニュー', ddi('trash', '削除', true));
     return p811Guide;
   }
 
   /* ── P61 お知らせ ── */
   if (page === 'p61') {
     if (role === 'admin')
-      return dd('管理者', ddi('plus', '新規作成', false, "location.href='./kotennavi-p61-11.html'"));
+      return dd('管理者メニュー', ddi('plus', '新規作成', false, "location.href='./kotennavi-p61-11.html'"));
     return '';
   }
 
   if (page === 'p61-1') {
     const cmn = shareBtn() + sep();
     if (role === 'admin')
-      return cmn + dd('管理者', ddi('edit', '編集', false, "location.href='./kotennavi-p61-11.html'") + ddSep() + ddi('trash', '削除', true));
+      return cmn + dd('管理者メニュー', ddi('edit', '編集', false, "location.href='./kotennavi-p61-11.html'") + ddSep() + ddi('trash', '削除', true));
     return cmn;
   }
 
   if (page === 'p61-11') {
     /* ほかの管理者のページと同じく「マニュアル」（P90-29 のお知らせを直す箇所・2026-12-01 ユーザー指摘＝ガイドのリンクが無かった） */
-    if (role === 'admin') return owbtn('info', 'マニュアル', "location.href='./kotennavi-p90-29.html#a-texts'") + dd('管理者', ddi('trash', '削除', true));
+    if (role === 'admin') return owbtn('info', 'マニュアル', "location.href='./kotennavi-p90-29.html#a-texts'") + dd('管理者メニュー', ddi('trash', '削除', true));
     return '';
   }
 
@@ -3942,13 +3950,13 @@ function getActions(page, role) {
      軸ページ側の設定（導入文・注目のエリア）は P10-4 系のメニューが持つので重複させない。 */
   /* ── P1 トップ：運営が決める部分（巻頭の見出し・PICK UP）は P90-19「トップページの管理」（2026-10-07） ── */
   if (page === 'p1') {
-    if (role === 'admin') return dd('管理者',
+    if (role === 'admin') return dd('管理者メニュー',
       ddi('grid', 'PICK UP を編集', false, "location.href='./kotennavi-p90-19.html#pickup'") +
       ddi('edit', '巻頭の見出しを編集', false, "location.href='./kotennavi-p90-19.html'"));
     return '';
   }
   if (page === 'p10') {
-    if (role === 'admin') return dd('管理者',
+    if (role === 'admin') return dd('管理者メニュー',
       ddi('grid', 'ピックアップを編集', false, "location.href='./kotennavi-p90-17.html#p9017-picks'") +
       ddi('edit', '季節の言葉を編集', false, "location.href='./kotennavi-p90-17.html#p9017-season'"));
     return '';
@@ -3962,7 +3970,7 @@ function getActions(page, role) {
      （2026-09-23・ユーザー指示）。 */
   var P10_KIND = { 'p10-1': 'work', 'p10-2': 'creator', 'p10-3': 'gallery', 'p10-5': 'work', 'p10-6': 'creator', 'p10-7': 'gallery' };
   if (P10_KIND[page]) {
-    if (role === 'admin') return dd('管理者',
+    if (role === 'admin') return dd('管理者メニュー',
       ddi('grid', '検索・特集管理をひらく', false,
         "location.href='./kotennavi-p90-17.html?kind=" + P10_KIND[page] + "'"));
     return '';
@@ -3977,7 +3985,7 @@ function getActions(page, role) {
      100枚以上の管理URLができてしまう。?ax= でその軸のタブを開いた状態で着地させる。 */
   var AXKIND = { 'p10-4-2': 'area', 'p10-4-1': 'year', 'p10-4-3': 'archive', 'p10-4-4': 'genre', 'p10-4-5': 'access' };
   if (AXKIND[page]) {
-    if (role === 'admin') return dd('管理者',
+    if (role === 'admin') return dd('管理者メニュー',
       ddi('edit', '導入文を編集', false, "location.href='./kotennavi-p90-17.html?ax=" + AXKIND[page] + "'") +
       ddi('grid', 'ハブへの掲載設定', false, "location.href='./kotennavi-p90-17.html#p9017-hl'"));
     return '';
@@ -3989,7 +3997,7 @@ function getActions(page, role) {
      P10-4 自身の導入文は HTML 直書きの固定文なので、ここに「導入文を編集」は出さない（追174-90）。
      編集できる導入文は軸ページ（P10-4-2〜5）の分だけで、そちらは P90-17 の「軸ページ一覧」が持つ。 */
   if (page === 'p10-4') {
-    if (role === 'admin') return dd('管理者',
+    if (role === 'admin') return dd('管理者メニュー',
       ddi('grid', '注目のエリアの選定設定', false, "location.href='./kotennavi-p90-17.html#p9017-hl'"));
     return '';
   }
@@ -4003,17 +4011,17 @@ function getActions(page, role) {
   /* ガイドの「編集」＝P60-21 ガイドの編集（?page= でそのガイド・2026-11-01） */
   /* よくある質問のページ（P60-5〜7）は、Q&A の本文を P90-24「Q&A 管理」で直す（2026-11-07） */
   if (['p60-5', 'p60-6', 'p60-7'].includes(page)) {
-    if (role === 'admin') return dd('管理者', (page === 'p60-5' ? ddi('edit', 'ガイドの編集', false, "location.href='./kotennavi-p60-21.html?page=" + page + "'") : '') + ddi('edit', 'Q&A 管理', false, "location.href='./kotennavi-p90-24.html'"));
+    if (role === 'admin') return dd('管理者メニュー', (page === 'p60-5' ? ddi('edit', 'ガイドの編集', false, "location.href='./kotennavi-p60-21.html?page=" + page + "'") : '') + ddi('edit', 'Q&A 管理', false, "location.href='./kotennavi-p90-24.html'"));
     return '';
   }
   if (['p60', 'p60-1', 'p60-2', 'p60-3', 'p60-4', 'p60-5', 'p60-8', 'p60-9', 'p60-18', 'p60-10', 'p60-16', 'p60-17'].includes(page)) {
-    if (role === 'admin') return dd('管理者', ddi('edit', '編集', false, "location.href='./kotennavi-p60-21.html?page=" + page + "'"));
+    if (role === 'admin') return dd('管理者メニュー', ddi('edit', '編集', false, "location.href='./kotennavi-p60-21.html?page=" + page + "'"));
     return '';
   }
 
   /* ── P70 LIAISONガイド ── */
   if (['p70', 'p70-1', 'p70-2', 'p70-3', 'p70-4', 'p70-6', 'p70-8', 'p70-9', 'p70-11', 'p70-12'].includes(page)) {
-    if (role === 'admin') return dd('管理者', ddi('edit', '編集', false, "location.href='./kotennavi-p60-21.html?page=" + page + "'"));
+    if (role === 'admin') return dd('管理者メニュー', ddi('edit', '編集', false, "location.href='./kotennavi-p60-21.html?page=" + page + "'"));
     return '';
   }
 

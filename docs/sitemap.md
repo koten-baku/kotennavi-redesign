@@ -126,7 +126,7 @@
 
 ---
 
-## P6 作品永靖・謝平安
+## P6 作品
 
 | ID | ページ名 | L/L+ | guest | login | user+ | creator | gallery | admin | max-width | html-file | 進捗 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
