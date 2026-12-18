@@ -14280,6 +14280,29 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p9021-history__item{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.6;color:var(--ink)}
 .p9021-history__at{font-family:var(--fm);font-size:.72rem;color:var(--muted);min-width:118px}
 .p9021-history__who{color:var(--muted);min-width:120px}
+/* 件の詳細の対応の手順（① 内容を見る → ② 確かめる → ③ 対応する → ④ 知らせる・2026-12-18）。段は左の番号と縦の線でつなぎ、済んだ段は番号を塗る */
+.p9021-step{position:relative;padding:0 0 22px 40px}
+.p9021-step::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:1px;background:var(--border)}
+#p9021Step4::before{display:none}
+.p9021-step__head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px}
+.p9021-step__num{position:absolute;left:0;top:0;width:27px;height:27px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:50%;background:#fff;font-family:var(--fm);font-size:.78rem;font-weight:600;color:var(--ink)}
+.p9021-step.is-done .p9021-step__num{background:var(--ink);color:#fff}
+.p9021-step__title{margin:0;font-family:var(--fn);font-size:.9rem;font-weight:700;color:var(--ink);line-height:27px}
+.p9021-step__opt{margin-left:8px;font-size:.72rem;font-weight:400;color:var(--muted)}
+.p9021-step__body > * + *{margin-top:10px}
+.p9021-step__acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.p9021-step__acts:empty{display:none}
+.p9021-step__acts .p90cm-err{flex-basis:100%;margin:0}
+.p9021-step__why{flex:1 1 220px;min-width:0}
+.p9021-step__done{flex:1 1 100%;margin:0;font-family:var(--fn);font-size:.8rem;line-height:1.7;color:var(--ink);white-space:pre-wrap}
+.p9021-step__by{font-family:var(--fm);font-size:.7rem;color:var(--muted)}
+.p9021-link{font-family:var(--fn);font-size:.78rem}
+.p9021-link__sum{cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.p9021-link__row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.p9021-link__row .p211-input{flex:1 1 220px;min-width:0}
+.p9021-target__acts[hidden],.p9021-areq[hidden],.p902-flow-panel__textarea[hidden],.p902-flow-panel__label[hidden]{display:none}   /* display:flex 等が hidden を上書きするためのガード */
+.p9021-areq{padding:12px 14px;border:1px solid var(--border);border-radius:4px;background:var(--tag-bg,#f5f3ef)}
+@media (max-width:540px){.p9021-step{padding-left:34px}.p9021-step__num{width:24px;height:24px}.p9021-step::before{left:12px}}
 
 .p9022-table td{vertical-align:top}
 .p9022-table td:first-child{white-space:nowrap}

@@ -119,25 +119,86 @@
           <p class="p902-review-head__meta" id="p9021Meta"></p>
         </div>
 
-        <!-- 届いた内容 -->
-        <div class="p902-input-box">
-          <div class="p902-input-box__label">
-            <span class="p902-input-box__label-jp">届いた内容</span>
-            <span class="p902-input-box__label-en">RECEIVED</span>
+        <!-- 対応の手順（2026-12-18・ユーザー指示＝順番だけを決め、中身は人が選ぶ。足りないものは自分で足す・すべて履歴に残り、あとで戻せる）
+             ① 内容を見る → ② 該当ページを開いて確かめる → ③ 対応する（必要なときだけ）→ ④ 依頼主に知らせる。段の済み／戻すは pages.js KTN.pages['p90-21-1'] -->
+        <p class="p902-review-section__note">対応した管理者：<span id="p9021Handlers"></span>（操作した管理者を自動で記録します）</p>
+
+        <!-- ① 内容を見る（開いた時点で済み） -->
+        <section class="p9021-step" id="p9021Step1" data-step="1">
+          <div class="p9021-step__head"><span class="p9021-step__num">1</span><h4 class="p9021-step__title">内容を見る</h4><span class="p9021-step__state" data-step-state></span></div>
+          <div class="p9021-step__body"><div id="p9021Body"></div></div>
+        </section>
+
+        <!-- ② 該当ページを開いて確かめる（ページが無い・違うときは NID・URL でひも付ける） -->
+        <section class="p9021-step" id="p9021Step2" data-step="2">
+          <div class="p9021-step__head"><span class="p9021-step__num">2</span><h4 class="p9021-step__title">該当ページを開いて確かめる</h4><span class="p9021-step__state" data-step-state></span></div>
+          <div class="p9021-step__body">
+            <div class="p9021-target" id="p9021Target"></div>
+            <details class="p9021-link" id="p9021Link">
+              <summary class="p9021-link__sum">ページをひも付ける（無いとき・違うとき）</summary>
+              <div class="p9021-link__row">
+                <input type="text" class="p211-input p90cm-nid" id="p9021LinkIn" placeholder="例：198650・exhibition/198650">
+                <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021LinkBtn">ひも付ける</button>
+              </div>
+              <p class="p90cm-err" id="p9021LinkErr" hidden></p>
+            </details>
+            <div class="p9021-step__acts" data-step-acts></div>
           </div>
-          <div id="p9021Body"></div>
-        </div>
+        </section>
 
-        <!-- 送信元のページと近道（送信元のページを開く・編集画面で直す・一時非公開にする・取引デスクを開く など。種類で変わる） -->
-        <div class="p902-review-section">
-          <h4 class="p902-review-section__title">送信元のページ</h4>
-          <div class="p9021-target" id="p9021Target"></div>
-        </div>
+        <!-- ③ 対応する（実際の操作は②で開いた画面で。権限が無ければ A に依頼。何をしたかをここに残す） -->
+        <section class="p9021-step" id="p9021Step3" data-step="3">
+          <div class="p9021-step__head"><span class="p9021-step__num">3</span><h4 class="p9021-step__title">対応する<span class="p9021-step__opt">必要なときだけ</span></h4><span class="p9021-step__state" data-step-state></span></div>
+          <div class="p9021-step__body">
+            <p class="p902-review-section__note">実際の操作は、②で開いた画面で行います。この画面でできる操作はここに出します。自分ではできない操作は A に依頼してください。</p>
+            <div class="p9021-target__acts" id="p9021Here"></div>
+            <!-- A への依頼（L・E が、自分ではできない操作を A に頼む・A には出さない・2026-11-18） -->
+            <div class="p9021-areq" id="p9021AreqBlock" hidden>
+              <p class="p902-review-section__note">取引の強制キャンセル・完了後の返金・作品の削除・ロールの取消など（admin@ にメールが届きます）。</p>
+              <div id="p9021AreqState"></div>
+              <div id="p9021AreqBtn"></div>
+            </div>
+            <label class="p902-flow-panel__label" for="p9021ActNote">何をしたか（自由に書く）</label>
+            <textarea maxlength="500" data-count class="p902-flow-panel__textarea" id="p9021ActNote" rows="3" placeholder="例：P2-11 で会期を 07.27 まで延ばした"></textarea>
+            <p class="p90cm-err" id="p9021ActErr" hidden></p>
+            <div class="p9021-step__acts" data-step-acts></div>
+          </div>
+        </section>
 
-        <!-- 状態（担当は選ばない＝操作した管理者を自動で記録し、ここと一覧に出す・2026-11-16 ユーザー指示） -->
+        <!-- ④ 依頼主に知らせる（P90-9 のテンプレートから。白紙から書けるのは A だけ） -->
+        <section class="p9021-step" id="p9021Step4" data-step="4">
+          <div class="p9021-step__head"><span class="p9021-step__num">4</span><h4 class="p9021-step__title">依頼主に知らせる</h4><span class="p9021-step__state" data-step-state></span></div>
+          <div class="p9021-step__body">
+            <p class="p902-review-section__note" id="p9021ReplyNote"></p>
+            <div class="p9021-target__acts" id="p9021ReplyOpen">
+              <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021ReplyOpenBtn">テンプレートからメールを書く</button>
+              <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021BlankBtn" hidden>白紙から書く</button>
+            </div>
+            <div class="p902-flow-panel" id="p9021ReplyPanel" hidden>
+              <div id="p9021TplWrap">
+                <label class="p902-flow-panel__label" for="p9021TplSel">テンプレート</label>
+                <div class="p902-flow-panel__row"><select class="p902-flow-panel__input" id="p9021TplSel"></select></div>
+                <div id="p9021TplAlt"></div>
+              </div>
+              <label class="p902-flow-panel__label" for="p9021From">送信元</label>
+              <div class="p902-flow-panel__row"><input type="text" class="p902-flow-panel__input" id="p9021From" readonly></div>
+              <label class="p902-flow-panel__label" for="p9021Subject">件名</label>
+              <div class="p902-flow-panel__row"><input maxlength="60" data-count type="text" class="p902-flow-panel__input" id="p9021Subject"></div>
+              <textarea class="p902-flow-panel__textarea" id="p9021MailBody" rows="12"></textarea>
+              <p class="p90cm-err" id="p9021MailErr" hidden></p>
+              <p class="p902-flow-panel__hint">確認のお願いのテンプレートで送ると、状態が「返信待ち」になります（あとで変えられます）。</p>
+              <div class="p902-flow-panel__actions">
+                <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021ReplyCancelBtn">キャンセル</button>
+                <button type="button" class="ktn-op-btn ktn-op-btn--primary" id="p9021ReplySendBtn">このメールを送信する</button>
+              </div>
+            </div>
+            <div class="p9021-step__acts" data-step-acts></div>
+          </div>
+        </section>
+
+        <!-- 状態（訂正用。ふだんは段の操作と「完了にする」で変わる） -->
         <div class="p902-review-section">
           <h4 class="p902-review-section__title">状態</h4>
-          <p class="p902-review-section__note">対応した管理者：<span id="p9021Handlers"></span>（操作した管理者を自動で記録します）</p>
           <div class="p9021-state">
             <label class="p319-filter">
               <span class="p319-filter__label">状態</span>
@@ -145,36 +206,6 @@
             </label>
             <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021SaveStateBtn">保存する</button>
           </div>
-        </div>
-
-        <!-- 返信（P90-9 のテンプレートから。テンプレートが無い種類＝発送期限の超過・キャンペーンの上限では出さない） -->
-        <div class="p902-review-section" id="p9021ReplyBlock">
-          <h4 class="p902-review-section__title">返信</h4>
-          <p class="p902-review-section__note" id="p9021ReplyNote"></p>
-          <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021ReplyOpenBtn">テンプレートから返信を書く</button>
-          <div class="p902-flow-panel" id="p9021ReplyPanel" hidden>
-            <label class="p902-flow-panel__label" for="p9021TplSel">テンプレート</label>
-            <div class="p902-flow-panel__row"><select class="p902-flow-panel__input" id="p9021TplSel"></select></div>
-            <div id="p9021TplAlt"></div>
-            <label class="p902-flow-panel__label" for="p9021From">送信元</label>
-            <div class="p902-flow-panel__row"><input type="text" class="p902-flow-panel__input" id="p9021From" readonly></div>
-            <label class="p902-flow-panel__label" for="p9021Subject">件名</label>
-            <div class="p902-flow-panel__row"><input maxlength="60" data-count type="text" class="p902-flow-panel__input" id="p9021Subject"></div>
-            <textarea class="p902-flow-panel__textarea" id="p9021MailBody" rows="12"></textarea>
-            <p class="p902-flow-panel__hint">送ると、確認のお願いのテンプレートは「返信待ち」、ほかは「完了」になります（あとで変えられます）。</p>
-            <div class="p902-flow-panel__actions">
-              <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021ReplyCancelBtn">キャンセル</button>
-              <button type="button" class="ktn-op-btn ktn-op-btn--primary" id="p9021ReplySendBtn">このメールを送信する</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- A への依頼（L・E が、自分ではできない操作を A に頼む・A には出さない・2026-11-18）。依頼と結果をここに出す -->
-        <div class="p902-review-section" id="p9021AreqBlock" hidden>
-          <h4 class="p902-review-section__title">A への依頼</h4>
-          <p class="p902-review-section__note">取引の強制キャンセル・完了後の返金・作品の削除・ロールの取消など、自分ではできない操作は A に依頼してください（admin@ にメールが届きます）。</p>
-          <div id="p9021AreqState"></div>
-          <div id="p9021AreqBtn"></div>
         </div>
 
         <!-- 管理者コメント（内部メモ） -->
@@ -188,7 +219,8 @@
 
         <!-- 履歴（だれが・いつ・何をしたか） -->
         <div class="p902-review-section">
-          <h4 class="p902-review-section__title">履歴</h4>
+          <h4 class="p902-review-section__title">対応履歴</h4>
+          <p class="p902-review-section__note">すべての操作が自動で残ります。段を戻したときや、状態を直したときも残ります。</p>
           <ul class="p9021-history" id="p9021History"></ul>
         </div>
 
