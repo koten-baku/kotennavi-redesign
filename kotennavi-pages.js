@@ -12330,9 +12330,9 @@ function ktnMailTemplates() {
       name: "アカウントの利用停止のお知らせ", subject: "【個展なび】アカウントのご利用を停止しました", body: "{{userName}} 様\n\n個展なびをご利用いただき、ありがとうございます。\n\nあなたのアカウントにつきまして、下記の理由により、ご利用を停止いたしました。\nログインいただけない状態となっております。\n\n■ 理由\n　（理由）\n\n進行中の LIAISON+ のお取引につきましては、事務局よりあらためてご連絡いたします。\n\nこの内容についてのお問い合わせは、本メールにご返信ください。\n\n{{commonFooter}}",
       status: 'active', usageNote: "管理者が P90-1-1 でアカウントをブロックしたとき、本人に知らせる（S-U-02）。（　）の中は送る前に書き換える。「ブロック」のモーダルから送る（送らない選択もできる）。A だけ。", updatedAt: '2026.11.15' },
     /* 問題の報告を受けて、掲載者に該当箇所の修正をお願いする（S-FR-05・2026-11-14 ユーザー指示＝問題の報告から受けたものは improper@ で返す） */
-    { id: 'mt-p6013-5', screenId: 'p60-13', pattern: 'abnormal', variantKey: 'notice-fixed', from: 'improper@koten-navi.com',
+    { id: 'mt-p6013-5', screenId: 'p60-13', screens: ['p60-13', 'p2-11', 'p3-11', 'p4-11', 'p6-11', 'p7-11', 'p8-11'], pattern: 'abnormal', variantKey: 'notice-fixed', from: 'improper@koten-navi.com',   /* 依頼・報告で直したら必ず送る＝件の詳細から開いた編集画面で保存したときに出る（2026-12-19） */
       name: "該当箇所を修正したことのご連絡（掲載者の方へ）", subject: "【個展なび】{{targetType}}「{{targetName}}」の掲載内容を一部修正しました", body: "{{userName}} 様\n\nいつも個展なびをご利用いただき、ありがとうございます。\n\nあなたが掲載している{{targetType}}「{{targetName}}」について、\n利用者の方からご報告をいただき、事務局で内容を確認いたしました。\nその結果、掲載は続けたまま、下記の箇所を事務局で修正（削除）いたしました。\n\n──────────────────────────────\n 対象：{{targetType}}「{{targetName}}」\n 　{{targetUrl}}\n 修正した箇所：（ここに箇所と、修正・削除した内容を記載してください）\n 理由：（ここに理由を記載してください）\n──────────────────────────────\n\n修正した箇所を元に戻したり、同じ内容を掲載し直したりすることはご遠慮ください。\n\n掲載内容に関する対応方針につきましては、こちらをご確認ください。\n　{{policyUrl}}\n\nご不明な点は、このメールにご返信ください。\n\n{{commonFooter}}",
-      status: 'active', usageNote: "問題の報告を受け、ページ全体を非公開・削除にはせず、事務局が該当箇所だけを修正・削除したとき（S-FR-05）。これまでの削除・非公開の連絡（S-FR-02〜04）と同じく掲載者あて。修正した箇所と理由を具体的に書く。", updatedAt: '2026.11.14' },
+      status: 'active', usageNote: "問題の報告を受け、ページ全体を非公開・削除にはせず、事務局が該当箇所だけを修正・削除したとき（S-FR-05）。これまでの削除・非公開の連絡（S-FR-02〜04）と同じく掲載者あて。修正した箇所と理由を具体的に書く。2026-12-19 から、依頼・報告で直したときは必ず送る（件の詳細から開いた編集画面で保存すると、送るまで閉じない欄が出る）。依頼・報告した人の情報は書かない。", updatedAt: '2026.12.19' },
     /* 展覧会の確認（P90-5）で、内容に不備・不適切・重複があるときにオーナーへ問い合わせる（S-E-03・add-event@・2026-11-14 ユーザー指示） */
     { id: 'mt-p905-1', screenId: 'p90-5', pattern: 'abnormal', variantKey: 'confirm-incomplete', from: 'add-event@koten-navi.com',
       name: "内容の不備", subject: "【個展なび】展覧会「{{exhibitionName}}」の掲載内容についての確認のお願い", body: "{{userName}} 様\n\nいつも個展なびをご利用いただき、ありがとうございます。\n\n確認のご依頼をいただいた展覧会「{{exhibitionName}}」について、\n内容を確認したところ、下記の点に不備がございました。\n\n──────────────────────────────\n 展覧会：{{exhibitionName}}\n 　{{pageUrl}}\n 確認していただきたい点：（ここに項目と内容を記載してください）\n──────────────────────────────\n\nお手数ですが、展覧会の編集画面で修正のうえ、あらためて確認をご依頼ください。\n修正をいただくまで、展覧会は公開されません。\n\nご不明な点は、このメールにご返信ください。\n\n{{commonFooter}}",
@@ -12526,6 +12526,7 @@ KTN.mailSend = function (o) {
   sel.onchange = pick; pick(); err.hidden = true;
   var cancel = document.getElementById('ktnMailSendCancel');
   cancel.textContent = o.skipLabel || 'キャンセル';
+  cancel.hidden = !!o.required;   /* required＝送るのが決まり（依頼・報告による修正のお知らせ・2026-12-19）。キャンセルを出さず、送るまで閉じない */
   cancel.onclick = function () { m.hidden = true; if (o.onSkip) o.onSkip(); };
   document.getElementById('ktnMailSendOk').onclick = function () {
     if (!sub.value.trim() || !body.value.trim()) { err.textContent = '件名と本文を入力してください。'; err.hidden = false; return; }

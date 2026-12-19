@@ -1611,13 +1611,30 @@ function addArtist() {
   if (!dup) {
     var isNew = ARTIST_CANDS.indexOf(v) === -1;
     artistList.push({ name: v, isNew: isNew, open: isNew });   /* 新規は詳細を自動で開く */
+    consentReask(v, true);
   }
   inp.value = '';
   renderArtists();
 }
 function toggleArtistDetail(i) { artistList[i].open = !artistList[i].open; renderArtists(); }
 function updArtistField(i, key, val) { if (artistList[i]) artistList[i][key] = val; }   /* 再描画しない（フォーカス維持） */
-function removeArtist(i) { artistList.splice(i, 1); renderArtists(); }
+function removeArtist(i) { var a = artistList[i]; artistList.splice(i, 1); if (a) consentReask(a.name, false); renderArtists(); }
+
+/* ── 出展クリエイターを足したら、了解のチェックをもう一度求める（2026-12-19 ユーザー指示）──
+   確認依頼のあと（編集）は了解済みとして固定しているが、新しく足した出展者の了解は確かめていないため。
+   足した人をすべて外したら、もとの固定に戻す。会期・会場など、出展者以外の変更では求めない */
+var consentAdded = [];
+function consentReask(name, added) {
+  if (window.p211ConsentMode !== 'edit') return;   /* 新規・クローンは、もともと毎回チェックする */
+  var i = consentAdded.indexOf(name);
+  if (added && i < 0) consentAdded.push(name);
+  if (!added && i >= 0) consentAdded.splice(i, 1);
+  var chk = document.getElementById('p211Consent'), note = document.getElementById('p211ConsentLockNote');
+  if (!consentAdded.length) { applyConsentLock('edit'); return; }
+  if (chk) { chk.disabled = false; if (added) chk.checked = false; }
+  if (note) { note.hidden = false; note.textContent = '出展クリエイター（' + consentAdded.join('・') + '）を追加したため、追加した方の了解をあらためてご確認のうえ、チェックしてください。'; }
+  syncConsent();
+}
 
 /* ── 会場・クリエイター選択コンボ（datalist 代替）──
    datalist はリンクを持てないため、候補行に「確認 ↗」（別タブで実ページを開く）を付けて
@@ -1926,6 +1943,9 @@ function applyConsentLock(mode) {
   var chk  = document.getElementById('p211Consent');
   var note = document.getElementById('p211ConsentLockNote');
   var locked = (mode === 'edit');
+  window.p211ConsentMode = mode;   /* 出展クリエイターを足したときに、チェックをもう一度求めるため（consentReask） */
+  if (mode !== 'edit' && typeof consentAdded !== 'undefined') consentAdded = [];
+  var lockText = '一度確認依頼済みの展覧会のため、了解済みとして扱われます（編集のたびに再確認は不要です）。';
   /* 下書き＝確認依頼をまだしていない展覧会だけ（新規・クローン）。編集＝確認依頼済みなので、下書きのチェックと説明を出さない
      （確認依頼済みの展覧会を下書きに戻す操作は無い・2026-10-26 ユーザー指摘「デモバーの編集と下書きが食い違う」） */
   var dWrap = document.getElementById('p211DraftWrap');
@@ -1938,7 +1958,7 @@ function applyConsentLock(mode) {
     chk.disabled = locked;
     if (locked) chk.checked = true;
   }
-  if (note) note.hidden = !locked;
+  if (note) { note.hidden = !locked; note.textContent = lockText + (locked ? '出展クリエイターを追加したときは、あらためて確認をお願いします。' : ''); }
   syncConsent();
 }
 
