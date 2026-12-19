@@ -9945,6 +9945,8 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
 .p319-item__ribbon{position:absolute;top:0;right:16px;writing-mode:vertical-rl;padding:10px 7px 16px;font-family:var(--fm);font-size:.63rem;font-weight:600;letter-spacing:.08em;line-height:1;color:#fff;background:#5b6470;clip-path:polygon(0 0,100% 0,100% 100%,50% 90%,0 100%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));pointer-events:none;z-index:2}
 /* P3-18/P4-18「確認待ち」＝下書きと同じ右肩リボンで表示（2026-08-16）。色は琥珀（確認待ち専用色） */
 .p319-item__ribbon--pending{background:#a06010}
+/* 事務局が非公開（下書き・確認待ちと同じ右肩のしおり・2026-12-19）。色はエディトリアル赤＝下書き（くすみグレー）・確認待ち（琥珀）と見分ける */
+.p314-item__ribbon--hidden,.p319-item__ribbon--hidden{background:#b43c14}
 .p319-draft-banner{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:rgba(91,100,112,.09);border:1px solid rgba(91,100,112,.32);border-radius:4px}
 .p319-draft-banner[hidden]{display:none}
 .p319-draft-banner__icon{flex-shrink:0;color:#5b6470;margin-top:1px}

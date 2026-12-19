@@ -7879,7 +7879,7 @@ KTN.pages['p3-14'] = function () {
     li.className = 'p314-item' + (draft ? ' p314-item--draft' : '');
     li.dataset.id = w.id;
     li.innerHTML =
-      (draft ? '<span class="p314-item__ribbon">下書き</span>' : '') +
+      (draft ? '<span class="p314-item__ribbon">下書き</span>' : w.adminHidden ? '<span class="p314-item__ribbon p314-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19 ユーザー提案） */
       '<div class="p314-item__main' + (wl ? ' p314-item__main--link" title="クリックで作品ページを新しいタブで表示' : '') + '">' +
         '<div class="p314-item__thumb" style="background:' + w.bg + '"></div>' +
         '<div class="p314-item__body">' +
@@ -7887,13 +7887,13 @@ KTN.pages['p3-14'] = function () {
             '<span class="cb cb-content cb-artwork">artwork</span>' +
             '<span class="ktn-aw-id">' + w.awid + '</span>' +
           '</div>' +
-          '<div class="p314-item__title">' + w.title + (w.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
+          '<div class="p314-item__title">' + w.title + '</div>' +
           '<div class="p314-item__meta">' + [w.year, w.medium, w.size].filter(Boolean).join('　') + '</div>' +
           '<div class="p314-item__exhs">' + exhHtml + '</div>' +
         '</div>' +
         '<div class="p314-item__side">' +
           /* 下書きは公開できない＝スイッチ自体を出さない（右肩の「下書き」リボン＋詳細ノートで代替） */
-          (draft
+          (draft || w.adminHidden   /* 事務局が非公開のあいだはオーナーが公開に戻せないので、スイッチを出さない（右肩のしおりと重ならないように・2026-12-19） */
             ? ''
             : '<button type="button" class="ktn-switch p314-pub-sw' + (w.pub ? ' is-on' : '') +
                 '" role="switch" aria-checked="' + w.pub + '" title="クリックで公開/非公開を切り替え">' +
@@ -8283,7 +8283,7 @@ KTN.pages['p4-14'] = function () {
     li.className = 'p314-item' + (draft ? ' p314-item--draft' : '');
     li.dataset.id = w.id;
     li.innerHTML =
-      (draft ? '<span class="p314-item__ribbon">下書き</span>' : '') +
+      (draft ? '<span class="p314-item__ribbon">下書き</span>' : w.adminHidden ? '<span class="p314-item__ribbon p314-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19 ユーザー提案） */
       '<div class="p314-item__main' + (wl ? ' p314-item__main--link" title="クリックで作品ページを新しいタブで表示' : '') + '">' +
         '<div class="p314-item__thumb" style="background:' + w.bg + '"></div>' +
         '<div class="p314-item__body">' +
@@ -8291,7 +8291,7 @@ KTN.pages['p4-14'] = function () {
             '<span class="cb cb-content cb-artwork">artwork</span>' +
             '<span class="ktn-aw-id">' + w.awid + '</span>' +
           '</div>' +
-          '<div class="p314-item__title">' + w.title + (w.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
+          '<div class="p314-item__title">' + w.title + '</div>' +
           '<div class="p414-item__author"><span class="p414-item__author-label">作者</span>' +
             '<span class="cb cb-person cb-creator">creator</span>' +
             '<span class="p414-item__author-name">' + w.author + '</span>' +
@@ -9542,7 +9542,7 @@ KTN.pages['p3-19'] = function () {
     li.className = 'p319-item' + (draft ? ' p319-item--draft' : '');
     li.dataset.id = a.id;
     li.innerHTML =
-      (draft ? '<span class="p319-item__ribbon">下書き</span>' : '') +
+      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
       '<div class="p319-item__main' + (al ? ' p319-item__main--link" title="クリックで記事ページを新しいタブで表示' : '') + '">' +
         '<div class="p319-item__thumb" style="background:' + a.bg + '"></div>' +
         '<div class="p319-item__body">' +
@@ -9550,7 +9550,7 @@ KTN.pages['p3-19'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
+          '<div class="p319-item__title">' + a.title + '</div>' +
           '<div class="p319-item__dest">掲載先：' + destHtml + '</div>' +
         '</div>' +
       '</div>' +
@@ -16541,7 +16541,7 @@ KTN.pages['p2-13'] = function () {
     li.className = 'p319-item' + (draft ? ' p319-item--draft' : '');
     li.dataset.id = a.id;
     li.innerHTML =
-      (draft ? '<span class="p319-item__ribbon">下書き</span>' : '') +
+      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
       '<div class="p319-item__main' + (al ? ' p319-item__main--link" title="クリックで記事ページを新しいタブで表示' : '') + '">' +
         '<div class="p319-item__thumb" style="background:' + a.bg + '"></div>' +
         '<div class="p319-item__body">' +
@@ -16549,7 +16549,7 @@ KTN.pages['p2-13'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
+          '<div class="p319-item__title">' + a.title + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="p319-item__dates">'
@@ -16737,7 +16737,7 @@ KTN.pages['p6-15'] = function () {
     li.className = 'p319-item' + (draft ? ' p319-item--draft' : '');
     li.dataset.id = a.id;
     li.innerHTML =
-      (draft ? '<span class="p319-item__ribbon">下書き</span>' : '') +
+      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
       '<div class="p319-item__main' + (al ? ' p319-item__main--link" title="クリックで記事ページを新しいタブで表示' : '') + '">' +
         '<div class="p319-item__thumb" style="background:' + a.bg + '"></div>' +
         '<div class="p319-item__body">' +
@@ -16745,7 +16745,7 @@ KTN.pages['p6-15'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
+          '<div class="p319-item__title">' + a.title + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="p319-item__dates">'
@@ -17106,7 +17106,7 @@ KTN.pages['p4-19'] = function () {
     li.className = 'p319-item' + (draft ? ' p319-item--draft' : '');
     li.dataset.id = a.id;
     li.innerHTML =
-      (draft ? '<span class="p319-item__ribbon">下書き</span>' : '') +
+      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
       '<div class="p319-item__main' + (al ? ' p319-item__main--link" title="クリックで記事ページを新しいタブで表示' : '') + '">' +
         '<div class="p319-item__thumb" style="background:' + a.bg + '"></div>' +
         '<div class="p319-item__body">' +
@@ -17114,7 +17114,7 @@ KTN.pages['p4-19'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
+          '<div class="p319-item__title">' + a.title + '</div>' +
           '<div class="p319-item__dest">掲載先：' + destHtml + '</div>' +
         '</div>' +
       '</div>' +
