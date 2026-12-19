@@ -14890,7 +14890,7 @@ KTN.pages['p90-17'] = function () {
     var f = ev.target.getAttribute('data-cond'); if (!f || !condDraft) return;
     if (f === 'area-add') { if (ev.target.value) draftAdd('area', ev.target.value); renderCondAxes(); return; }
     if (f === 'tag-add') {   /* 入力欄を離れたときも、書きかけの語を確定する（貼り付けの空白区切りも分ける） */
-      ev.target.value.split(/s+/).forEach(function (w) { if (w) draftAdd('tag', w); });
+      ev.target.value.split(/\s+/).forEach(function (w) { if (w) draftAdd('tag', w); });   /* 空白（全角も）で分ける。前は /s+/ で「s」の文字で切れていた（2026-12-19 に直した） */
       renderCondAxes(); return;
     }
     /* 期間は2入力で1つの値。両方そろったときだけ条件にする（片方だけでは範囲にならない）。 */
@@ -15003,7 +15003,7 @@ KTN.pages['p90-17'] = function () {
       var ad = e.target.closest('[data-season-add]');
       if (ad) {
         var am = parseInt(ad.getAttribute('data-season-m'), 10), ak = ad.getAttribute('data-season-add');
-        if (ak === 'tag') String(ad.value).split(/s+/).forEach(function (w) { if (w) seasonAdd(am, 'tag', w); });
+        if (ak === 'tag') String(ad.value).split(/\s+/).forEach(function (w) { if (w) seasonAdd(am, 'tag', w); });   /* 空白（全角も）で分ける（前は /s+/ で「s」の文字で切れていた・2026-12-19） */
         else if (ad.value) seasonAdd(am, 'area', ad.value);
         return;
       }
