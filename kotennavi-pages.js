@@ -3271,11 +3271,8 @@ function ktnHideMail(screen, owner, kind, name, url) {
 }
 /* 事務局が非公開にした作品・記事・レビューの印（オーナーの管理の画面・2026-11-18 ユーザー確認／2026-12-19 に記事・レビューへ広げた）。公開のページへのリンクは出さない（管理者の非公開はオーナーにも公開のページを見せない）。
    編集はできる＝画像・説明が理由なら直して知らせる。削除もできる（非公開のあいだはオーナーが削除できる・2026-12-19 ユーザー指示）。公開に戻すのは事務局だけ。
-   from（p6・p7・p8）を渡すと、異議の入口「事務局に問い合わせる →」（P60-11 にそのコンテンツの種類を渡す）を添える（2026-12-19） */
-function ktnAdminHiddenTag(from) {
-  return '<span class="ktn-review-status ktn-review-status--cancelled ktn-admin-hidden-tag" title="確認のため、事務局が公開を止めています。取引がある場合は一時停止しています">事務局が非公開</span>' +
-    (from ? ' <a class="ktn-guide-link ktn-admin-hidden-ask" href="./kotennavi-p60-11.html?from=' + from + '&amp;about=hidden" onclick="event.stopPropagation()">事務局に問い合わせる →</a>' : '');
-}
+   異議の入口は、非公開にしたときに必ず送るお知らせ（S-FR-02／S-W-04）への返信（印の横に「事務局に問い合わせる →」を置いたが、なくても困らないため 2026-12-19 に外した） */
+function ktnAdminHiddenTag() { return '<span class="ktn-review-status ktn-review-status--cancelled ktn-admin-hidden-tag" title="確認のため、事務局が公開を止めています。取引がある場合は一時停止しています">事務局が非公開</span>'; }
 /* クーポンの詳細（条件）をたたむ「詳細」ボタンと中身（P2-12-1 の購入者のためのクーポン）。id ごとに開いていたかを覚えている */
 function ktnFoldMore(id, inner) {
   var open = !!window.ktnFoldOpen[id];
@@ -3469,7 +3466,7 @@ KTN.pages['p2-12'] = function() {
         '</div>'+
         '<div class="p2-12-work-card__thumb" style="background:'+w.bg+'"></div>'+
         '<div class="p2-12-work-card__body">'+
-          '<div class="p2-12-work-card__title">'+w.title+(w.adminHidden ? ' '+ktnAdminHiddenTag('p6') : '')+'</div>'+
+          '<div class="p2-12-work-card__title">'+w.title+(w.adminHidden ? ' '+ktnAdminHiddenTag() : '')+'</div>'+
           '<div class="p2-12-work-card__author"><span class="p2-12-work-card__author-label">作者</span>'+(w.author||'—')+'</div>'+
           '<div class="p2-12-work-card__meta">'+meta+'</div>'+
         '</div>'+
@@ -4039,7 +4036,7 @@ KTN.pages['p2-121'] = function() {
         '</div>'+
         '<div class="p2-12-work-card__thumb" style="background:'+w.bg+'"></div>'+
         '<div class="p2-12-work-card__body">'+
-          '<div class="p2-12-work-card__title">'+w.title+(w.adminHidden ? ' '+ktnAdminHiddenTag('p6') : '')+'</div>'+
+          '<div class="p2-12-work-card__title">'+w.title+(w.adminHidden ? ' '+ktnAdminHiddenTag() : '')+'</div>'+
           '<div class="p2-12-work-card__author"><span class="p2-12-work-card__author-label">作者</span>'+(w.author||'—')+'</div>'+
           '<div class="p2-12-work-card__meta">'+meta+'</div>'+
         '</div>'+
@@ -6718,12 +6715,12 @@ KTN.pages['p5-2'] = function () {
         }
     }
 
-    /* 事務局が非公開にしたレビュー（data-review-hidden・2026-12-19）：印と異議の入口を出し、レビューのページへのリンクを外す。編集・削除はできる */
+    /* 事務局が非公開にしたレビュー（data-review-hidden・2026-12-19）：印を出し、レビューのページへのリンクを外す。編集・削除はできる */
     function markHiddenReview(card) {
         if (!card.hasAttribute('data-review-hidden') || card.getAttribute('data-has-review') !== '1') return;
         var row = card.querySelector('.p5-2-checkin-row'), link = card.querySelector('.p5-2-review-link');
         if (link) link.remove();
-        if (row && !card.querySelector('.ktn-admin-hidden-tag')) row.insertAdjacentHTML('beforeend', ktnAdminHiddenTag('p8'));
+        if (row && !card.querySelector('.ktn-admin-hidden-tag')) row.insertAdjacentHTML('beforeend', ktnAdminHiddenTag());
     }
     document.querySelectorAll('.p5-exh-card[data-review-hidden]').forEach(markHiddenReview);
 
@@ -7890,7 +7887,7 @@ KTN.pages['p3-14'] = function () {
             '<span class="cb cb-content cb-artwork">artwork</span>' +
             '<span class="ktn-aw-id">' + w.awid + '</span>' +
           '</div>' +
-          '<div class="p314-item__title">' + w.title + (w.adminHidden ? ' ' + ktnAdminHiddenTag('p6') : '') + '</div>' +
+          '<div class="p314-item__title">' + w.title + (w.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
           '<div class="p314-item__meta">' + [w.year, w.medium, w.size].filter(Boolean).join('　') + '</div>' +
           '<div class="p314-item__exhs">' + exhHtml + '</div>' +
         '</div>' +
@@ -8294,7 +8291,7 @@ KTN.pages['p4-14'] = function () {
             '<span class="cb cb-content cb-artwork">artwork</span>' +
             '<span class="ktn-aw-id">' + w.awid + '</span>' +
           '</div>' +
-          '<div class="p314-item__title">' + w.title + (w.adminHidden ? ' ' + ktnAdminHiddenTag('p6') : '') + '</div>' +
+          '<div class="p314-item__title">' + w.title + (w.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
           '<div class="p414-item__author"><span class="p414-item__author-label">作者</span>' +
             '<span class="cb cb-person cb-creator">creator</span>' +
             '<span class="p414-item__author-name">' + w.author + '</span>' +
@@ -9553,7 +9550,7 @@ KTN.pages['p3-19'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag('p7') : '') + '</div>' +
+          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
           '<div class="p319-item__dest">掲載先：' + destHtml + '</div>' +
         '</div>' +
       '</div>' +
@@ -16552,7 +16549,7 @@ KTN.pages['p2-13'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag('p7') : '') + '</div>' +
+          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="p319-item__dates">'
@@ -16748,7 +16745,7 @@ KTN.pages['p6-15'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag('p7') : '') + '</div>' +
+          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="p319-item__dates">'
@@ -17117,7 +17114,7 @@ KTN.pages['p4-19'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag('p7') : '') + '</div>' +
+          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
           '<div class="p319-item__dest">掲載先：' + destHtml + '</div>' +
         '</div>' +
       '</div>' +
