@@ -3272,7 +3272,8 @@ function ktnHideMail(screen, owner, kind, name, url) {
 /* 事務局が非公開にした作品・記事・レビューの印（オーナーの管理の画面・2026-11-18 ユーザー確認／2026-12-19 に記事・レビューへ広げた）。公開のページへのリンクは出さない（管理者の非公開はオーナーにも公開のページを見せない）。
    編集はできる＝画像・説明が理由なら直して知らせる。削除もできる（非公開のあいだはオーナーが削除できる・2026-12-19 ユーザー指示）。公開に戻すのは事務局だけ。
    異議の入口は、非公開にしたときに必ず送るお知らせ（S-FR-02／S-W-04）への返信（印の横に「事務局に問い合わせる →」を置いたが、なくても困らないため 2026-12-19 に外した） */
-function ktnAdminHiddenTag() { return '<span class="ktn-review-status ktn-review-status--cancelled ktn-admin-hidden-tag" title="確認のため、事務局が公開を止めています。取引がある場合は一時停止しています">事務局が非公開</span>'; }
+/* 印の言葉は「公開停止」（2026-12-19・しおりが長いため短く。オーナー自身の「非公開」と見分ける。作品ストック・記事の管理のしおり、P2-12・P2-12-1・P5-2 のチップ、コンソールの状態で同じ言葉） */
+function ktnAdminHiddenTag() { return '<span class="ktn-review-status ktn-review-status--cancelled ktn-admin-hidden-tag" title="確認のため、事務局が公開を止めています。取引がある場合は一時停止しています">公開停止</span>'; }
 /* クーポンの詳細（条件）をたたむ「詳細」ボタンと中身（P2-12-1 の購入者のためのクーポン）。id ごとに開いていたかを覚えている */
 function ktnFoldMore(id, inner) {
   var open = !!window.ktnFoldOpen[id];
@@ -7879,7 +7880,7 @@ KTN.pages['p3-14'] = function () {
     li.className = 'p314-item' + (draft ? ' p314-item--draft' : '');
     li.dataset.id = w.id;
     li.innerHTML =
-      (draft ? '<span class="p314-item__ribbon">下書き</span>' : w.adminHidden ? '<span class="p314-item__ribbon p314-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19 ユーザー提案） */
+      (draft ? '<span class="p314-item__ribbon">下書き</span>' : w.adminHidden ? '<span class="p314-item__ribbon p314-item__ribbon--hidden">公開停止</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19 ユーザー提案） */
       '<div class="p314-item__main' + (wl ? ' p314-item__main--link" title="クリックで作品ページを新しいタブで表示' : '') + '">' +
         '<div class="p314-item__thumb" style="background:' + w.bg + '"></div>' +
         '<div class="p314-item__body">' +
@@ -8283,7 +8284,7 @@ KTN.pages['p4-14'] = function () {
     li.className = 'p314-item' + (draft ? ' p314-item--draft' : '');
     li.dataset.id = w.id;
     li.innerHTML =
-      (draft ? '<span class="p314-item__ribbon">下書き</span>' : w.adminHidden ? '<span class="p314-item__ribbon p314-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19 ユーザー提案） */
+      (draft ? '<span class="p314-item__ribbon">下書き</span>' : w.adminHidden ? '<span class="p314-item__ribbon p314-item__ribbon--hidden">公開停止</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19 ユーザー提案） */
       '<div class="p314-item__main' + (wl ? ' p314-item__main--link" title="クリックで作品ページを新しいタブで表示' : '') + '">' +
         '<div class="p314-item__thumb" style="background:' + w.bg + '"></div>' +
         '<div class="p314-item__body">' +
@@ -8667,14 +8668,14 @@ KTN.CONSOLE = {
       ] }
   }
 };
-var KC_ST = { paused: ['事務局が確認中', 'pending'], mine: ['要対応', 'returned'], buyer: ['購入者の番', 'pending'], none: ['申込なし', 'new'], venue: ['会場売約済', 'cancelled'], takedown: ['出品取消', 'cancelled'], done: ['取引完了', 'granted'], unsold: ['販売終了（売れなかった）', 'new'] };
+var KC_ST = { paused: ['公開停止', 'pending'], mine: ['要対応', 'returned'], buyer: ['購入者の番', 'pending'], none: ['申込なし', 'new'], venue: ['会場売約済', 'cancelled'], takedown: ['出品取消', 'cancelled'], done: ['取引完了', 'granted'], unsold: ['販売終了（売れなかった）', 'new'] };
 var KC_DO = { S1: '購入を確定してください', S3: '作品を発送してください', S5: '取引完了を確認してください' };
 var KC_WAIT = { S2: '購入者の支払い待ち', S4: '購入者の受取確認待ち' };
 function ktnConsoleRender() {
   var page = window.ktnState && window.ktnState.page, role = page === 'p4-15-1' ? 'gallery' : 'creator';
   var key = (location.search.match(/[?&]ex=(\w+)/) || [])[1] || 'a1', D = KTN.CONSOLE[role], E = D[key] || D.a1;
   var yen = function (n) { return '¥' + Number(n).toLocaleString('ja-JP'); };
-  /* 事務局が非公開にした作品（P90-12）は、取引の状態にかかわらず「事務局が確認中」＝出品者は操作できない（申込は止め、取引は一時停止・2026-12-02 ユーザー指摘＝要対応のまま取引デスクで操作できて、購入者と食い違っていた） */
+  /* 事務局が非公開にした作品（P90-12）は、取引の状態にかかわらず「公開停止」（旧「事務局が確認中」・2026-12-19）＝出品者は操作できない（申込は止め、取引は一時停止・2026-12-02 ユーザー指摘＝要対応のまま取引デスクで操作できて、購入者と食い違っていた） */
   var W = E.works.map(function (w) { if (!w.adminHidden) return w; var c = Object.assign({}, w); c.was = w.st; c.st = 'paused'; return c; }), cnt = function (st) { return W.filter(function (w) { return w.st === st; }).length; };
   var done = W.filter(function (w) { return w.st === 'done'; }), sales = done.reduce(function (a, w) { return a + w.price; }, 0);
   /* ① 展覧会の帯 */
@@ -9542,7 +9543,7 @@ KTN.pages['p3-19'] = function () {
     li.className = 'p319-item' + (draft ? ' p319-item--draft' : '');
     li.dataset.id = a.id;
     li.innerHTML =
-      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
+      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">公開停止</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
       '<div class="p319-item__main' + (al ? ' p319-item__main--link" title="クリックで記事ページを新しいタブで表示' : '') + '">' +
         '<div class="p319-item__thumb" style="background:' + a.bg + '"></div>' +
         '<div class="p319-item__body">' +
@@ -16541,7 +16542,7 @@ KTN.pages['p2-13'] = function () {
     li.className = 'p319-item' + (draft ? ' p319-item--draft' : '');
     li.dataset.id = a.id;
     li.innerHTML =
-      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
+      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">公開停止</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
       '<div class="p319-item__main' + (al ? ' p319-item__main--link" title="クリックで記事ページを新しいタブで表示' : '') + '">' +
         '<div class="p319-item__thumb" style="background:' + a.bg + '"></div>' +
         '<div class="p319-item__body">' +
@@ -16737,7 +16738,7 @@ KTN.pages['p6-15'] = function () {
     li.className = 'p319-item' + (draft ? ' p319-item--draft' : '');
     li.dataset.id = a.id;
     li.innerHTML =
-      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
+      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">公開停止</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
       '<div class="p319-item__main' + (al ? ' p319-item__main--link" title="クリックで記事ページを新しいタブで表示' : '') + '">' +
         '<div class="p319-item__thumb" style="background:' + a.bg + '"></div>' +
         '<div class="p319-item__body">' +
@@ -17106,7 +17107,7 @@ KTN.pages['p4-19'] = function () {
     li.className = 'p319-item' + (draft ? ' p319-item--draft' : '');
     li.dataset.id = a.id;
     li.innerHTML =
-      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">事務局が非公開</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
+      (draft ? '<span class="p319-item__ribbon">下書き</span>' : a.adminHidden ? '<span class="p319-item__ribbon p319-item__ribbon--hidden">公開停止</span>' : '') +   /* 事務局が非公開も下書きと同じ右肩のしおりに（2026-12-19） */
       '<div class="p319-item__main' + (al ? ' p319-item__main--link" title="クリックで記事ページを新しいタブで表示' : '') + '">' +
         '<div class="p319-item__thumb" style="background:' + a.bg + '"></div>' +
         '<div class="p319-item__body">' +
@@ -32186,7 +32187,7 @@ KTN.pages['p90-12'] = function () {
       /* 並んでいる申込（申込済）があるときは、扱いを必ず選ぶ（2026-11-04 ユーザー判断）。A＝すべてキャンセル（申込者全員へ A-T-18・出品者へ T-18S）／B＝取引管理で1件ずつ（止めて要対応に。期限・自動のキャンセルは設けない＝手動を選んだ理由があるため） */
       choice: w.q ? { label: '並んでいる申込（申込済 ' + w.q + '件）の扱い', options: [
         ['all', '申込をすべてキャンセルする（申込者全員と出品者にメールで知らせる）'],
-        ['each', '取引管理で1件ずつ決める（決めるまで申込は進めずに止め、取引管理（P90-13）のその申込の行に「止めている申込」の件として出す。出品者のコンソールでは「事務局が確認中」で、出品者は操作できない。申込者には「確認しています」と知らせる〔A-T-20〕。キャンセルするときは強制キャンセル＝購入者と出品者にメール）']] } : null,
+        ['each', '取引管理で1件ずつ決める（決めるまで申込は進めずに止め、取引管理（P90-13）のその申込の行に「止めている申込」の件として出す。出品者のコンソールでは「公開停止」で、出品者は操作できない。申込者には「確認しています」と知らせる〔A-T-20〕。キャンセルするときは強制キャンセル＝購入者と出品者にメール）']] } : null,
       done: '非公開にしました（デモ）',
       onDone: function (x) {
         w.hidden = true; if (KTN.caseLink) KTN.caseLink.record(wc2, 'リエゾンプラスコンソール（P90-12）で：作品を非公開にした（' + (x.reason || '') + '）');
