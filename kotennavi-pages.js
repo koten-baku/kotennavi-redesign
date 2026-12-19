@@ -3262,9 +3262,20 @@ function ktnAppHistRows(a, cols, idp) {
 /* 申込日時を2段に（日付／時刻）・申込者を2段に（UID／ログインメールアドレス） */
 function ktnAppWhen(t) { var p = String(t || '').split(' '); return '<span class="p907-dt">' + p[0] + '</span>' + (p[1] ? '<span class="p907-dt">' + p[1] + '</span>' : ''); }
 function ktnAppWho(a) { return '<span class="p902-who-uid">' + a.uid + '</span><span class="p902-who-mail">' + a.email + '</span>'; }
-/* 事務局が非公開にした作品の印（出品者の管理の画面・2026-11-18 ユーザー確認）。作品のページへのリンクは出さない（管理者の非公開はオーナーにも公開のページを見せない）。
-   編集（P6-11）はできる＝画像・説明が理由なら直して「事務局に相談する」で知らせる。公開に戻すのは事務局だけ */
-function ktnAdminHiddenTag() { return '<span class="ktn-review-status ktn-review-status--cancelled ktn-admin-hidden-tag" title="確認のため、事務局が公開を止めています。取引がある場合は一時停止しています">事務局が非公開</span>'; }
+/* 非公開にしたあとの、オーナー・投稿者へのお知らせ（S-FR-02・必須・2026-12-19 ユーザー指示）。オーナーのいないもの（事務局が作ったクリエイター・ギャラリーのページなど）は null＝欄を出さない */
+function ktnHideMail(screen, owner, kind, name, url) {
+  if (!owner || owner === '—') return null;
+  return { screen: screen, keys: ['notice-hidden'], required: true, lead: owner + ' さんに、非公開にしたことを知らせます。依頼・報告した人の情報は書きません。',
+    tokens: function (x) { return { userName: owner, targetType: kind, targetName: name, targetUrl: url ? 'https://koten-navi.com/' + url.replace(/^\.?\/?kotennavi-|\.html.*$/g, '') : '', reportReason: x ? KTN.reasonText(x) : '', policyUrl: 'https://koten-navi.com/content-policy', commonFooter: '（共通のフッター）' }; },
+    done: 'お知らせを送りました（デモ）' };
+}
+/* 事務局が非公開にした作品・記事・レビューの印（オーナーの管理の画面・2026-11-18 ユーザー確認／2026-12-19 に記事・レビューへ広げた）。公開のページへのリンクは出さない（管理者の非公開はオーナーにも公開のページを見せない）。
+   編集はできる＝画像・説明が理由なら直して知らせる。削除もできる（非公開のあいだはオーナーが削除できる・2026-12-19 ユーザー指示）。公開に戻すのは事務局だけ。
+   from（p6・p7・p8）を渡すと、異議の入口「事務局に問い合わせる →」（P60-11 にそのコンテンツの種類を渡す）を添える（2026-12-19） */
+function ktnAdminHiddenTag(from) {
+  return '<span class="ktn-review-status ktn-review-status--cancelled ktn-admin-hidden-tag" title="確認のため、事務局が公開を止めています。取引がある場合は一時停止しています">事務局が非公開</span>' +
+    (from ? ' <a class="ktn-guide-link ktn-admin-hidden-ask" href="./kotennavi-p60-11.html?from=' + from + '&amp;about=hidden" onclick="event.stopPropagation()">事務局に問い合わせる →</a>' : '');
+}
 /* クーポンの詳細（条件）をたたむ「詳細」ボタンと中身（P2-12-1 の購入者のためのクーポン）。id ごとに開いていたかを覚えている */
 function ktnFoldMore(id, inner) {
   var open = !!window.ktnFoldOpen[id];
@@ -3458,7 +3469,7 @@ KTN.pages['p2-12'] = function() {
         '</div>'+
         '<div class="p2-12-work-card__thumb" style="background:'+w.bg+'"></div>'+
         '<div class="p2-12-work-card__body">'+
-          '<div class="p2-12-work-card__title">'+w.title+(w.adminHidden ? ' '+ktnAdminHiddenTag() : '')+'</div>'+
+          '<div class="p2-12-work-card__title">'+w.title+(w.adminHidden ? ' '+ktnAdminHiddenTag('p6') : '')+'</div>'+
           '<div class="p2-12-work-card__author"><span class="p2-12-work-card__author-label">作者</span>'+(w.author||'—')+'</div>'+
           '<div class="p2-12-work-card__meta">'+meta+'</div>'+
         '</div>'+
@@ -4028,7 +4039,7 @@ KTN.pages['p2-121'] = function() {
         '</div>'+
         '<div class="p2-12-work-card__thumb" style="background:'+w.bg+'"></div>'+
         '<div class="p2-12-work-card__body">'+
-          '<div class="p2-12-work-card__title">'+w.title+(w.adminHidden ? ' '+ktnAdminHiddenTag() : '')+'</div>'+
+          '<div class="p2-12-work-card__title">'+w.title+(w.adminHidden ? ' '+ktnAdminHiddenTag('p6') : '')+'</div>'+
           '<div class="p2-12-work-card__author"><span class="p2-12-work-card__author-label">作者</span>'+(w.author||'—')+'</div>'+
           '<div class="p2-12-work-card__meta">'+meta+'</div>'+
         '</div>'+
@@ -6700,11 +6711,21 @@ KTN.pages['p5-2'] = function () {
                 '<div class="rv-body">' + esc(data.review) + '</div>' +
                 REVIEW_LINK;
             card.setAttribute('data-has-review', '1');
+            markHiddenReview(card);
         } else {
             row.innerHTML = '<span class="rv-checkin-date">' + CI_SVG + ' ' + display + '</span>';
             card.removeAttribute('data-has-review');
         }
     }
+
+    /* 事務局が非公開にしたレビュー（data-review-hidden・2026-12-19）：印と異議の入口を出し、レビューのページへのリンクを外す。編集・削除はできる */
+    function markHiddenReview(card) {
+        if (!card.hasAttribute('data-review-hidden') || card.getAttribute('data-has-review') !== '1') return;
+        var row = card.querySelector('.p5-2-checkin-row'), link = card.querySelector('.p5-2-review-link');
+        if (link) link.remove();
+        if (row && !card.querySelector('.ktn-admin-hidden-tag')) row.insertAdjacentHTML('beforeend', ktnAdminHiddenTag('p8'));
+    }
+    document.querySelectorAll('.p5-exh-card[data-review-hidden]').forEach(markHiddenReview);
 
     function updateGroupCount(card) {
         var group = card.closest('.p5-2-year-group');
@@ -7819,7 +7840,7 @@ KTN.pages['p3-14'] = function () {
     var liveApply = hasLiveApply(w);
     var draft = isDraft(w);
     /* 削除可否：下書きは破棄可。完成作品は「出品中（ライブ）」「取引完了（凍結・購入者所有）」以外は削除可 */
-    var canDelete = draft || (!listed && !soldOnline);
+    var canDelete = draft || (!listed && !soldOnline) || (w.adminHidden && !soldOnline && !liveApply);   /* 事務局が非公開のあいだは、出品中でも削除できる（申込のある作品・取引完了は除く・2026-12-19） */
     /* 一覧には下書き/出品中/取引完了/未出品のマークのみ（出品先の展覧会名・出品歴は詳細内） */
     var exhHtml = draft
       ? ''
@@ -7869,7 +7890,7 @@ KTN.pages['p3-14'] = function () {
             '<span class="cb cb-content cb-artwork">artwork</span>' +
             '<span class="ktn-aw-id">' + w.awid + '</span>' +
           '</div>' +
-          '<div class="p314-item__title">' + w.title + (w.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
+          '<div class="p314-item__title">' + w.title + (w.adminHidden ? ' ' + ktnAdminHiddenTag('p6') : '') + '</div>' +
           '<div class="p314-item__meta">' + [w.year, w.medium, w.size].filter(Boolean).join('　') + '</div>' +
           '<div class="p314-item__exhs">' + exhHtml + '</div>' +
         '</div>' +
@@ -8225,7 +8246,7 @@ KTN.pages['p4-14'] = function () {
     var liveApply = hasLiveApply(w);
     var draft = isDraft(w);
     /* 削除可否：下書きは破棄可。完成作品は「出品中（ライブ）」「取引完了（凍結・購入者所有）」以外は削除可 */
-    var canDelete = draft || (!listed && !soldOnline);
+    var canDelete = draft || (!listed && !soldOnline) || (w.adminHidden && !soldOnline && !liveApply);   /* 事務局が非公開のあいだは、出品中でも削除できる（申込のある作品・取引完了は除く・2026-12-19） */
     /* 一覧には下書き/出品中/取引完了/未出品のマークのみ（出品先の展覧会名・出品歴は詳細内） */
     var exhHtml = draft
       ? ''
@@ -8273,7 +8294,7 @@ KTN.pages['p4-14'] = function () {
             '<span class="cb cb-content cb-artwork">artwork</span>' +
             '<span class="ktn-aw-id">' + w.awid + '</span>' +
           '</div>' +
-          '<div class="p314-item__title">' + w.title + (w.adminHidden ? ' ' + ktnAdminHiddenTag() : '') + '</div>' +
+          '<div class="p314-item__title">' + w.title + (w.adminHidden ? ' ' + ktnAdminHiddenTag('p6') : '') + '</div>' +
           '<div class="p414-item__author"><span class="p414-item__author-label">作者</span>' +
             '<span class="cb cb-person cb-creator">creator</span>' +
             '<span class="p414-item__author-name">' + w.author + '</span>' +
@@ -9466,7 +9487,7 @@ KTN.pages['p3-19'] = function () {
     { id:'t1', title:'オノマトペの庭 制作について', type:'c',
       dest:'artwork', destLabel:'作品', destName:'《オノマトペの庭》', destHref:'kotennavi-p6.html',
       reg:'2026.3.2', upd:'2026.3.5', rs:20260302, draft:false, bg:'linear-gradient(155deg,#b8d8cc,#6a9e8a)' },
-    { id:'t2', title:'展評：あなたが知らないオノマトペ 会場レポート', type:'a',
+    { id:'t2', title:'展評：あなたが知らないオノマトペ 会場レポート', type:'a', adminHidden:true,
       dest:'exhibition', destLabel:'展覧会', destName:'あなたが知らないオノマトペ', destHref:'kotennavi-p2.html',
       reg:'2026.3.7', upd:'2026.3.10', rs:20260307, draft:false, bg:'linear-gradient(155deg,#e0d4bc,#b8a884)' },
     { id:'t4', title:'個展「あなたが知らないオノマトペ」開催のお知らせ', type:'d',
@@ -9505,7 +9526,7 @@ KTN.pages['p3-19'] = function () {
 
   /* 公開記事ページへのリンク先。下書きは公開ページが存在しないため null */
   function articleLink(a) {
-    return isDraft(a) ? null : 'kotennavi-p7.html';
+    return isDraft(a) || a.adminHidden ? null : 'kotennavi-p7.html';   /* 事務局が非公開＝公開のページへのリンクを出さない */
   }
 
   /* ── アイテム生成 ── */
@@ -9532,7 +9553,7 @@ KTN.pages['p3-19'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + '</div>' +
+          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag('p7') : '') + '</div>' +
           '<div class="p319-item__dest">掲載先：' + destHtml + '</div>' +
         '</div>' +
       '</div>' +
@@ -12144,8 +12165,8 @@ function ktnMailTemplates() {
       name: "ご要望の内容について確認のお願い", subject: "【個展なび】お寄せいただいたご要望について確認のお願い", body: "{{userName}} 様\n\n先日は、個展なびにご要望をお寄せいただき、ありがとうございました。\n今後の改善の参考にさせていただくにあたり、\n下記の点について詳しくお聞かせいただけますと幸いです。\n\n──────────────────────────────\n 受付番号：{{requestId}}\n お聞きしたいこと：（ここに確認したい内容を記載してください）\n──────────────────────────────\n\nお手数をおかけいたしますが、本メールへの返信にてお知らせください。\nなお、ご要望の実現をお約束するものではありません。あらかじめご了承ください。\n\n{{commonFooter}}",
       status: 'active', usageNote: "改善の検討にあたって詳しく伺いたいときだけ（S-FW-02・任意）。実現を約束しない旨を明記している。", updatedAt: '2026.9.28' },
     { id: 'mt-p6013-1', screenId: 'p60-13', pattern: 'abnormal', variantKey: 'decline-subject-delete', from: 'improper@koten-navi.com',
-      name: '掲載の削除のご依頼について（掲載の対象者の方へ）', subject: "【個展なび】掲載内容についてのご依頼へのご回答", body: "{{userName}} 様\n\n個展なびをご利用いただきありがとうございます。\n{{targetType}}「{{targetName}}」の掲載について、ご連絡をいただきました。\n\n個展なびは、展覧会の開催など、公開された事実を記録として掲載しています。\nそのため、恐れ入りますが、掲載の削除のご依頼は原則としてお受けしておりません。\n\n一方で、次の点についてはご対応いたします。\n\n・ご本人のロゴ・写真・紹介文・連絡先など、ご自身が管理される情報の掲載を\n　外してほしい場合は、該当する箇所を本メールへの返信でお知らせください。\n・ご自身のページを、ギャラリー機能（クリエイター機能）のお申込みにより\n　ご自身で管理していただくことができます。紹介文や写真などは、\n　ご自身で直していただけます（開催された展覧会の記録は残ります）。\n　　{{applyUrl}}\n\nなお、権利侵害を理由とする法令に基づく手続き（送信防止措置のご依頼など）を\nご希望の場合は、所定の手続きをご案内いたします。その場合は、法令に沿って対応いたします。\n\n対応の考え方は、下記の「掲載内容に関する対応方針」をご覧ください。\n　{{policyUrl}}\n\n{{commonFooter}}",
-      status: 'active', usageNote: "会場・ギャラリー・クリエイター本人から掲載の削除を求められたとき（S-FR-01・経路を問わない）。公開の事実は残す／本人の持ち物は外せる／ページの管理権を案内／法令の手続きを案内。返信は一度。脅し文句があっても扱いは変えず、同じ主張の繰り返しにはこの1通で返信を打ち切ってよい。当事者間の事情には触れない。", updatedAt: '2026.9.27' },
+      name: '確認済みの展覧会の削除のご依頼について（掲載の対象者の方へ）', subject: "【個展なび】掲載内容についてのご依頼へのご回答", body: "{{userName}} 様\n\n個展なびをご利用いただきありがとうございます。\n{{targetType}}「{{targetName}}」の掲載について、ご連絡をいただきました。\n\n個展なびが確認し、公開した展覧会は、開催の記録として掲載しています。\nそのため、恐れ入りますが、展覧会そのものの削除はいたしかねます。\n\n掲載内容の修正や非公開につきましては、ご事情を確認のうえ、事務局で判断いたします。\n修正をご希望の箇所やご事情を、本メールへのご返信でお知らせください。\n\nなお、ご自身のページは、ギャラリー機能（クリエイター機能）のお申込みにより、\nご自身で管理していただくことができます。\n　　{{applyUrl}}\n\n権利侵害を理由とする法令に基づく手続き（送信防止措置のご依頼など）を\nご希望の場合は、所定の手続きをご案内いたします。その場合は、法令に沿って対応いたします。\n\n対応の考え方につきましては、下記の「掲載内容に関する対応方針」をご確認ください。\n　{{policyUrl}}\n\n{{commonFooter}}",
+      status: 'active', usageNote: "確認済みの展覧会の削除を求められたとき（S-FR-01・経路を問わない・2026-12-19 に確認済みの展覧会だけに絞った）。展覧会そのものは削除しない／修正・非公開は事情を確かめて判断／ページの管理権と法令の手続きを案内。ほかのコンテンツの削除の依頼は、依頼どおり非公開にして S-FR-02 を掲載者へ（docs/moderation-policy.md）。返信は一度。当事者間の事情には触れない。", updatedAt: '2026.12.19' },
     { id: 'mt-p9013-1', screenId: 'p90-13', pattern: 'normal', variantKey: 'answer', from: 'liaison@koten-navi.com',
       name: "取引のご相談へのご回答", subject: "【個展なび】取引についてのご相談へのご回答（受付番号：{{requestId}}）", body: "{{userName}} 様\n\n取引についてご相談いただき、ありがとうございます。\n作品《{{artworkName}}》（申込ID{{applyId}}）についてのご相談に、\n以下のとおりご回答いたします。\n\n──────────────────────────────\n（ここに回答を記載してください）\n──────────────────────────────\n\n取引の期限は、ご相談中も変わりません。\n取引のページもあわせてご確認ください。\n　{{txnUrl}}\n\nほかにご不明な点がありましたら、取引のページの\n「事務局に相談する」からご連絡ください。\n\n{{commonFooter}}",
       status: 'active', usageNote: "取引の「事務局に相談する」（A-F-08J で届く）への回答の基本形（S-T-01）。", updatedAt: '2026.10.5' },
@@ -12261,9 +12282,9 @@ function ktnMailTemplates() {
     { id: 'mt-p9016-2', screenId: 'p90-16', pattern: 'abnormal', variantKey: 'warn-payexp', from: 'liaison@koten-navi.com',
       name: "お支払いについてのお願い（支払期限切れ・購入者へ）", subject: "【個展なび】LIAISON+ でのお支払いについてのお願い", body: "{{userName}} 様\n\nいつも個展なびをご利用いただき、ありがとうございます。\n\n{{period}}のあいだに、お支払いの期限を過ぎ、キャンセルになったお取引が{{count}}件ございました。\n　{{txnList}}\n\nお支払いの期限切れが重なりますと、出品者やほかの申込者にご迷惑がかかります。\nお申込みは、お支払いの見込みが立ってからお願いいたします。\n\nご事情がある場合は、本メールにご返信ください。\nこのような状況が続く場合、LIAISON+ でのお申込みをお受けできなくなることがあります（LIAISON+ 利用規約）。\n\n{{commonFooter}}",
       status: 'active', usageNote: "P90-16 の注意行為の「連絡する」で、注意行為の種類に「支払期限切れ」を選んだときに入る（S-K-06）。差し込み＝{{period}}・{{count}}（その種類の回数）・{{txnList}}（その種類の取引）。", updatedAt: '2026.11.15' },
-    { id: 'mt-p6013-2', screenId: 'p60-13', pattern: 'abnormal', variantKey: 'notice-hidden', from: 'improper@koten-navi.com',
+    { id: 'mt-p6013-2', screenId: 'p60-13', screens: ['p60-13', 'p90-5', 'p2-11', 'p3-11', 'p4-11', 'p6-11', 'p7-11', 'p8-11', 'p90-3', 'p90-7', 'p90-8', 'p90-23'], pattern: 'abnormal', variantKey: 'notice-hidden', from: 'improper@koten-navi.com',   /* 非公開にしたら必ず送る＝編集画面の「公開の状態と削除」と P90 の一覧の非公開からも（2026-12-19） */
       name: "掲載を一時的に非公開にしたことのご連絡（掲載者の方へ）", subject: "【個展なび】{{targetType}}「{{targetName}}」の掲載を一時的に非公開にしました", body: "{{userName}} 様\n\n個展なびをご利用いただき、ありがとうございます。\n\n掲載いただいている{{targetType}}「{{targetName}}」について、\n掲載内容に関するご連絡がありました。\n内容を確認するため、一時的に非公開とさせていただきました。\n\n──────────────────────────────\n 対象：{{targetType}}「{{targetName}}」\n 　{{targetUrl}}\n 理由：{{reportReason}}\n──────────────────────────────\n\nお手数ですが、このメールへのご返信で、掲載の経緯や\nご事情をお知らせいただけますでしょうか。\nいただいた内容を確認のうえ、再公開するかどうかをご連絡します。\n\n※ご連絡くださった方の情報はお伝えできません。\n※掲載内容に関する対応方針は、こちらをご覧ください。\n　{{policyUrl}}\n\n{{commonFooter}}",
-      status: 'active', usageNote: "問題報告を受け、確認より先に一時非公開にしたとき、掲載者へ知らせて事情を確かめる（S-FR-02・docs/moderation-policy.md）。報告者の個人情報は書かない。", updatedAt: '2026.10.5' },
+      status: 'active', usageNote: "依頼・報告を受けて非公開にしたとき、掲載者（オーナー・投稿者）へ必ず知らせ、事情を確かめる（S-FR-02・docs/moderation-policy.md）。編集画面の「公開の状態と削除」と P90 の一覧の非公開で、操作のあとに必須で出る（2026-12-19）。依頼した人の情報は書かない。", updatedAt: '2026.12.19' },
     { id: 'mt-p6013-3', screenId: 'p60-13', pattern: 'normal', variantKey: 'notice-republished', from: 'improper@koten-navi.com',
       name: "確認のうえ再公開したことのご連絡（掲載者の方へ）", subject: "【個展なび】{{targetType}}「{{targetName}}」の掲載を再開しました", body: "{{userName}} 様\n\n先日、一時的に非公開とさせていただいた{{targetType}}「{{targetName}}」について、\n内容を確認し、掲載を再開しました。\nご対応いただき、ありがとうございました。\n\n　{{targetUrl}}\n\nご迷惑をおかけし、申し訳ございませんでした。\n\n{{commonFooter}}",
       status: 'active', usageNote: "S-FR-02 で一時非公開にした掲載を、確認のうえ再公開したとき（S-FR-03）。", updatedAt: '2026.10.5' },
@@ -12283,8 +12304,8 @@ function ktnMailTemplates() {
       name: "ご依頼に沿えない旨のご連絡", subject: "【個展なび】修正依頼へのご回答", body: "{{userName}} 様\n\n{{targetType}}「{{targetName}}」の掲載情報について、\n修正依頼をお寄せいただきありがとうございました。\nご指摘の内容を確認いたしましたが、恐れ入りますが、\n今回はご依頼に沿った修正を見送らせていただきます。\n\nご依頼いただく際にご案内しておりますとおり、\n内容によってはご依頼に沿えない場合がございます。\n何卒ご理解いただけますと幸いです。\n\n{{commonFooter}}",
       status: 'active', usageNote: "確認の結果、修正を見送るとき（S-FX-04）。見送る理由の詳細は書かない。", updatedAt: '2026.9.27' },
     { id: 'mt-p6014-5', screenId: 'p60-14', pattern: 'abnormal', variantKey: 'decline-delete', from: 'inquiry@koten-navi.com',
-      name: "掲載の削除のご依頼について", subject: "【個展なび】掲載の削除のご依頼について", body: "{{userName}} 様\n\n{{targetType}}「{{targetName}}」について、ご連絡いただきありがとうございました。\n恐れ入りますが、掲載の削除のご依頼は、原則としてお受けしておりません。\n\nただし、無断で掲載されている場合や、プライバシーに関わる事情がある場合は、\n下記の「問題を報告する」から、その旨をお知らせください。\n　{{reportUrl}}\n\n{{commonFooter}}",
-      status: 'active', usageNote: "削除を求める内容だったとき（S-FX-05）。原則お受けしない旨＋無断掲載・プライバシーは問題報告へ案内。展覧会への依頼のときは「ただし〜」の段落を削って送る（展覧会ではこの例外を案内しない）。", updatedAt: '2026.9.27' },
+      name: "確認済みの展覧会の削除のご依頼について", subject: "【個展なび】掲載の削除のご依頼について", body: "{{userName}} 様\n\n{{targetType}}「{{targetName}}」について、ご連絡いただきありがとうございました。\n個展なびが確認し、公開した展覧会は、開催の記録として掲載しているため、\n恐れ入りますが、展覧会そのものの削除はいたしかねます。\n\n掲載内容の修正をご希望の場合は、修正をご希望の箇所を、本メールへのご返信でお知らせください。\n\n{{commonFooter}}",
+      status: 'active', usageNote: "修正依頼の中に、確認済みの展覧会の削除を求める内容があったとき（S-FX-05・2026-12-19 に確認済みの展覧会だけに絞った）。ほかのページの削除の依頼は、依頼どおり非公開にする（docs/moderation-policy.md）。", updatedAt: '2026.12.19' },
     /* お知らせ-新規/編集（P61-11）。文面の単一ソースは KTN.NOTICE_MAIL（P61-11 が読み込む）。ここで直すと P61-11 の読み込み元が変わる（本番） */
     { id: 'mt-p6111-1', screenId: 'p61-11', pattern: 'normal', variantKey: 'news', from: KTN.NOTICE_MAIL.news.from,
       name: 'ニュース', subject: KTN.NOTICE_MAIL.news.subject, body: KTN.NOTICE_MAIL.news.body,
@@ -12399,6 +12420,8 @@ KTN.mailTemplates = ktnMailTemplates;
    KTN.mailBox(入れ物, { screen, keys, scene, tokens（値か、unlock に渡したものを受ける関数）, tokensFor, heading, lead, lockText, done, onSent })。戻り値の unlock(x) で使えるようにする */
 KTN.mailBox = function (el, o) {
   if (!el) return { unlock: function () {}, sent: function () { return false; } };
+  /* required＝送るのが決まり（非公開にしたら、オーナー・投稿者へ必ず知らせる・2026-12-19 ユーザー指示）。モーダルは送るまで閉じられない（KTN.adminDelete） */
+  if (o.required && !o.heading) o.heading = 'オーナーへのお知らせ（必須）';
   if (!o.scene && o.keys && o.keys.length === 1) o.scene = o.keys[0];
   var T = ktnMailTemplates().filter(function (x) { return ktnTplOn(x, o.screen) && x.status !== 'archived' && (!o.keys || o.keys.indexOf(x.variantKey) >= 0 || (x.custom && o.keys.indexOf(x.scene) >= 0) || (o.scene && x.scene === o.scene)); });
   if (o.keys) { var oi = function (x) { var i = o.keys.indexOf(x.variantKey); return i >= 0 ? i : o.keys.indexOf(x.scene) + 0.5; }; T.sort(function (p, q) { return oi(p) - oi(q); }); }
@@ -16464,7 +16487,7 @@ KTN.pages['p2-13'] = function () {
 
   /* ── サンプルデータ（この展覧会「あなたが知らないオノマトペ」に掲載された記事のみ。t2/t4/t5 は p3-19 と同一記事）── */
   var ARTICLES = [
-    { id:'t2', title:'展評：あなたが知らないオノマトペ 会場レポート', type:'a',
+    { id:'t2', title:'展評：あなたが知らないオノマトペ 会場レポート', type:'a', adminHidden:true,
       reg:'2026.3.7', upd:'2026.3.10', rs:20260307, draft:false, bg:'linear-gradient(155deg,#e0d4bc,#b8a884)' },
     { id:'t4', title:'個展「あなたが知らないオノマトペ」開催のお知らせ', type:'d',
       reg:'2026.1.20', upd:'2026.1.20', rs:20260120, draft:false, bg:'linear-gradient(155deg,#f0e8d0,#d4b896)' },
@@ -16508,7 +16531,7 @@ KTN.pages['p2-13'] = function () {
 
   /* 公開記事ページへのリンク先（掲載先＝この展覧会）。下書きは公開ページが存在しないため null */
   function articleLink(a) {
-    return isDraft(a) ? null : 'kotennavi-p2.html';
+    return isDraft(a) || a.adminHidden ? null : 'kotennavi-p2.html';   /* 事務局が非公開＝公開のページへのリンクを出さない */
   }
 
   /* ── アイテム生成（掲載先は固定＝この展覧会のため掲載先行は表示しない） ── */
@@ -16529,7 +16552,7 @@ KTN.pages['p2-13'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + '</div>' +
+          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag('p7') : '') + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="p319-item__dates">'
@@ -16704,7 +16727,7 @@ KTN.pages['p6-15'] = function () {
 
   /* 公開記事ページへのリンク先（掲載先＝この作品）。下書きは公開ページが存在しないため null */
   function articleLink(a) {
-    return isDraft(a) ? null : 'kotennavi-p6.html';
+    return isDraft(a) || a.adminHidden ? null : 'kotennavi-p6.html';   /* 事務局が非公開＝公開のページへのリンクを出さない */
   }
 
   /* ── アイテム生成（掲載先は固定＝この作品のため掲載先行は表示しない） ── */
@@ -16725,7 +16748,7 @@ KTN.pages['p6-15'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + '</div>' +
+          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag('p7') : '') + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="p319-item__dates">'
@@ -17025,7 +17048,7 @@ KTN.pages['p4-19'] = function () {
     { id:'g-t1', title:'Gallery SOIL 渋谷 ノート：展示替えの舞台裏', type:'c',
       dest:'standalone', destLabel:'ギャラリーページ', destName:'', destHref:'',
       reg:'2026.3.9', upd:'2026.3.12', rs:20260309, draft:false, bg:'linear-gradient(155deg,#d8c8e8,#a888cc)' },
-    { id:'g-t2', title:'展評：色彩の対話 — 現代絵画グループ展 会場レポート', type:'a',
+    { id:'g-t2', title:'展評：色彩の対話 — 現代絵画グループ展 会場レポート', type:'a', adminHidden:true,
       dest:'exhibition', destLabel:'展覧会', destName:'色彩の対話 — 現代絵画グループ展', destHref:'kotennavi-p2.html',
       reg:'2026.3.6', upd:'2026.3.9', rs:20260306, draft:false, bg:'linear-gradient(155deg,#e0d4bc,#b8a884)' },
     { id:'g-t3', title:'「色彩の対話」開催のお知らせ', type:'d',
@@ -17067,7 +17090,7 @@ KTN.pages['p4-19'] = function () {
 
   /* 公開記事ページへのリンク先。下書きは公開ページが存在しないため null */
   function articleLink(a) {
-    return isDraft(a) ? null : 'kotennavi-p7.html';
+    return isDraft(a) || a.adminHidden ? null : 'kotennavi-p7.html';   /* 事務局が非公開＝公開のページへのリンクを出さない */
   }
 
   /* ── アイテム生成 ── */
@@ -17094,7 +17117,7 @@ KTN.pages['p4-19'] = function () {
             '<span class="cb cb-content cb-article">article</span>' +
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
-          '<div class="p319-item__title">' + a.title + '</div>' +
+          '<div class="p319-item__title">' + a.title + (a.adminHidden ? ' ' + ktnAdminHiddenTag('p7') : '') + '</div>' +
           '<div class="p319-item__dest">掲載先：' + destHtml + '</div>' +
         '</div>' +
       '</div>' +
@@ -29433,7 +29456,7 @@ function ktnAdminContentPage(cfg, root) {
     var tg = { t: cfg.auditType || '', nid: r.nid || r.code || r.uid, name: r.title, url: r.url };
     if (b.dataset.act === 'toggle') {
       if (r.status === 'hidden') { r.status = 'public'; render(); KTN.auditRecord('公開に戻す', tg); KTN.toast('公開に戻しました（デモ）'); }
-      else KTN.adminHide({ kind: cfg.kind, name: r.title, onDone: function (x) { r.status = 'hidden'; render(); KTN.auditRecord('非公開', tg, KTN.reasonText(x)); } });   /* 非公開は理由が必須（2026-11-01） */
+      else KTN.adminHide({ kind: cfg.kind, name: r.title, mail: ktnHideMail(window.ktnState && ktnState.page, r.owner || (r.who || '').replace(/（.*$/, ''), cfg.kind, r.title, r.url), onDone: function (x) { r.status = 'hidden'; render(); KTN.auditRecord('非公開', tg, KTN.reasonText(x)); } });   /* 非公開は理由が必須（2026-11-01） */
     } else {
       if (cfg.beforeDelete && cfg.beforeDelete(r) === false) return;   /* 削除できない状態なら、理由のモーダルを出して止める（P90-7・P90-8 の LIAISON+・2026-11-29） */
       KTN.adminDelete({ kind: cfg.kind, name: r.title, note: cfg.deleteNote ? cfg.deleteNote(r) : undefined, onDone: function (x) { rows = rows.filter(function (y) { return y !== r; }); render(); KTN.auditRecord('削除', tg, KTN.reasonText(x)); } });
@@ -29675,7 +29698,8 @@ function ktnExhListActions() {
       if (b.dataset.act === 'toggle') {
         var nm = nameTd.textContent.trim();
         if (b.textContent === '非公開にする') {
-          KTN.adminHide({ kind: '展覧会', name: nm, onDone: function (x) { b.textContent = '公開に戻す'; tr.classList.add('is-hidden'); KTN.auditRecord('非公開', { t: 'exh', name: nm }, KTN.reasonText(x)); } });
+          var whoTd = tr.querySelector('td[data-label="投稿者"] .p905-who, td[data-label="投稿者"]'), whoName = whoTd ? whoTd.textContent.trim().split(/\s+/)[0] : '';   /* オーナー（投稿者）へ必ず知らせる（2026-12-19） */
+          KTN.adminHide({ kind: '展覧会', name: nm, mail: /admin/.test(whoName) ? null : ktnHideMail('p90-5', whoName, '展覧会', nm, 'kotennavi-p2.html'), onDone: function (x) { b.textContent = '公開に戻す'; tr.classList.add('is-hidden'); KTN.auditRecord('非公開', { t: 'exh', name: nm }, KTN.reasonText(x)); } });
         } else {
           b.textContent = '非公開にする'; tr.classList.remove('is-hidden'); KTN.auditRecord('公開に戻す', { t: 'exh', name: nm }); KTN.toast('公開に戻しました（デモ）');
         }
@@ -31558,7 +31582,7 @@ KTN.CM_CFG.exh = function () {
       if (act !== 'vis') return false;
       var tg = { t: 'exh', nid: r.nid, name: r.title, url: 'kotennavi-p2.html' };
       if (r.status === 'hidden') { r.status = r.prev || 'live'; KTN.auditRecord('公開に戻す', tg); KTN.toast('公開に戻しました（デモ）'); api.render(); }
-      else KTN.adminHide({ kind: '展覧会', name: r.title, onDone: function (x) { r.prev = r.status; r.status = 'hidden'; KTN.auditRecord('非公開', tg, KTN.reasonText(x)); api.render(); } });
+      else KTN.adminHide({ kind: '展覧会', name: r.title, mail: r.role === 'admin' ? null : ktnHideMail('p90-5', r.who, '展覧会', r.title, 'kotennavi-p2.html'), onDone: function (x) { r.prev = r.status; r.status = 'hidden'; KTN.auditRecord('非公開', tg, KTN.reasonText(x)); api.render(); } });
       return true;
     }
   });
@@ -32173,7 +32197,7 @@ KTN.pages['p90-12'] = function () {
         else if (x.choice === 'each') { w.paused = true; KTN.toast('申込者（A-T-20）にメールを送りました（デモ）'); }
         if (txActive(w)) { w.txPaused = true; KTN.toast('取引（' + w.tx[1] + '）を一時停止し、購入者（A-T-21）に知らせました（デモ）'); }
         redraw(); KTN.auditRecord('非公開', tg, KTN.reasonText(x) + (x.choice === 'all' ? '（申込はすべてキャンセル）' : x.choice === 'each' ? '（申込は取引管理で1件ずつ）' : '') + (w.txPaused ? '（取引 ' + w.tx[1] + ' を一時停止）' : ''));
-      }, mail: { screen: 'p90-12', keys: ['work-hidden'], heading: '出品者へのご連絡（任意）', lead: '問題報告への対応で S-FR-02 を送ったときなどは、送らなくて構いません。',
+      }, mail: { screen: 'p90-12', keys: ['work-hidden'], heading: '出品者へのご連絡（必須）', required: true, lead: '非公開にしたら、出品者に必ず知らせます（2026-12-19）。依頼した人の情報は書きません。',
         tokens: { userName: w.who, artworkName: w.title, exhibitionName: w.exh.title, commonFooter: '（共通のフッター）' }, done: '出品者にお知らせを送りました（デモ）',
         onSent: function (x) { KTN.auditRecord('出品者への連絡', tg, (x.no || 'S-W-04') + ' を送った'); } } });
   });

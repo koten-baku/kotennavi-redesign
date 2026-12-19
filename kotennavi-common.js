@@ -2234,7 +2234,9 @@ document.addEventListener('click', function (e) {
   if (b.dataset.ops === 'vis') {
     if (el.dataset.status !== 'hidden') {
       /* 非公開＝理由のモーダル（必須） */
+      var own = el.dataset.owner || ((document.querySelector('.ktn-mgmt-context__owner a') || {}).textContent || '').trim();
       KTN.adminHide({ kind: kind, name: name, pre: ktnEditDirty ? '保存していない変更があります（保存されません）。' : '',
+        mail: typeof ktnHideMail === 'function' ? ktnHideMail(ktnState.page, own, kind, name, location.pathname.split('/').pop()) : null,   /* オーナー・投稿者へ必ず知らせる（2026-12-19） */
         onDone: function (r) { el.dataset.status = 'hidden'; ktnAdminOpsRecord(el, '非公開', KTN.reasonText(r)); ktnAdminOps(); } });
     } else {
       ktnConfirmModal({ title: kind + '「' + name + '」を公開に戻しますか？', danger: false, confirmLabel: '公開に戻す',
@@ -2262,6 +2264,16 @@ document.addEventListener('click', function (e) {
         if (reqOpen) { KTN.exhDelReq.remove(el.dataset.nid); KTN.exhDelReq.done({ nid: el.dataset.nid, title: name, who: dq.who || owner, role: dq.role || '', uid: dq.uid || '', term: (dq.start || '') + ' 〜 ' + (dq.end || ''), reqAt: dq.at, reqReason: dq.reason, result: 'deleted', why: KTN.reasonText(r) + '（P2-11 から削除）', by: KTN.adminMeText ? KTN.adminMeText() : '' }); return; }   /* オーナーへのお知らせを送れるように、ページは移らない */
         setTimeout(function () { location.href = back; }, 700); } });
   }
+});
+/* デモ：管理者が編集画面で保存したら「編集」を操作の記録に足す（本番はサーバーが足し、中身の前後はコンテンツの版で持つ・docs/admin-audit-log.md）。
+   件の詳細から来たときは受付番号が「つながり」に入る（KTN.auditRecord・2026-12-19）。保存のエラーが出たときは足さない */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.p211-submit-bar__submit, .p211-submit-bar [id$="SaveBtn"]'); if (!b) return;
+  var el = document.querySelector('[data-admin-ops]'); if (!el || el.hidden || !(window.ktnState && window.ktnState.role === 'admin')) return;
+  setTimeout(function () {
+    if (document.querySelector('.ktn-form-error:not([hidden])')) return;
+    KTN.auditRecord('編集', { t: el.dataset.auditType || '', nid: el.dataset.nid, name: el.dataset.name });
+  }, 0);
 });
 /* デモバーの切替（新規・編集・クローン・確認前／確認済）のあとに描き直す */
 document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.dbar')) setTimeout(ktnAdminOps, 0); });
@@ -4362,7 +4374,12 @@ KTN.adminDelete = function (o) {
       '<div class="p211-modal__foot"><button type="button" class="ktn-op-btn" data-close>キャンセル</button>' +
       '<button type="button" class="ktn-op-btn ktn-op-btn--danger" id="ktnAdminDeleteOk"></button></div></div>';
     document.body.appendChild(m);
-    m.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) m.hidden = true; });
+    m.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-close]')) return;
+      /* 必須のお知らせ（非公開のあと）は、送るまで閉じない（2026-12-19）。操作の前のキャンセルは閉じてよい */
+      if (m._mustSend && m._mb && m._done && !m._mb.sent()) { var er = document.getElementById('ktnAdminDeleteErr'); er.textContent = 'お知らせを送ってから閉じてください（非公開にしたら、必ず知らせます）。'; er.hidden = false; return; }
+      m.hidden = true;
+    });
   }
   var sel = document.getElementById('ktnAdminDeleteReason'), det = document.getElementById('ktnAdminDeleteDetail'), err = document.getElementById('ktnAdminDeleteErr');
   document.getElementById('ktnAdminDeleteTtl').textContent = o.title || ((o.kind || '') + '「' + (o.name || '') + '」を' + verb + 'しますか？');
@@ -4384,11 +4401,13 @@ KTN.adminDelete = function (o) {
   sel.disabled = false; det.disabled = false; okb.disabled = false; if (cx0) cx0.textContent = 'キャンセル';
   var mb = o.mail && KTN.mailBox ? KTN.mailBox(mbEl, Object.assign({ lockText: ktnAfterText(o.okLabel || (verb + 'する'), o.doneLabel) }, o.mail)) : null;
   if (!mb && mbEl) mbEl.innerHTML = '';
+  m._mb = mb; m._mustSend = !!(o.mustSend && mb); m._done = false;
   document.getElementById('ktnAdminDeleteOk').onclick = function () {
     var cv = o.choice ? ((ch.querySelector('input[name="ktnAdminChoice"]:checked') || {}).value || '') : '';
     if (!sel.value || !det.value.trim() || (o.choice && !cv)) { err.textContent = o.choice ? '理由・詳しい内容と、「' + o.choice.label + '」を選んでください。' : '理由と詳しい内容を入力してください。'; err.hidden = false; return; }
     var res = { reason: sel.value, detail: det.value.trim(), choice: cv };
     if (mb) {   /* メールの欄があるときは閉じない：操作の欄はそのまま見られる */
+      m._done = true; err.hidden = true;
       okb.disabled = true; var L0 = o.okLabel || (verb + 'する'); okb.textContent = o.doneLabel || (/する$/.test(L0) ? L0.replace(/する$/, 'しました') : L0 + '（済み）'); sel.disabled = true; det.disabled = true;
       ch.querySelectorAll('input').forEach(function (x) { x.disabled = true; }); if (cx0) cx0.textContent = '閉じる';
       if (o.onDone) o.onDone(res); mb.unlock(res); KTN.toast(o.done || '削除しました。理由を管理者あてのメールで送りました（デモ）'); return;
@@ -4410,7 +4429,7 @@ KTN.HIDE_REASONS = ['問題報告への対応（確かめるあいだ一時的�
    画像・説明の誤りなど急がないものは非公開にせず「出品者に連絡する」（S-W-01〜03）で直してもらう */
 KTN.WORK_HIDE_REASONS = ['権利侵害の疑い（他人の作品・無断転載）', '偽物・販売できない物の疑い', '規約に反する出品', '掲載の対象者からの依頼', '個人情報・不適切な画像（急いで隠す）', 'その他'];
 KTN.adminHide = function (o) {
-  KTN.adminDelete({ kind: o.kind, name: o.name, verb: '非公開', title: (o.kind || '') + '「' + (o.name || '') + '」を非公開にしますか？', label: '非公開', okLabel: '非公開にする', danger: false,
+  KTN.adminDelete({ mustSend: !!(o.mail && o.mail.required), kind: o.kind, name: o.name, verb: '非公開', title: (o.kind || '') + '「' + (o.name || '') + '」を非公開にしますか？', label: '非公開', okLabel: '非公開にする', danger: false,
     reasons: o.reasons || KTN.HIDE_REASONS, placeholder: o.placeholder || '例：問題報告（R-1024）を受け、内容を確かめるあいだ一時的に非公開にする',
     note: (o.pre || '') + '公開のページに表示されなくなります。あとで公開に戻せます。理由は操作の記録に残ります。',
     choice: o.choice, done: o.done || '非公開にしました（デモ）', onDone: o.onDone, mail: o.mail });
@@ -4497,6 +4516,9 @@ KTN.ownerDel = (function () {
 KTN.auditRecord = function (act, target, why, change) {   /* change＝変えた内容（任意・P90-28 の「理由・内容」に出る） */
   if (!KTN.AUDIT) return;
   var lv = KTN.adminLevel ? KTN.adminLevel() : 'A', uid = { A: 'U-90001', L: 'U-90002', E: 'U-90003' }[lv];
+  /* つながり：件の詳細（P90-21-1・P90-13-1）の「編集画面を開く →」から来た操作は、受付番号を自動で添える（?back= に件の URL が入っている・2026-12-19）。本番は記録の「つながり」の列 */
+  var bk = (location.search.match(/[?&]back=([^&]+)/) || [])[1], cm = bk ? decodeURIComponent(bk).match(/p90-(?:21|13)-1\.html\?(?:id|case)=([\w-]+)/) : null;
+  if (cm) why = (why ? why + '／' : '') + 'つながり：お問合わせ・報告 ' + cm[1];
   var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
   KTN.AUDIT.add({ at: d.getFullYear() + '.' + z(d.getMonth() + 1) + '.' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()), by: uid, act: act,
     t: target.t || '', nid: String(target.nid || ''), name: target.name || '', url: target.url || '', why: why || '', change: change || '' });
