@@ -28805,7 +28805,7 @@ KTN.caseLink = {
   warn: function (list, from) {
     if (!list.length) return '';
     var D = P9021Data();
-    return '<div class="ktn-case-warn" role="note"><p class="ktn-case-warn__head">終わっていない件があります。件の記録を確かめてから操作してください（行き違いを防ぐため）。</p><ul>' +
+    return '<div class="ktn-case-warn" role="note"><p class="ktn-case-warn__head">終わっていない対応待ちがあります。対応履歴を確かめてから操作してください（行き違いを防ぐため）。</p><ul>' +
       list.map(function (c) { var hs = D.handlers(c), l = KTN.caseLink.last(c);
         return '<li><a class="ktn-guide-link" href="' + ktnCaseUrl(c) + '" target="_blank" rel="noopener">' + D.TYPE[c.type].label + ' ' + c.id + '</a>（' + D.STATUS[c.status].label + '・' + (hs.length ? '担当 ' + hs.join('・') : '担当なし') + '）' +
           (l ? '<span class="ktn-case-warn__last">最後の対応：' + l.at + ' ' + l.what + '</span>' : '') + '</li>'; }).join('') + '</ul></div>';
@@ -29145,12 +29145,12 @@ KTN.pages['p90-21-1'] = function () {
     box.hidden = !form;
     if (!form) return;
     box.innerHTML = c.area === 'liaison'
-      ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021AreaBtn" data-to="general">一般の件に戻す</button>'
-      : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021AreaBtn" data-to="liaison">LIAISON+ の件にする（L に引き継ぐ）</button>';
+      ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021AreaBtn" data-to="general">一般の担当に戻す</button>'
+      : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021AreaBtn" data-to="liaison">LIAISON+ 担当に引き継ぐ</button>';
     $('p9021AreaBtn').onclick = function () {
       c.area = this.dataset.to; touch();
-      log(c.area === 'liaison' ? '区分を「LIAISON+」にした（L に引き継ぐ）' : '区分を「一般」に戻した');
-      D.save(c); renderAll(); KTN.toast(c.area === 'liaison' ? 'LIAISON+ の件にしました（デモ）' : '一般の件に戻しました（デモ）');
+      log(c.area === 'liaison' ? 'LIAISON+ 担当に引き継いだ（区分を「LIAISON+」に）' : '一般の担当に戻した（区分を「一般」に）');
+      D.save(c); renderAll(); KTN.toast(c.area === 'liaison' ? 'LIAISON+ 担当に引き継ぎました（デモ）' : '一般の担当に戻しました（デモ）');
     };
   }
   function renderAll() {
@@ -29159,7 +29159,7 @@ KTN.pages['p90-21-1'] = function () {
     var hs = D.handlers(c); $('p9021Handlers').textContent = hs.length ? hs.join('・') : 'まだいません';
     $('p9021ReplyOpenBtn').hidden = !TPL.length;
     $('p9021BlankBtn').hidden = !isA();
-    $('p9021ReplyNote').textContent = noPeer ? '自動で届いた件のため、知らせる相手はいません。出品者・購入者への連絡は、取引管理（P90-13）から送ります。' :
+    $('p9021ReplyNote').textContent = noPeer ? '自動で届いたもの（発送期限の超過など）のため、知らせる相手はいません。出品者・購入者への連絡は、取引管理（P90-13）から送ります。' :
       (t.noReply ? 'ご要望には、原則として個別に返信しません。反映したときや、内容を確かめたいときだけ送ります。' : 'テンプレートは P90-9 で管理しています。本文を確かめ、直してから送ってください。') +
       (!isA() && !TPL.length ? '　この種類のテンプレートがありません。送るときは A に依頼してください。' : '');
     $('p9021DoneBtn').hidden = c.status === 'done';
@@ -30183,7 +30183,7 @@ KTN.pages['p90-13'] = function () {
   /* タブ（2026-11-28 ユーザー指示）：要対応＝対応が終わっていないもの（取引が終わっていても、相談・支払いの異議などが残っていれば出す・①〜③の区分ごと）／一覧＝すべての取引を取引番号の新しい順（区分に分けない＝取引の記録） */
   var TAB = 'all', PAGE13 = 1, PER13 = 20;   /* 一覧のタブは20件ずつのページ送り（P90-1・P90-21 など管理の一覧と同じ・2026-11-28） */
   var TAB_NOTE = { todo: '事務局の対応が終わっていない取引です。取引が終わっていても、相談や支払いの異議が残っていれば出ます。対応が済むと外れます（一覧には残ります）。',
-    all: 'すべての取引を、取引番号の新しい順に並べています（件のある取引は上に。申込済のうち、順番を待っている申込は出ません）。' };
+    all: 'すべての取引を、取引番号の新しい順に並べています（対応待ちのある取引は上に。申込済のうち、順番を待っている申込は出ません）。' };
   var tabsEl = document.getElementById('p9013Tabs');
   if (tabsEl) tabsEl.addEventListener('click', function (e) {
     var b = e.target.closest('.p902-tab-btn'); if (!b) return;
@@ -30767,7 +30767,7 @@ KTN.pages['p90-13'] = function () {
         (lvN >= 3 ? '<a class="ktn-action-btn" href="' + x.url + '" target="_blank" rel="noopener">Stripe で開く ↗</a>' + (x.state ? '' : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-q-answered="' + x.key + '">Stripe で回答済みにする</button>') : ''), x.key)
         : ''
     });
-    q3of(r).forEach(function (x) { h += qp('③', '3', '相談 ' + x.key + '：' + esc9(x.title) + '（' + x.at + '・' + x.from + 'から）', 'お問合わせ・報告（P90-21）で対応します。完了にすると外れます。', '<a class="ktn-action-btn" href="./' + ktnCaseUrlById(x.key) + '">件の詳細を開く →</a>', x.key); });
+    q3of(r).forEach(function (x) { h += qp('③', '3', '相談 ' + x.key + '：' + esc9(x.title) + '（' + x.at + '・' + x.from + 'から）', 'お問合わせ・報告（P90-21）で対応します。完了にすると外れます。', '<a class="ktn-action-btn" href="./' + ktnCaseUrlById(x.key) + '">お問合わせ・報告を開く →</a>', x.key); });
     return h;
   }
   function drawQueue() {
@@ -30793,7 +30793,7 @@ KTN.pages['p90-13'] = function () {
         if (KTN.caseLink) c.insertAdjacentHTML('beforeend', KTN.caseLink.chips(KTN.caseLink.find({ txn: r.nid, home: 'p90-13' }), 'p90-13')); }   /* 終わっていない件（状態・担当）＝行き違いを防ぐ（2026-12-07） */
       if (!r.d) return; var td = r.d.querySelector('td'), pn = td.querySelector('[data-qpanel]');
       if (!pn) { td.insertAdjacentHTML('afterbegin', '<div class="p9013-qpanel" data-qpanel></div>'); pn = td.querySelector('[data-qpanel]'); }
-      var h = panelOf(r); pn.innerHTML = h ? '<p class="p9013-bd__head">この取引の件（対応待ち）</p>' + h : ''; pn.hidden = !h;
+      var h = panelOf(r); pn.innerHTML = h ? '<p class="p9013-bd__head">この取引の対応待ち</p>' + h : ''; pn.hidden = !h;
     });
   }
   function refresh() { ROWS.forEach(function (r) { r.urgent = inQ1(r); }); sortRows(); drawQueue(); apply(); }
@@ -30807,7 +30807,7 @@ KTN.pages['p90-13'] = function () {
     var j = e.target.closest('[data-q-join]'); if (j) { addMe(j.dataset.qJoin); var r0 = rowOf(j.dataset.qJoin) || rowOf((Q2.concat(Q3).filter(function (x) { return x.key === j.dataset.qJoin; })[0] || {}).nid); if (r0) log(r0, '対応に加わった'); else refresh(); KTN.toast('対応に加わりました（デモ）'); return; }
     var a = e.target.closest('[data-q-answered]');
     if (a) { var x = Q2.filter(function (q) { return q.key === a.dataset.qAnswered; })[0], rr = rowOf(x.nid);
-      opModal('Stripe で回答済みにする', '<p class="p211-modal__note">Stripe の管理画面で、カード会社への回答（証拠の提出）を済ませたことを記録します。結果（認められた・認められなかった）は Stripe から届き、届くとこの件は外れます。</p>' +
+      opModal('Stripe で回答済みにする', '<p class="p211-modal__note">Stripe の管理画面で、カード会社への回答（証拠の提出）を済ませたことを記録します。結果（認められた・認められなかった）は Stripe から届き、届くとこの対応待ちは外れます。</p>' +
         '<div class="p211-field"><label class="p211-label">出した材料・メモ<span class="ktn-req">必須</span></label><textarea class="p211-textarea" rows="3" data-req data-k="memo" placeholder="例：取引メッセージ・追跡番号と配達の記録・受取確認の日時を提出（11/12）"></textarea></div>',
         '記録する', function (m) { x.state = 'Stripe で回答済み（' + ME + '・結果待ち）'; addMe(x.key); if (rr) log(rr, '支払いの異議：Stripe で回答した（' + val(m, '[data-k="memo"]') + '）'); else refresh(); KTN.toast('記録しました（デモ）'); });
     }
@@ -32209,7 +32209,7 @@ KTN.pages['p90-12'] = function () {
       /* 並んでいる申込（申込済）があるときは、扱いを必ず選ぶ（2026-11-04 ユーザー判断）。A＝すべてキャンセル（申込者全員へ A-T-18・出品者へ T-18S）／B＝取引管理で1件ずつ（止めて要対応に。期限・自動のキャンセルは設けない＝手動を選んだ理由があるため） */
       choice: w.q ? { label: '並んでいる申込（申込済 ' + w.q + '件）の扱い', options: [
         ['all', '申込をすべてキャンセルする（申込者全員と出品者にメールで知らせる）'],
-        ['each', '取引管理で1件ずつ決める（決めるまで申込は進めずに止め、取引管理（P90-13）のその申込の行に「止めている申込」の件として出す。出品者のコンソールでは「公開停止」で、出品者は操作できない。申込者には「確認しています」と知らせる〔A-T-20〕。キャンセルするときは強制キャンセル＝購入者と出品者にメール）']] } : null,
+        ['each', '取引管理で1件ずつ決める（決めるまで申込は進めずに止め、取引管理（P90-13）のその申込の行に「止めている申込」の対応待ちとして出す。出品者のコンソールでは「公開停止」で、出品者は操作できない。申込者には「確認しています」と知らせる〔A-T-20〕。キャンセルするときは強制キャンセル＝購入者と出品者にメール）']] } : null,
       done: '非公開にしました（デモ）',
       onDone: function (x) {
         w.hidden = true; if (KTN.caseLink) KTN.caseLink.record(wc2, 'リエゾンプラスコンソール（P90-12）で：作品を非公開にした（' + (x.reason || '') + '）');
