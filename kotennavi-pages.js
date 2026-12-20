@@ -29172,6 +29172,7 @@ KTN.pages['p90-21-1'] = function () {
     if (!KTN.aReq || !$('p9021AreqBlock')) return;
     var line = KTN.aReq.statusLine(ATG), b = KTN.aReq.btn(ATG);
     $('p9021AreqBlock').hidden = !line && !b;
+    var hint = $('p9021AreqHint'); if (hint) hint.hidden = !b;   /* 「A に依頼する」のボタンが出るとき（E・L）だけ説明を出す＝A には出さない（2026-12-20 ユーザー指摘） */
     $('p9021AreqState').innerHTML = line; $('p9021AreqBtn').innerHTML = b;
   }
   if (KTN.aReq) KTN.aReq.onChange(ATG, function (r) { touch(); log('A に依頼した：' + KTN.aReq.KINDS[r.kind] + '（' + r.id + '・admin@ に ' + KTN.mailRef('A-O-07J') + '）'); D.save(c); renderAll(); });
