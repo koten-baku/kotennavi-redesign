@@ -29144,8 +29144,8 @@ KTN.pages['p90-21-1'] = function () {
   function renderArea() {
     var box = $('p9021AreaAct'); if (!box) return;
     var form = { contact: 1, wish: 1, report: 1, fix: 1 }[c.type];
-    box.hidden = !form;
-    if (!form) return;
+    box.hidden = !form || !isA();   /* 切り替えは A だけ。E・L は担当が違うと思ったら「A に依頼する」の「担当の振り分け」で A に回す（行ったり来たりさせない・2026-12-20 ユーザー指示） */
+    if (box.hidden) return;
     box.innerHTML = c.area === 'liaison'
       ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021AreaBtn" data-to="general">一般の担当に戻す</button>'
       : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021AreaBtn" data-to="liaison">LIAISON+ 担当に引き継ぐ</button>';
@@ -31130,13 +31130,15 @@ KTN.aReq = (function () {
   /* 依頼の種類は対象で決める。取引完了・完了確認待ちの取引は強制キャンセルにしない＝「完了後の返金」（2026-11-18 ユーザー確認） */
   var KINDS = {
     cancel: '取引の強制キャンセル', paidCancel: '支払いのあとのキャンセル（相談・申請を受けて・返金を含む）', refundDone: '完了後の返金（取引は完了のまま）', bill: '出品者への費用の請求', del: '作品の削除',
-    role: 'クリエイター・ギャラリー機能の取消（ロールを外す）', block: 'アカウントのブロック', other: 'その他'
+    role: 'クリエイター・ギャラリー機能の取消（ロールを外す）', block: 'アカウントのブロック', other: 'その他',
+    route: '担当の振り分け（一般／LIAISON+）'   /* お問合わせ・報告の担当が違うと思ったら A に回す＝E と L のあいだで行ったり来たりさせない（2026-12-20 ユーザー指示） */
   };
   var COST = [['seller', '出品者の側の理由（出品者が負担）'], ['site', '個展なびの不具合・誤り（個展なびが負担）'], ['none', '費用はかからない・まだ分からない']];
   function kindsFor(tg) {
     if (tg.t === 'txn') return /^(finish|done)$/.test(tg.st || '') ? ['refundDone', 'bill', 'other'] : tg.st === 'cancelled' ? ['bill', 'other'] : /^(ship|recv)$/.test(tg.st || '') ? ['paidCancel', 'cancel', 'bill', 'other'] : ['cancel', 'bill', 'other'];   /* 支払いのあとのキャンセルは最初から A（2026-11-27） */
     if (tg.t === 'work') return ['cancel', 'del', 'bill', 'other'];
     if (tg.t === 'user') return tg.who === 'buyer' ? ['block', 'other'] : ['role', 'bill', 'block', 'other'];   /* 購入者にロールの取消・費用の請求は無い（購入停止は L が自分でできる） */
+    if (tg.t === 'case') return ['route', 'cancel', 'refundDone', 'del', 'role', 'bill', 'block', 'other'];
     return ['cancel', 'refundDone', 'del', 'role', 'bill', 'block', 'other'];
   }
   var SEED = [
@@ -31180,15 +31182,17 @@ KTN.aReq = (function () {
       '<div class="p211-field"><label class="p211-label" for="ktnAReqKind">依頼の種類<span class="ktn-req">必須</span></label><select class="p211-select" id="ktnAReqKind"><option value="">選んでください</option>' +
         ks.map(function (k) { return '<option value="' + k + '">' + KINDS[k] + '</option>'; }).join('') + '</select>' +
         (tg.t === 'txn' && /^(finish|done)$/.test(tg.st || '') ? '<p class="p211-help">完了確認待ち・取引完了の取引は、強制キャンセルにしません（取引は完了のまま、返金と振込の調整・費用の請求で対応します）。</p>' : '') + '</div>' +
-      (money ? '<div class="p211-field"><label class="p211-label" for="ktnAReqCost">費用の負担（見込み）<span class="ktn-req">必須</span></label><select class="p211-select" id="ktnAReqCost"><option value="">選んでください</option>' +
+      (money ? '<div class="p211-field" id="ktnAReqCostF"><label class="p211-label" for="ktnAReqCost">費用の負担（見込み）<span class="ktn-req">必須</span></label><select class="p211-select" id="ktnAReqCost"><option value="">選んでください</option>' +
         COST.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + '</select></div>' : '') +
       '<div class="p211-field"><label class="p211-label" for="ktnAReqWhy">理由・ここまでの経緯<span class="ktn-req">必須</span></label><textarea class="p211-textarea" id="ktnAReqWhy" rows="4" maxlength="1000" data-count placeholder="例：作品を非公開にし、出品者に確かめたところ転載を認めた（S-W-04 で連絡済み）。支払い済み。"></textarea></div>' +
       '<p class="p211-modal__note">依頼すると、admin@ にメール（A-O-07J）が届き、A への依頼（P90-25）に載ります。</p>' +   /* 結果は依頼した人に返さない（2026-12-08） */
       '<p class="p90cm-err" id="ktnAReqErr" hidden>必須の項目を入力してください。</p>' +
       '<div class="p211-modal__foot"><button type="button" class="ktn-op-btn" data-close>キャンセル</button><button type="button" class="ktn-op-btn ktn-op-btn--primary" id="ktnAReqOk">依頼する</button></div></div>';
     m.hidden = false;
+    /* 担当の振り分けは費用の話ではないので、費用の欄を出さない */
+    document.getElementById('ktnAReqKind').onchange = function () { var cf = document.getElementById('ktnAReqCostF'); if (cf) cf.hidden = this.value === 'route'; };
     document.getElementById('ktnAReqOk').onclick = function () {
-      var k = document.getElementById('ktnAReqKind').value, c = money ? document.getElementById('ktnAReqCost').value : 'none', w = document.getElementById('ktnAReqWhy').value.trim();
+      var k = document.getElementById('ktnAReqKind').value, c = money && k !== 'route' ? document.getElementById('ktnAReqCost').value : 'none', w = document.getElementById('ktnAReqWhy').value.trim();
       if (!k || !c || !w) { document.getElementById('ktnAReqErr').hidden = false; return; }
       var a = read(), n = a.reduce(function (x, r) { return Math.max(x, +r.id.replace(/\D/g, '') || 0); }, 0) + 1;
       var r = { id: 'R-' + ('000' + n).slice(-4), at: now(), by: meUid(), kind: k, target: tg, cost: c, why: w, status: 'open' };
