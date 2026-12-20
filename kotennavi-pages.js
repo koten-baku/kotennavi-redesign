@@ -9197,11 +9197,13 @@ function p211SyncTerm() {
   /* 確認のあとは、オーナーは開催期間を変えられない（2026-12-20 ユーザー判断＝SNS で告知した会期・同時出品の判定と食い違わないように）。管理者は変えられる（販売期間が始まったら管理者も変えない） */
   var ownerLock = !!e.confirmed && !(window.ktnState && window.ktnState.role === 'admin');
   [from, to].forEach(function (x) { x.disabled = started || ownerLock; });
+  /* 販売期間が始まったら、この1行だけを出す（「事務局への依頼でも」の括弧と、確認済みの帯は出さない＝同じことを2回言わない・2026-12-20 ユーザー指示） */
+  var dcn = document.getElementById('p211DateConfNote'); if (dcn) dcn.hidden = !e.confirmed || started;
   if (warn) { warn.hidden = true; warn.textContent = ''; }
   if (ownerLock && !started) { note.hidden = true; return; }   /* 変えられないので、販売期間がどう変わるかの説明は出さない（確認済みの注記が出る） */
   if (!plus) { note.hidden = true; return; }
   note.hidden = false; note.classList.toggle('is-warn', false);
-  if (started) { note.textContent = 'LIAISON+ の販売期間が始まっているため、開催期間は変えられません（事務局への依頼でも変えられません）。'; if (warn) { warn.hidden = false; warn.textContent = 'LIAISON+ の販売期間が始まっているため、開催期間は変えられません。'; } return; }
+  if (started) { note.textContent = 'LIAISON+ の販売期間が始まっているため、開催期間は変えられません。'; if (warn) { warn.hidden = false; warn.textContent = 'LIAISON+ の販売期間が始まっているため、開催期間は変えられません。'; } return; }
   var pick = e.salePick || 'same', f = from.value, t = to.value;
   /* 保存前の確認にも、LIAISON+ の販売期間への影響を1行で出す（会期を変えたかどうかで文を分ける・2026-11-04 ユーザー指示） */
   var moved = f !== P211_ORIG[0] || t !== P211_ORIG[1];
