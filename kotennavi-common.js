@@ -2282,8 +2282,8 @@ document.addEventListener('click', function (e) {
     /* 依頼・報告による修正（件の詳細から開いた編集画面で保存した）なら、オーナー・投稿者へ S-FR-05 を必ず送る（2026-12-19 ユーザー指示）。オーナーのいないページは送らない */
     var bk = (location.search.match(/[?&]back=([^&]+)/) || [])[1], cm = bk ? decodeURIComponent(bk).match(/p90-(?:21|13)-1\.html\?(?:id|case)=([\w-]+)/) : null;
     var own = el.dataset.owner || ((document.querySelector('.ktn-mgmt-context__owner a') || {}).textContent || '').trim();
-    if (cm && own && KTN.mailSend) KTN.mailSend({ title: 'オーナーへのお知らせ（必須）', screen: ktnState.page, keys: ['notice-fixed'], required: true,
-      lead: own + ' さんに、お問合わせ・報告 ' + cm[1] + ' を受けて直したことを知らせます。直した箇所と理由を書いてください。依頼・報告した人の情報は書きません。',
+    if (cm && own && KTN.mailSend) KTN.mailSend({ title: 'オーナーへのお知らせ（任意）', screen: ktnState.page, keys: ['notice-fixed'], skipLabel: '送らない',   /* 送るかどうかを選ぶ（2026-12-20 ユーザー指示＝必須をやめた） */
+      lead: own + ' さんに、お問合わせ・報告 ' + cm[1] + ' を受けて直したことを知らせるかどうかを選んでください（送るのが基本）。送るときは、直した箇所と理由を書いてください。依頼・報告した人の情報は書きません。',
       tokens: { userName: own, targetType: el.dataset.adminOps || '', targetName: el.dataset.name || '', targetUrl: '', policyUrl: 'https://koten-navi.com/content-policy', commonFooter: '（共通のフッター）' },
       done: 'お知らせを送りました（デモ）' });
   }, 0);
