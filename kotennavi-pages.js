@@ -29139,24 +29139,8 @@ KTN.pages['p90-21-1'] = function () {
     }).join('');
   }
 
-  /* 区分の切り替え（2026-12-20 ユーザー判断）：取引のことがふつうのお問合わせで届いたときなど、E が「LIAISON+ の件にする」で L に引き継ぐ（P90-21 に「LIAISON+」の印で並ぶ）。
-     戻すこともできる（間違えたら直す）。置き場所（P90-21／P90-13）は変えない＝フォームから届く4種類だけ。どちらにしたかは対応履歴に残る */
-  function renderArea() {
-    var box = $('p9021AreaAct'); if (!box) return;
-    var form = { contact: 1, wish: 1, report: 1, fix: 1 }[c.type];
-    box.hidden = !form || !isA();   /* 切り替えは A だけ。E・L は担当が違うと思ったら「A に依頼する」の「担当の振り分け」で A に回す（行ったり来たりさせない・2026-12-20 ユーザー指示） */
-    if (box.hidden) return;
-    box.innerHTML = c.area === 'liaison'
-      ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021AreaBtn" data-to="general">一般の担当に戻す</button>'
-      : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9021AreaBtn" data-to="liaison">LIAISON+ 担当に引き継ぐ</button>';
-    $('p9021AreaBtn').onclick = function () {
-      c.area = this.dataset.to; touch();
-      log(c.area === 'liaison' ? 'LIAISON+ 担当に引き継いだ（区分を「LIAISON+」に）' : '一般の担当に戻した（区分を「一般」に）');
-      D.save(c); renderAll(); KTN.toast(c.area === 'liaison' ? 'LIAISON+ 担当に引き継ぎました（デモ）' : '一般の担当に戻しました（デモ）');
-    };
-  }
   function renderAll() {
-    renderHead(); renderTarget(); renderSteps(); renderHistory(); renderArea();
+    renderHead(); renderTarget(); renderSteps(); renderHistory();
     statSel.value = c.status;
     var hs = D.handlers(c); $('p9021Handlers').textContent = hs.length ? hs.join('・') : 'まだいません';
     $('p9021ReplyOpenBtn').hidden = !TPL.length;
@@ -31131,7 +31115,7 @@ KTN.aReq = (function () {
   var KINDS = {
     cancel: '取引の強制キャンセル', paidCancel: '支払いのあとのキャンセル（相談・申請を受けて・返金を含む）', refundDone: '完了後の返金（取引は完了のまま）', bill: '出品者への費用の請求', del: '作品の削除',
     role: 'クリエイター・ギャラリー機能の取消（ロールを外す）', block: 'アカウントのブロック', other: 'その他',
-    route: '担当の振り分け（一般／LIAISON+）'   /* お問合わせ・報告の担当が違うと思ったら A に回す＝E と L のあいだで行ったり来たりさせない（2026-12-20 ユーザー指示） */
+    route: '担当が違う（A が対応する）'   /* お問合わせ・報告の担当（一般／LIAISON+）が違うと思ったら A に回し、A がそのまま完了まで対応する＝割り振り直しはしない・E と L のあいだで行ったり来たりさせない（2026-12-20 ユーザー判断） */
   };
   var COST = [['seller', '出品者の側の理由（出品者が負担）'], ['site', '個展なびの不具合・誤り（個展なびが負担）'], ['none', '費用はかからない・まだ分からない']];
   function kindsFor(tg) {
@@ -31189,7 +31173,7 @@ KTN.aReq = (function () {
       '<p class="p90cm-err" id="ktnAReqErr" hidden>必須の項目を入力してください。</p>' +
       '<div class="p211-modal__foot"><button type="button" class="ktn-op-btn" data-close>キャンセル</button><button type="button" class="ktn-op-btn ktn-op-btn--primary" id="ktnAReqOk">依頼する</button></div></div>';
     m.hidden = false;
-    /* 担当の振り分けは費用の話ではないので、費用の欄を出さない */
+    /* 「担当が違う」は費用の話ではないので、費用の欄を出さない */
     document.getElementById('ktnAReqKind').onchange = function () { var cf = document.getElementById('ktnAReqCostF'); if (cf) cf.hidden = this.value === 'route'; };
     document.getElementById('ktnAReqOk').onclick = function () {
       var k = document.getElementById('ktnAReqKind').value, c = money && k !== 'route' ? document.getElementById('ktnAReqCost').value : 'none', w = document.getElementById('ktnAReqWhy').value.trim();
