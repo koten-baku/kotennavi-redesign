@@ -11146,7 +11146,10 @@ body.mgmt-page .p5-tabnav{max-width:var(--w-detail)}
 .ktn-auth-icon{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .ktn-auth-icon svg{width:24px;height:24px}
 .ktn-auth-ttl{font-family:var(--fm);font-size:.95rem;font-weight:500;color:#fff;letter-spacing:.04em;margin-bottom:6px}
-.ktn-auth-sub{font-size:.72rem;color:rgba(255,255,255,.7);line-height:1.65}
+.ktn-auth-sub{font-size:.76rem;color:rgba(255,255,255,.94);line-height:1.7}   /* 青い帯の上の白い文字は薄くしない（読みにくい・2026-12-20 ユーザー指摘。前は .72rem・.7） */
+/* 送信完了の画面の本文（青い帯ではなく白い本文の側・KTN.submitDone・2026-12-20） */
+.ktn-submitdone__msg{margin:0 0 20px;font-family:var(--fn);font-size:.84rem;line-height:1.85;color:var(--ink)}
+.ktn-submitdone__msg:empty{display:none}
 
 .ktn-auth-body{padding:24px 28px 28px}
 .ktn-auth-btns{display:flex;flex-direction:column;gap:10px}

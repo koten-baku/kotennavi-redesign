@@ -511,9 +511,10 @@ function ktnSubmitDone(opts) {
       + '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
       + '</div>'
       + '<div class="ktn-auth-ttl" id="ktnSubmitDoneTtl"></div>'
-      + '<div class="ktn-auth-sub" id="ktnSubmitDoneSub"></div>'
       + '</div>'
       + '<div class="ktn-auth-body">'
+      /* 本文は白い本文の側に（青い帯の白い文字は読みにくい・長い文が多い・2026-12-20 ユーザー指摘）。青い帯は見出しとアイコンだけ */
+      + '<div class="ktn-submitdone__msg" id="ktnSubmitDoneSub"></div>'
       + '<div class="ktn-auth-btns">'
       + '<button class="ktn-auth-btn-primary" id="ktnSubmitDoneBtn" onclick="ktnSubmitDoneConfirm()"></button>'
       + '</div>'
