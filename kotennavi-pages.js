@@ -28825,7 +28825,8 @@ KTN.pages['p90-21'] = function () {
   var list = document.getElementById('p9021List');
   if (!list) return;
   var typeSel = document.getElementById('p9021FilterType'), statSel = document.getElementById('p9021FilterStatus'),
-      whoSel = document.getElementById('p9021FilterWho');
+      whoSel = document.getElementById('p9021FilterWho'), areaSel = document.getElementById('p9021FilterArea');
+  if (areaSel && KTN.adminLevel && KTN.adminLevel() === 'L') areaSel.value = 'liaison';   /* L は自分の担当（LIAISON+）から開く（「すべて」に変えられる・2026-12-20） */
   var area = 'general', PAGE21 = 1, TAB21 = 'open';
   D.ADMIN_UIDS.forEach(function (n) { whoSel.insertAdjacentHTML('beforeend', '<option value="' + n + '">' + n + '</option>'); });   /* 対応した管理者は UID で絞る（2026-11-29） */
 
@@ -28862,11 +28863,12 @@ KTN.pages['p90-21'] = function () {
       }).join('') + '</ul></td></tr>';
   }
   function render() {
-    var ft = typeSel.value, fs = statSel.value, fw = whoSel.value;
+    var ft = typeSel.value, fs = statSel.value, fw = whoSel.value, fa = areaSel ? areaSel.value : '';
     document.getElementById('p9021StatusWrap').hidden = TAB21 === 'done';   /* 完了のタブでは状態で絞らない */
     var rows = D.sortCases(D.CASES.filter(function (c) {
       if (ktnCaseHome(c) !== 'p90-21') return false;   /* LIAISON+ のお問合わせ・問題報告も並べる（E にも見える・2段目の「LIAISON+」で L が対応する件と分かる） */
       if (ft && c.type !== ft) return false;
+      if (fa && c.area !== fa) return false;   /* 担当（区分）で絞る（2026-12-20） */
       if ((c.status === 'done') !== (TAB21 === 'done')) return false;   /* 対応中のタブ＝完了以外／完了のタブ＝完了（2026-12-07） */
       if (TAB21 !== 'done' && fs && c.status !== fs) return false;
       if (fw && (fw === '__none' ? D.handlers(c).length : D.handlers(c).indexOf(fw) < 0)) return false;
@@ -28883,7 +28885,7 @@ KTN.pages['p90-21'] = function () {
     document.querySelector('[data-tab-n="open"]').textContent = mineC.filter(D.isOpen).length;
     document.querySelector('[data-tab-n="done"]').textContent = mineC.filter(function (c) { return !D.isOpen(c); }).length;
   }
-  [typeSel, statSel, whoSel].forEach(function (s) { if (s) s.addEventListener('change', function () { PAGE21 = 1; render(); }); });
+  [typeSel, statSel, whoSel, areaSel].forEach(function (s) { if (s) s.addEventListener('change', function () { PAGE21 = 1; render(); }); });
   document.getElementById('p9021Tabs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-tab]'); if (!b) return; TAB21 = b.dataset.tab; PAGE21 = 1;
     this.querySelectorAll('[data-tab]').forEach(function (x) { var on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
