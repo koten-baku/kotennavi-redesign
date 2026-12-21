@@ -29267,6 +29267,7 @@ KTN.pages['p90-32'] = function () {
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function today() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
   function dot(v) { return String(v || '').replace(/-/g, '.'); }
+  var saved = (location.search.match(/[?&]saved=(\w+)/) || [])[1] || '';   /* ガイドの編集で保存して戻ってきた規約 */
   function render() {
     box.innerHTML = DOCS.map(function (d) {
       var h = KTN.termsHist(d.key), cur = KTN.termsCurrent(d.key), plan = KTN.termsPlanned(d.key), nx = KTN.termsNext(d.key);
@@ -29298,7 +29299,8 @@ KTN.pages['p90-32'] = function () {
             'お知らせ（ニュース）は <a class="ktn-guide-link" href="./kotennavi-p61-11.html" target="_blank" rel="noopener">お知らせの作成</a> で作ります。</p>' +
           '<div class="p902-flow-panel__actions"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-cancel="' + d.key + '">キャンセル</button><button type="button" class="ktn-op-btn ktn-op-btn--primary" data-publish="' + d.key + '">この版を発行する</button></div>' +
         '</div>' +
-        '<details class="p9032-hist"><summary>これまでの版（' + h.length + '）</summary><div class="p315-archive-table-wrap"><table class="p315-archive-table"><thead><tr><th>版</th><th>効力</th><th>同意</th><th>変わった点</th><th>発行した管理者</th></tr></thead><tbody>' +
+        '<details class="p9032-hist"' + (saved === d.key ? ' open' : '') + '><summary>これまでの版（' + (h.length + (nx ? 1 : 0)) + '）</summary><div class="p315-archive-table-wrap"><table class="p315-archive-table"><thead><tr><th>版</th><th>効力</th><th>同意</th><th>変わった点</th><th>発行した管理者</th></tr></thead><tbody>' +
+          (nx ? '<tr class="p9032-hist__next' + (saved === d.key ? ' is-saved' : '') + '"><td>' + esc(nx.v || '') + '<span class="p9032-hist__tag">未発行</span><br><a class="ktn-guide-link" href="./kotennavi-p60-21.html?page=' + d.page + '" target="_blank" rel="noopener">本文を見る・直す →</a></td><td>—</td><td>—</td><td>（発行するときに入れます）</td><td>保存：' + esc(nx.by) + '<br><span class="p907-dt">' + esc(nx.at) + '</span></td></tr>' : '') +
           h.map(function (x) {
             var tag = x.v === cur.v ? '（今の版）' : x.eff > dot(today()) ? '（予定）' : '';
             return '<tr><td>' + esc(x.v) + tag + '<br><a class="ktn-guide-link" href="' + url + (x.v === cur.v ? '' : '?ver=' + esc(x.v)) + '" target="_blank" rel="noopener">この版の本文を見る →</a></td><td>' + esc(x.eff) + '</td><td>' + (x.consent ? '求めた' : '—') + '</td><td>' + esc(x.what) + '</td><td>' + esc(x.by) + '<br><span class="p907-dt">' + esc(x.at) + '</span></td></tr>';
@@ -29336,6 +29338,7 @@ KTN.pages['p90-32'] = function () {
       } });
   });
   render();
+  if (saved) { var row = box.querySelector('.p9032-hist__next.is-saved'); if (row && row.scrollIntoView) setTimeout(function () { row.scrollIntoView({ block: 'center' }); }, 0); }
   window.ktnRender = function () {};
 };
 
@@ -32196,11 +32199,11 @@ KTN.pages['p60-21'] = function () {
       var ver = KTN.termsNextVer(tk);
       KTN.termsNext(tk, { v: ver, at: t.getFullYear() + '.' + z(t.getMonth() + 1) + '.' + z(t.getDate()) + ' ' + z(t.getHours()) + ':' + z(t.getMinutes()), by: { A: 'U-90001', L: 'U-90002', E: 'U-90003' }[lv] });
       termsMode(cur);
-      /* トーストでなくモーダルで、保存した版の番号を確かめてから編集に戻る（2026-12-21 ユーザー指示） */
+      /* トーストでなくモーダルで、保存した版の番号を見せ、規約の管理（P90-32）へ戻る＝これまでの版に「未発行」で出る（2026-12-21 ユーザー指示） */
       KTN.submitDone({ title: '次の版の本文として保存しました',
         message: '<p>' + esc(nameOf(cur)) + 'の <strong>' + esc(ver) + ' 版</strong>の本文として保存しました（デモ）。</p>' +
-          '<p>公開のページは、まだ今の版（' + esc(KTN.termsCurrent(tk).v || '') + ' 版）のままです。<a class="ktn-guide-link" href="./kotennavi-p90-32.html">規約の管理</a>でこの版を発行すると、効力が始まる日から公開のページがこの版になります。同じ日にもう一度保存したときは、同じ版の本文を上書きします。</p>',
-        action: { label: '編集に戻る' } });
+          '<p>公開のページは、まだ今の版（' + esc(KTN.termsCurrent(tk).v || '') + ' 版）のままです。規約の管理の「これまでの版」に「未発行」で出ます。そこで版を発行すると、効力が始まる日から公開のページがこの版になります。同じ日にもう一度保存したときは、同じ版の本文を上書きします。</p>',
+        action: { label: '規約の管理へ', href: './kotennavi-p90-32.html?saved=' + tk } });
     } else KTN.toast('保存しました（デモ）。公開のページに反映されます');
   });
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
