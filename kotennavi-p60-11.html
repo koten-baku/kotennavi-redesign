@@ -171,9 +171,11 @@
             <option>クリエイター・ギャラリー機能について</option>
             <option>リエゾン（作品展示・販売）について</option>
             <option>取引について</option>
+            <option>販売事業者の情報の開示（特定商取引法）</option>   <!-- 特定商取引法に基づく開示の請求（P70-6 から ?about=tokusho で選んだ状態で開く・LIAISON+ の担当〔L〕に届く・2026-12-21） -->
             <option>不具合の報告</option>
             <option>その他</option>
           </select>
+          <p class="p211-help" id="p6011TokushoHelp" hidden>開示を求める作品の名前（または作品のページの URL）をご記入ください。事務局で確かめたうえで、出品者の氏名または屋号・住所・電話番号・メールアドレスを、メールでご案内します。</p>
         </div>
 
         <div class="p211-field" style="margin-top:12px">
@@ -275,7 +277,13 @@ function p6011ApplyContext(from, qa) {
 function p6011ReadContext() {
   var q = new URLSearchParams(location.search);
   p6011SetRef(q.get('from') || '', q.get('qa') || '');
+  /* 特定商取引法に基づく開示の請求（P70-6 の「開示を請求する →」・2026-12-21）：種類を選んだ状態にし、件名を入れる */
+  if (q.get('about') === 'tokusho') { var cat = document.getElementById('p6011Cat'); cat.value = '販売事業者の情報の開示（特定商取引法）'; var sj = document.getElementById('p6011Subject'); if (sj && !sj.value) sj.value = '販売事業者の情報の開示の請求'; }
+  p6011SyncCat();
 }
+/* 種類が「販売事業者の情報の開示」のときだけ、書いてほしいことの説明を出す */
+function p6011SyncCat() { var h = document.getElementById('p6011TokushoHelp'); if (h) h.hidden = document.getElementById('p6011Cat').value !== '販売事業者の情報の開示（特定商取引法）'; }
+document.addEventListener('change', function (e) { if (e.target && e.target.id === 'p6011Cat') p6011SyncCat(); });
 
 /* デモ：問い合わせ元の切替（dbar）。URL 無しでも .p6011-ref の表示挙動を確認できる */
 function p6011SetRef(from, qa) {

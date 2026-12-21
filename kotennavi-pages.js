@@ -12152,6 +12152,13 @@ function ktnMailTemplates() {
     { id: 'mt-p6011-5', screenId: 'p60-11', pattern: 'abnormal', variantKey: 'redirect-other', from: 'inquiry@koten-navi.com',
       name: "ほかのフォームのご案内", subject: "【個展なび】お問い合わせへのご回答（受付番号：{{requestId}}）", body: "{{userName}} 様\n\nこのたびは個展なびにお問い合わせいただき、ありがとうございます。\nいただいた内容は、下記からお送りいただくと、よりスムーズにご対応できます。\nお手数をおかけいたしますが、あらためてお送りいただけますと幸いです。\n\n・取引についてのご相談：取引ワークスペース（購入された方）／取引デスク（出品された方）\n　のメッセージから、取引の相手の方とやり取りいただけます。\n・掲載情報の誤り：対象のページの「…」メニューの「修正を依頼する」\n・規約に反する内容：対象のページの「…」メニューの「問題を報告する」\n・作品についてのご質問：作品ページの「作品について問い合わせる」\n\n{{commonFooter}}",
       status: 'active', usageNote: "お問い合わせフォームで扱わない内容だったとき（S-FQ-05）。案内先は内容に合う1つだけ残し、ほかの行は消して送る。", updatedAt: '2026.9.28' },
+    /* 特定商取引法に基づく開示（2026-12-21）：請求した人への案内（S-FQ-07）と、出品者へのお知らせ（S-FQ-08・送るのが基本）。LIAISON+ 利用規約 第5条で出品者は同意している。目安は受付から5営業日以内（管理者マニュアル） */
+    { id: 'mt-p6011-7', screenId: 'p60-11', pattern: 'normal', variantKey: 'tokusho-disclose', from: 'liaison@koten-navi.com',
+      name: "販売事業者の情報のご案内（特定商取引法・請求した方へ）", subject: "【個展なび】販売事業者の情報のご案内（受付番号：{{requestId}}）", body: "{{userName}} 様\n\nこのたびは個展なびにお問い合わせいただき、ありがとうございます。\n特定商取引法に基づくご請求につきまして、販売事業者（出品者）の情報をご案内いたします。\n\n──────────────────────────────\n 対象の作品：（ここに作品名）\n 氏名または屋号：（ここに氏名または屋号）\n 住所：（ここに住所）\n 電話番号：（ここに電話番号）\n メールアドレス：（ここにメールアドレス）\n──────────────────────────────\n\nこの情報は、お取引に関するご連絡のためにご利用ください。\nそのほかの目的でのご利用や、第三者への提供はお控えください。\n\n{{commonFooter}}",
+      status: 'active', usageNote: "お問合わせの種類「販売事業者の情報の開示（特定商取引法）」に答えるとき（S-FQ-07・A が送る＝出品者の登録情報を見られるのは A だけ。L・E は「A に依頼する」で回す）。出品者の登録情報（P90-11-1 の本人確認の内容）を写す。受付から5営業日以内を目安に。", updatedAt: '2026.12.21' },
+    { id: 'mt-p6011-8', screenId: 'p60-11', pattern: 'normal', variantKey: 'tokusho-notice-seller', from: 'liaison@koten-navi.com',
+      name: "販売事業者の情報を開示したことのご連絡（出品者の方へ）", subject: "【個展なび】特定商取引法に基づく開示のご連絡", body: "{{userName}} 様\n\nいつも個展なびをご利用いただき、ありがとうございます。\n\nLIAISON+ に出品いただいている作品について、特定商取引法に基づく開示のご請求がありました。\nLIAISON+ 利用規約 第5条に基づき、ご登録の氏名または屋号・住所・電話番号・メールアドレスを、\nご請求の方にご案内いたしました。\n\n 対象の作品：（ここに作品名）\n 開示した日：（ここに日付）\n\nご請求の方の情報はお伝えできません。ご不明な点につきましては、本メールにご返信ください。\n\n{{commonFooter}}",
+      status: 'active', usageNote: "S-FQ-07 を送ったあと、出品者に知らせる（S-FQ-08・送るのが基本）。請求した人の情報は書かない。", updatedAt: '2026.12.21' },
     { id: 'mt-p6011-6', screenId: 'p60-11', pattern: 'abnormal', variantKey: 'decline-question', from: 'inquiry@koten-navi.com',
       name: "ご回答いたしかねる旨のご連絡", subject: "【個展なび】お問い合わせへのご回答（受付番号：{{requestId}}）", body: "{{userName}} 様\n\nこのたびは個展なびにお問い合わせいただき、ありがとうございます。\n恐れ入りますが、お問い合わせいただいた内容については、\n個展なび事務局からはお答えいたしかねます。\nご期待に沿えず申し訳ございませんが、何卒ご了承ください。\n\n{{commonFooter}}",
       status: 'active', usageNote: "ほかの利用者の個人情報・当事者間の取引の是非・法的な判断など、事務局がお答えできない内容のとき（S-FQ-06）。理由の詳細は書かない。", updatedAt: '2026.9.28' },
@@ -12675,7 +12682,7 @@ KTN.MAIL_NO = {
   'mt-p9011-2': 'S-M-09①', 'mt-p9011-3': 'S-M-09②', 'mt-p9011-4': 'S-M-09③', 'mt-p9011-5': 'S-M-09④', 'mt-p9011-6': 'S-M-09⑤',
   'mt-p9011-7': 'S-M-10①', 'mt-p9011-8': 'S-M-10②', 'mt-p9011-9': 'S-M-10③', 'mt-p9011-10': 'S-M-10④', 'mt-p9011-11': 'S-M-10⑤', 'mt-p9011-12': 'S-M-10⑥', 'mt-10w': 'S-M-07⑧', 'mt-p902-r1': 'S-M-14', 'mt-p9011-r1': 'S-M-15',
   'mt-p9031-1': 'S-G-01', 'mt-p2sns-1': 'S-E-02', 'mt-p901-u2': 'S-U-02', 'mt-p905-d1': 'S-D-01', 'mt-p905-d2': 'S-D-02', 'mt-p905-1': 'S-E-03①', 'mt-p905-2': 'S-E-03②', 'mt-p905-3': 'S-E-03③',
-  'mt-p6011-1': 'S-FQ-01', 'mt-p6011-2': 'S-FQ-02', 'mt-p6011-3': 'S-FQ-03', 'mt-p6011-4': 'S-FQ-04', 'mt-p6011-5': 'S-FQ-05', 'mt-p6011-6': 'S-FQ-06',
+  'mt-p6011-7': 'S-FQ-07', 'mt-p6011-8': 'S-FQ-08', 'mt-p6011-1': 'S-FQ-01', 'mt-p6011-2': 'S-FQ-02', 'mt-p6011-3': 'S-FQ-03', 'mt-p6011-4': 'S-FQ-04', 'mt-p6011-5': 'S-FQ-05', 'mt-p6011-6': 'S-FQ-06',
   'mt-p6012-1': 'S-FW-01', 'mt-p6012-2': 'S-FW-02',
   'mt-p6013-1': 'S-FR-01', 'mt-p6013-2': 'S-FR-02', 'mt-p6013-3': 'S-FR-03', 'mt-p6013-4': 'S-FR-04', 'mt-p6013-5': 'S-FR-05',
   'mt-p9012-4': 'S-W-04', 'mt-p9012-5': 'S-W-05', 'mt-p9013-1': 'S-T-01', 'mt-p9013-2': 'S-T-02', 'mt-p9013-17': 'S-T-17', 'mt-p9013-18': 'S-T-18', 'mt-p9013-19': 'S-T-19', 'mt-p9013-20': 'S-T-20', 'mt-p9013-21': 'S-T-21', 'mt-p9013-22': 'S-T-22', 'mt-p9013-23': 'S-T-23', 'mt-p9014-1': 'S-P-01', 'mt-p9014-2': 'S-P-02', 'mt-p9014-3': 'S-P-03', 'mt-p901b-1': 'S-M-13①', 'mt-p901b-2': 'S-M-13②', 'mt-p901b-3': 'S-M-13③', 'mt-p9012-1': 'S-W-01', 'mt-p9012-2': 'S-W-02', 'mt-p9012-3': 'S-W-03', 'mt-p9015-1': 'S-K-01', 'mt-p9015-2': 'S-K-02', 'mt-p9015-3': 'S-K-03', 'mt-p9015-4': 'S-K-04', 'mt-p9016-1': 'S-K-05', 'mt-p9016-2': 'S-K-06', 'mt-p9013-3': 'S-T-03', 'mt-p9013-4': 'S-T-04', 'mt-p9013-5': 'S-T-05', 'mt-p9013-8': 'S-T-08', 'mt-p9013-9': 'S-T-09', 'mt-p9013-10': 'S-T-10', 'mt-p9013-11': 'S-T-11', 'mt-p9013-12': 'S-T-12', 'mt-p9013-13': 'S-T-13', 'mt-p9013-14': 'S-T-14', 'mt-p9013-15': 'S-T-15', 'mt-p9013-16': 'S-T-16',
@@ -28687,6 +28694,12 @@ function P9021Data() {
       target: { type: 'article', name: '記事「秋のセール情報」', url: 'kotennavi-p7.html' },
       fields: [['理由', 'サービスの趣旨に合わない（宣伝・勧誘）']],
       text: '展覧会と関係のない通販の宣伝が記事として載っています。' },
+    /* 特定商取引法に基づく開示の請求（お問合わせの種類で選ぶと LIAISON+ の担当〔L〕に届く・2026-12-21） */
+    { id: 'C-1061', type: 'contact', area: 'liaison', kind: 'tokusho', status: 'new', assignee: '', received: '2026.12.20 14:05', ss: 202612201405,
+      subject: '販売事業者の情報の開示の請求', sender: { name: '佐藤 美咲', email: 'misaki.sato@example.com', uid: 'U-20120' },
+      target: { type: 'artwork', name: '作品《ざわざわ No.1》', url: 'kotennavi-p6-2.html' },
+      fields: [['お問合わせの種類', '販売事業者の情報の開示（特定商取引法）'], ['送られたページ', '特定商取引法に基づく表示（P70-6）']],
+      text: '《ざわざわ No.1》の購入を考えています。特定商取引法に基づき、販売事業者の住所と電話番号を教えてください。' },
     { id: 'C-1052', type: 'contact', area: 'liaison', status: 'new', assignee: '', received: '2026.10.28 10:31', ss: 202610281031,
       subject: '送料の決め方を知りたい', sender: { name: '田中透', email: 'toru.t@example.com', uid: 'U-10003' },
       target: { type: 'artwork', name: '作品《オノマトペの庭》', url: 'kotennavi-p6-2.html' },
@@ -29012,8 +29025,12 @@ KTN.pages['p90-21-1'] = function () {
     var acts = [], back = '?back=' + encodeURIComponent(location.pathname.split('/').pop() + location.search);
     if (c.target && c.target.url) acts.push('<a class="ktn-action-btn" href="' + c.target.url + '" target="_blank" rel="noopener">送信元のページを開く →</a>');
     /* 編集画面（対象の非公開・削除は、編集画面の管理者の欄「公開の状態と削除」で行う＝この画面に対象ごとの操作を置かない・2026-12-18。終わったらこの件へ戻る＝?back） */
-    if (c.target && D.EDIT_URL[c.target.type]) acts.push('<a class="ktn-action-btn" href="' + D.EDIT_URL[c.target.type] + back + '">編集画面を開く →</a>');
+    if (c.target && D.EDIT_URL[c.target.type] && (c.target.type !== 'artwork' || isA())) acts.push('<a class="ktn-action-btn" href="' + D.EDIT_URL[c.target.type] + back + '">編集画面を開く →</a>');
     if (/^(txn|ship|hold|dispute)$/.test(c.type)) acts.push('<a class="ktn-action-btn" href="kotennavi-p90-13.html' + (c.txn ? '?q=' + c.txn : '') + '">' + (c.type === 'hold' ? 'この申込を取引管理で開く →' : 'この取引を取引管理で開く →') + '</a>');   /* その取引を開いた状態で（2026-12-07） */
+    /* 特定商取引法の開示：出品者の本人確認の内容（氏名・住所・電話番号）を見られるのは A だけ（P90-11-1）＝開示は A が行う（2026-12-21 ユーザー判断・案A）。
+       A には登録情報への近道、L・E には「A に依頼する」（種類「販売事業者の情報の開示」）で A に回す案内 */
+    if (c.kind === 'tokusho' && isA()) acts.push('<a class="ktn-action-btn" href="kotennavi-p90-11.html" target="_blank" rel="noopener">出品者の登録情報を見る（LIAISON+ の申込）→</a>');
+    if (c.kind === 'tokusho' && !isA()) html += '<p class="p902-review-section__note">販売事業者の情報の開示は A が行います（出品者の登録情報を見られるのは A だけです）。下の「A に依頼する」で「販売事業者の情報の開示」を選んでください。</p>';
     if (c.type === 'camp') acts.push('<a class="ktn-action-btn" href="kotennavi-p90-20.html">LIAISON+ の設定を開く →</a>');
     if (acts.length) html += '<div class="p9021-target__acts">' + acts.join('') + '</div>';
     $('p9021Target').innerHTML = html;
@@ -29171,7 +29188,7 @@ KTN.pages['p90-21-1'] = function () {
     renderAreq();
   }
   /* A への依頼（L・E だけがボタンを持つ。依頼と結果は A を含めてだれにも見える）。依頼したら対応履歴にも残す */
-  var ATG = { t: 'case', nid: c.id, name: c.subject };
+  var ATG = { t: 'case', nid: c.id, name: c.subject, kind: c.kind || '' };
   function renderAreq() {
     if (!KTN.aReq || !$('p9021AreqBlock')) return;
     var line = KTN.aReq.statusLine(ATG), b = KTN.aReq.btn(ATG);
@@ -31133,6 +31150,7 @@ KTN.aReq = (function () {
   var KINDS = {
     cancel: '取引の強制キャンセル', paidCancel: '支払いのあとのキャンセル（相談・申請を受けて・返金を含む）', refundDone: '完了後の返金（取引は完了のまま）', bill: '出品者への費用の請求', del: '作品の削除',
     role: 'クリエイター・ギャラリー機能の取消（ロールを外す）', block: 'アカウントのブロック', other: 'その他',
+    tokusho: '販売事業者の情報の開示（特定商取引法）',   /* 出品者の登録情報を見られるのは A だけ＝開示は A（2026-12-21） */
     route: '担当が違う（A が対応する）'   /* お問合わせ・報告の担当（一般／LIAISON+）が違うと思ったら A に回し、A がそのまま完了まで対応する＝割り振り直しはしない・E と L のあいだで行ったり来たりさせない（2026-12-20 ユーザー判断） */
   };
   var COST = [['seller', '出品者の側の理由（出品者が負担）'], ['site', '個展なびの不具合・誤り（個展なびが負担）'], ['none', '費用はかからない・まだ分からない']];
@@ -31140,7 +31158,7 @@ KTN.aReq = (function () {
     if (tg.t === 'txn') return /^(finish|done)$/.test(tg.st || '') ? ['refundDone', 'bill', 'other'] : tg.st === 'cancelled' ? ['bill', 'other'] : /^(ship|recv)$/.test(tg.st || '') ? ['paidCancel', 'cancel', 'bill', 'other'] : ['cancel', 'bill', 'other'];   /* 支払いのあとのキャンセルは最初から A（2026-11-27） */
     if (tg.t === 'work') return ['cancel', 'del', 'bill', 'other'];
     if (tg.t === 'user') return tg.who === 'buyer' ? ['block', 'other'] : ['role', 'bill', 'block', 'other'];   /* 購入者にロールの取消・費用の請求は無い（購入停止は L が自分でできる） */
-    if (tg.t === 'case') return ['route', 'cancel', 'refundDone', 'del', 'role', 'bill', 'block', 'other'];
+    if (tg.t === 'case') return (tg.kind === 'tokusho' ? ['tokusho'] : []).concat(['route', 'cancel', 'refundDone', 'del', 'role', 'bill', 'block', 'other']);
     return ['cancel', 'refundDone', 'del', 'role', 'bill', 'block', 'other'];
   }
   var SEED = [
@@ -31192,9 +31210,9 @@ KTN.aReq = (function () {
       '<div class="p211-modal__foot"><button type="button" class="ktn-op-btn" data-close>キャンセル</button><button type="button" class="ktn-op-btn ktn-op-btn--primary" id="ktnAReqOk">依頼する</button></div></div>';
     m.hidden = false;
     /* 「担当が違う」は費用の話ではないので、費用の欄を出さない */
-    document.getElementById('ktnAReqKind').onchange = function () { var cf = document.getElementById('ktnAReqCostF'); if (cf) cf.hidden = this.value === 'route'; };
+    document.getElementById('ktnAReqKind').onchange = function () { var cf = document.getElementById('ktnAReqCostF'); if (cf) cf.hidden = this.value === 'route' || this.value === 'tokusho'; };
     document.getElementById('ktnAReqOk').onclick = function () {
-      var k = document.getElementById('ktnAReqKind').value, c = money && k !== 'route' ? document.getElementById('ktnAReqCost').value : 'none', w = document.getElementById('ktnAReqWhy').value.trim();
+      var k = document.getElementById('ktnAReqKind').value, c = money && k !== 'route' && k !== 'tokusho' ? document.getElementById('ktnAReqCost').value : 'none', w = document.getElementById('ktnAReqWhy').value.trim();
       if (!k || !c || !w) { document.getElementById('ktnAReqErr').hidden = false; return; }
       var a = read(), n = a.reduce(function (x, r) { return Math.max(x, +r.id.replace(/\D/g, '') || 0); }, 0) + 1;
       var r = { id: 'R-' + ('000' + n).slice(-4), at: now(), by: meUid(), kind: k, target: tg, cost: c, why: w, status: 'open' };
