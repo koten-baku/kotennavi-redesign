@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (q.get('from') !== 'p6-2' || !work) return;
     var el = document.getElementById('p706Req'), how = document.getElementById('p706ReqHow');
     var esc = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-    el.innerHTML = '<br><a class="ktn-guide-link" data-guest="login" href="./kotennavi-p60-11.html?from=p6-2&amp;about=tokusho&amp;work=' + encodeURIComponent(work) + '&amp;seller=' + encodeURIComponent(seller || '') + '">《' + esc(work) + '》' + (seller ? '（出品者：' + esc(seller) + '）' : '') + 'の販売事業者の情報の開示を請求する →</a>';
+    el.innerHTML = '<br><a class="ktn-guide-link" data-guest="login" data-guest-action="tokusho" href="./kotennavi-p60-11.html?from=p6-2&amp;about=tokusho&amp;work=' + encodeURIComponent(work) + '&amp;seller=' + encodeURIComponent(seller || '') + '">《' + esc(work) + '》' + (seller ? '（出品者：' + esc(seller) + '）' : '') + 'の販売事業者の情報の開示を請求する →</a>';
     el.hidden = false; how.hidden = true;
   })();
 

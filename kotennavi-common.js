@@ -5756,6 +5756,10 @@ KTN.action = (function () {
       ttl: 'コメントの投稿にはログインが必要です',
       sub: 'ログインすると、作品へのコメントや<br>クリエイター・ギャラリーへのお問合わせができるようになります',
     },
+    tokusho: {   /* 特定商取引法に基づく開示の請求（P70-6・2026-12-21） */
+      ttl: '開示の請求にはログインが必要です',
+      sub: 'ログイン（または無料の新規登録）のあと、<br>開示を請求するフォームに進みます',
+    },
     search: {
       ttl: 'この検索にはログインが必要です',
       sub: 'ログインすると作品・クリエイター・ギャラリーも<br>検索できるようになります',
@@ -5891,8 +5895,10 @@ document.addEventListener('click', function (e) {
   /* ログイン後はこのリンク先（行きたかった検索ページ）へ直接戻す */
   var link = gated || t.closest('.p10-search__type');
   var u = link && link.href ? new URL(link.href, location.href) : null;
-  if (KTN._authPrepare) KTN._authPrepare('search', u ? u.pathname.split('/').pop() + u.search + u.hash : null);
-  KTN.action.show('search');
+  /* モーダルの文はリンクの data-guest-action で選ぶ（無ければ検索の文・2026-12-21＝P70-6 の開示の請求が検索の文になっていた） */
+  var act = (gated && gated.dataset.guestAction) || 'search';
+  if (KTN._authPrepare) KTN._authPrepare(act, u ? u.pathname.split('/').pop() + u.search + u.hash : null);
+  KTN.action.show(act);
 });
 
 /* ── デモバー高さ同期：モバイルで折り返すと高さが変わるため --dh を実測更新 ── */
