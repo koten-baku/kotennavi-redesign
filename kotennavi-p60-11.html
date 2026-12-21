@@ -286,6 +286,8 @@ function p6011ReadContext() {
   if (q.get('about') === 'tokusho' && q.get('from') === 'p6-2' && q.get('work')) {
     var cat = document.getElementById('p6011Cat'); cat.value = '販売事業者の情報の開示（特定商取引法）'; cat.disabled = true;
     var sj = document.getElementById('p6011Subject'); if (sj && !sj.value) sj.value = '販売事業者の情報の開示の請求';
+    /* お問い合わせ内容の例を、開示の請求のための文に（2026-12-21 ユーザー指示） */
+    document.getElementById('p6011Body').placeholder = '例：この作品の購入を検討しています。特定商取引法に基づき、販売事業者（出品者）の氏名または屋号・住所・電話番号・メールアドレスの開示を請求します。';
     var esc = function (v) { return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var w = q.get('work'), aw = q.get('awid') || '', sl = q.get('seller') || '', sr = q.get('srole') === 'gallery' ? 'gallery' : 'creator', ex = q.get('exh') || '';
     document.getElementById('p6011RefLabel').textContent = '開示を請求する作品';
