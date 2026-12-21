@@ -130,36 +130,36 @@
           <div class="p9021-step__body"><div id="p9021Body"></div></div>
         </section>
 
-        <!-- ② 該当ページを開いて確かめる（届いたままの送信元のページを開く。ページの指定が無い件は、管理者が P90-3 などで探して開き、③ に NID を書く・2026-12-18） -->
+        <!-- ② 該当ページで対応する（開いた画面で、確かめ・直す＝この画面に対象ごとの操作を置かない。開いた画面での操作は ③ に自動で残る・2026-12-21 に ②「開いて確かめる」と ③「対応する」をまとめた） -->
         <section class="p9021-step" id="p9021Step2" data-step="2">
-          <div class="p9021-step__head"><span class="p9021-step__num">2</span><h4 class="p9021-step__title">該当ページを開いて確かめる</h4><span class="p9021-step__state" data-step-state></span></div>
+          <div class="p9021-step__head"><span class="p9021-step__num">2</span><h4 class="p9021-step__title">該当ページで対応する</h4></div>
           <div class="p9021-step__body">
             <div class="p9021-target" id="p9021Target"></div>
-            <div class="p9021-step__acts" data-step-acts></div>
-          </div>
-        </section>
-
-        <!-- ③ 対応する（実際の操作は②で開いた画面で＝この画面に対象ごとの操作を置かない・2026-12-18。権限が無ければ A に依頼。何をしたかをここに残す） -->
-        <section class="p9021-step" id="p9021Step3" data-step="3">
-          <div class="p9021-step__head"><span class="p9021-step__num">3</span><h4 class="p9021-step__title">対応する<span class="p9021-step__opt">必要なときだけ</span></h4><span class="p9021-step__state" data-step-state></span></div>
-          <div class="p9021-step__body">
-            <p class="p902-review-section__note">実際の操作（非公開・削除・取引の操作など）は、②で開いた画面で行います。<span id="p9021AreqHint">自分ではできない操作や、担当（一般／LIAISON+）が違うと思うものは、下の「A に依頼する」から A に依頼してください（担当が違うときは「担当が違う」を選ぶと、A が対応します）。</span></p>
+            <p class="p902-review-section__note">開いた画面で、内容を確かめ、必要なら直します（編集・非公開・削除・掲載者へのお知らせ）。開いた画面での操作は、③に自動で記録されます。<span id="p9021AreqHint">自分ではできない操作や、担当（一般／LIAISON+）が違うと思うものは、下の「A に依頼する」から A に依頼してください（担当が違うときは「担当が違う」を選ぶと、A が対応します）。</span></p>
             <!-- A への依頼（L・E が、自分ではできない操作を A に頼む・A には出さない・2026-11-18） -->
             <div class="p9021-areq" id="p9021AreqBlock" hidden>
               <p class="p902-review-section__note">取引の強制キャンセル・完了後の返金・作品の削除・ロールの取消など（admin@ にメールが届きます）。</p>
               <div id="p9021AreqState"></div>
               <div id="p9021AreqBtn"></div>
             </div>
-            <label class="p902-flow-panel__label" for="p9021ActNote">何をしたか（自由に書く）</label>
-            <textarea maxlength="500" data-count class="p902-flow-panel__textarea" id="p9021ActNote" rows="3" placeholder="例：P2-11 で会期を 07.27 まで延ばした"></textarea>
+          </div>
+        </section>
+
+        <!-- ③ 操作の記録（②で開いた画面での操作が自動で残る＋補足を書く／対応が要らないときは理由・2026-12-21） -->
+        <section class="p9021-step" id="p9021Step3" data-step="3">
+          <div class="p9021-step__head"><span class="p9021-step__num">3</span><h4 class="p9021-step__title">操作の記録</h4><span class="p9021-step__state" data-step-state></span></div>
+          <div class="p9021-step__body">
+            <ul class="p9021-ops" id="p9021Ops"></ul>
+            <label class="p902-flow-panel__label" for="p9021ActNote">補足（自由に書く）</label>
+            <textarea maxlength="500" data-count class="p902-flow-panel__textarea" id="p9021ActNote" rows="3" placeholder="例：オーナーに電話で確認した／編集画面の外で行ったこと"></textarea>
             <p class="p90cm-err" id="p9021ActErr" hidden></p>
             <div class="p9021-step__acts" data-step-acts></div>
           </div>
         </section>
 
-        <!-- ④ 依頼主に知らせる（P90-9 のテンプレートから。白紙から書けるのは A だけ） -->
+        <!-- ④ 送ってきた人に返信する（P90-9 のテンプレートから。白紙から書けるのは A だけ。掲載者へのお知らせは ② で開いた画面から＝送る相手が違う・2026-12-21） -->
         <section class="p9021-step" id="p9021Step4" data-step="4">
-          <div class="p9021-step__head"><span class="p9021-step__num">4</span><h4 class="p9021-step__title">依頼主に知らせる</h4><span class="p9021-step__state" data-step-state></span></div>
+          <div class="p9021-step__head"><span class="p9021-step__num">4</span><h4 class="p9021-step__title">送ってきた人に返信する</h4><span class="p9021-step__state" data-step-state></span></div>
           <div class="p9021-step__body">
             <p class="p902-review-section__note" id="p9021ReplyNote"></p>
             <div class="p9021-target__acts" id="p9021ReplyOpen">

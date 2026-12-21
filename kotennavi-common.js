@@ -2285,7 +2285,7 @@ document.addEventListener('click', function (e) {
     if (cm && own && KTN.mailSend) KTN.mailSend({ title: 'オーナーへのお知らせ（任意）', screen: ktnState.page, keys: ['notice-fixed'], skipLabel: '送らない',   /* 送るかどうかを選ぶ（2026-12-20 ユーザー指示＝必須をやめた） */
       lead: own + ' さんに、お問合わせ・報告 ' + cm[1] + ' を受けて直したことを知らせるかどうかを選んでください（送るのが基本）。送るときは、直した箇所と理由を書いてください。依頼・報告した人の情報は書きません。',
       tokens: { userName: own, targetType: el.dataset.adminOps || '', targetName: el.dataset.name || '', targetUrl: '', policyUrl: 'https://koten-navi.com/content-policy', commonFooter: '（共通のフッター）' },
-      done: 'お知らせを送りました（デモ）' });
+      done: 'お知らせを送りました（デモ）', onSent: function (m) { if (KTN.caseLink) KTN.caseLink.fromBack('掲載者にお知らせを送った（' + (m.no || 'S-FR-05') + '・件名「' + m.subject + '」）'); } });
   }, 0);
 });
 /* デモバーの切替（新規・編集・クローン・確認前／確認済）のあとに描き直す */
@@ -4532,6 +4532,7 @@ KTN.auditRecord = function (act, target, why, change) {   /* change＝変えた�
   /* つながり：件の詳細（P90-21-1・P90-13-1）の「編集画面を開く →」から来た操作は、受付番号を自動で添える（?back= に件の URL が入っている・2026-12-19）。本番は記録の「つながり」の列 */
   var bk = (location.search.match(/[?&]back=([^&]+)/) || [])[1], cm = bk ? decodeURIComponent(bk).match(/p90-(?:21|13)-1\.html\?(?:id|case)=([\w-]+)/) : null;
   if (cm) why = (why ? why + '／' : '') + 'つながり：お問合わせ・報告 ' + cm[1];
+  if (cm && KTN.caseLink && KTN.caseLink.fromBack) KTN.caseLink.fromBack('編集画面で：' + act + '（' + (target.name || '') + '）');   /* 件の詳細の ③「操作の記録」に自動で残す（2026-12-21） */
   var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
   KTN.AUDIT.add({ at: d.getFullYear() + '.' + z(d.getMonth() + 1) + '.' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()), by: uid, act: act,
     t: target.t || '', nid: String(target.nid || ''), name: target.name || '', url: target.url || '', why: why || '', change: change || '' });

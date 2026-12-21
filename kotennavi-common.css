@@ -14301,7 +14301,11 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p9021-step__why{flex:1 1 220px;min-width:0}
 .p9021-step__done{flex:1 1 100%;margin:0;font-family:var(--fn);font-size:.8rem;line-height:1.7;color:var(--ink);white-space:pre-wrap}
 .p9021-step__by{font-family:var(--fm);font-size:.7rem;color:var(--muted)}
-.p9021-target__acts[hidden],.p9021-areq[hidden],.p902-flow-panel__textarea[hidden],.p902-flow-panel__label[hidden]{display:none}   /* display:flex 等が hidden を上書きするためのガード */
+.p9021-target__acts[hidden],.p9021-areq[hidden],.p902-flow-panel__textarea[hidden],.p902-flow-panel__label[hidden]{display:none}
+/* ③ 操作の記録（②で開いた画面での操作が自動で残る・2026-12-21） */
+.p9021-ops{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.p9021-ops__item{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.6;color:var(--ink)}
+.p9021-ops__none{font-family:var(--fn);font-size:.76rem;color:var(--muted)}   /* display:flex 等が hidden を上書きするためのガード */
 .p9021-areq{padding:12px 14px;border:1px solid var(--border);border-radius:4px;background:var(--tag-bg,#f5f3ef)}
 @media (max-width:540px){.p9021-step{padding-left:34px}.p9021-step__num{width:24px;height:24px}.p9021-step::before{left:12px}}
 

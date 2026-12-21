@@ -3267,7 +3267,7 @@ function ktnHideMail(screen, owner, kind, name, url) {
   if (!owner || owner === '—') return null;
   return { screen: screen, keys: ['notice-hidden'], heading: 'オーナーへのお知らせ（任意）', lead: owner + ' さんに、非公開にしたことを知らせるかどうかを選んでください（送るのが基本・送らないときは閉じる）。依頼・報告した人の情報は書きません。',   /* 送るかどうかを管理者が選ぶ（2026-12-20 ユーザー指示＝12-19 の必須をやめた） */
     tokens: function (x) { return { userName: owner, targetType: kind, targetName: name, targetUrl: url ? 'https://koten-navi.com/' + url.replace(/^\.?\/?kotennavi-|\.html.*$/g, '') : '', reportReason: x ? KTN.reasonText(x) : '', policyUrl: 'https://koten-navi.com/content-policy', commonFooter: '（共通のフッター）' }; },
-    done: 'お知らせを送りました（デモ）' };
+    done: 'お知らせを送りました（デモ）', onSent: function (m) { if (KTN.caseLink) KTN.caseLink.fromBack('掲載者にお知らせを送った（' + (m.no || 'S-FR-02') + '・件名「' + m.subject + '」）'); } };
 }
 /* 事務局が非公開にした作品・記事・レビューの印（オーナーの管理の画面・2026-11-18 ユーザー確認／2026-12-19 に記事・レビューへ広げた）。公開のページへのリンクは出さない（管理者の非公開はオーナーにも公開のページを見せない）。
    編集はできる＝画像・説明が理由なら直して知らせる。削除もできる（非公開のあいだはオーナーが削除できる・2026-12-19 ユーザー指示）。公開に戻すのは事務局だけ。
@@ -28814,7 +28814,12 @@ KTN.caseLink = {
     if (!list.length || typeof P9021Data !== 'function') return;
     var D = P9021Data(), me = D.me(), t = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
     var at = t.getFullYear() + '.' + z(t.getMonth() + 1) + '.' + z(t.getDate()) + ' ' + z(t.getHours()) + ':' + z(t.getMinutes());
-    list.forEach(function (c0) { var c = D.find(c0.id); if (!c) return; c.history.push({ at: at, uid: me.uid, who: me.name, what: text }); if (c.status === 'new') c.status = 'doing'; D.save(c); });
+    list.forEach(function (c0) { var c = D.find(c0.id); if (!c) return; c.history.push({ at: at, uid: me.uid, who: me.name, what: text, auto: true }); if (c.status === 'new') c.status = 'doing'; D.save(c); });   /* auto＝開いた画面での操作（詳細の ③「操作の記録」に出る・2026-12-21） */
+  },
+  /* 件の詳細の「編集画面を開く →」（?back= に件の URL）から来た画面での操作を、その件の ③ に残す（2026-12-21）。KTN.auditRecord と、掲載者へのお知らせの送信から呼ぶ */
+  fromBack: function (text) {
+    var bk = (location.search.match(/[?&]back=([^&]+)/) || [])[1], cm = bk ? decodeURIComponent(bk).match(/p90-(?:21|13)-1\.html\?(?:id|case)=([\w-]+)/) : null;
+    if (cm) this.record([{ id: cm[1] }], text);
   }
 };
 /* 展覧会ごとの終わっていない件の数（P90-12 の展覧会の行に出す） */
@@ -29020,31 +29025,47 @@ KTN.pages['p90-21-1'] = function () {
     $('p9021Target').innerHTML = html;
   }
 
-  /* ── 段の状態と、段の下のボタン（済み・要らない＝中身と「戻す」／まだ＝その段を済ませるボタン） ── */
-  function stepDone(n) { return n === 4 && noPeer ? true : !!c.steps[n]; }
+  /* ── 段の状態と、段の下のボタン（2026-12-21 に組み直した）──
+     ② 該当ページで対応する＝開く・A に依頼する（段の「済み」は持たない＝操作は開いた画面で行い、③に残る）
+     ③ 操作の記録＝②で開いた画面での操作が自動で残る（KTN.caseLink.record・auto）。補足を書いて「記録する」、操作が要らないときは理由を書いて「対応は要らない」
+     ④ 送ってきた人に返信する（掲載者へのお知らせは②で開いた画面から＝送る相手が違う） */
+  function autoOps() { return (c.history || []).filter(function (h) { return h.auto; }); }
+  function stepDone(n) { return n === 4 && noPeer ? true : n === 3 ? !!c.steps[3] || autoOps().length > 0 : !!c.steps[n]; }
   function renderSteps() {
-    [1, 2, 3, 4].forEach(function (n) {
+    $('p9021Step2').classList.toggle('is-done', stepDone(3));   /* ② の丸は、③に記録があれば塗る */
+    /* ③ 自動で残った操作の一覧 */
+    var ops = autoOps();
+    $('p9021Ops').innerHTML = ops.length ? ops.map(function (h) { return '<li class="p9021-ops__item"><span class="p9021-history__at">' + h.at + '</span><span class="p9021-history__who">' + ktnAdminUidOf(h.uid || h.who) + '</span><span>' + esc(h.what) + '</span></li>'; }).join('')
+      : '<li class="p9021-ops__none">②で開いた画面での操作は、まだありません。</li>';
+    [1, 3, 4].forEach(function (n) {
       var sec = $('p9021Step' + n), s = c.steps[n], st = sec.querySelector('[data-step-state]'), acts = sec.querySelector('[data-step-acts]');
       var na = n === 4 && noPeer;
       sec.classList.toggle('is-done', stepDone(n));
       st.innerHTML = na ? '<span class="ktn-review-status ktn-review-status--granted">相手なし</span>' :
+        n === 3 && s && s.mode === 'none' ? '<span class="ktn-review-status ktn-review-status--granted">要らない</span>' :
+        n === 3 ? (stepDone(3) ? '<span class="ktn-review-status ktn-review-status--granted">記録あり</span>' : '<span class="ktn-review-status ktn-review-status--new">まだ</span>') :
         !s ? '<span class="ktn-review-status ktn-review-status--new">まだ</span>' :
-        s.mode === 'none' ? '<span class="ktn-review-status ktn-review-status--granted">' + (n === 4 ? '知らせない' : '要らない') + '</span>' :
+        s.mode === 'none' ? '<span class="ktn-review-status ktn-review-status--granted">返信しない</span>' :
         '<span class="ktn-review-status ktn-review-status--granted">' + (s.mode === 'sent' ? '送信済み' : '済み') + '</span>';
       if (!acts) return;
       if (na) { acts.innerHTML = ''; return; }
+      if (n === 3) {
+        /* 補足はいつでも足せる。「対応は要らない」は、記録が何も無いときだけ */
+        acts.innerHTML = (s && s.mode === 'none'
+          ? '<p class="p9021-step__done">要らない：' + esc(s.note) + '<br><span class="p9021-step__by">' + s.at + '　' + ktnAdminUidOf(s.uid) + '</span></p><button type="button" class="ktn-tplalt__open" data-step-undo="3">戻す</button>'
+          : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-step-do="3">記録する</button>' + (stepDone(3) ? '' : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-step-none="3">対応は要らない</button>'));
+        return;
+      }
       if (s) {
         acts.innerHTML = '<p class="p9021-step__done">' + (s.note ? esc(s.note) + '<br>' : '') + '<span class="p9021-step__by">' + s.at + '　' + ktnAdminUidOf(s.uid) + '</span></p>' +
           '<button type="button" class="ktn-tplalt__open" data-step-undo="' + n + '">戻す</button>';
         return;
       }
-      if (n === 2) acts.innerHTML = '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-step-do="2">確かめた</button>';
-      if (n === 3) acts.innerHTML = '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-step-do="3">対応を記録する</button><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-step-none="3">対応は要らない</button>';
-      if (n === 4) acts.innerHTML = '<input type="text" maxlength="100" class="p211-input p9021-step__why" id="p9021NoNotifyWhy" placeholder="知らせない理由（一言）"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-step-none="4">知らせない</button><p class="p90cm-err" id="p9021NoNotifyErr" hidden></p>';
+      if (n === 4) acts.innerHTML = '<input type="text" maxlength="100" class="p211-input p9021-step__why" id="p9021NoNotifyWhy" placeholder="返信しない理由（一言）"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-step-none="4">返信しない</button><p class="p90cm-err" id="p9021NoNotifyErr" hidden></p>';
     });
-    var s3 = !!c.steps[3];
-    $('p9021Step3').querySelector('label[for="p9021ActNote"]').hidden = s3; $('p9021ActNote').hidden = s3;
-    if (s3) $('p9021ActErr').hidden = true;
+    var s3none = !!(c.steps[3] && c.steps[3].mode === 'none');
+    $('p9021Step3').querySelector('label[for="p9021ActNote"]').hidden = s3none; $('p9021ActNote').hidden = s3none;
+    if (s3none) $('p9021ActErr').hidden = true;
     $('p9021ReplyOpen').hidden = noPeer || !!c.steps[4] || !$('p9021ReplyPanel').hidden;
     if (noPeer || c.steps[4]) $('p9021ReplyPanel').hidden = true;
   }
@@ -29052,17 +29073,20 @@ KTN.pages['p90-21-1'] = function () {
     var b = e.target.closest('[data-step-do],[data-step-none],[data-step-undo]'); if (!b) return;
     if (b.dataset.stepUndo) { var u = +b.dataset.stepUndo; delete c.steps[u]; touch(); log(NUM[u] + 'を「まだ」に戻した'); D.save(c); renderAll(); return; }
     var n = +(b.dataset.stepDo || b.dataset.stepNone), none = !!b.dataset.stepNone;
-    if (n === 2) return setStep(2, 'done', '', '②該当ページを確かめた');
     if (n === 3) {
       var note = $('p9021ActNote').value.trim(), er = $('p9021ActErr');
-      if (!note) { er.textContent = none ? '要らない理由を上の欄に書いてください。' : '何をしたかを上の欄に書いてください。'; er.hidden = false; return; }
+      if (!note) { er.textContent = none ? '要らない理由を上の欄に書いてください。' : '補足を上の欄に書いてください。'; er.hidden = false; return; }
       $('p9021ActNote').value = '';
-      return setStep(3, none ? 'none' : 'done', note, none ? '③対応は要らない：' + note : '③対応した：' + note);
+      if (none) return setStep(3, 'none', note, '③対応は要らない：' + note);
+      /* 補足は何回でも足せる＝対応履歴と ③ の一覧（auto と同じ並び）に残す */
+      if (!c.steps[3]) c.steps[3] = { mode: 'done', note: '', at: D.now(), uid: D.me().uid };
+      c.history.push({ at: D.now(), who: D.me().uid, uid: D.me().uid, what: '補足：' + note, auto: true });
+      touch(); D.save(c); renderAll(); return;
     }
     if (n === 4) {
       var why = (($('p9021NoNotifyWhy') || {}).value || '').trim();
-      if (!why) { $('p9021NoNotifyErr').textContent = '知らせない理由を書いてください。'; $('p9021NoNotifyErr').hidden = false; return; }
-      return setStep(4, 'none', why, '④知らせない：' + why);
+      if (!why) { $('p9021NoNotifyErr').textContent = '返信しない理由を書いてください。'; $('p9021NoNotifyErr').hidden = false; return; }
+      return setStep(4, 'none', why, '④返信しない：' + why);
     }
   });
 
@@ -29116,12 +29140,12 @@ KTN.pages['p90-21-1'] = function () {
     /* 確認のお願い（相手の返事を待つもの）は「返信待ち」。ほかは状態を変えない（完了は「完了にする」で・2026-12-18） */
     if (x && /confirm/.test(x.variantKey || '')) c.status = 'waiting';
     $('p9021ReplyPanel').hidden = true;
-    setStep(4, 'sent', '件名「' + sub + '」', '④知らせた：' + what + '・件名「' + sub + '」');
+    setStep(4, 'sent', '件名「' + sub + '」', '④返信した：' + what + '・件名「' + sub + '」');
     KTN.toast('メールを送りました（デモ）');
   });
   /* 完了にする：いつでも押せる。済んでいない段は履歴に書き残す（2026-12-18 ユーザー判断） */
   $('p9021DoneBtn').addEventListener('click', function () {
-    var left = [2, 3, 4].filter(function (n) { return !stepDone(n); }).map(function (n) { return NUM[n]; });
+    var left = [3, 4].filter(function (n) { return !stepDone(n); }).map(function (n) { return NUM[n]; });   /* ② は段の済みを持たない（③に記録があれば対応した＝2026-12-21） */
     c.status = 'done'; log((t.noReply ? '確認済にした' : '完了にした') + (left.length ? '（済んでいない段：' + left.join('・') + '）' : '')); D.save(c); renderAll();
     KTN.toast('完了にしました（デモ）');
   });
@@ -29146,7 +29170,7 @@ KTN.pages['p90-21-1'] = function () {
     $('p9021ReplyOpenBtn').hidden = !TPL.length;
     $('p9021BlankBtn').hidden = !isA();
     $('p9021ReplyNote').textContent = noPeer ? '自動で届いたもの（発送期限の超過など）のため、知らせる相手はいません。出品者・購入者への連絡は、取引管理（P90-13）から送ります。' :
-      (t.noReply ? 'ご要望には、原則として個別に返信しません。反映したときや、内容を確かめたいときだけ送ります。' : 'テンプレートは P90-9 で管理しています。本文を確かめ、直してから送ってください。') +
+      (t.noReply ? 'ご要望には、原則として個別に返信しません。反映したときや、内容を確かめたいときだけ送ります。' : 'テンプレートは P90-9 で管理しています。本文を確かめ、直してから送ってください。') + '　掲載者（オーナー・投稿者）へのお知らせは、②で開いた画面から送ります（送る相手が違います）。' +
       (!isA() && !TPL.length ? '　この種類のテンプレートがありません。送るときは A に依頼してください。' : '');
     $('p9021DoneBtn').hidden = c.status === 'done';
     $('p9021DoneBtn').textContent = t.noReply ? '確認済にする' : '完了にする';
