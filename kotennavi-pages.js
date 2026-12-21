@@ -12155,7 +12155,7 @@ function ktnMailTemplates() {
     /* 特定商取引法に基づく開示（2026-12-21）：請求した人への案内（S-FQ-07）と、出品者へのお知らせ（S-FQ-08・送るのが基本）。LIAISON+ 利用規約 第5条で出品者は同意している。目安は受付から5営業日以内（管理者マニュアル） */
     { id: 'mt-p6011-7', screenId: 'p60-11', pattern: 'normal', variantKey: 'tokusho-disclose', from: 'liaison@koten-navi.com',
       name: "販売事業者の情報のご案内（特定商取引法・請求した方へ）", subject: "【個展なび】販売事業者の情報のご案内（受付番号：{{requestId}}）", body: "{{userName}} 様\n\nこのたびは個展なびにお問い合わせいただき、ありがとうございます。\n特定商取引法に基づくご請求につきまして、販売事業者（出品者）の情報をご案内いたします。\n\n──────────────────────────────\n 対象の作品：（ここに作品名）\n 氏名または屋号：（ここに氏名または屋号）\n 住所：（ここに住所）\n 電話番号：（ここに電話番号）\n メールアドレス：（ここにメールアドレス）\n──────────────────────────────\n\nこの情報は、お取引に関するご連絡のためにご利用ください。\nそのほかの目的でのご利用や、第三者への提供はお控えください。\n\n{{commonFooter}}",
-      status: 'active', usageNote: "お問合わせの種類「販売事業者の情報の開示（特定商取引法）」に答えるとき（S-FQ-07・A が送る＝出品者の登録情報を見られるのは A だけ。L・E は「A に依頼する」で回す）。出品者の登録情報（P90-11-1 の本人確認の内容）を写す。受付から5営業日以内を目安に。", updatedAt: '2026.12.21' },
+      status: 'active', usageNote: "お問合わせの種類「販売事業者の情報の開示（特定商取引法）」に答えるとき（S-FQ-07・A が送る＝出品者の登録情報を見られるのは A だけ。開示の請求は最初から A の件として届く）。出品者の登録情報（P90-11-1 の本人確認の内容）を写す。受付から5営業日以内を目安に。", updatedAt: '2026.12.21' },
     { id: 'mt-p6011-8', screenId: 'p60-11', pattern: 'normal', variantKey: 'tokusho-notice-seller', from: 'liaison@koten-navi.com',
       name: "販売事業者の情報を開示したことのご連絡（出品者の方へ）", subject: "【個展なび】特定商取引法に基づく開示のご連絡", body: "{{userName}} 様\n\nいつも個展なびをご利用いただき、ありがとうございます。\n\nLIAISON+ に出品いただいている作品について、特定商取引法に基づく開示のご請求がありました。\nLIAISON+ 利用規約 第5条に基づき、ご登録の氏名または屋号・住所・電話番号・メールアドレスを、\nご請求の方にご案内いたしました。\n\n 対象の作品：（ここに作品名）\n 開示した日：（ここに日付）\n\nご請求の方の情報はお伝えできません。ご不明な点につきましては、本メールにご返信ください。\n\n{{commonFooter}}",
       status: 'active', usageNote: "S-FQ-07 を送ったあと、出品者に知らせる（S-FQ-08・送るのが基本）。請求した人の情報は書かない。", updatedAt: '2026.12.21' },
@@ -28695,7 +28695,7 @@ function P9021Data() {
       fields: [['理由', 'サービスの趣旨に合わない（宣伝・勧誘）']],
       text: '展覧会と関係のない通販の宣伝が記事として載っています。' },
     /* 特定商取引法に基づく開示の請求（お問合わせの種類で選ぶと LIAISON+ の担当〔L〕に届く・2026-12-21） */
-    { id: 'C-1061', type: 'contact', area: 'liaison', kind: 'tokusho', status: 'new', assignee: '', received: '2026.12.20 14:05', ss: 202612201405,
+    { id: 'C-1061', type: 'contact', area: 'admin', kind: 'tokusho', status: 'new', assignee: '', received: '2026.12.20 14:05', ss: 202612201405,
       subject: '販売事業者の情報の開示の請求', sender: { name: '佐藤 美咲', email: 'misaki.sato@example.com', uid: 'U-20120' },
       target: { type: 'artwork', name: '作品《ざわざわ No.1》', url: 'kotennavi-p6-2.html' },
       fields: [['お問合わせの種類', '販売事業者の情報の開示（特定商取引法）'], ['送られたページ', '特定商取引法に基づく表示（P70-6・作品のページ P6-2 から）'], ['作品', '《ざわざわ No.1》（AW-C42-1702）'], ['出品者', '田中透（クリエイター・U-10003）'], ['出品先の展覧会', 'あなたが知らないオノマトペ（NID 185220）']],
@@ -28715,7 +28715,7 @@ function P9021Data() {
      LIAISON+＝取引の相談・発送期限の超過・キャンペーンの上限と、LIAISON+ のページ（作品のページ P6-2・LIAISON+ の作品一覧 P2-5-1・
      取引のページ・LIAISON+ の申込 P11-4）から届いたもの、お問合わせの種類で LIAISON+ を選んだもの（area: 'liaison'）。
      「編集・問合せ」の管理者には LIAISON+ を出さない（docs/admin-roles.md #3・#4） */
-  var AREA = { general: '一般', liaison: 'LIAISON+' };
+  var AREA = { general: '一般', liaison: 'LIAISON+', admin: 'A' };   /* admin＝最初から A が対応する件（特定商取引法に基づく開示の請求＝出品者の登録情報を見られるのは A だけ・2026-12-21） */
   /* 送信元のページの NID と URL（ドメインのあと・KTN.sitePath と同じ形）。デモの値（2026-11-16） */
   var TARGET_ID = { 'レビュー「静かな熱量」': ['8012', 'review/8012'], '作品《ざわざわ No.2》': ['31025', 'artwork/31025'], 'YUGEN Gallery': ['GA-0412', 'gallery/yugen-gallery'],
     '作品《オノマトペの庭》': ['31024', 'artwork/31024'], '記事「秋のセール情報」': ['7105', 'article/7105'] };
@@ -28726,7 +28726,7 @@ function P9021Data() {
   CASES.forEach(function (c) { if (c.type === 'ship') c.urgent = true; });
   /* LIAISON+ の案件は「LIAISON+ 対応」（L）と admin（A）。A は L のできることをすべてできる（2026-11-18 ユーザー指示・11-17 の「A にも出さない」を戻した）。E には出さない */
   /* P90-21 に並ぶ件（お問合わせ・ご要望・問題報告・修正依頼）は、LIAISON+ のものも E が開ける（2026-12-07 ユーザー指示）。P90-12 の対応待ちの件（取引の相談など）は L・A */
-  function canSee(c, lv) { return c.area === 'general' || { contact: 1, wish: 1, report: 1, fix: 1 }[c.type] || KTN.ADMIN_LEVELS[lv || KTN.adminLevel()].n >= KTN.ADMIN_LEVELS.L.n; }
+  function canSee(c, lv) { if (c.area === 'admin') return KTN.ADMIN_LEVELS[lv || KTN.adminLevel()].n >= KTN.ADMIN_LEVELS.A.n; return c.area === 'general' || { contact: 1, wish: 1, report: 1, fix: 1 }[c.type] || KTN.ADMIN_LEVELS[lv || KTN.adminLevel()].n >= KTN.ADMIN_LEVELS.L.n; }
   /* デモ（2026-11-16）：対応が複数回・複数の管理者の例 */
   var MULTI = {
     'F-0877': [['2026.10.26 16:02', '山本（事務局）', '内容を確認した'], ['2026.10.26 16:10', '山本（事務局）', '状態を「対応中」にした'],
@@ -28863,7 +28863,7 @@ KTN.pages['p90-21'] = function () {
     return '<tr class="p902-row p9013-has-trow" data-id="' + c.id + '">' +
       /* 受付日時は日付と時刻の2段、種類は折り返す（LIAISON+ のタブの長い種類〔発送期限の超過・キャンペーンの上限〕で横に送らないように・2026-11-16） */
       '<td data-label="受付日時" class="p902-cell--muted"><span class="p907-dt">' + c.received.split(' ')[0] + '</span><span class="p907-dt">' + (c.received.split(' ')[1] || '') + '</span></td>' +
-      '<td data-label="種類" class="p9021-cell--type">' + t.label + (c.area === 'liaison' ? '<span class="p90cm-sub">LIAISON+</span>' : '') + '</td>' +   /* 対応する場所（2026-12-03 ユーザー確認） */
+      '<td data-label="種類" class="p9021-cell--type">' + t.label + (c.area === 'liaison' ? '<span class="p90cm-sub">LIAISON+</span>' : c.area === 'admin' ? '<span class="p90cm-sub">A</span>' : '') + '</td>' +   /* 対応する場所（2026-12-03 ユーザー確認） */
       '<td data-label="件名" class="p902-cell--name p9021-cell--subject">' + (c.urgent && D.isOpen(c) ? D.urgentHtml(c) + ' ' : '') + c.subject + (KTN.aReq ? KTN.aReq.mark({ t: 'case', nid: c.id }) : '') + tgt + '</td>' +
       '<td data-label="送信者" class="p902-cell--muted">' + c.sender.name + '</td>' +
       '<td data-label="状態">' + D.statusHtml(c) + '</td>' +
@@ -28878,6 +28878,7 @@ KTN.pages['p90-21'] = function () {
     var ft = typeSel.value, fs = statSel.value, fw = whoSel.value, fa = areaSel ? areaSel.value : '';
     document.getElementById('p9021StatusWrap').hidden = TAB21 === 'done';   /* 完了のタブでは状態で絞らない */
     var rows = D.sortCases(D.CASES.filter(function (c) {
+      if (!D.canSee(c)) return false;   /* 開けない件は出さない（A だけの件＝開示の請求・2026-12-21） */
       if (ktnCaseHome(c) !== 'p90-21') return false;   /* LIAISON+ のお問合わせ・問題報告も並べる（E にも見える・2段目の「LIAISON+」で L が対応する件と分かる） */
       if (ft && c.type !== ft) return false;
       if (fa && c.area !== fa) return false;   /* 担当（区分）で絞る（2026-12-20） */
@@ -28893,7 +28894,7 @@ KTN.pages['p90-21'] = function () {
     document.getElementById('p9021Empty').hidden = rows.length !== 0;
     document.getElementById('p9021Count').innerHTML = '<strong>' + rows.length + '</strong>件該当';
     /* タブの数（対応中＝完了以外・完了） */
-    var mineC = D.CASES.filter(function (c) { return ktnCaseHome(c) === 'p90-21'; });
+    var mineC = D.CASES.filter(function (c) { return ktnCaseHome(c) === 'p90-21' && D.canSee(c); });   /* 開けない件は数えない（2026-12-21） */
     document.querySelector('[data-tab-n="open"]').textContent = mineC.filter(D.isOpen).length;
     document.querySelector('[data-tab-n="done"]').textContent = mineC.filter(function (c) { return !D.isOpen(c); }).length;
   }
@@ -29030,7 +29031,6 @@ KTN.pages['p90-21-1'] = function () {
     /* 特定商取引法の開示：出品者の本人確認の内容（氏名・住所・電話番号）を見られるのは A だけ（P90-11-1）＝開示は A が行う（2026-12-21 ユーザー判断・案A）。
        A には登録情報への近道、L・E には「A に依頼する」（種類「販売事業者の情報の開示」）で A に回す案内 */
     if (c.kind === 'tokusho' && isA()) acts.push('<a class="ktn-action-btn" href="kotennavi-p90-11.html" target="_blank" rel="noopener">出品者の登録情報を見る（LIAISON+ の申込）→</a>');
-    if (c.kind === 'tokusho' && !isA()) html += '<p class="p902-review-section__note">販売事業者の情報の開示は A が行います（出品者の登録情報を見られるのは A だけです）。下の「A に依頼する」で「販売事業者の情報の開示」を選んでください。</p>';
     if (c.type === 'camp') acts.push('<a class="ktn-action-btn" href="kotennavi-p90-20.html">LIAISON+ の設定を開く →</a>');
     if (acts.length) html += '<div class="p9021-target__acts">' + acts.join('') + '</div>';
     $('p9021Target').innerHTML = html;
@@ -29408,7 +29408,7 @@ KTN.pages['p90'] = function () {
   });
   /* 未対応の件数（デモの値は各ページのデータから。本番は API で数える） */
   var D21 = P9021Data();
-  var open = D21.CASES.filter(function (c) { return c.status === 'new'; });
+  var open = D21.CASES.filter(function (c) { return c.status === 'new' && D21.canSee(c); });   /* その管理者が開けない件は数えない（A だけの件・2026-12-21） */
   var gen = open.filter(function (c) { return ktnCaseHome(c) === 'p90-21'; }), lpc = open.filter(function (c) { return ktnCaseHome(c) !== 'p90-21'; });
   var urgent = function (l) { return l.filter(function (c) { return c.urgent; }).length; };
   var COUNTS = {
@@ -31280,7 +31280,6 @@ KTN.aReq = (function () {
   var KINDS = {
     cancel: '取引の強制キャンセル', paidCancel: '支払いのあとのキャンセル（相談・申請を受けて・返金を含む）', refundDone: '完了後の返金（取引は完了のまま）', bill: '出品者への費用の請求', del: '作品の削除',
     role: 'クリエイター・ギャラリー機能の取消（ロールを外す）', block: 'アカウントのブロック', other: 'その他',
-    tokusho: '販売事業者の情報の開示（特定商取引法）',   /* 出品者の登録情報を見られるのは A だけ＝開示は A（2026-12-21） */
     route: '担当が違う（A が対応する）'   /* お問合わせ・報告の担当（一般／LIAISON+）が違うと思ったら A に回し、A がそのまま完了まで対応する＝割り振り直しはしない・E と L のあいだで行ったり来たりさせない（2026-12-20 ユーザー判断） */
   };
   var COST = [['seller', '出品者の側の理由（出品者が負担）'], ['site', '個展なびの不具合・誤り（個展なびが負担）'], ['none', '費用はかからない・まだ分からない']];
@@ -31288,7 +31287,7 @@ KTN.aReq = (function () {
     if (tg.t === 'txn') return /^(finish|done)$/.test(tg.st || '') ? ['refundDone', 'bill', 'other'] : tg.st === 'cancelled' ? ['bill', 'other'] : /^(ship|recv)$/.test(tg.st || '') ? ['paidCancel', 'cancel', 'bill', 'other'] : ['cancel', 'bill', 'other'];   /* 支払いのあとのキャンセルは最初から A（2026-11-27） */
     if (tg.t === 'work') return ['cancel', 'del', 'bill', 'other'];
     if (tg.t === 'user') return tg.who === 'buyer' ? ['block', 'other'] : ['role', 'bill', 'block', 'other'];   /* 購入者にロールの取消・費用の請求は無い（購入停止は L が自分でできる） */
-    if (tg.t === 'case') return (tg.kind === 'tokusho' ? ['tokusho'] : []).concat(['route', 'cancel', 'refundDone', 'del', 'role', 'bill', 'block', 'other']);
+    if (tg.t === 'case') return ['route', 'cancel', 'refundDone', 'del', 'role', 'bill', 'block', 'other'];
     return ['cancel', 'refundDone', 'del', 'role', 'bill', 'block', 'other'];
   }
   var SEED = [
@@ -31340,9 +31339,9 @@ KTN.aReq = (function () {
       '<div class="p211-modal__foot"><button type="button" class="ktn-op-btn" data-close>キャンセル</button><button type="button" class="ktn-op-btn ktn-op-btn--primary" id="ktnAReqOk">依頼する</button></div></div>';
     m.hidden = false;
     /* 「担当が違う」は費用の話ではないので、費用の欄を出さない */
-    document.getElementById('ktnAReqKind').onchange = function () { var cf = document.getElementById('ktnAReqCostF'); if (cf) cf.hidden = this.value === 'route' || this.value === 'tokusho'; };
+    document.getElementById('ktnAReqKind').onchange = function () { var cf = document.getElementById('ktnAReqCostF'); if (cf) cf.hidden = this.value === 'route'; };
     document.getElementById('ktnAReqOk').onclick = function () {
-      var k = document.getElementById('ktnAReqKind').value, c = money && k !== 'route' && k !== 'tokusho' ? document.getElementById('ktnAReqCost').value : 'none', w = document.getElementById('ktnAReqWhy').value.trim();
+      var k = document.getElementById('ktnAReqKind').value, c = money && k !== 'route' ? document.getElementById('ktnAReqCost').value : 'none', w = document.getElementById('ktnAReqWhy').value.trim();
       if (!k || !c || !w) { document.getElementById('ktnAReqErr').hidden = false; return; }
       var a = read(), n = a.reduce(function (x, r) { return Math.max(x, +r.id.replace(/\D/g, '') || 0); }, 0) + 1;
       var r = { id: 'R-' + ('000' + n).slice(-4), at: now(), by: meUid(), kind: k, target: tg, cost: c, why: w, status: 'open' };
