@@ -28698,7 +28698,7 @@ function P9021Data() {
     { id: 'C-1061', type: 'contact', area: 'liaison', kind: 'tokusho', status: 'new', assignee: '', received: '2026.12.20 14:05', ss: 202612201405,
       subject: '販売事業者の情報の開示の請求', sender: { name: '佐藤 美咲', email: 'misaki.sato@example.com', uid: 'U-20120' },
       target: { type: 'artwork', name: '作品《ざわざわ No.1》', url: 'kotennavi-p6-2.html' },
-      fields: [['お問合わせの種類', '販売事業者の情報の開示（特定商取引法）'], ['送られたページ', 'LIAISON+ の作品のページ（P6-2）'], ['出品者', '田中透']],
+      fields: [['お問合わせの種類', '販売事業者の情報の開示（特定商取引法）'], ['送られたページ', '特定商取引法に基づく表示（P70-6・作品のページ P6-2 から）'], ['作品', '《ざわざわ No.1》（AW-C42-1702）'], ['出品者', '田中透（クリエイター・U-10003）'], ['出品先の展覧会', 'あなたが知らないオノマトペ（NID 185220）']],
       text: '《ざわざわ No.1》の購入を考えています。特定商取引法に基づき、販売事業者の住所と電話番号を教えてください。' },
     { id: 'C-1052', type: 'contact', area: 'liaison', status: 'new', assignee: '', received: '2026.10.28 10:31', ss: 202610281031,
       subject: '送料の決め方を知りたい', sender: { name: '田中透', email: 'toru.t@example.com', uid: 'U-10003' },

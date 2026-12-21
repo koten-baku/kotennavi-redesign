@@ -206,6 +206,9 @@
         <input type="hidden" id="p6011Uid" name="uid" value="">
         <input type="hidden" id="p6011FromPage" name="from_page" value="">
         <input type="hidden" id="p6011FromQa" name="from_qa" value="">
+        <!-- 特定商取引法に基づく開示の請求の対象（P6-2 → P70-6 から渡す・事務局あてのメール A-F-01J に載る・2026-12-21） -->
+        <input type="hidden" id="p6011Work" name="artwork_name" value=""><input type="hidden" id="p6011Awid" name="artwork_id" value="">
+        <input type="hidden" id="p6011Seller" name="seller_name" value=""><input type="hidden" id="p6011SellerRole" name="seller_role" value=""><input type="hidden" id="p6011Exh" name="exhibition_name" value="">
 
         <div class="p114-submit-wrap" style="margin-top:8px">
           <button class="ktn-op-btn ktn-op-btn--primary ktn-op-btn--lg" id="p6011SubmitBtn" disabled onclick="p6011Submit()">送信する</button>
@@ -278,14 +281,20 @@ function p6011ReadContext() {
   var q = new URLSearchParams(location.search);
   p6011SetRef(q.get('from') || '', q.get('qa') || '');
   /* 特定商取引法に基づく開示の請求（P70-6 の「開示を請求する →」・2026-12-21）：種類を選んだ状態にし、件名を入れる */
-  /* 作品のページ（P6-2）から来たときだけ、この種類にして変えられなくする。作品と出品者を「開示を請求する作品」として出す（2026-12-21） */
-  if (q.get('about') === 'tokusho' && q.get('from') === 'p6-2') {
+  /* 作品のページ（P6-2 → P70-6）から来たときだけ、この種類にして変えられなくする（2026-12-21）。
+     「開示を請求する作品」に、作品（題名＝作品のページへのリンク・作品の ID）・出品者（ページへのリンク）・出品先の展覧会を出し、隠しの欄に入れる */
+  if (q.get('about') === 'tokusho' && q.get('from') === 'p6-2' && q.get('work')) {
     var cat = document.getElementById('p6011Cat'); cat.value = '販売事業者の情報の開示（特定商取引法）'; cat.disabled = true;
     var sj = document.getElementById('p6011Subject'); if (sj && !sj.value) sj.value = '販売事業者の情報の開示の請求';
+    var esc = function (v) { return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var w = q.get('work'), aw = q.get('awid') || '', sl = q.get('seller') || '', sr = q.get('srole') === 'gallery' ? 'gallery' : 'creator', ex = q.get('exh') || '';
     document.getElementById('p6011RefLabel').textContent = '開示を請求する作品';
-    document.getElementById('p6011RefPage').textContent = '《' + (q.get('work') || '') + '》';
-    var rn = document.getElementById('p6011RefQa'); rn.textContent = '出品者：' + (q.get('seller') || ''); rn.hidden = !q.get('seller');
+    document.getElementById('p6011RefPage').innerHTML = '<a class="ktn-guide-link" href="./kotennavi-p6-2.html" target="_blank" rel="noopener">《' + esc(w) + '》</a>' + (aw ? '<span class="ktn-aw-id" style="margin-left:8px">' + esc(aw) + '</span>' : '');
+    var rn = document.getElementById('p6011RefQa');
+    rn.innerHTML = (sl ? '出品者：<a class="ktn-guide-link" href="./kotennavi-' + (sr === 'gallery' ? 'p4' : 'p3') + '.html" target="_blank" rel="noopener">' + esc(sl) + '</a>（' + (sr === 'gallery' ? 'ギャラリー' : 'クリエイター') + '）' : '') + (ex ? '<br>出品先の展覧会：' + esc(ex) : '');
+    rn.hidden = !(sl || ex);
     document.getElementById('p6011Ref').hidden = false;
+    [['p6011Work', w], ['p6011Awid', aw], ['p6011Seller', sl], ['p6011SellerRole', sr], ['p6011Exh', ex]].forEach(function (x) { document.getElementById(x[0]).value = x[1]; });
   }
   p6011SyncCat();
 }
