@@ -32046,7 +32046,7 @@ KTN.pages['p60-21'] = function () {
     data = { title: nameOf(id), lead: d.lead, desc: d.desc, blocks: JSON.parse(JSON.stringify(d.blocks)) };
     $('p6021Title').value = data.title; $('p6021Lead').value = data.lead; $('p6021Desc').value = data.desc;
     var url = './kotennavi-' + id + '.html';
-    $('p6021CtxName').textContent = nameOf(id); $('p6021CtxName').href = url; $('p6021CtxView').href = url; $('p6021Preview').href = url;
+    $('p6021CtxName').textContent = nameOf(id); $('p6021CtxName').href = url; $('p6021CtxView').href = url;
     $('p6021CtxMeta').textContent = id.toUpperCase() + '・ガイド（' + (id.indexOf('p70') === 0 ? 'リエゾン' : 'ご利用ガイド') + '）';
     termsMode(id);
     var log = $('p6021Log'); log.dataset.nid = id;
@@ -32063,6 +32063,8 @@ KTN.pages['p60-21'] = function () {
     fetch('./kotennavi-' + id + '.html').then(function (r) { return r.ok ? r.text() : null; }).then(function (html) {
       if (!html || cur !== id || dirty) return;
       var doc = new DOMParser().parseFromString(html, 'text/html'), blocks = [];
+      [].forEach.call(doc.querySelectorAll('[data-fee-rate]'), function (x) { x.replaceWith('{{rate}}'); });   /* 画面で埋める値は、差し込める値に戻す */
+      [].forEach.call(doc.querySelectorAll('[data-fee-min]'), function (x) { x.replaceWith('{{minPrice}}'); });
       var txt = function (el) { var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith('\n'); }); return c.textContent.replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').trim(); };
       var one = function (el) { return txt(el).replace(/\n/g, ' '); };
       [].forEach.call(doc.querySelectorAll('.p70-wrap .p70-section__title, .p70-wrap .p70-subhead, .p70-wrap .p70-body, .p70-wrap .p70-lead, .p70-wrap .p70-dl, .p70-wrap .p70-table, .p70-wrap .p70-table__note'), function (el) {
@@ -32135,6 +32137,45 @@ KTN.pages['p60-21'] = function () {
     f.dispatchEvent(new Event('input', { bubbles: true })); f.focus();
   });
   $('p6021Page').addEventListener('change', function (e) { load(e.target.value); });
+  /* プレビュー（2026-12-21 ユーザー指摘「押したら公開のページが出て、もとに戻らない」）：
+     前は公開のページを新しいタブで開いていた＝直した内容は出ず、編集の画面から離れたように見えた。
+     いま編集している内容を、ガイドの部品の見た目でモーダルに出す。閉じれば編集に戻る。差し込める値は今の設定の値で見せる */
+  function fill(t) {
+    var rate = KTN.feeRate ? KTN.feeRate() : 10;
+    return esc(t).replace(/\{\{rate\}\}/g, rate + '%').replace(/\{\{minPrice\}\}/g, (KTN.feeMinPrice ? KTN.feeMinPrice().toLocaleString() : '1,000') + '円')
+      .replace(/\{\{contact\}\}/g, '<a class="ktn-guide-link" href="./kotennavi-p60-11.html">お問合わせ</a>').replace(/\{\{pushGuide\}\}/g, '<a class="ktn-guide-link" href="./kotennavi-p60-17.html#push">通知の設定方法</a>')
+      .replace(/\n/g, '<br>');
+  }
+  function previewHtml() {
+    var lines = function (t) { return String(t || '').split('\n').filter(function (x) { return x.trim(); }); };
+    return '<h1 class="p70-head__title">' + esc($('p6021Title').value) + '</h1>' +
+      ($('p6021Lead').value.trim() ? '<p class="p70-head__lead">' + fill($('p6021Lead').value) + '</p>' : '') +
+      data.blocks.map(function (b) {
+        if (b.t === 'h') return '<h3 class="p70-subhead">' + esc(b.text) + '</h3>';
+        if (b.t === 'p') return '<p class="p70-body">' + fill(b.text) + '</p>';
+        if (b.t === 'note') return '<div class="p6021-pv__note">' + (b.title ? '<p class="p6021-pv__note-title">' + esc(b.title) + '</p>' : '') + '<p class="p70-body">' + fill(b.text) + '</p></div>';
+        if (b.t === 'table') return '<dl class="p70-dl">' + lines(b.text).map(function (l) { var c = l.split('｜'); return '<div class="p70-dl__item"><dt class="p70-dl__dt">' + esc(c[0]) + '</dt><dd class="p70-dl__dd">' + fill(c.slice(1).join('｜')) + '</dd></div>'; }).join('') + '</dl>';
+        if (b.t === 'steps') return '<ol class="p6021-pv__steps">' + lines(b.text).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol>';
+        if (b.t === 'faq') return '<div class="p6021-pv__faq"><p class="p6021-pv__q">Q. ' + esc(b.q) + '</p><p class="p70-body">' + fill(b.text) + '</p></div>';
+        if (b.t === 'img') return '<p class="p6021-pv__img">［画像：' + esc(b.src || '') + '］' + esc(b.text || '') + '</p>';
+        return '';
+      }).join('');
+  }
+  $('p6021Preview').addEventListener('click', function () {
+    var m = $('p6021PvModal');
+    if (!m) {
+      m = document.createElement('div'); m.className = 'p211-modal p6021-pv'; m.id = 'p6021PvModal'; m.hidden = true;
+      m.innerHTML = '<div class="p211-modal__overlay" data-pv-close></div><div class="p211-modal__box p6021-pv__box" role="dialog" aria-modal="true" aria-labelledby="p6021PvTtl">' +
+        '<div class="p6021-pv__head"><p class="p211-modal__title" id="p6021PvTtl">プレビュー（保存していない内容も含みます）</p><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-pv-close>閉じる</button></div>' +
+        '<div class="p6021-pv__body p70-page" id="p6021PvBody"></div></div>';
+      document.body.appendChild(m);
+      m.addEventListener('click', function (e) { if (e.target.closest('[data-pv-close]')) m.hidden = true; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') m.hidden = true; });
+    }
+    data.title = $('p6021Title').value; data.lead = $('p6021Lead').value;
+    $('p6021PvBody').innerHTML = previewHtml();
+    m.hidden = false;
+  });
   $('p6021Save').addEventListener('click', function () {
     var errs = [];
     data.title = $('p6021Title').value.trim(); data.lead = $('p6021Lead').value; data.desc = $('p6021Desc').value;
@@ -32142,9 +32183,10 @@ KTN.pages['p60-21'] = function () {
     data.blocks.forEach(function (b, i) { var f = TYPES[b.t].fields[0][0]; if (!String(b[f] || '').trim()) errs.push((i + 1) + '番目のブロック（' + TYPES[b.t].label + '）が空です。中身を入れるか、外してください。'); });
     /* 数字を直接書いていないか（料率・最低価格は差し込める値で書く） */
     var all = data.lead + ' ' + data.blocks.map(function (b) { return (b.text || '') + ' ' + (b.title || '') + ' ' + (b.q || ''); }).join(' ');
-    if (/\d+(\.\d+)?\s*%/.test(all)) errs.push('料率を数字で書いているところがあります。{{rate}} を使ってください（料率は P90-20 の設定から入ります）。');
+    var rate = String(KTN.feeRate ? KTN.feeRate() : 10);
+    if (new RegExp('(^|[^\\d.])' + rate.replace('.', '\\.') + '\\s*[%％]').test(all)) errs.push('料率を数字で書いているところがあります。{{rate}} を使ってください（料率は P90-20 の設定から入ります）。');
     var box = $('p6021Error');
-    if (errs.length) { $('p6021ErrorList').innerHTML = errs.map(function (m) { return '<li class="ktn-form-error__item">' + esc(m) + '</li>'; }).join(''); box.hidden = false; return; }
+    if (errs.length) { $('p6021ErrorList').innerHTML = errs.map(function (m) { return '<li class="ktn-form-error__item">' + esc(m) + '</li>'; }).join(''); box.hidden = false; if (box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     box.hidden = true; dirty = false;
     if (KTN.auditRecord) KTN.auditRecord('文面・ガイド・お知らせ・特集の変更', { t: 'guide', nid: cur, name: data.title, url: 'kotennavi-' + cur + '.html' }, ($('p6021AdminComment').value || '').trim());
     var log = $('p6021Log'); log.innerHTML = '<div class="ktn-admin-note__head"><span class="ktn-admin-note__badge">Admin</span><span class="ktn-admin-note__title">編集の記録</span></div>' + ktnAdminOpsLog(log);

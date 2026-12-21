@@ -14310,6 +14310,18 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p6021-terms{margin:16px 20px 0;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(0,93,167,.06)}
 .p6021-terms .p211-help{margin:0}
 .p6021-terms .p211-help + .p211-help{margin-top:6px}
+/* P60-21 のプレビュー（編集している内容をモーダルに出す・2026-12-21） */
+.p6021-pv__box{max-width:var(--w-article);max-height:calc(100vh - 40px);padding:0}
+.p6021-pv__head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--border)}
+.p6021-pv__head .p211-modal__title{margin:0}
+.p6021-pv__body{padding:20px 20px 28px;background:#fff}
+.p6021-pv__body .p70-head__title{margin:0 0 10px}
+.p6021-pv__note{margin:12px 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--paper)}
+.p6021-pv__note-title{margin:0 0 4px;font-weight:700;font-size:.85rem}
+.p6021-pv__steps{margin:12px 0;padding-left:1.4em;font-size:var(--rt-size);line-height:1.9}
+.p6021-pv__faq{margin:12px 0}
+.p6021-pv__q{margin:0 0 4px;font-weight:700;font-size:.88rem}
+.p6021-pv__img{margin:12px 0;padding:24px;text-align:center;font-size:.78rem;color:var(--muted);border:1px dashed var(--border)}
 .p9032-next{margin:10px 0 0;font-family:var(--fn);font-size:.8rem;line-height:1.7}
 .p9032-next--none{color:var(--muted)}
 .p9032-steps{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
