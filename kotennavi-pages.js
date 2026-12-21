@@ -32053,6 +32053,33 @@ KTN.pages['p60-21'] = function () {
     log.innerHTML = '<div class="ktn-admin-note__head"><span class="ktn-admin-note__badge">Admin</span><span class="ktn-admin-note__title">編集の記録</span></div>' + (typeof ktnAdminOpsLog === 'function' ? ktnAdminOpsLog(log) : '');
     log.hidden = !(KTN.isFullAdmin && KTN.isFullAdmin());   /* 編集の記録は admin だけ */
     dirty = false; render();
+    if (termsKey(id)) loadTerms(id);
+  }
+  /* 規約のページは、デモでも今の版の本文を出す（2026-12-21 ユーザー指示）。
+     本文を二重に持たないよう、公開のページそのものを読み、ブロックに直す（章＝見出し・条＝見出し・本文・定義の並び＝表）。
+     読めない（ファイルを直接開いた）ときは、仮の本文のまま。本番は、次の版の本文があればそれを、なければ今の版の本文を読み込む */
+  function loadTerms(id) {
+    if (!window.fetch || !window.DOMParser) return;
+    fetch('./kotennavi-' + id + '.html').then(function (r) { return r.ok ? r.text() : null; }).then(function (html) {
+      if (!html || cur !== id || dirty) return;
+      var doc = new DOMParser().parseFromString(html, 'text/html'), blocks = [];
+      var txt = function (el) { var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith('\n'); }); return c.textContent.replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').trim(); };
+      var one = function (el) { return txt(el).replace(/\n/g, ' '); };
+      [].forEach.call(doc.querySelectorAll('.p70-wrap .p70-section__title, .p70-wrap .p70-subhead, .p70-wrap .p70-body, .p70-wrap .p70-lead, .p70-wrap .p70-dl, .p70-wrap .p70-table, .p70-wrap .p70-table__note'), function (el) {
+        var c = el.classList;
+        if (c.contains('p70-section__title') || c.contains('p70-subhead')) blocks.push({ t: 'h', text: txt(el) });
+        else if (c.contains('p70-dl')) blocks.push({ t: 'table', text: [].map.call(el.querySelectorAll('.p70-dl__item'), function (it) { var dt = it.querySelector('.p70-dl__dt'), dd = it.querySelector('.p70-dl__dd'); return (dt ? one(dt) : '') + '｜' + (dd ? one(dd) : ''); }).join('\n') });
+        else if (c.contains('p70-table')) blocks.push({ t: 'table', text: [].map.call(el.querySelectorAll('tr'), function (tr) { return [].map.call(tr.children, one).join('｜'); }).join('\n') });
+        else blocks.push({ t: 'p', text: txt(el) });
+      });
+      if (!blocks.length) return;
+      var lead = doc.querySelector('.p70-head__lead'), desc = doc.querySelector('meta[name="description"]');
+      if (lead) data.lead = txt(lead);
+      if (desc) data.desc = desc.getAttribute('content');
+      data.blocks = blocks;
+      $('p6021Lead').value = data.lead; $('p6021Desc').value = data.desc;
+      render();
+    }).catch(function () {});
   }
   /* 規約のページ（P60-9・P60-18・P60-10）は版ごとに管理する（2026-12-21 ユーザー指示「ガイドの編集 → 版の発行」「下書ではなく版」）。
      ここで保存した本文は「次の版の本文」になり、規約の管理（P90-32）で版を発行すると、その版の本文になる＝公開のページは、効力が始まる日まで今の版のまま。直せるのは A だけ */
