@@ -3781,10 +3781,12 @@ function getActions(page, role) {
     const cmn = hib('watch', 'ウォッチ', page === 'p3' ? 'ktnP3WatchHib' : '', 'watch') + shareBtn() + sep();
     if (role === 'guest' || role === 'login')
       return cmn + ddMore(fixItem(page) + reportItem(page));
+    /* 編集＝P3-11。ヒーローの「クリエイター情報を編集」をやめ、P2 と同じくパンくずの行に置いた（2026-12-21 ユーザー指示） */
+    const p3Edit = owbtn('edit', '編集', "location.href='./kotennavi-p3-11.html'");
     if (role === 'creator')
-      return cmn + dd('オーナーメニュー', p3OwnerMenuItems());
+      return cmn + p3Edit + dd('オーナーメニュー', p3OwnerMenuItems());
     if (role === 'admin')
-      return cmn + dd('オーナーメニュー', p3OwnerMenuItems()) + dd('管理者メニュー', p3AdminMenuItems());
+      return cmn + p3Edit + dd('オーナーメニュー', p3OwnerMenuItems()) + dd('管理者メニュー', p3AdminMenuItems());
     return cmn;
   }
 
@@ -3819,10 +3821,12 @@ function getActions(page, role) {
     const cmn = hib('watch', 'ウォッチ', '', 'watch') + shareBtn() + sep();
     if (role === 'guest' || role === 'login')
       return cmn + ddMore(fixItem(page) + reportItem(page));
+    /* 編集＝P4-11。ヒーローの「ギャラリー情報を編集」をやめ、パンくずの行に（2026-12-21 ユーザー指示） */
+    const p4Edit = owbtn('edit', '編集', "location.href='./kotennavi-p4-11.html'");
     if (role === 'gallery')
-      return cmn + dd('オーナーメニュー', p4OwnerMenuItems());
+      return cmn + p4Edit + dd('オーナーメニュー', p4OwnerMenuItems());
     if (role === 'admin')
-      return cmn + dd('オーナーメニュー', p4OwnerMenuItems()) + dd('管理者メニュー', p4AdminMenuItems());
+      return cmn + p4Edit + dd('オーナーメニュー', p4OwnerMenuItems()) + dd('管理者メニュー', p4AdminMenuItems());
     return cmn;
   }
 
@@ -3932,10 +3936,11 @@ function getActions(page, role) {
     const cmn = hib('heart', '興味あり', '', 'interest') + shareBtn() + sep();
     if (role === 'guest' || role === 'login')
       return cmn + ddMore(reportItem(page));
+    const p7Edit = owbtn('edit', '編集', "location.href='./kotennavi-p7-11.html?mode=edit'");   /* 行き先が無く動かなかった（2026-12-21） */
     if (role === 'creator' || role === 'gallery')
-      return cmn + owbtn('edit', '編集') + dd('オーナーメニュー', p7OwnerItems());
+      return cmn + p7Edit + dd('オーナーメニュー', p7OwnerItems());
     if (role === 'admin')
-      return cmn + owbtn('edit', '編集') + dd('オーナーメニュー', p7OwnerItems()) + dd('管理者メニュー', p7AdminItems());
+      return cmn + p7Edit + dd('オーナーメニュー', p7OwnerItems()) + dd('管理者メニュー', p7AdminItems());
     return cmn;
   }
 
@@ -4227,6 +4232,14 @@ window.ktnAdminLvFilter = ktnAdminLvFilter;
 /* admin（すべての権限）か。公開のページの管理者メニュー・管理者だけの表示（コメントの削除など）はこれで判定する（案2） */
 KTN.isFullAdmin = function () { return window.ktnState && window.ktnState.role === 'admin' && KTN.adminLevel() === 'A'; };
 /* ヘッダーを描くときのロール：公開のページで admin 以外の管理者は、管理者の操作を持たない役割（staff）として描く。ヘッダーを自前で描くページ（P6 系）もこれを通す */
+/* E・L（staff）の公開のページのヘッダー：オーナーと同じ「編集」だけを出す（2026-12-21 ユーザー判断・追174-357 の小さな例外）。
+   その編集画面を開ける管理者にだけ＝展覧会・クリエイター・ギャラリー・記事・レビュー。作品（P6 系）は編集が A だけなので出さない。
+   削除・非公開などは編集画面の下の管理者の欄（ヘッダーには出さない）。この道から開いた操作は件の ③ に自動では残らない（補足に書く） */
+function ktnStaffActions(page) {
+  var to = /^p2(-[1-5]|-5-1)?$/.test(page) ? 'p2-11' : /^p3(-[1-3])?$/.test(page) ? 'p3-11' : /^p4(-[12])?$/.test(page) ? 'p4-11' : page === 'p7' ? 'p7-11.html?mode=edit' : page === 'p8' ? 'p8-11' : '';
+  if (!to) return '';
+  return owbtn('edit', '編集', "location.href='./kotennavi-" + (to.indexOf('.html') > 0 ? to : to + '.html') + "'");
+}
 KTN.headerRole = function (page, role) { return (role === 'admin' && !KTN.ADMIN_PAGE[page] && KTN.adminLevel() !== 'A') ? 'staff' : role; };
 /* そのページを、今の種類で：'edit'＝使える／'view'＝見るだけ／false＝開けない */
 KTN.adminAccess = function (page, lv) {
@@ -4669,7 +4682,7 @@ KTN.init = function (opts) {
        「編集・問合せ」「LIAISON+ 対応」の管理者には出さない（その人の仕事の入口は P90 系）＝管理者の操作を持たない役割（staff）として描く */
     var hdrRole = KTN.headerRole(page, role);
     /* E・L（staff）は公開のページでシェア・興味あり！なども出さない（管理者はユーザーの機能を使わない・2026-12-01 ユーザー指示）＝ヘッダーの右側は空 */
-    if (acEl) acEl.innerHTML = hdrRole === 'staff' ? '' : getActions(page, hdrRole);
+    if (acEl) acEl.innerHTML = hdrRole === 'staff' ? ktnStaffActions(page) : getActions(page, hdrRole);
     if (typeof ktnNoWorksView === 'function') ktnNoWorksView();   /* P2-5／P2-5-1 の作品0点：役割で 404／プレビューの帯（2026-11-22） */
     /* 作成・編集の画面（入力の途中）では、ヘッダーのメニュー（オーナー・my・管理者・…）を出さない＝ガイドだけ（2026-11-04 ユーザー指示：
        編集の途中でメニューからページを移るのは好ましくない。どの設定がどのメニューかは、画面に入る前にメニューで見ている）。
