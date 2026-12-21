@@ -2785,6 +2785,52 @@ KTN.TERMS = {
   site: { name: '利用規約', version: '2026.12.01', effective: '2026.12.01', url: './kotennavi-p60-9.html', news: './kotennavi-p61-1.html' },
   liaison: { name: 'LIAISON+ 利用規約', version: '2026.12.01', effective: '2026.12.01', url: './kotennavi-p60-18.html', news: './kotennavi-p61-1.html' }
 };
+/* ── 規約の版（2026-12-21 ユーザー指示「ガイドの編集 → 版の発行」「下書ではなく版のバージョンで管理」）──
+   ・本文は版ごとに持つ。ガイドの編集（P60-21・A だけ）で直した本文は「次の版の本文」になり、規約の管理（P90-32）で版を発行すると、
+     その版の本文として固定される（発行したあとは変えない＝直すときは、もう一度直して新しい版を発行する）
+   ・公開のページは、効力が始まった版のうち一番新しい版の本文を出す。効力の前の版（予定）があるときは「○から改定されます」の帯
+   ・?ver=版 で、その版の本文を見られる（P90-32 の「この版の本文を見る」・規約の変更のお知らせから）
+   デモ：見本の版＋P90-32 で発行した版（sessionStorage 'ktn-p9032-hist'）・次の版の本文（'ktn-p9032-next'）。本文そのものはデモでは同じ */
+KTN.TERMS_DOCS = { 'p60-9': 'site', 'p60-18': 'liaison', 'p60-10': 'privacy' };
+KTN.TERMS_SEED = {
+  site: [{ v: '2026.12.01', eff: '2026.12.01', consent: true, what: '第9条の2・第9条の3（規約の変更への同意）・第11条を足した', by: 'U-90001', at: '2026.11.20 10:00' },
+         { v: '2026.08.23', eff: '2026.08.23', consent: false, what: '制定', by: 'U-90001', at: '2026.08.23 09:00' }],
+  liaison: [{ v: '2026.12.01', eff: '2026.12.01', consent: true, what: '第12条（規約の変更と同意）を足した', by: 'U-90001', at: '2026.11.20 10:05' },
+            { v: '2026.10.11', eff: '2026.10.11', consent: false, what: '制定（サービス利用料 10% 均一）', by: 'U-90001', at: '2026.10.11 09:00' }],
+  privacy: [{ v: '2026.08.23', eff: '2026.08.23', consent: false, what: '制定', by: 'U-90001', at: '2026.08.23 09:00' }]
+};
+function ktnTermsStore(key, val) { try { if (val === undefined) return JSON.parse(sessionStorage.getItem(key) || '{}'); sessionStorage.setItem(key, JSON.stringify(val)); } catch (e) { return {}; } }
+/* 版の一覧（新しい順） */
+KTN.termsHist = function (k) { return (ktnTermsStore('ktn-p9032-hist')[k] || []).concat(KTN.TERMS_SEED[k] || []); };
+KTN.termsToday = function () { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '.' + z(d.getMonth() + 1) + '.' + z(d.getDate()); };
+/* 今の版（効力が始まった版のうち一番新しい版）と、予定の版（効力の前の版） */
+KTN.termsCurrent = function (k) { var t = KTN.termsToday(); return KTN.termsHist(k).filter(function (x) { return x.eff <= t; })[0] || {}; };
+KTN.termsPlanned = function (k) { var t = KTN.termsToday(); return KTN.termsHist(k).filter(function (x) { return x.eff > t; })[0] || null; };
+/* 次の版の本文（ガイドの編集で保存したもの・まだ発行していない）。val＝null で消す */
+KTN.termsNext = function (k, val) { var o = ktnTermsStore('ktn-p9032-next'); if (val === undefined) return o[k] || null; if (val) o[k] = val; else delete o[k]; ktnTermsStore('ktn-p9032-next', o); };
+function ktnTermsDateJa(v) { var m = String(v || '').match(/^(\d{4})\.(\d{2})\.(\d{2})$/); return m ? m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日' : v; }
+/* 規約のページ（P60-9・P60-18・P60-10）：タイトルの上に、表示している版と、改定の予定・ほかの版への行き先を出す */
+function ktnTermsVerBanner(page) {
+  var k = KTN.TERMS_DOCS[page], inner = document.querySelector('.p70-title-band__inner'); if (!k || !inner) return;
+  var cur = KTN.termsCurrent(k), plan = KTN.termsPlanned(k), all = KTN.termsHist(k);
+  var want = (location.search.match(/[?&]ver=([\d.]+)/) || [])[1], show = want && all.filter(function (x) { return x.v === want; })[0];
+  var self = './kotennavi-' + page + '.html', html;
+  if (show && show.v !== cur.v) {
+    var i = all.indexOf(show), next = all[i - 1];
+    html = show.eff > KTN.termsToday()
+      ? 'これは <strong>' + show.v + ' 版</strong>の本文です。' + ktnTermsDateJa(show.eff) + 'から効力が始まります（それまでは ' + cur.v + ' 版が効力を持ちます）。'
+      : 'これは <strong>' + show.v + ' 版</strong>（' + ktnTermsDateJa(show.eff) + '〜' + (next ? ktnTermsDateJa(next.eff) + 'の前日' : '') + '）の本文です。いまは効力がありません。';
+    html += ' <a class="ktn-guide-link" href="' + self + '">今の版を見る →</a>';
+  } else {
+    html = '<strong>' + (cur.v || '') + ' 版</strong>（' + ktnTermsDateJa(cur.eff) + 'から）';
+    if (plan) html += '　' + ktnTermsDateJa(plan.eff) + 'から改定されます。 <a class="ktn-guide-link" href="' + self + '?ver=' + plan.v + '">新しい版を見る →</a>';
+  }
+  var el = document.getElementById('ktnTermsVer');
+  if (!el) { el = document.createElement('p'); el.id = 'ktnTermsVer'; el.className = 'ktn-terms-ver'; inner.insertBefore(el, inner.firstChild); }
+  el.classList.toggle('is-other', !!(show && show.v !== cur.v) || !!plan);
+  el.innerHTML = html;
+}
+document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { var p = window.ktnState && window.ktnState.page; if (p && KTN.TERMS_DOCS[p]) ktnTermsVerBanner(p); }, 0); });
 /* 同意の画面を出さないページ（ログイン〔ログインのボタンのあとに出す〕・新規登録・規約を読むページ・退会） */
 var KTN_TERMS_SKIP = ['p11', 'p11-1', 'p11-12', 'p11-23', 'p60-9', 'p60-18', 'p60-10', 'p11-4', 'p5-100', 'p61-1'];
 function ktnTermsState() { try { return sessionStorage.getItem('ktn-terms-demo') || 'ok'; } catch (e) { return 'ok'; } }

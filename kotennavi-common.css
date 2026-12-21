@@ -14304,6 +14304,17 @@ a.ktn-coupon--link:hover{opacity:.86}
 /* ③ 操作の記録（②で開いた画面での操作が自動で残る・2026-12-21） */
 /* P90-32 規約の管理（2026-12-21） */
 .p9032-doc{padding:16px 0;border-top:1px solid var(--border)}
+/* 規約のページの版の帯（ktnTermsVerBanner・2026-12-21） */
+.ktn-terms-ver{margin:0 0 12px;padding:8px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.7;color:var(--ink);background:#fff;border:1px solid var(--border);border-left:3px solid var(--border);border-radius:4px}
+.ktn-terms-ver.is-other{border-left-color:var(--accent);background:var(--page-accent-bg,rgba(0,93,167,.08))}
+.p6021-terms{margin:16px 20px 0;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(0,93,167,.06)}
+.p6021-terms .p211-help{margin:0}
+.p6021-terms .p211-help + .p211-help{margin-top:6px}
+.p9032-next{margin:10px 0 0;font-family:var(--fn);font-size:.8rem;line-height:1.7}
+.p9032-next--none{color:var(--muted)}
+.p9032-steps{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.p9032-steps li{display:flex;align-items:center;gap:8px}
+.p9032-steps__no{font-family:var(--fm);font-size:.7rem;font-weight:600;color:var(--muted)}
 .p9032-doc .p9021-target__acts{margin-top:10px}
 .p9032-hist{margin-top:12px;font-family:var(--fn);font-size:.8rem}
 .p9032-hist summary{cursor:pointer;color:var(--accent)}
