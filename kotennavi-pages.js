@@ -885,16 +885,9 @@ KTN.pages['p8'] = function () {
     bg: 'linear-gradient(155deg,#b8d8cc,#6a9e8a)'
   });
 
-  /* 投稿者本人（ログイン）のみ「レビューを編集 →」を表示 */
-  function syncOwnerEdit() {
-    var oe = document.getElementById('p8OwnerEdit');
-    if (oe) oe.hidden = (window.ktnState.role === 'guest');
-  }
-  syncOwnerEdit();
   var _prevRender = window.ktnRender;
   window.ktnRender = function () {
     if (typeof _prevRender === 'function') _prevRender();
-    syncOwnerEdit();
   };
 };
 

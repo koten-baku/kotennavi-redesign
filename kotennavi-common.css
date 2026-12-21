@@ -4123,7 +4123,6 @@ top:calc(var(--dh,32px) + var(--hh,50px));
 .p8-head__author-info{display:flex;flex-direction:column;gap:3px;min-width:0}
 .p8-head__author-name{font-family:var(--fs);font-weight:600;font-size:.95rem;color:var(--ink);display:flex;align-items:center;gap:6px}
 .p8-head__checkin{font-family:var(--fm);font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:4px}
-.p8-head__owner-edit{font-size:.8rem}
 
 .p8-review{background:var(--paper);border:1px solid var(--border);border-radius:4px;padding:var(--content-box-pad)}
 .p8-review__body{font-family:var(--fs);font-size:var(--rt-size);line-height:var(--rt-lh);letter-spacing:var(--rt-ls);color:var(--ink);margin-bottom:1.2em}

@@ -3955,8 +3955,12 @@ function getActions(page, role) {
     const cmn = shareBtn() + sep();
     if (role === 'guest' || role === 'login')
       return cmn + ddMore(reportItem(page));
-    if (role === 'admin')   /* 編集＝P8-11 を開く（行き先が無く動かなかった・2026-11-01） */
-      return cmn + dd('管理者メニュー', ddi('edit', '編集', false, "location.href='./kotennavi-p8-11.html'") + ddSep() + ddi('trash', '削除', true));
+    /* 編集＝P8-11。投稿者本人と A は、ほかのページと同じくパンくずの行に「編集」（ヒーローの「レビューを編集 →」はやめた・2026-12-21 ユーザー指示） */
+    const p8Edit = owbtn('edit', '編集', "location.href='./kotennavi-p8-11.html'");
+    if (role === 'user' || role === 'user+')
+      return cmn + p8Edit;
+    if (role === 'admin')
+      return cmn + p8Edit + dd('管理者メニュー', ddi('trash', '削除', true));
     return cmn;
   }
 
