@@ -14736,6 +14736,9 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 .kc-tabs{margin-bottom:10px}
 .kc-works{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:6px}
 .kc-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;border-bottom:1px solid var(--border)}
+/* 公開停止のしおり（行の先頭・画像にかかる・作品ストック・記事の管理の .p314-item__ribbon--hidden と同じ見た目・2026-12-21） */
+.kc-row[data-st="paused"]{position:relative}
+.kc-row__ribbon{position:absolute;top:0;left:10px;writing-mode:vertical-rl;padding:8px 6px 14px;font-family:var(--fm);font-size:.6rem;font-weight:600;letter-spacing:.08em;line-height:1;color:#4f4a46;background:#d6d2cd;clip-path:polygon(0 0,100% 0,100% 100%,50% 90%,0 100%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));pointer-events:none;z-index:2}
 .kc-row:last-child{border-bottom:0}
 .kc-row__main{flex:1 1 180px;display:flex;flex-direction:column;min-width:0}
 .kc-row__price{font-family:var(--fm);font-size:.84rem;min-width:6em;text-align:right}

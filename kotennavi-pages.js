@@ -8704,11 +8704,12 @@ function ktnConsoleRender() {
       var more = canOps ? '<span class="kc-more"><button type="button" class="ktn-op-btn ktn-op-btn--sm kc-more__btn" aria-expanded="false">その他 ▾</button><span class="kc-more__menu" hidden>' +
         '<button data-txn-op class="p315-venue-btn" type="button" data-work="' + w.t + '" data-count="' + w.apps + '">会場売約済にする</button>' +
         '<button data-txn-op class="p315-takedown-btn" type="button" data-work="' + w.t + '" data-count="' + w.apps + '">出品取消</button></span></span>' : '';
-      return '<div class="p315-witem kc-row" data-st="' + w.st + '"><span class="kc-thumb" aria-hidden="true"></span>' +
+      /* 公開停止は、バッジ（要対応などと形と色が似ていた）ではなく、行の先頭のしおり（作品ストック・記事の管理の下書きのしおりと同じ形・画像にかかってよい・2026-12-21 ユーザー指示） */
+      return '<div class="p315-witem kc-row" data-st="' + w.st + '">' + (w.st === 'paused' ? '<span class="kc-row__ribbon">公開停止</span>' : '') + '<span class="kc-thumb" aria-hidden="true"></span>' +
         '<span class="kc-row__main">' + (w.adminHidden ? '<span class="kc-row__t">《' + w.t + '》</span>' : '<a class="kc-row__t" href="kotennavi-p6-2.html">《' + w.t + '》</a>') + '<span class="ktn-aw-id">' + w.aw + '</span></span>' +
         '<span class="kc-row__price">' + yen(w.price) + '</span><span class="kc-row__apps">申込 ' + w.apps + '</span>' +
         /* 下の段＝左に状態（1行目にバッジと期限、2行目にやること・文字の幅のまま）、右に取引デスクへ（パソコンでもスマホでも同じ・2026-11-05） */
-        '<span class="kc-row__foot"><span class="kc-row__st"><span class="kc-row__st-top"><span class="ktn-review-status ktn-review-status--' + s[1] + '">' + s[0] + '</span>' +
+        '<span class="kc-row__foot"><span class="kc-row__st"><span class="kc-row__st-top">' + (w.st === 'paused' ? '' : '<span class="ktn-review-status ktn-review-status--' + s[1] + '">' + s[0] + '</span>') +
         (w.days && (w.st === 'mine' || w.st === 'buyer') ? '<span class="ktn-days-chip' + (w.st === 'mine' && w.days <= 2 ? ' ktn-days-chip--urgent' : '') + '">あと' + w.days + '日</span>' : '') + '</span>' +
         (note ? '<span class="kc-row__note' + (w.st === 'mine' ? ' is-do' : '') + '">' + note + '</span>' : '') + '</span>' +
         '<span class="kc-row__act p315-witem__ops">' + act + more + '</span></span></div>';
