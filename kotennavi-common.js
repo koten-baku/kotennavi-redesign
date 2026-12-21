@@ -2808,6 +2808,14 @@ KTN.termsCurrent = function (k) { var t = KTN.termsToday(); return KTN.termsHist
 KTN.termsPlanned = function (k) { var t = KTN.termsToday(); return KTN.termsHist(k).filter(function (x) { return x.eff > t; })[0] || null; };
 /* 次の版の本文（ガイドの編集で保存したもの・まだ発行していない）。val＝null で消す */
 KTN.termsNext = function (k, val) { var o = ktnTermsStore('ktn-p9032-next'); if (val === undefined) return o[k] || null; if (val) o[k] = val; else delete o[k]; ktnTermsStore('ktn-p9032-next', o); };
+/* 次の版の番号＝本文を保存した日（2026-12-21 ユーザー指示＝保存したときに版の番号を見せる）。
+   その日に保存し直したときは同じ番号のまま。発行済みの版と同じ日なら「-2」「-3」を付ける */
+KTN.termsNextVer = function (k) {
+  var nx = KTN.termsNext(k), t = KTN.termsToday(), last = (KTN.termsHist(k)[0] || {}).v || '';
+  if (nx && nx.v && nx.v.slice(0, 10) === t && nx.v > last) return nx.v;
+  var v = t, n = 1; while (v <= last) v = t + '-' + (++n);
+  return v;
+};
 function ktnTermsDateJa(v) { var m = String(v || '').match(/^(\d{4})\.(\d{2})\.(\d{2})$/); return m ? m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日' : v; }
 /* 規約のページ（P60-9・P60-18・P60-10）：タイトルの上に、表示している版と、改定の予定・ほかの版への行き先を出す */
 function ktnTermsVerBanner(page) {
