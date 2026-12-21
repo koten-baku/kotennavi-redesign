@@ -32091,12 +32091,17 @@ KTN.pages['p60-21'] = function () {
   function termsKey(id) { return KTN.TERMS_DOCS && KTN.TERMS_DOCS[id]; }
   function isA() { return KTN.ADMIN_LEVELS[KTN.adminLevel()].n >= KTN.ADMIN_LEVELS.A.n; }
   function termsMode(id) {
-    var k = termsKey(id), note = $('p6021Terms'), save = $('p6021Save');
-    if (!k) { note.hidden = true; save.textContent = '保存する'; save.disabled = false; return; }
-    var cur = KTN.termsCurrent(k), nx = KTN.termsNext(k);
+    var k = termsKey(id), note = $('p6021Terms'), save = $('p6021Save'), verBox = $('p6021Ver');
+    if (!k) { verBox.hidden = true; note.hidden = true; save.textContent = '保存する'; save.disabled = false; return; }
+    var cur = KTN.termsCurrent(k), nx = KTN.termsNext(k), plan = KTN.termsPlanned(k);
+    /* 開いたときに版を見せる（2026-12-21 ユーザー指示）：編集している版＝保存した次の版、まだ無ければ保存したときに付く番号 */
+    verBox.hidden = false;
+    verBox.innerHTML = '<div><dt>編集している版</dt><dd><strong>' + esc(nx ? nx.v : KTN.termsNextVer(k)) + ' 版</strong>' +
+        (nx ? '<span class="p9032-hist__tag">未発行</span><span class="p6021-ver__sub">' + esc(nx.at) + ' に保存</span>' : '<span class="p6021-ver__sub">まだ保存していません（保存するとこの番号になります）</span>') + '</dd></div>' +
+      '<div><dt>今の版</dt><dd>' + esc(cur.v || '') + ' 版<span class="p6021-ver__sub">' + esc(cur.eff || '') + ' から・公開のページ</span></dd></div>' +
+      (plan ? '<div><dt>発行済みの次の版</dt><dd>' + esc(plan.v) + ' 版<span class="p6021-ver__sub">' + esc(plan.eff) + ' から効力</span></dd></div>' : '');
     note.hidden = false;
     note.innerHTML = '<p class="p211-help"><strong>規約の本文は版ごとに管理します。</strong>ここで保存した本文は「次の版の本文」になり、公開のページは変わりません（今の版：' + cur.v + '）。直し終えたら、<a class="ktn-guide-link" href="./kotennavi-p90-32.html">規約の管理</a>で版を発行してください。発行すると、その本文がその版の本文になり、効力が始まる日に公開のページが替わります。</p>' +
-      (nx ? '<p class="p211-help">次の版の本文：' + (nx.v ? nx.v + ' 版として ' : '') + nx.at + ' に保存したものがあります（まだ発行していません）。</p>' : '') +
       (isA() ? '' : '<p class="p211-help">規約の本文を直せるのは A だけです。</p>');
     save.textContent = '次の版の本文として保存する'; save.disabled = !isA();
   }

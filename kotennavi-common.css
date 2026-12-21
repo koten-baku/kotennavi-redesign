@@ -14307,6 +14307,13 @@ a.ktn-coupon--link:hover{opacity:.86}
 /* 規約のページの版の帯（ktnTermsVerBanner・2026-12-21） */
 .ktn-terms-ver{margin:0 0 12px;padding:8px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.7;color:var(--ink);background:#fff;border:1px solid var(--border);border-left:3px solid var(--border);border-radius:4px}
 .ktn-terms-ver.is-other{border-left-color:var(--accent);background:var(--page-accent-bg,rgba(0,93,167,.08))}
+.p6021-ver{margin:16px 20px 0;padding:10px 14px;display:flex;flex-direction:column;gap:4px;font-family:var(--fn);font-size:.8rem;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:4px;background:#fff}
+.p6021-ver[hidden]{display:none}
+.p6021-ver div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.p6021-ver dt{flex:0 0 7.5em;color:var(--muted);font-size:.74rem}
+.p6021-ver dd{margin:0;font-family:var(--fm)}
+.p6021-ver dd strong{font-weight:600}
+.p6021-ver__sub{margin-left:8px;font-family:var(--fn);font-size:.72rem;color:var(--muted)}
 .p6021-terms{margin:16px 20px 0;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(0,93,167,.06)}
 .p6021-terms .p211-help{margin:0}
 .p6021-terms .p211-help + .p211-help{margin-top:6px}
