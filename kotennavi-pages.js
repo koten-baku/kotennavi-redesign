@@ -28845,9 +28845,10 @@ KTN.pages['p90-21'] = function () {
   /* 種類の選択肢は、そのタブにある種類だけ */
   function fillTypes() {
     var cur = typeSel.value, seen = {};
-    D.CASES.forEach(function (c) { if (ktnCaseHome(c) === 'p90-21') seen[c.type] = 1; });
+    /* 開示請求（お問合わせのうち kind: tokusho）は、種類の絞り込みでは別の種類として出す（2026-12-21）。開けない管理者には出さない */
+    D.CASES.forEach(function (c) { if (ktnCaseHome(c) === 'p90-21' && D.canSee(c)) seen[c.kind === 'tokusho' ? 'tokusho' : c.type] = 1; });
     typeSel.innerHTML = '<option value="">すべて</option>' + D.TYPE_ORDER.filter(function (k) { return seen[k]; })
-      .map(function (k) { return '<option value="' + k + '">' + D.TYPE[k].label + '</option>'; }).join('');
+      .map(function (k) { return '<option value="' + k + '">' + D.TYPE[k].label + '</option>'; }).join('') + (seen.tokusho ? '<option value="tokusho">開示請求</option>' : '');
     if (seen[cur]) typeSel.value = cur;
   }
 
@@ -28880,7 +28881,7 @@ KTN.pages['p90-21'] = function () {
     var rows = D.sortCases(D.CASES.filter(function (c) {
       if (!D.canSee(c)) return false;   /* 開けない件は出さない（A だけの件＝開示の請求・2026-12-21） */
       if (ktnCaseHome(c) !== 'p90-21') return false;   /* LIAISON+ のお問合わせ・問題報告も並べる（E にも見える・2段目の「LIAISON+」で L が対応する件と分かる） */
-      if (ft && c.type !== ft) return false;
+      if (ft && (ft === 'tokusho' ? c.kind !== 'tokusho' : (c.type !== ft || c.kind === 'tokusho'))) return false;   /* 開示請求は「お問合わせ」に含めず、別の種類として絞る（2026-12-21） */
       if (fa && c.area !== fa) return false;   /* 担当（区分）で絞る（2026-12-20） */
       if ((c.status === 'done') !== (TAB21 === 'done')) return false;   /* 対応中のタブ＝完了以外／完了のタブ＝完了（2026-12-07） */
       if (TAB21 !== 'done' && fs && c.status !== fs) return false;
