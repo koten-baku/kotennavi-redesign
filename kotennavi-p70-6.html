@@ -139,7 +139,7 @@
         </div>
         <div class="p70-dl__item">
           <dt class="p70-dl__dt">所在地・電話番号</dt>
-          <dd class="p70-dl__dd">お客様からのご請求があった場合、遅滞なく開示いたします。ご請求は、作品のページの「販売事業者の情報の開示を請求する」から承ります（ログインが必要です）。</dd>
+          <dd class="p70-dl__dd">お客様からのご請求があった場合、遅滞なく開示いたします。<span id="p706ReqHow">ご請求は、作品のページの「特定商取引法に基づく表記」からこのページを開き、表示される「開示を請求する」から承ります（ログインが必要です）。</span><span id="p706Req" hidden></span></dd>
         </div>
         <div class="p70-dl__item">
           <dt class="p70-dl__dt">メールアドレス</dt>
@@ -263,6 +263,16 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   KTN.init({ page: 'p70-6' });
+  /* 作品のページ（P6-2）の「特定商取引法に基づく表記」から来たときだけ、その作品の開示の請求のリンクを出す（ログインが必要・2026-12-21）。
+     だれのどの作品についての請求かを付けて受けるため＝ほかから来たときは案内の文だけ */
+  (function () {
+    var q = new URLSearchParams(location.search), work = q.get('work'), seller = q.get('seller');
+    if (q.get('from') !== 'p6-2' || !work) return;
+    var el = document.getElementById('p706Req'), how = document.getElementById('p706ReqHow');
+    var esc = function (v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    el.innerHTML = '<br><a class="ktn-guide-link" data-guest="login" href="./kotennavi-p60-11.html?from=p6-2&amp;about=tokusho&amp;work=' + encodeURIComponent(work) + '&amp;seller=' + encodeURIComponent(seller || '') + '">《' + esc(work) + '》' + (seller ? '（出品者：' + esc(seller) + '）' : '') + 'の販売事業者の情報の開示を請求する →</a>';
+    el.hidden = false; how.hidden = true;
+  })();
 
   var dbarView = document.getElementById('dbarView');
   if (dbarView) {
