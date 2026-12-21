@@ -14302,6 +14302,11 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p9021-step__by{font-family:var(--fm);font-size:.7rem;color:var(--muted)}
 .p9021-target__acts[hidden],.p9021-areq[hidden],.p902-flow-panel__textarea[hidden],.p902-flow-panel__label[hidden]{display:none}
 /* ③ 操作の記録（②で開いた画面での操作が自動で残る・2026-12-21） */
+/* P90-32 規約の管理（2026-12-21） */
+.p9032-doc{padding:16px 0;border-top:1px solid var(--border)}
+.p9032-doc .p9021-target__acts{margin-top:10px}
+.p9032-hist{margin-top:12px;font-family:var(--fn);font-size:.8rem}
+.p9032-hist summary{cursor:pointer;color:var(--accent)}
 .p9021-ops{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .p9021-ops__item{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.6;color:var(--ink)}
 .p9021-ops__none{font-family:var(--fn);font-size:.76rem;color:var(--muted)}   /* display:flex 等が hidden を上書きするためのガード */

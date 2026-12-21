@@ -29244,6 +29244,93 @@ function P9022Data() {
   return { KIND: KIND, LOGS: LOGS, readSeen: readSeen, setSeen: setSeen };
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   P90-32 規約の管理（2026-12-21 新設・A だけ・handoff 追174-540）
+   規約ごとに、今の版・効力が始まる日・ログインのときに同意を求めるか・これまでの版。「新しい版を出す」で版を足す。
+   本文は P60-21（ガイドの編集）で直し、お知らせ（ニュース）は P61-11 で作る。同意の画面の仕組みは KTN.TERMS（common.js）。
+   デモ：版の記録は sessionStorage（本番は規約の版のデータ。版を出すと KTN.TERMS に当たる値が変わり、効力が始まる日からログインのときに同意を求める）
+   ══════════════════════════════════════════════════════════════════ */
+KTN.pages['p90-32'] = function () {
+  var box = document.getElementById('p9032Docs'); if (!box) return;
+  var T = KTN.TERMS || {};
+  var DOCS = [
+    { key: 'site', name: '利用規約', page: 'p60-9', who: 'すべてのユーザー', consent: true },
+    { key: 'liaison', name: 'LIAISON+ 利用規約', page: 'p60-18', who: 'LIAISON+ の申込が承認されている人', consent: true },
+    { key: 'privacy', name: 'プライバシーポリシー', page: 'p60-10', who: 'すべてのユーザー', consent: false }   /* 同意の画面の対象ではない（変わったことはお知らせで伝える） */
+  ];
+  /* これまでの版（デモの見本＋この画面で出した版） */
+  var SEED = {
+    site: [{ v: '2026.12.01', eff: '2026.12.01', consent: true, what: '第9条の2・第9条の3（規約の変更への同意）・第11条を足した', by: 'U-90001', at: '2026.11.20 10:00' },
+           { v: '2026.08.23', eff: '2026.08.23', consent: false, what: '制定', by: 'U-90001', at: '2026.08.23 09:00' }],
+    liaison: [{ v: '2026.12.01', eff: '2026.12.01', consent: true, what: '第12条（規約の変更と同意）を足した', by: 'U-90001', at: '2026.11.20 10:05' },
+              { v: '2026.10.11', eff: '2026.10.11', consent: false, what: '制定（サービス利用料 10% 均一）', by: 'U-90001', at: '2026.10.11 09:00' }],
+    privacy: [{ v: '2026.08.23', eff: '2026.08.23', consent: false, what: '制定', by: 'U-90001', at: '2026.08.23 09:00' }]
+  };
+  var KEY = 'ktn-p9032-hist';
+  function read() { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function write(o) { try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function hist(k) { return (read()[k] || []).concat(SEED[k] || []); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function today() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
+  function dot(v) { return String(v || '').replace(/-/g, '.'); }
+  function render() {
+    box.innerHTML = DOCS.map(function (d) {
+      var h = hist(d.key), cur = h[0] || {};
+      return '<section class="p902-review-section p9032-doc" data-doc="' + d.key + '">' +
+        '<h3 class="p902-review-section__title">' + d.name + '</h3>' +
+        '<dl class="p902-review-grid"><dt>今の版</dt><dd>' + esc(cur.v) + '</dd><dt>効力が始まる日</dt><dd>' + esc(cur.eff) + '</dd>' +
+        '<dt>同意の画面</dt><dd>' + (d.consent ? '対象＝' + d.who : '対象外（変わったことはお知らせで伝える）') + '</dd></dl>' +
+        '<div class="p9021-target__acts"><a class="ktn-action-btn" href="./kotennavi-' + d.page + '.html" target="_blank" rel="noopener">規約のページを見る →</a>' +
+        '<a class="ktn-action-btn" href="./kotennavi-p60-21.html?page=' + d.page + '" target="_blank" rel="noopener">本文を直す（ガイドの編集）→</a>' +
+        '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-new="' + d.key + '">新しい版を出す</button></div>' +
+        '<div class="p902-flow-panel" data-panel="' + d.key + '" hidden>' +
+          '<label class="p902-flow-panel__label">版</label><div class="p902-flow-panel__row"><input type="date" class="p902-flow-panel__input" data-f="v" value="' + today() + '"></div>' +
+          '<label class="p902-flow-panel__label">効力が始まる日</label><div class="p902-flow-panel__row"><input type="date" class="p902-flow-panel__input" data-f="eff" value="' + today() + '"></div>' +
+          (d.consent ? '<p class="p902-flow-panel__label">ログインのときに同意を求めるか</p>' +
+            '<label class="p211-check"><input type="radio" name="p9032c-' + d.key + '" value="1" checked> <span>求める（内容が変わる大事な変更）</span></label>' +
+            '<label class="p211-check"><input type="radio" name="p9032c-' + d.key + '" value="0"> <span>求めない（言葉の直しなど、内容が変わらない変更）</span></label>' : '') +
+          '<label class="p902-flow-panel__label">変わった点（記録とお知らせの下書きに使う）</label>' +
+          '<textarea maxlength="300" data-count class="p902-flow-panel__textarea" data-f="what" rows="3" placeholder="例：第6条（関係者からの依頼による修正・非公開）と第6条の2（掲載についての関係者の了解）を足した"></textarea>' +
+          '<p class="p90cm-err" data-err hidden></p>' +
+          '<p class="p902-flow-panel__hint">' + (d.consent ? '同意を求めると、効力が始まる日から、' + d.who + 'がログインしたときに同意の画面が出ます（同意しないとログインできません）。' : '') +
+            'お知らせ（ニュース）は <a class="ktn-guide-link" href="./kotennavi-p61-11.html" target="_blank" rel="noopener">お知らせの作成</a> で作ります。</p>' +
+          '<div class="p902-flow-panel__actions"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-cancel="' + d.key + '">キャンセル</button><button type="button" class="ktn-op-btn ktn-op-btn--primary" data-publish="' + d.key + '">この版を出す</button></div>' +
+        '</div>' +
+        '<details class="p9032-hist"><summary>これまでの版（' + h.length + '）</summary><div class="p315-archive-table-wrap"><table class="p315-archive-table"><thead><tr><th>版</th><th>効力</th><th>同意</th><th>変わった点</th><th>出した管理者</th></tr></thead><tbody>' +
+          h.map(function (x) { return '<tr><td>' + esc(x.v) + '</td><td>' + esc(x.eff) + '</td><td>' + (x.consent ? '求めた' : '—') + '</td><td>' + esc(x.what) + '</td><td>' + esc(x.by) + '<br><span class="p907-dt">' + esc(x.at) + '</span></td></tr>'; }).join('') +
+        '</tbody></table></div></details>' +
+      '</section>';
+    }).join('');
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-new],[data-cancel],[data-publish]'); if (!b) return;
+    var k = b.dataset.new || b.dataset.cancel || b.dataset.publish, sec = box.querySelector('[data-doc="' + k + '"]'), panel = sec.querySelector('[data-panel]');
+    if (b.dataset.new) { panel.hidden = false; b.hidden = true; return; }
+    if (b.dataset.cancel) { panel.hidden = true; sec.querySelector('[data-new]').hidden = false; return; }
+    var d = DOCS.filter(function (x) { return x.key === k; })[0];
+    var v = dot(panel.querySelector('[data-f="v"]').value), eff = dot(panel.querySelector('[data-f="eff"]').value), what = panel.querySelector('[data-f="what"]').value.trim();
+    var c = d.consent ? (panel.querySelector('input[name="p9032c-' + k + '"]:checked') || {}).value === '1' : false;
+    var err = panel.querySelector('[data-err]'), cur = hist(k)[0] || {};
+    var msg = !v || !eff || !what ? '版・効力が始まる日・変わった点を入れてください。' : v <= cur.v ? '版は、今の版（' + cur.v + '）より新しい日付にしてください。' : eff < dot(today()) ? '効力が始まる日は、今日以降にしてください。' : '';
+    if (msg) { err.textContent = msg; err.hidden = false; return; }
+    err.hidden = true;
+    ktnConfirmModal({ title: d.name + 'の新しい版（' + v + '）を出しますか？', danger: false, confirmLabel: 'この版を出す',
+      message: '<p>効力が始まる日：' + esc(eff) + '<br>' + (d.consent ? (c ? 'ログインのときに同意を求めます（' + d.who + '）。' : '同意は求めません。') : '') + '</p><p>本文（' + d.name + 'のページ）は、ガイドの編集で直し終えていますか。お知らせ（ニュース）は別に作ります。</p>',
+      onConfirm: function () {
+        var o = read(), me = KTN.adminMeText ? KTN.adminMeText() : '';
+        var lv = KTN.adminLevel ? KTN.adminLevel() : 'A', uid = { A: 'U-90001', L: 'U-90002', E: 'U-90003' }[lv];
+        var t = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
+        (o[k] = o[k] || []).unshift({ v: v, eff: eff, consent: c, what: what, by: uid, at: t.getFullYear() + '.' + z(t.getMonth() + 1) + '.' + z(t.getDate()) + ' ' + z(t.getHours()) + ':' + z(t.getMinutes()) });
+        write(o);
+        if (T[k]) { T[k].version = v; T[k].effective = eff; }   /* デモ：同意の画面が読む版も変える（本番は規約の版のデータ） */
+        if (KTN.auditRecord) KTN.auditRecord('規約の改定', { t: 'setting', name: d.name }, '', '版 ' + v + '・効力 ' + eff + (d.consent ? '・同意を' + (c ? '求める' : '求めない') : '') + '・' + what);
+        render(); KTN.toast(d.name + 'の新しい版を出しました（デモ）');
+      } });
+  });
+  render();
+  window.ktnRender = function () {};
+};
+
 /* P90-29 管理者マニュアル：表の各セルに見出しの言葉を持たせる（スマホでは表をカードの形にし、見出しをセルの上に出す・2026-12-01 ユーザー指摘「ほとんどが縦書きになって読みにくい」） */
 KTN.pages['p90-29'] = function () {
   document.querySelectorAll('.p70-table').forEach(function (t) {
@@ -31704,7 +31791,7 @@ KTN.pages['p90-3'] = function () {
 KTN.AUDIT = (function () {
   var ADM = { 'U-90001': ['山本', 'A'], 'U-90002': ['鈴木', 'L'], 'U-90003': ['佐藤', 'E'] };
   /* 操作の種類（docs/admin-audit-log.md「記録する操作」と同じ並び） */
-  var ACTS = ['メモ', '編集', '確認', '公開', '非公開', '公開に戻す', '内容の問い合わせ', '出品者への連絡', '削除', '削除の依頼を断る', 'クローン', '強制退会', 'アカウントのブロック', '料率・キャンペーンの変更', '個別の適用', '機能申込の審査', 'ロールの変更', '管理者の追加', 'LIAISON+ での購入の停止', '注意行為の確認', '注意行為の連絡', '取引の期限の変更', '注意行為の目安の変更', '作品の出品停止', 'お問合わせ・報告の更新', '取引の事務局の操作', '返金の手続き', '強制キャンセル', 'Stripe で回答済み', '出品者への費用の請求', '費用の支払いの記録', '振込の調整', '取引の状態の訂正', 'A への依頼', 'A への依頼の処理', '文面・ガイド・お知らせ・特集の変更', 'Q&A の削除'];   /* docs/admin-audit-log.md「記録する操作」と同じ並び（2026-11-14 に31種類へそろえた・2026-11-15 に「振込の調整」「アカウントのブロック」を足して33種類・2026-11-17 に「削除の依頼を断る」を足して34種類） */
+  var ACTS = ['規約の改定', 'ページをまとめる', 'タグをまとめる', 'タグを外す', 'メモ', '編集', '確認', '公開', '非公開', '公開に戻す', '内容の問い合わせ', '出品者への連絡', '削除', '削除の依頼を断る', 'クローン', '強制退会', 'アカウントのブロック', '料率・キャンペーンの変更', '個別の適用', '機能申込の審査', 'ロールの変更', '管理者の追加', 'LIAISON+ での購入の停止', '注意行為の確認', '注意行為の連絡', '取引の期限の変更', '注意行為の目安の変更', '作品の出品停止', 'お問合わせ・報告の更新', '取引の事務局の操作', '返金の手続き', '強制キャンセル', 'Stripe で回答済み', '出品者への費用の請求', '費用の支払いの記録', '振込の調整', '取引の状態の訂正', 'A への依頼', 'A への依頼の処理', '文面・ガイド・お知らせ・特集の変更', 'Q&A の削除'];   /* docs/admin-audit-log.md「記録する操作」と同じ並び（2026-11-14 に31種類へそろえた・2026-11-15 に「振込の調整」「アカウントのブロック」を足して33種類・2026-11-17 に「削除の依頼を断る」を足して34種類） */
   var T = { exh: '展覧会', article: '記事', review: 'レビュー', comment: 'コメント', work: '作品', creator: 'クリエイター', gallery: 'ギャラリー', user: 'ユーザー', setting: '設定', guide: 'ガイド', txn: '取引', news: 'お知らせ' };
   var L = [
     { at: '2026.10.31 14:20', by: 'U-90003', act: '非公開', t: 'review', nid: '52310', name: '静かな熱量', url: 'kotennavi-p8.html', why: '問題報告への対応：個人の名前が書かれている（本人の確認を待つあいだ）' },
