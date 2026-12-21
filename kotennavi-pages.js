@@ -28863,7 +28863,7 @@ KTN.pages['p90-21'] = function () {
     return '<tr class="p902-row p9013-has-trow" data-id="' + c.id + '">' +
       /* 受付日時は日付と時刻の2段、種類は折り返す（LIAISON+ のタブの長い種類〔発送期限の超過・キャンペーンの上限〕で横に送らないように・2026-11-16） */
       '<td data-label="受付日時" class="p902-cell--muted"><span class="p907-dt">' + c.received.split(' ')[0] + '</span><span class="p907-dt">' + (c.received.split(' ')[1] || '') + '</span></td>' +
-      '<td data-label="種類" class="p9021-cell--type">' + t.label + (c.area === 'liaison' ? '<span class="p90cm-sub">LIAISON+</span>' : c.area === 'admin' ? '<span class="p90cm-sub">A</span>' : '') + '</td>' +   /* 対応する場所（2026-12-03 ユーザー確認） */
+      '<td data-label="種類" class="p9021-cell--type">' + (c.kind === 'tokusho' ? '開示請求' : t.label) + (c.area === 'liaison' ? '<span class="p90cm-sub">LIAISON+</span>' : c.area === 'admin' ? '<span class="p90cm-sub">A</span>' : '') + '</td>' +   /* 対応する場所（2026-12-03 ユーザー確認） */
       '<td data-label="件名" class="p902-cell--name p9021-cell--subject">' + (c.urgent && D.isOpen(c) ? D.urgentHtml(c) + ' ' : '') + c.subject + (KTN.aReq ? KTN.aReq.mark({ t: 'case', nid: c.id }) : '') + tgt + '</td>' +
       '<td data-label="送信者" class="p902-cell--muted">' + c.sender.name + '</td>' +
       '<td data-label="状態">' + D.statusHtml(c) + '</td>' +
@@ -29005,7 +29005,7 @@ KTN.pages['p90-21-1'] = function () {
 
   /* ── 見出し ── */
   function renderHead() {
-    $('p9021Badges').innerHTML = D.urgentHtml(c) + D.statusHtml(c) + '<span class="p9021-type">' + D.AREA[c.area] + '・' + t.label + '</span>';
+    $('p9021Badges').innerHTML = D.urgentHtml(c) + D.statusHtml(c) + '<span class="p9021-type">' + D.AREA[c.area] + '・' + (c.kind === 'tokusho' ? '開示請求' : t.label) + '</span>';
     $('p9021Title').textContent = c.subject;
     $('p9021Meta').textContent = '受付番号 ' + c.id + '　受付日時 ' + c.received + '　届いたメール ' + t.mail;
   }
