@@ -2787,7 +2787,7 @@ KTN.TERMS = {
 };
 /* ── 規約の版（2026-12-21 ユーザー指示「ガイドの編集 → 版の発行」「下書ではなく版のバージョンで管理」）──
    ・本文は版ごとに持つ。ガイドの編集（P60-21・A だけ）で直した本文は「次の版の本文」になり、規約の管理（P90-32）で版を発行すると、
-     その版の本文として固定される（発行したあとは変えない＝直すときは、もう一度直して新しい版を発行する）
+     その版の本文になる。発行したあとも、A は版の本文・施行日・同意・変更点を直せる（2026-12-22 ユーザー判断＝A だけの操作なので。直したことは操作の記録に残る。版の番号は変わらない）
    ・公開のページは、施行された版のうち一番新しい版の本文を出す。施行の前の版（予定）があるときは「○から改定されます」の帯
    ・版は通し番号（第1版・第2版…）。発行するまでは番号が増えず（何度保存しても同じ番号）、発行したときに固定される（2026-12-22 ユーザー指示）
    ・?ver=番号 で、その版の本文を見られる（P90-32 の「この版の本文を見る」・規約の変更のお知らせから）
@@ -2839,7 +2839,13 @@ KTN.TERMS_SEED = {
 };
 function ktnTermsStore(key, val) { try { if (val === undefined) return JSON.parse(sessionStorage.getItem(key) || '{}'); sessionStorage.setItem(key, JSON.stringify(val)); } catch (e) { return {}; } }
 /* 版の一覧（新しい順） */
-KTN.termsHist = function (k) { return (ktnTermsStore('ktn-p9032-hist')[k] || []).filter(function (x) { return typeof x.v === 'number'; }).concat(KTN.TERMS_SEED[k] || []); };
+KTN.termsHist = function (k) {
+  var ov = (ktnTermsStore('ktn-p9032-edit')[k]) || {};   /* 発行した版を直した内容（施行日・同意・変更点・本文を最後に直した日時 text・直した日と管理者） */
+  return (ktnTermsStore('ktn-p9032-hist')[k] || []).filter(function (x) { return typeof x.v === 'number'; }).concat(KTN.TERMS_SEED[k] || []).map(function (x) {
+    var o = ov[x.v]; if (!o) return x; var y = {}; Object.keys(x).forEach(function (n) { y[n] = x[n]; }); Object.keys(o).forEach(function (n) { y[n] = o[n]; }); return y;
+  });
+};
+KTN.termsEdit = function (k, v, patch) { var o = ktnTermsStore('ktn-p9032-edit'); o[k] = o[k] || {}; var c = o[k][v] || {}; Object.keys(patch).forEach(function (n) { c[n] = patch[n]; }); o[k][v] = c; ktnTermsStore('ktn-p9032-edit', o); };
 KTN.termsVer = function (v) { return v ? '第' + v + '版' : ''; };
 /* 版の日付（2026-12-22 ユーザー指示）：最初の編集日＝その版の本文を最初に保存した日。
    制定日（第1版）・改定日（第2版から）＝その版を発行した日（規約を定めた日）。未発行の版は最終更新日（最後に保存した日）。日付だけを見せる */
