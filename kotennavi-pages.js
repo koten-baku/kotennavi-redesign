@@ -32020,7 +32020,7 @@ KTN.pages['p60-21'] = function () {
     h: { label: '見出し', fields: [['text', '見出し', 'input']] },
     p: { label: '本文', fields: [['text', '本文', 'textarea']] },
     note: { label: '注意の囲み', fields: [['title', '囲みの見出し', 'input'], ['text', '本文', 'textarea']] },
-    table: { label: '表', fields: [['text', '1行に「項目｜内容」', 'textarea']] },
+    table: { label: '表', fields: [['text', '1行に1行ぶん。列は全角の「｜」で区切る', 'textarea'], ['head', '1行目を見出しにする（列の名前の行・3列以上も書けます）', 'check']] },
     steps: { label: '手順の図', fields: [['text', '1行に1つの手順', 'textarea']] },
     faq: { label: 'よくある質問', fields: [['q', '質問', 'input'], ['text', '答え', 'textarea']] },
     img: { label: '画像', fields: [['src', '画像（ファイルを選ぶ・デモは名前だけ）', 'input'], ['text', '説明（代わりの文）', 'input']] }
@@ -32070,13 +32070,13 @@ KTN.pages['p60-21'] = function () {
       var doc = new DOMParser().parseFromString(html, 'text/html'), blocks = [];
       [].forEach.call(doc.querySelectorAll('[data-fee-rate]'), function (x) { x.replaceWith('{{rate}}'); });   /* 画面で埋める値は、差し込める値に戻す */
       [].forEach.call(doc.querySelectorAll('[data-fee-min]'), function (x) { x.replaceWith('{{minPrice}}'); });
-      var txt = function (el) { var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith('\n'); }); return c.textContent.replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').trim(); };
+      var txt = function (el) { var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith('\n'); }); return c.textContent.replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\{\{rate\}\}\s*[%％]/g, '{{rate}}').replace(/\{\{minPrice\}\}\s*円/g, '{{minPrice}}').trim(); };   /* {{rate}}＝「10%」・{{minPrice}}＝「1,000円」なので、ページの「%」「円」は取り込まない */
       var one = function (el) { return txt(el).replace(/\n/g, ' '); };
       [].forEach.call(doc.querySelectorAll('.p70-wrap .p70-section__title, .p70-wrap .p70-subhead, .p70-wrap .p70-body, .p70-wrap .p70-lead, .p70-wrap .p70-dl, .p70-wrap .p70-table, .p70-wrap .p70-table__note'), function (el) {
         var c = el.classList;
         if (c.contains('p70-section__title') || c.contains('p70-subhead')) blocks.push({ t: 'h', text: txt(el) });
         else if (c.contains('p70-dl')) blocks.push({ t: 'table', text: [].map.call(el.querySelectorAll('.p70-dl__item'), function (it) { var dt = it.querySelector('.p70-dl__dt'), dd = it.querySelector('.p70-dl__dd'); return (dt ? one(dt) : '') + '｜' + (dd ? one(dd) : ''); }).join('\n') });
-        else if (c.contains('p70-table')) blocks.push({ t: 'table', text: [].map.call(el.querySelectorAll('tr'), function (tr) { return [].map.call(tr.children, one).join('｜'); }).join('\n') });
+        else if (c.contains('p70-table')) blocks.push({ t: 'table', head: !!el.querySelector('th'), text: [].map.call(el.querySelectorAll('tr'), function (tr) { return [].map.call(tr.children, one).join('｜'); }).join('\n') });
         else blocks.push({ t: 'p', text: txt(el) });
       });
       if (!blocks.length) return;
@@ -32124,13 +32124,14 @@ KTN.pages['p60-21'] = function () {
         '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-del>外す</button></span></div>' +
         T.fields.map(function (f) {
           var v = esc(b[f[0]] || '');
+          if (f[2] === 'check') return '<label class="p211-check p6021-block__check"><input type="checkbox" data-k="' + f[0] + '"' + (b[f[0]] ? ' checked' : '') + '> <span>' + f[1] + '</span></label>';
           return '<label class="p6021-block__f"><span>' + f[1] + '</span>' + (f[2] === 'textarea' ? '<textarea class="p211-textarea" rows="' + (b.t === 'p' || b.t === 'note' ? 4 : 3) + '" data-k="' + f[0] + '">' + v + '</textarea>' : '<input class="p211-input" type="text" data-k="' + f[0] + '" value="' + v + '">') + '</label>';
         }).join('') + '</div>';
     }).join('') || '<p class="p211-help">ブロックがありません。下のボタンで足してください。</p>';
   }
   $('p6021Blocks').addEventListener('input', function (e) {
     var bl = e.target.closest('.p6021-block'), k = e.target.dataset.k; if (!bl || !k) return;
-    data.blocks[+bl.dataset.i][k] = e.target.value; dirty = true;
+    data.blocks[+bl.dataset.i][k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; dirty = true;
   });
   $('p6021ChangeText').addEventListener('input', function () { dirty = true; });
   $('p6021Blocks').addEventListener('focusin', function (e) { if (e.target.dataset.k) lastField = e.target; });
@@ -32173,6 +32174,7 @@ KTN.pages['p60-21'] = function () {
         if (b.t === 'h') return '<h3 class="p70-subhead">' + esc(b.text) + '</h3>';
         if (b.t === 'p') return '<p class="p70-body">' + fill(b.text) + '</p>';
         if (b.t === 'note') return '<div class="p6021-pv__note">' + (b.title ? '<p class="p6021-pv__note-title">' + esc(b.title) + '</p>' : '') + '<p class="p70-body">' + fill(b.text) + '</p></div>';
+        if (b.t === 'table' && b.head) { var rows = lines(b.text).map(function (l) { return l.split('｜'); }); return '<table class="p70-table"><thead><tr>' + (rows[0] || []).map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.slice(1).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + fill(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>'; }
         if (b.t === 'table') return '<dl class="p70-dl">' + lines(b.text).map(function (l) { var c = l.split('｜'); return '<div class="p70-dl__item"><dt class="p70-dl__dt">' + esc(c[0]) + '</dt><dd class="p70-dl__dd">' + fill(c.slice(1).join('｜')) + '</dd></div>'; }).join('') + '</dl>';
         if (b.t === 'steps') return '<ol class="p6021-pv__steps">' + lines(b.text).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol>';
         if (b.t === 'faq') return '<div class="p6021-pv__faq"><p class="p6021-pv__q">Q. ' + esc(b.q) + '</p><p class="p70-body">' + fill(b.text) + '</p></div>';

@@ -14314,6 +14314,7 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p6021-ver dd{margin:0;font-family:var(--fm)}
 .p6021-ver dd strong{font-weight:600}
 .p6021-ver__sub{margin-left:8px;font-family:var(--fn);font-size:.72rem;color:var(--muted)}
+.p6021-block__check{margin-top:6px;font-size:.78rem}
 .p6021-howto{margin:8px 0 0;padding-left:1.2em;font-family:var(--fn);font-size:.8rem;line-height:1.8;color:var(--muted)}
 .p6021-howto strong{color:var(--ink);font-weight:600}
 .p6021-wrap .ktn-mgmt-head code{font-family:var(--fm);font-size:.9em;padding:0 3px;background:var(--tag-bg,#f2f0ec);border-radius:3px}
