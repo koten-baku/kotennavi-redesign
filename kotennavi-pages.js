@@ -29270,7 +29270,7 @@ KTN.pages['p90-32'] = function () {
   var saved = (location.search.match(/[?&]saved=(\w+)/) || [])[1] || '';   /* ガイドの編集で保存して戻ってきた規約 */
   function render() {
     box.innerHTML = DOCS.map(function (d) {
-      var h = KTN.termsHist(d.key), cur = KTN.termsCurrent(d.key), plan = KTN.termsPlanned(d.key), nx = KTN.termsNext(d.key);
+      var h = KTN.termsHist(d.key), est = KTN.termsDay((h.filter(function (x) { return x.v === 1; })[0] || {}).at), cur = KTN.termsCurrent(d.key), plan = KTN.termsPlanned(d.key), nx = KTN.termsNext(d.key);
       var url = './kotennavi-' + d.page + '.html';
       return '<section class="p902-review-section p9032-doc" data-doc="' + d.key + '">' +
         '<h3 class="p902-review-section__title">' + d.name + '</h3>' +
@@ -29299,13 +29299,13 @@ KTN.pages['p90-32'] = function () {
             'お知らせ（ニュース）は、発行したあと「これまでの版」の「お知らせを作る →」で作ります（変更点・版・施行日が下書きに入ります）。</p>' +
           '<div class="p902-flow-panel__actions"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-cancel="' + d.key + '">キャンセル</button><button type="button" class="ktn-op-btn ktn-op-btn--primary" data-publish="' + d.key + '">この版を発行する</button></div>' +
         '</div>' +
-        '<details class="p9032-hist"' + (saved === d.key ? ' open' : '') + '><summary>これまでの版（' + (h.length + (nx ? 1 : 0)) + '）</summary><div class="p315-archive-table-wrap"><table class="p315-archive-table"><thead><tr><th>版</th><th>最初の編集日</th><th>制定日・改定日</th><th>施行日</th><th>同意</th><th>発行した管理者</th></tr></thead><tbody>' +
-          (nx ? '<tr class="p9032-hist__next' + (saved === d.key ? ' is-saved' : '') + '"><td>' + KTN.termsVer(nx.v) + '<span class="p9032-hist__tag">未発行</span><br><a class="ktn-guide-link" href="./kotennavi-p60-21.html?page=' + d.page + '" target="_blank" rel="noopener">本文を見る・直す →</a></td><td>' + KTN.termsDay(nx.first || nx.at) + '</td><td>—<br><span class="p907-dt">最終更新日 ' + KTN.termsDay(nx.at) + '</span></td><td>—</td><td>—</td><td>保存：' + esc(nx.by) + '</td></tr>' : '') +
+        '<details class="p9032-hist"' + (saved === d.key ? ' open' : '') + '><summary>これまでの版（' + (h.length + (nx ? 1 : 0)) + '）</summary><div class="p315-archive-table-wrap"><table class="p315-archive-table"><thead><tr><th>版</th><th>最初の編集日</th><th>改定日・最終更新日<br><span class="p907-dt">制定日</span></th><th>施行日</th><th>同意</th><th>発行した管理者</th></tr></thead><tbody>' +
+          (nx ? '<tr class="p9032-hist__next' + (saved === d.key ? ' is-saved' : '') + '"><td>' + KTN.termsVer(nx.v) + '<span class="p9032-hist__tag">未発行</span><br><a class="ktn-guide-link" href="./kotennavi-p60-21.html?page=' + d.page + '" target="_blank" rel="noopener">本文を見る・直す →</a></td><td>' + KTN.termsDay(nx.first || nx.at) + '</td><td>' + KTN.termsDay(nx.at) + '（最終更新日）<br><span class="p907-dt">' + est + '</span></td><td>—</td><td>—</td><td>保存：' + esc(nx.by) + '</td></tr>' : '') +
           h.map(function (x) {
             var tag = x.v === cur.v ? '（現行版）' : x.eff > dot(today()) ? '（予定）' : '';
             /* お知らせを作るのは、現行版と施行の前の版だけ（過去の版は知らせ終えている・2026-12-22） */
             var news = x.v === cur.v || x.eff > dot(today()) ? '<br><a class="ktn-guide-link" href="./kotennavi-p61-11.html?terms=' + d.key + '&amp;v=' + x.v + '" target="_blank" rel="noopener">お知らせを作る →</a>' : '';
-            return '<tr><td>' + KTN.termsVer(x.v) + tag + '<br><a class="ktn-guide-link" href="' + url + (x.v === cur.v ? '' : '?ver=' + x.v) + '" target="_blank" rel="noopener">この版の本文を見る →</a>' + news + '</td><td>' + KTN.termsDay(x.first || x.text || x.at) + '</td><td>' + KTN.termsDay(x.at) + '<br><span class="p907-dt">' + KTN.termsFixLabel(x) + '</span></td><td>' + esc(x.eff) + '</td><td>' + (x.consent ? '求めた' : '—') + '</td><td>' + esc(x.by) + '<br><span class="p907-dt">' + esc(x.at) + '</span></td></tr>';
+            return '<tr><td>' + KTN.termsVer(x.v) + tag + '<br><a class="ktn-guide-link" href="' + url + (x.v === cur.v ? '' : '?ver=' + x.v) + '" target="_blank" rel="noopener">この版の本文を見る →</a>' + news + '</td><td>' + KTN.termsDay(x.first || x.text || x.at) + '</td><td>' + (x.v === 1 ? '—' : KTN.termsDay(x.at)) + '<br><span class="p907-dt">' + est + '</span></td><td>' + esc(x.eff) + '</td><td>' + (x.consent ? '求めた' : '—') + '</td><td>' + esc(x.by) + '<br><span class="p907-dt">' + esc(x.at) + '</span></td></tr>';
           }).join('') +
         '</tbody></table></div></details>' +
       '</section>';
