@@ -14333,6 +14333,8 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p9032-ver span{margin-left:6px;font-family:var(--fn);font-size:.72rem;font-weight:400;color:var(--muted)}
 .p9032-hist__tag{display:inline-block;margin-left:6px;padding:1px 6px;font-family:var(--fn);font-size:.66rem;border:1px solid var(--accent);border-radius:3px;color:var(--accent)}
 .p9032-hist__next.is-saved td{background:rgba(0,93,167,.06)}
+.p6111-terms-draft{max-width:var(--w-detail);margin:0 auto 12px;padding:10px 14px;border-left:3px solid var(--accent);background:#fff;border-radius:4px}
+.p6111-terms-draft[hidden]{display:none}
 .p9032-next{margin:10px 0 0;font-family:var(--fn);font-size:.8rem;line-height:1.7}
 .p9032-next--none{color:var(--muted)}
 .p9032-steps{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center}

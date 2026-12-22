@@ -29296,14 +29296,16 @@ KTN.pages['p90-32'] = function () {
           '<p class="p90cm-err" data-err hidden></p>' +
           '<p class="p902-flow-panel__hint">ガイドの編集で保存した本文が、この版の本文になります。発行したあとは、この版の本文は変えられません（直すときは、もう一度ガイドの編集で直して、新しい版を発行します）。' +
             '公開のページは、施行日まで現行版のままです。' + (d.consent ? '同意を求めると、施行日から、' + d.who + 'がログインしたときに同意の画面が出ます（同意しないとログインできません）。' : '') +
-            'お知らせ（ニュース）は <a class="ktn-guide-link" href="./kotennavi-p61-11.html" target="_blank" rel="noopener">お知らせの作成</a> で作ります。</p>' +
+            'お知らせ（ニュース）は、発行したあと「これまでの版」の「お知らせを作る →」で作ります（変わった点・版・施行日が下書きに入ります）。</p>' +
           '<div class="p902-flow-panel__actions"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-cancel="' + d.key + '">キャンセル</button><button type="button" class="ktn-op-btn ktn-op-btn--primary" data-publish="' + d.key + '">この版を発行する</button></div>' +
         '</div>' +
         '<details class="p9032-hist"' + (saved === d.key ? ' open' : '') + '><summary>これまでの版（' + (h.length + (nx ? 1 : 0)) + '）</summary><div class="p315-archive-table-wrap"><table class="p315-archive-table"><thead><tr><th>版</th><th>最初の編集日</th><th>制定日</th><th>施行日</th><th>同意</th><th>変わった点</th><th>発行した管理者</th></tr></thead><tbody>' +
           (nx ? '<tr class="p9032-hist__next' + (saved === d.key ? ' is-saved' : '') + '"><td>' + KTN.termsVer(nx.v) + '<span class="p9032-hist__tag">未発行</span><br><a class="ktn-guide-link" href="./kotennavi-p60-21.html?page=' + d.page + '" target="_blank" rel="noopener">本文を見る・直す →</a></td><td>' + KTN.termsDay(nx.first || nx.at) + '</td><td>—<br><span class="p907-dt">最終更新日 ' + KTN.termsDay(nx.at) + '</span></td><td>—</td><td>—</td><td>（発行するときに入れます）</td><td>保存：' + esc(nx.by) + '</td></tr>' : '') +
           h.map(function (x) {
             var tag = x.v === cur.v ? '（現行版）' : x.eff > dot(today()) ? '（予定）' : '';
-            return '<tr><td>' + KTN.termsVer(x.v) + tag + '<br><a class="ktn-guide-link" href="' + url + (x.v === cur.v ? '' : '?ver=' + x.v) + '" target="_blank" rel="noopener">この版の本文を見る →</a></td><td>' + KTN.termsDay(x.first || x.text || x.at) + '</td><td>' + KTN.termsDay(x.text || x.at) + '</td><td>' + esc(x.eff) + '</td><td>' + (x.consent ? '求めた' : '—') + '</td><td>' + esc(x.what) + '</td><td>' + esc(x.by) + '<br><span class="p907-dt">' + esc(x.at) + '</span></td></tr>';
+            /* お知らせを作るのは、現行版と施行の前の版だけ（過去の版は知らせ終えている・2026-12-22） */
+            var news = x.v === cur.v || x.eff > dot(today()) ? '<br><a class="ktn-guide-link" href="./kotennavi-p61-11.html?terms=' + d.key + '&amp;v=' + x.v + '" target="_blank" rel="noopener">お知らせを作る →</a>' : '';
+            return '<tr><td>' + KTN.termsVer(x.v) + tag + '<br><a class="ktn-guide-link" href="' + url + (x.v === cur.v ? '' : '?ver=' + x.v) + '" target="_blank" rel="noopener">この版の本文を見る →</a>' + news + '</td><td>' + KTN.termsDay(x.first || x.text || x.at) + '</td><td>' + KTN.termsDay(x.text || x.at) + '</td><td>' + esc(x.eff) + '</td><td>' + (x.consent ? '求めた' : '—') + '</td><td>' + esc(x.what) + '</td><td>' + esc(x.by) + '<br><span class="p907-dt">' + esc(x.at) + '</span></td></tr>';
           }).join('') +
         '</tbody></table></div></details>' +
       '</section>';
@@ -29334,7 +29336,7 @@ KTN.pages['p90-32'] = function () {
         KTN.termsNext(k, null);   /* 次の版の本文は、この版の本文になった＝空に戻す */
         if (T[k]) { T[k].version = v; T[k].effective = eff; }   /* デモ：同意の画面が読む版も変える（本番は規約の版のデータ） */
         if (KTN.auditRecord) KTN.auditRecord('規約の改定', { t: 'setting', name: d.name }, '', KTN.termsVer(v) + '・施行日 ' + eff + (d.consent ? '・同意を' + (c ? '求める' : '求めない') : '') + '・' + what);
-        render(); KTN.toast(d.name + 'の' + KTN.termsVer(v) + 'を発行しました（デモ）');
+        render(); KTN.toast(d.name + 'の' + KTN.termsVer(v) + 'を発行しました（デモ）。お知らせは「これまでの版」の「お知らせを作る →」から作れます');
       } });
   });
   render();
