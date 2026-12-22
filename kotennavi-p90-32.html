@@ -27,6 +27,9 @@
 <div class="dbar" id="dbar">
   <span class="dbar-sep">ロール：</span>
   <button class="dbtn on" onclick="setR('admin',this)">管理者</button>
+  <span class="dbar-sep">デモ：</span>
+  <!-- 発行・保存したデモの記録（このタブの sessionStorage）を消して、未発行の第3版がある最初の状態に戻す（2026-12-22） -->
+  <button class="dbtn" onclick="['ktn-p9032-hist','ktn-p9032-next','ktn-p9032-edit','ktn-terms-news'].forEach(function(k){try{sessionStorage.removeItem(k);}catch(e){}});location.href=location.pathname;">規約の版を見本に戻す</button>
 </div>
 
 <div class="shell">
