@@ -14342,7 +14342,6 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p9032-ver{margin:0 0 10px;font-family:var(--fm);font-size:.85rem;font-weight:600}
 .p9032-ver span{margin-left:6px;font-family:var(--fn);font-size:.72rem;font-weight:400;color:var(--muted)}
 .p9032-hist__tag{display:inline-block;margin-left:6px;padding:1px 6px;font-family:var(--fn);font-size:.66rem;border:1px solid var(--accent);border-radius:3px;color:var(--accent)}
-.p9032-hist__next.is-saved td{background:rgba(0,93,167,.06)}
 .p9032-issue__rule{margin:0 0 12px;padding:10px 12px;font-family:var(--fn);font-size:.8rem;line-height:1.8;background:#fbeae5;border-left:3px solid #b43c14;border-radius:4px}
 .p9032-news{font-family:var(--fn);font-size:.74rem;color:var(--muted)}
 .p9032-news.is-done{color:var(--ink)}
@@ -14350,18 +14349,18 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p9032-news.is-over{color:#b43c14;font-weight:700}
 .p6111-terms-info{margin:6px 0 0;padding:8px 12px;font-family:var(--fn);font-size:.8rem;line-height:1.7;border-left:3px solid var(--accent);background:var(--paper)}
 .p6111-terms-info[hidden]{display:none}
-.p9032-next{margin:10px 0 0;font-family:var(--fn);font-size:.8rem;line-height:1.7}
-.p9032-next--none{color:var(--muted)}
-.p9032-steps{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.p9032-steps li{display:flex;align-items:center;gap:8px}
-.p9032-steps__no{font-family:var(--fm);font-size:.7rem;font-weight:600;color:var(--muted)}
-.p9032-doc .p9021-target__acts{margin-top:10px}
-.p9032-hist{margin-top:12px;font-family:var(--fn);font-size:.8rem}
-.p9032-hist summary{cursor:pointer;color:var(--accent);list-style:none}
-.p9032-hist summary::-webkit-details-marker{display:none}
 /* 開く・閉じる：閉じているときは ▽、開いているときは △（2026-12-22 ユーザー指示） */
-.p9032-hist summary::after,.p9032-toggle::after{content:'▽';margin-left:6px;font-size:.85em}
-.p9032-hist[open] summary::after,.p9032-toggle[aria-expanded="true"]::after{content:'△'}
+.p9032-toggle::after{content:'▽';margin-left:6px;font-size:.85em}
+.p9032-toggle[aria-expanded="true"]::after{content:'△'}
+/* 新しい版を作る（上）と、版の一覧の各版の下の操作（2026-12-22） */
+.p9032-new{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.p9032-new__note{font-family:var(--fn);font-size:.76rem;color:var(--muted);line-height:1.6}
+.p9032-list-title{margin:18px 0 6px;font-family:var(--fn);font-size:.86rem;font-weight:700}
+.p9032-list tr:not(.p9032-ops-row):not(.p9032-panel-row) td{border-bottom:none}
+.p9032-ops-row td,.p9032-panel-row td{padding-top:0}
+.p9032-ops{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-bottom:6px}
+.p9032-ops__news{flex-basis:100%}
+.p9032-hist__next.is-saved td,.p9032-hist__next.is-saved + .p9032-ops-row td{background:rgba(0,93,167,.06)}
 .p9032-view{margin-left:10px}
 .p9021-ops{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .p9021-ops__item{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.6;color:var(--ink)}
