@@ -2802,7 +2802,16 @@ KTN.termsAddMonth = function (v) {
   var last = new Date(y, mo, 0).getDate(); if (d > last) d = last;
   var z = function (n) { return (n < 10 ? '0' : '') + n; }; return y + '.' + z(mo) + '.' + z(d);
 };
-/* 改定のお知らせ（ニュース）の下書き＝版の発行のフォーム（P90-32）と、お知らせの作成（P61-11）で同じ文の形（2026-12-22） */
+/* 1か月前の日（告知の期限＝施行日の1か月前・月末は前の月の末日に寄せる） */
+KTN.termsSubMonth = function (v) {
+  var m = String(v || '').match(/^(\d{4})\.(\d{2})\.(\d{2})/); if (!m) return '';
+  var y = +m[1], mo = +m[2] - 1, d = +m[3]; if (mo < 1) { mo = 12; y--; }
+  var last = new Date(y, mo, 0).getDate(); if (d > last) d = last;
+  var z = function (n) { return (n < 10 ? '0' : '') + n; }; return y + '.' + z(mo) + '.' + z(d);
+};
+/* その版の告知のニュース（お知らせの側に terms＝「規約:版」を持つ＝キャンペーンと同じ。1つの版につなぐニュースは1つ） */
+KTN.termsNewsOf = function (k, v) { return ((KTN.NOTICES && KTN.NOTICES.news) || []).filter(function (n) { return n.terms === k + ':' + v; })[0] || null; };
+/* 改定のお知らせ（ニュース）の下書き＝お知らせの作成（P61-11）で「つなぐ規約の版」を選んだときに入れる（2026-12-22） */
 KTN.termsNewsDraft = function (k, x) {
   var I = KTN.TERMS_INFO[k]; if (!I || !x) return null;
   var ja = function (v) { var m = String(v || '').match(/^(\d{4})\.(\d{2})\.(\d{2})/); return m ? m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日' : v; };
@@ -2811,8 +2820,16 @@ KTN.termsNewsDraft = function (k, x) {
       (x.consent ? '施行日以降に初めてログインされたときに、改定後の' + I.name + 'への同意をお願いいたします。ご同意いただけない場合は、ログインいただけません。\n\n' : '') +
       '改定後の全文につきましては、' + I.name + 'のページ（https://koten-navi.com/' + I.page + '）をご確認ください。' };
 };
-/* 版の発行といっしょに公開したお知らせ（デモ：sessionStorage 'ktn-terms-news'。pages.js が KTN.NOTICES.news に足す） */
-KTN.termsNewsStore = function (n) { var a = []; try { a = JSON.parse(sessionStorage.getItem('ktn-terms-news') || '[]'); } catch (e) {} if (n) { a.unshift(n); try { sessionStorage.setItem('ktn-terms-news', JSON.stringify(a)); } catch (e) {} } return a; };
+/* 規約の版につないで保存したお知らせ（デモ：sessionStorage 'ktn-terms-news'。pages.js が KTN.NOTICES.news に足す。同じ id は置き換える） */
+KTN.termsNewsStore = function (n) {
+  var a = []; try { a = JSON.parse(sessionStorage.getItem('ktn-terms-news') || '[]'); } catch (e) {}
+  if (n) {
+    a = a.filter(function (x) { return x.id !== n.id; }); a.unshift(n);
+    try { sessionStorage.setItem('ktn-terms-news', JSON.stringify(a)); } catch (e) {}
+    if (KTN.NOTICES && KTN.NOTICES.news) { KTN.NOTICES.news = KTN.NOTICES.news.filter(function (x) { return x.id !== n.id; }); KTN.NOTICES.news.unshift(n); }
+  }
+  return a;
+};
 KTN.TERMS_SEED = {
   site: [{ v: 2, first: '2026.11.04 10:00', text: '2026.11.18 16:00', eff: '2026.12.01', consent: true, what: '第9条の2・第9条の3（規約の変更への同意）・第11条を足した', by: 'U-90001', at: '2026.11.20 10:00' },
          { v: 1, first: '2026.07.20 10:00', text: '2026.08.20 15:00', eff: '2026.08.23', consent: false, what: '制定', by: 'U-90001', at: '2026.08.23 09:00' }],

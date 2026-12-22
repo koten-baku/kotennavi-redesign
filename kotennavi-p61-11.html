@@ -107,7 +107,6 @@
       </div>
 
       <!-- 管理ボックス -->
-      <p class="p211-help p6111-terms-draft" id="p6111TermsDraft" hidden></p>
       <div class="p6111-wrap ktn-mgmt-wrap" id="p6111Wrap">
 
         <div class="ktn-mgmt-head">
@@ -188,6 +187,14 @@
               <label class="p211-label" for="p6111Campaign">つなぐキャンペーン・料率設定</label>
               <select class="p211-select" id="p6111Campaign" data-camp-select></select>
               <p class="p211-help">料率設定（サービス利用料・作品の最低価格の変更）を知らせるニュースは、その料率設定を選びます。公開日は P90-20 の「知らせる日」にしてください。キャンペーンの案内のニュースを作るときは、そのキャンペーンを選びます。つなぐと、本文の上に、キャンペーンの対象・条件・特典・実施期間が自動で出ます（数字は <a class="ktn-guide-link" href="./kotennavi-p90-20.html#campaign">LIAISON+ の設定</a> の設定から出るので、本文に打ち直さないでください）。対象と表示期限は、キャンペーンの対象と実施期間に合わせてください。</p>
+            </div>
+
+            <!-- つなぐ規約の版（P90-32 で発行した版。規約の改定のお知らせは、ここでつないで作る・メールも同じ画面で送る・2026-12-22） -->
+            <div class="p211-field">
+              <label class="p211-label" for="p6111Terms">つなぐ規約の版</label>
+              <select class="p211-select" id="p6111Terms"></select>
+              <p class="p211-help">規約の改定を知らせるニュースは、<a class="ktn-guide-link" href="./kotennavi-p90-32.html">規約の管理</a>で発行した版を選びます（1つの版につなぐニュースは1つ）。選ぶと、カテゴリはニュースになり、対象・タイトル・本文に下書きが入ります。<strong>利用者に不利な変更は、施行日の1か月以上前に、お知らせとメールで知らせる必要があります</strong>（利用規約 第11条）。同意を求める版は、公開日が告知の期限（施行日の1か月前）より後だと保存できません。</p>
+              <p class="p6111-terms-info" id="p6111TermsInfo" hidden></p>
             </div>
 
             <!-- 本文 -->
@@ -356,19 +363,43 @@
     if (it.body) { [['p6111Body', it.body], ['p6111Target', it.target], ['p6111Cat', it.tag === 'ニュース' ? 'news' : 'recommend'], ['p6111Date', String(it.date || '').replace(/\./g, '-')], ['p6111TopUntil', String(it.until || '').replace(/\./g, '-')]].forEach(function (p) { var el = document.getElementById(p[0]); if (!el) return; el.value = p[1]; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }); }
   });
 
-  /* 規約の管理（P90-32）の「お知らせを作る →」から（?terms=規約&v=版・2026-12-22 ユーザー判断）：
-     版の記録（変更点・版・施行日・同意を求めるか）から、タイトル・カテゴリ（ニュース）・対象・本文を下書きで入れる。管理者が読んで直してから公開する */
-  document.addEventListener('DOMContentLoaded', function () {
-    var qt = (location.search.match(/[?&]terms=(\w+)/) || [])[1], qv = +((location.search.match(/[?&]v=(\d+)/) || [])[1] || 0);
-    if (!qt || !KTN.termsHist) return;
-    var x = KTN.termsHist(qt).filter(function (h) { return h.v === qv; })[0]; if (!x) return;
-    var DOC = KTN.TERMS_INFO[qt], dr = KTN.termsNewsDraft(qt, x); if (!DOC || !dr) return;
+  /* つなぐ規約の版（2026-12-22）：規約の管理（P90-32）で発行した版のうち、現行版と施行前の版を選べる。ほかのニュースがつないでいる版は選べない。
+     P90-32 の「ニュースを作る →」（?terms=規約&v=版）から来たときは、その版を選んだ状態で開く */
+  var P6111_EDIT_ID = '';
+  function p6111TermsKey() { var v = document.getElementById('p6111Terms').value; return v ? { k: v.split(':')[0], v: +v.split(':')[1] } : null; }
+  function p6111TermsVer() { var t = p6111TermsKey(); return t ? KTN.termsHist(t.k).filter(function (h) { return h.v === t.v; })[0] : null; }
+  function p6111TermsFill(force) {
+    var t = p6111TermsKey(), x = p6111TermsVer(), cat = document.getElementById('p6111Cat'), info = document.getElementById('p6111TermsInfo');
+    if (!t || !x) { cat.disabled = false; info.hidden = true; return; }
     var set = function (id, v) { var el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
-    set('p6111Cat', 'news');   /* 規約の変更はニュース（受け取る人が止められないメール） */
-    set('p6111Target', dr.target); set('p6111Title', dr.title); set('p6111Body', dr.body);
-    DOC = [DOC.name];
-    var note = document.getElementById('p6111TermsDraft');
-    if (note) { note.hidden = false; note.textContent = DOC[0] + 'の' + KTN.termsVer(x.v) + '（施行日 ' + x.eff + '）の記録から、タイトル・カテゴリ・対象・本文を下書きで入れました。読んで直してから公開してください。'; }
+    set('p6111Cat', 'news'); cat.disabled = true;   /* 規約の変更はニュース（受け取る人が止められないメール） */
+    var dr = KTN.termsNewsDraft(t.k, x);
+    if (force || !document.getElementById('p6111Title').value.trim()) set('p6111Title', dr.title);
+    if (force || !document.getElementById('p6111Body').value.trim()) set('p6111Body', dr.body);
+    if (force) set('p6111Target', dr.target);
+    if (!document.getElementById('p6111TopUntil').value) set('p6111TopUntil', KTN.termsAddMonth(x.eff).replace(/\./g, '-'));
+    info.hidden = false;
+    info.innerHTML = KTN.TERMS_INFO[t.k].name + 'の' + KTN.termsVer(x.v) + '：施行日 ' + x.eff + (x.consent ? '・同意を求める' : '') + '。<strong>告知の期限 ' + KTN.termsSubMonth(x.eff) + '</strong>（この日までに公開し、メールを送ってください）。';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var sel = document.getElementById('p6111Terms'); if (!sel || !KTN.termsHist) return;
+    var today = KTN.termsToday(), opts = '<option value="">つながない</option>';
+    Object.keys(KTN.TERMS_INFO).forEach(function (k) {
+      var cur = KTN.termsCurrent(k);
+      KTN.termsHist(k).filter(function (x) { return x.v === cur.v || x.eff > today; }).forEach(function (x) {
+        var n = KTN.termsNewsOf(k, x.v);
+        opts += '<option value="' + k + ':' + x.v + '" data-taken="' + (n ? n.id : '') + '">' + KTN.TERMS_INFO[k].name + ' ' + KTN.termsVer(x.v) + '（施行日 ' + x.eff + (x.consent ? '・同意を求める' : '') + '）' + (n ? '　告知済み' : '') + '</option>';
+      });
+    });
+    sel.innerHTML = opts;
+    var qm = (location.search.match(/[?&]mode=(\w+)/) || [])[1], qn = (location.search.match(/[?&]n=([\w-]+)/) || [])[1];
+    var it = qm === 'edit' && qn && (KTN.NOTICES.news || []).filter(function (x) { return x.id === qn; })[0];
+    if (it) P6111_EDIT_ID = it.id;
+    [].forEach.call(sel.options, function (o) { if (o.dataset.taken && o.dataset.taken !== P6111_EDIT_ID) o.disabled = true; });   /* 1つの版につなぐニュースは1つ */
+    if (it && it.terms) { sel.value = it.terms; p6111TermsFill(false); }
+    var qt = (location.search.match(/[?&]terms=(\w+)/) || [])[1], qv = (location.search.match(/[?&]v=(\d+)/) || [])[1];
+    if (qt && qv && !it) { sel.value = qt + ':' + qv; if (sel.value) p6111TermsFill(true); }
+    sel.addEventListener('change', function () { p6111TermsFill(false); });
   });
 
   function setDemoMode(mode) {
@@ -507,6 +538,7 @@
   /* ── キャンペーン・料率設定につないだお知らせは「おすすめ」に固定（メールが受け取る設定に従って届くように・2026-11-02 ユーザー指示） ── */
   function p6111SyncCampCat() {
     var lock = !!document.getElementById('p6111Campaign').value, cat = document.getElementById('p6111Cat');
+    var tl = document.getElementById('p6111Terms'); if (tl && tl.value) { cat.disabled = true; return; }   /* 規約の版につないだお知らせはニュースに固定（p6111TermsFill・2026-12-22） */
     document.getElementById('p6111CatLock').hidden = !lock;
     if (lock && cat.value !== 'recommend') { cat.value = 'recommend'; cat.dispatchEvent(new Event('change')); }
     cat.disabled = lock;
@@ -555,6 +587,11 @@
         tf.classList.add('is-error');
         errs.push({ field: tf, msg: '「表示期限」が公開日より前になっています。' });
       }
+      var tx = p6111TermsVer(), tk = p6111TermsKey();
+      if (tx && tx.consent && pd && pd.replace(/-/g, '.') > KTN.termsSubMonth(tx.eff)) {
+        var df = document.getElementById('p6111Date').closest('.p211-field'); df.classList.add('is-error');
+        errs.push({ field: df, msg: '「公開日」が告知の期限（' + KTN.termsSubMonth(tx.eff) + '＝施行日 ' + tx.eff + ' の1か月前）より後になっています。利用者に不利な変更は、施行日の1か月以上前に知らせる必要があります（利用規約 第11条）。' });
+      }
       var box = document.getElementById('p6111SaveError');
       var list = document.getElementById('p6111SaveErrorList');
       if (errs.length) {
@@ -576,6 +613,10 @@
         return;
       }
       box.hidden = true;
+      if (tk) {   /* 規約の版につないだお知らせ（デモ：sessionStorage・本番はお知らせのデータに版の id を持たせる） */
+        var g = function (id) { return document.getElementById(id).value; };
+        KTN.termsNewsStore({ id: P6111_EDIT_ID || ('nt-' + tk.k + '-' + tk.v), target: g('p6111Target'), tag: 'ニュース', cls: 'at-a', title: g('p6111Title').trim(), body: g('p6111Body'), date: pd.replace(/-/g, '.'), until: tu.replace(/-/g, '.'), terms: tk.k + ':' + tk.v, href: 'kotennavi-p61-1.html' });
+      }
       KTN.submitDone({ title: 'お知らせを保存しました', message: 'メールで知らせるときは、公開したあとに編集の画面の「メールを送信する」で送ります。', action: { label: 'ニュース管理へ', href: './kotennavi-p90-30.html' } });   /* 保存したらニュース管理（P90-30）へ戻る（2026-11-23） */
     });
   }
