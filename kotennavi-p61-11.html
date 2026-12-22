@@ -355,7 +355,7 @@
   });
 
   /* 規約の管理（P90-32）の「お知らせを作る →」から（?terms=規約&v=版・2026-12-22 ユーザー判断）：
-     版の記録（変わった点・版・施行日・同意を求めるか）から、タイトル・カテゴリ（ニュース）・対象・本文を下書きで入れる。管理者が読んで直してから公開する */
+     版の記録（変更点・版・施行日・同意を求めるか）から、タイトル・カテゴリ（ニュース）・対象・本文を下書きで入れる。管理者が読んで直してから公開する */
   document.addEventListener('DOMContentLoaded', function () {
     var qt = (location.search.match(/[?&]terms=(\w+)/) || [])[1], qv = +((location.search.match(/[?&]v=(\d+)/) || [])[1] || 0);
     if (!qt || !KTN.termsHist) return;

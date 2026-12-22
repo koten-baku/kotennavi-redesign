@@ -2814,7 +2814,7 @@ KTN.termsPlanned = function (k) { var t = KTN.termsToday(); return KTN.termsHist
 /* 次の版の本文（ガイドの編集で保存したもの・まだ発行していない）。val＝null で消す */
 /* 見本の未発行の版（2026-12-22 ユーザー指示＝現行版のあとに編集して、まだ発行していない版のデモ）。
    利用規約の第3版＝12-19 に直した第6条・第6条の2。この画面で発行したり保存したりしたら、見本ではなく画面の記録を使う */
-KTN.TERMS_NEXT_SEED = { site: { v: 3, first: '2026.12.15 10:20', at: '2026.12.19 18:40', by: 'U-90001' } };
+KTN.TERMS_NEXT_SEED = { site: { v: 3, first: '2026.12.15 10:20', at: '2026.12.19 18:40', by: 'U-90001', what: '第6条（関係者からの依頼による修正・非公開）と第6条の2（掲載についての関係者の了解）を足した' } };
 KTN.termsNext = function (k, val) {
   var o = ktnTermsStore('ktn-p9032-next');
   if (val === undefined) { var x = k in o ? o[k] : KTN.TERMS_NEXT_SEED[k]; return x && typeof x.v === 'number' ? x : null; }

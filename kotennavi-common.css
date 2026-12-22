@@ -14314,6 +14314,12 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p6021-ver dd{margin:0;font-family:var(--fm)}
 .p6021-ver dd strong{font-weight:600}
 .p6021-ver__sub{margin-left:8px;font-family:var(--fn);font-size:.72rem;color:var(--muted)}
+.p6021-change[hidden]{display:none}
+.p6021-change__hist-title{margin:14px 0 6px;font-family:var(--fn);font-size:.74rem;font-weight:700;color:var(--muted)}
+.p6021-change__hist{margin:0;display:flex;flex-direction:column;gap:8px;font-family:var(--fn);font-size:.8rem}
+.p6021-change__hist dt{font-family:var(--fm);font-weight:600}
+.p6021-change__hist dt span{margin-left:8px;font-family:var(--fn);font-weight:400;font-size:.72rem;color:var(--muted)}
+.p6021-change__hist dd{margin:2px 0 0;line-height:1.7}
 .p6021-terms{margin:16px 20px 0;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(0,93,167,.06)}
 .p6021-terms .p211-help{margin:0}
 .p6021-terms .p211-help + .p211-help{margin-top:6px}
