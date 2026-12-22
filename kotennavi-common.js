@@ -2774,7 +2774,7 @@ function ktnLiaisonGate() {
 }
 window.ktnLiaisonGate = ktnLiaisonGate;
 /* ── 規約の変更への同意＝ログインのとき（2026-11-07 ユーザー判断・現行の個展なびと同じ）──
-   ・効力の発生日の1か月前にメールとニュースで知らせる（P60-9 第11条＝法的な根拠。一度もサイトに来ない人にもこれで効く）。
+   ・施行日の1か月前にメールとニュースで知らせる（P60-9 第11条＝法的な根拠。一度もサイトに来ない人にもこれで効く）。
      何が変わったかは、そのお知らせ（ニュース）に書く＝同意の画面には変更点を別に書かない（1か所で書いて直す・ユーザー指摘）
    ・発生日のあと、ログインのとき（ログインしたままの人は、最初にサイトを開いたとき）に同意の画面を出す。
      全員＝利用規約（P60-9）、LIAISON+ が承認されている人＝LIAISON+ 利用規約（P60-18）も。変わった規約だけを並べる
@@ -2788,24 +2788,27 @@ KTN.TERMS = {
 /* ── 規約の版（2026-12-21 ユーザー指示「ガイドの編集 → 版の発行」「下書ではなく版のバージョンで管理」）──
    ・本文は版ごとに持つ。ガイドの編集（P60-21・A だけ）で直した本文は「次の版の本文」になり、規約の管理（P90-32）で版を発行すると、
      その版の本文として固定される（発行したあとは変えない＝直すときは、もう一度直して新しい版を発行する）
-   ・公開のページは、効力が始まった版のうち一番新しい版の本文を出す。効力の前の版（予定）があるときは「○から改定されます」の帯
+   ・公開のページは、施行された版のうち一番新しい版の本文を出す。施行の前の版（予定）があるときは「○から改定されます」の帯
    ・版は通し番号（第1版・第2版…）。発行するまでは番号が増えず（何度保存しても同じ番号）、発行したときに固定される（2026-12-22 ユーザー指示）
    ・?ver=番号 で、その版の本文を見られる（P90-32 の「この版の本文を見る」・規約の変更のお知らせから）
    デモ：見本の版＋P90-32 で発行した版（sessionStorage 'ktn-p9032-hist'）・次の版の本文（'ktn-p9032-next'）。本文そのものはデモでは同じ */
 KTN.TERMS_DOCS = { 'p60-9': 'site', 'p60-18': 'liaison', 'p60-10': 'privacy' };
 KTN.TERMS_SEED = {
-  site: [{ v: 2, eff: '2026.12.01', consent: true, what: '第9条の2・第9条の3（規約の変更への同意）・第11条を足した', by: 'U-90001', at: '2026.11.20 10:00' },
-         { v: 1, eff: '2026.08.23', consent: false, what: '制定', by: 'U-90001', at: '2026.08.23 09:00' }],
-  liaison: [{ v: 2, eff: '2026.12.01', consent: true, what: '第12条（規約の変更と同意）を足した', by: 'U-90001', at: '2026.11.20 10:05' },
-            { v: 1, eff: '2026.10.11', consent: false, what: '制定（サービス利用料 10% 均一）', by: 'U-90001', at: '2026.10.11 09:00' }],
-  privacy: [{ v: 1, eff: '2026.08.23', consent: false, what: '制定', by: 'U-90001', at: '2026.08.23 09:00' }]
+  site: [{ v: 2, first: '2026.11.04 10:00', text: '2026.11.18 16:00', eff: '2026.12.01', consent: true, what: '第9条の2・第9条の3（規約の変更への同意）・第11条を足した', by: 'U-90001', at: '2026.11.20 10:00' },
+         { v: 1, first: '2026.07.20 10:00', text: '2026.08.20 15:00', eff: '2026.08.23', consent: false, what: '制定', by: 'U-90001', at: '2026.08.23 09:00' }],
+  liaison: [{ v: 2, first: '2026.11.10 10:00', text: '2026.11.19 11:00', eff: '2026.12.01', consent: true, what: '第12条（規約の変更と同意）を足した', by: 'U-90001', at: '2026.11.20 10:05' },
+            { v: 1, first: '2026.09.15 10:00', text: '2026.10.08 17:00', eff: '2026.10.11', consent: false, what: '制定（サービス利用料 10% 均一）', by: 'U-90001', at: '2026.10.11 09:00' }],
+  privacy: [{ v: 1, first: '2026.07.20 10:00', text: '2026.08.20 15:00', eff: '2026.08.23', consent: false, what: '制定', by: 'U-90001', at: '2026.08.23 09:00' }]
 };
 function ktnTermsStore(key, val) { try { if (val === undefined) return JSON.parse(sessionStorage.getItem(key) || '{}'); sessionStorage.setItem(key, JSON.stringify(val)); } catch (e) { return {}; } }
 /* 版の一覧（新しい順） */
 KTN.termsHist = function (k) { return (ktnTermsStore('ktn-p9032-hist')[k] || []).filter(function (x) { return typeof x.v === 'number'; }).concat(KTN.TERMS_SEED[k] || []); };
 KTN.termsVer = function (v) { return v ? '第' + v + '版' : ''; };
+/* 版の日付（2026-12-22 ユーザー指示）：最初の編集日＝その版の本文を最初に保存した日／制定日＝施行した版の最終更新日（発行の前に最後に保存した日）。日付だけを見せる */
+KTN.termsDay = function (t) { return String(t || '').slice(0, 10); };
+KTN.termsDates = function (x, next) { if (!x) return ''; return '最初の編集日 ' + KTN.termsDay(x.first || x.text || x.at) + '・' + (next ? '最終更新日 ' + KTN.termsDay(x.at) : '制定日 ' + KTN.termsDay(x.text || x.at)); };
 KTN.termsToday = function () { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '.' + z(d.getMonth() + 1) + '.' + z(d.getDate()); };
-/* 今の版（効力が始まった版のうち一番新しい版）と、予定の版（効力の前の版） */
+/* 現行版（施行された版のうち一番新しい版）と、予定の版（施行の前の版） */
 KTN.termsCurrent = function (k) { var t = KTN.termsToday(); return KTN.termsHist(k).filter(function (x) { return x.eff <= t; })[0] || {}; };
 KTN.termsPlanned = function (k) { var t = KTN.termsToday(); return KTN.termsHist(k).filter(function (x) { return x.eff > t; })[0] || null; };
 /* 次の版の本文（ガイドの編集で保存したもの・まだ発行していない）。val＝null で消す */
@@ -2822,11 +2825,11 @@ function ktnTermsVerBanner(page) {
   if (show && show.v !== cur.v) {
     var i = all.indexOf(show), next = all[i - 1];
     html = show.eff > KTN.termsToday()
-      ? 'これは <strong>' + KTN.termsVer(show.v) + '</strong>の本文です。' + ktnTermsDateJa(show.eff) + 'から効力が始まります（それまでは' + KTN.termsVer(cur.v) + 'が効力を持ちます）。'
-      : 'これは <strong>' + KTN.termsVer(show.v) + '</strong>（' + ktnTermsDateJa(show.eff) + '〜' + (next ? ktnTermsDateJa(next.eff) + 'の前日' : '') + '）の本文です。いまは効力がありません。';
-    html += ' <a class="ktn-guide-link" href="' + self + '">今の版を見る →</a>';
+      ? 'これは <strong>' + KTN.termsVer(show.v) + '</strong>の本文です。' + ktnTermsDateJa(show.eff) + 'に施行されます（それまでは' + KTN.termsVer(cur.v) + 'が現行版です）。'
+      : 'これは <strong>' + KTN.termsVer(show.v) + '</strong>（' + ktnTermsDateJa(show.eff) + '〜' + (next ? ktnTermsDateJa(next.eff) + 'の前日' : '') + '）の本文です。現在は施行されていません。';
+    html += ' <a class="ktn-guide-link" href="' + self + '">現行版を見る →</a>';
   } else {
-    html = '<strong>' + KTN.termsVer(cur.v) + '</strong>（' + ktnTermsDateJa(cur.eff) + 'から）';
+    html = '<strong>' + KTN.termsVer(cur.v) + '</strong>（' + ktnTermsDateJa(cur.eff) + '施行）';
     if (plan) html += '　' + ktnTermsDateJa(plan.eff) + 'から改定されます。 <a class="ktn-guide-link" href="' + self + '?ver=' + plan.v + '">新しい版を見る →</a>';
   }
   var el = document.getElementById('ktnTermsVer');
@@ -2887,7 +2890,7 @@ function ktnTermsOpen(keys) {
     '<p class="ktn-terms-modal__date">引き続きご利用いただくには、変更後の' + (two ? '規約（' + keys.length + 'つ）' : T[keys[0]].name) + 'へのご同意が必要です。変更内容につきましては、お知らせをご確認ください。</p>' +
     keys.map(function (k) {
       var t = T[k];
-      return '<div class="ktn-terms-modal__sec"><p class="ktn-terms-modal__lead">' + t.name + '（' + KTN.termsVer(t.version) + '・効力の発生日 ' + t.effective + '）</p>' +
+      return '<div class="ktn-terms-modal__sec"><p class="ktn-terms-modal__lead">' + t.name + '（' + KTN.termsVer(t.version) + '・施行日 ' + t.effective + '）</p>' +
         '<p class="ktn-terms-modal__link"><a class="ktn-guide-link" href="' + t.news + '" target="_blank" rel="noopener">変更のお知らせを見る →</a>　<a class="ktn-guide-link" href="' + t.url + '" target="_blank" rel="noopener">全文を見る →</a></p>' +
         '<label class="ktn-terms-modal__check"><input type="checkbox" data-terms-check="' + k + '"><span>変更後の' + t.name + 'を確認し、同意します</span></label></div>';
     }).join('') +
