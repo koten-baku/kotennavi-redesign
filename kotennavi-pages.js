@@ -29274,7 +29274,7 @@ KTN.pages['p90-32'] = function () {
       var url = './kotennavi-' + d.page + '.html';
       return '<section class="p902-review-section p9032-doc" data-doc="' + d.key + '">' +
         '<h3 class="p902-review-section__title">' + d.name + '</h3>' +
-        '<dl class="p902-review-grid"><dt>現行版</dt><dd>' + KTN.termsVer(cur.v) + '（施行日 ' + esc(cur.eff) + '）<br><span class="p907-dt">' + KTN.termsDates(cur) + '</span></dd>' +
+        '<dl class="p902-review-grid"><dt>現行版</dt><dd>' + KTN.termsVer(cur.v) + '（施行日 ' + esc(cur.eff) + '）<a class="ktn-action-btn p9032-view" href="' + url + '" target="_blank" rel="noopener">現行版を見る →</a><br><span class="p907-dt">' + KTN.termsDates(cur) + '</span></dd>' +
         (plan ? '<dt>発行した次の版</dt><dd>' + KTN.termsVer(plan.v) + '（施行日 ' + esc(plan.eff) + '）<br><span class="p907-dt">' + KTN.termsDates(plan) + '</span></dd>' : '') +
         '<dt>同意の画面</dt><dd>' + (d.consent ? '対象＝' + d.who : '対象外（変わったことはお知らせで伝える）') + '</dd></dl>' +
         /* 次の版の本文＝ガイドの編集で保存して、まだ発行していない本文 */
@@ -29282,8 +29282,7 @@ KTN.pages['p90-32'] = function () {
             : '<p class="p9032-next p9032-next--none">次の版の本文：なし（版を発行するには、先にガイドの編集で本文を直して保存してください）</p>') +
         '<ol class="p9032-steps">' +
           '<li><span class="p9032-steps__no">1</span><a class="ktn-action-btn" href="./kotennavi-p60-21.html?page=' + d.page + '" target="_blank" rel="noopener">ガイドの編集 →</a></li>' +
-          '<li><span class="p9032-steps__no">2</span><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-new="' + d.key + '"' + (nx ? '' : ' disabled') + '>版を発行する</button></li>' +
-          '<li><a class="ktn-action-btn" href="' + url + '" target="_blank" rel="noopener">公開のページを見る →</a></li>' +
+          '<li><span class="p9032-steps__no">2</span><button type="button" class="ktn-op-btn ktn-op-btn--sm p9032-toggle" data-new="' + d.key + '" aria-expanded="false"' + (nx ? '' : ' disabled') + '>版を発行する</button></li>' +
         '</ol>' +
         '<div class="p902-flow-panel" data-panel="' + d.key + '" hidden>' +
           '<p class="p902-flow-panel__label">版</p><p class="p9032-ver" data-f="v">' + (nx ? KTN.termsVer(nx.v) : '') + '<span>（発行すると、この番号で固定されます）</span></p>' +
@@ -29314,8 +29313,8 @@ KTN.pages['p90-32'] = function () {
   box.addEventListener('click', function (e) {
     var b = e.target.closest('[data-new],[data-cancel],[data-publish]'); if (!b) return;
     var k = b.dataset.new || b.dataset.cancel || b.dataset.publish, sec = box.querySelector('[data-doc="' + k + '"]'), panel = sec.querySelector('[data-panel]');
-    if (b.dataset.new) { panel.hidden = false; b.hidden = true; return; }
-    if (b.dataset.cancel) { panel.hidden = true; sec.querySelector('[data-new]').hidden = false; return; }
+    if (b.dataset.new) { var open = panel.hidden; panel.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); return; }   /* ▽で開く・△で閉じる */
+    if (b.dataset.cancel) { panel.hidden = true; sec.querySelector('[data-new]').setAttribute('aria-expanded', 'false'); return; }
     var d = DOCS.filter(function (x) { return x.key === k; })[0];
     var nx0 = KTN.termsNext(k), v = nx0 ? nx0.v : 0, eff = dot(panel.querySelector('[data-f="eff"]').value), what = panel.querySelector('[data-f="what"]').value.trim();
     var c = d.consent ? (panel.querySelector('input[name="p9032c-' + k + '"]:checked') || {}).value === '1' : false;
