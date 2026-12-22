@@ -2804,9 +2804,11 @@ function ktnTermsStore(key, val) { try { if (val === undefined) return JSON.pars
 /* 版の一覧（新しい順） */
 KTN.termsHist = function (k) { return (ktnTermsStore('ktn-p9032-hist')[k] || []).filter(function (x) { return typeof x.v === 'number'; }).concat(KTN.TERMS_SEED[k] || []); };
 KTN.termsVer = function (v) { return v ? '第' + v + '版' : ''; };
-/* 版の日付（2026-12-22 ユーザー指示）：最初の編集日＝その版の本文を最初に保存した日／制定日＝施行した版の最終更新日（発行の前に最後に保存した日）。日付だけを見せる */
+/* 版の日付（2026-12-22 ユーザー指示）：最初の編集日＝その版の本文を最初に保存した日。
+   制定日（第1版）・改定日（第2版から）＝その版を発行した日（規約を定めた日）。未発行の版は最終更新日（最後に保存した日）。日付だけを見せる */
 KTN.termsDay = function (t) { return String(t || '').slice(0, 10); };
-KTN.termsDates = function (x, next) { if (!x) return ''; return '最初の編集日 ' + KTN.termsDay(x.first || x.text || x.at) + '・' + (next ? '最終更新日 ' + KTN.termsDay(x.at) : '制定日 ' + KTN.termsDay(x.text || x.at)); };
+KTN.termsFixLabel = function (x) { return x && x.v === 1 ? '制定日' : '改定日'; };
+KTN.termsDates = function (x, next) { if (!x) return ''; return '最初の編集日 ' + KTN.termsDay(x.first || x.text || x.at) + '・' + (next ? '最終更新日 ' + KTN.termsDay(x.at) : KTN.termsFixLabel(x) + ' ' + KTN.termsDay(x.at)); };
 KTN.termsToday = function () { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '.' + z(d.getMonth() + 1) + '.' + z(d.getDate()); };
 /* 現行版（施行された版のうち一番新しい版）と、予定の版（施行の前の版） */
 KTN.termsCurrent = function (k) { var t = KTN.termsToday(); return KTN.termsHist(k).filter(function (x) { return x.eff <= t; })[0] || {}; };
