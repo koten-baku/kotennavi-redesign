@@ -26626,7 +26626,7 @@ KTN.pages['p90-24'] = function () {
   (function () {
     var box = document.getElementById('p9024CatPages'); if (!box) return;
     var SD = { seller: '出品者', buyer: '購入者' };
-    box.innerHTML = '<details class="p909-idlegend p9024-catmap"><summary>カテゴリと、Q&amp;A が出るページ（' + CATS.length + '）</summary><div class="p909-idlegend__body"><table class="p70-table p9024-catmap__table"><thead><tr><th>カテゴリ</th><th>出るページ</th></tr></thead><tbody>' +
+    box.innerHTML = '<details class="ktn-acc p909-idlegend p9024-catmap"><summary>カテゴリと、Q&amp;A が出るページ（' + CATS.length + '）</summary><div class="p909-idlegend__body"><table class="p70-table p9024-catmap__table"><thead><tr><th>カテゴリ</th><th>出るページ</th></tr></thead><tbody>' +
       CATS.map(function (c) { return '<tr><td>' + c.label + '</td><td>' + (c.pages.length ? c.pages.map(function (p) { return '<a class="ktn-guide-link" href="./kotennavi-' + p[0] + '.html" target="_blank" rel="noopener">' + p[1] + '</a>' + (p[2] ? '（' + SD[p[2]] + '）' : ''); }).join('、') : '<span class="p902-cell--muted">どのページにも出ない</span>') + '</td></tr>'; }).join('') +
       '</tbody></table></div></details>';
   })();
@@ -29310,16 +29310,17 @@ KTN.pages['p90-32'] = function () {
         (plan ? '<dt>発行した次の版</dt><dd>' + KTN.termsVer(plan.v) + '（施行日 ' + esc(plan.eff) + '）<br><span class="p907-dt">' + KTN.termsDates(plan) + '</span><br>' + newsState(d.key, plan) + '</dd>' : '') +
         '<dt>同意の画面</dt><dd>' + (d.consent ? '対象＝' + d.who : '対象外（変わったことはお知らせで伝える）') + '</dd></dl>' +
         /* 新しい版を作る＝前の版をもとに、ガイドの編集で次の版の本文を作る。未発行の版があるあいだは作れない（その版の続きを一覧から編集・発行する） */
-        '<div class="p9032-new">' + (nx
-          ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" disabled>新しい版を作る</button><span class="p9032-new__note">未発行の' + KTN.termsVer(nx.v) + 'があります。下の版の一覧の' + KTN.termsVer(nx.v) + 'から、編集・発行してください。</span>'
-          : '<a class="ktn-action-btn" href="' + edit + '" target="_blank" rel="noopener">新しい版を作る →</a><span class="p9032-new__note">' + KTN.termsVer(h[0] ? h[0].v : 0) + 'をもとに、ガイドの編集で' + KTN.termsVer(KTN.termsNextVer(d.key)) + 'の本文を作ります。保存すると、版の一覧に「未発行」で出ます。</span>') + '</div>' +
+        '<div class="ktn-mgmt-new">' + (nx
+          ? '<button type="button" class="ktn-action-btn ktn-mgmt-new__btn" disabled>新しい版を作る →</button>'
+          : '<a class="ktn-action-btn ktn-mgmt-new__btn" href="' + edit + '" target="_blank" rel="noopener">新しい版を作る →</a>') + '</div>' +
+        '<p class="p9032-new__note">' + (nx ? '未発行の' + KTN.termsVer(nx.v) + 'があります。下の版の一覧の' + KTN.termsVer(nx.v) + 'から、編集・発行してください。' : KTN.termsVer(h[0] ? h[0].v : 0) + 'をもとに、ガイドの編集で' + KTN.termsVer(KTN.termsNextVer(d.key)) + 'の本文を作ります。保存すると、版の一覧に「未発行」で出ます。') + '</p>' +
         /* 未発行の版が無いと「版を発行する」はどこにも出ないので、出し方を書く（2026-12-22 ユーザー指摘「版の発行がなくなった」） */
         (nx ? '' : '<p class="p9032-list-empty">未発行の版はありません。上の「新しい版を作る →」で本文を保存すると、ここに「未発行」の版が出て、その下の「版を発行する」で発行できます。</p>') +
         /* 版の一覧はアコーディオン（▽で開く・△で閉じる・2026-12-22 ユーザー指示で戻した）。未発行の版があるとき・保存して戻ってきたときは最初から開く（発行の操作が見えるように） */
-        '<details class="p9032-hist"' + (nx || saved === d.key ? ' open' : '') + '><summary class="p9032-list-title">版の一覧（' + (h.length + (nx ? 1 : 0)) + '）</summary>' +
+        '<details class="ktn-acc p9032-hist"' + (nx || saved === d.key ? ' open' : '') + '><summary class="p9032-list-title">版の一覧（' + (h.length + (nx ? 1 : 0)) + '）</summary>' +
         '<div class="p315-archive-table-wrap"><table class="p315-archive-table p9032-list"><thead><tr><th>版</th><th>最初の編集日</th><th>改定日・最終更新日<br><span class="p907-dt">制定日</span></th><th>施行日</th><th>同意</th><th>発行した管理者</th></tr></thead><tbody>' +
           (nx ? '<tr class="p9032-hist__next' + (saved === d.key ? ' is-saved' : '') + '"><td>' + KTN.termsVer(nx.v) + '<span class="p9032-hist__tag">未発行</span></td><td>' + KTN.termsDay(nx.first || nx.at) + '</td><td>' + KTN.termsDay(nx.at) + '（最終更新日）<br><span class="p907-dt">' + est + '</span></td><td>—</td><td>—</td><td>保存：' + esc(nx.by) + '</td></tr>' +
-            ops('<a class="ktn-action-btn" href="' + edit + '" target="_blank" rel="noopener">本文を編集する →</a><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--primary p9032-toggle" data-new="' + d.key + '" aria-expanded="false">版を発行する</button>') + panel : '') +
+            ops('<a class="ktn-action-btn" href="' + edit + '" target="_blank" rel="noopener">本文を編集する →</a><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--primary ktn-op-btn--toggle" data-new="' + d.key + '" aria-expanded="false">版を発行する</button>') + panel : '') +
           h.map(function (x) {
             var tag = x.v === cur.v ? '（現行版）' : x.eff > dot(today()) ? '（施行前）' : '';
             /* 告知のニュースは、現行版と施行前の版だけ（過去の版は知らせ終えている） */
@@ -32915,7 +32916,7 @@ KTN.pages['p90-31-1'] = function () {
     $('p90311AppsList').innerHTML = rows.length ? rows.map(function (a) {
       return '<tr' + (a.win ? ' class="is-win"' : '') + '><td data-label="応募日時">' + ktnAppWhen(a.at.replace(/-/g, '.')) + '</td>' +
         '<td data-label="氏名（本名）"><span class="p905-who">' + esc(a.name) + '</span><span class="p905-who__meta">' + a.uid + '・' + esc(a.mail) + '</span>' + (ppl[a.uid] ? '<a class="p90311-tally" href="kotennavi-p90-31.html?q=' + a.uid + '#people">応募 ' + ppl[a.uid].apps.length + '回・当選 ' + ppl[a.uid].wins + '回</a>' : '') + '</td>' +
-        '<td data-label="アンケート">' + (a.survey ? '<details class="p90311-survey"><summary>見る</summary><dl><dt>最近ご覧になったおすすめの展覧会</dt><dd>' + esc(a.survey.rec || '—') + '</dd><dt>個展なびへのご要望</dt><dd>' + esc(a.survey.wish || '—') + '</dd></dl></details>' : '<span class="p902-cell--muted">回答なし</span>') + '</td>' +
+        '<td data-label="アンケート">' + (a.survey ? '<details class="ktn-acc p90311-survey"><summary>見る</summary><dl><dt>最近ご覧になったおすすめの展覧会</dt><dd>' + esc(a.survey.rec || '—') + '</dd><dt>個展なびへのご要望</dt><dd>' + esc(a.survey.wish || '—') + '</dd></dl></details>' : '<span class="p902-cell--muted">回答なし</span>') + '</td>' +
         '<td data-label="当選">' + (a.win && a.fixed ? '<span class="ktn-review-status ktn-review-status--granted">当選</span>' : canDraw ? '<label class="p211-check"><input type="checkbox" data-win="' + a.id + '"' + (a.win ? ' checked' : '') + '> 当選</label>' : '<span class="p902-cell--muted">—</span>') + '</td>' +
         '<td data-label="送付先の返信">' + (a.win && a.fixed ? '<label class="p211-check"><input type="checkbox" data-replied="' + a.id + '"' + (a.replied ? ' checked' : '') + '> 返信あり</label>' : '<span class="p902-cell--muted">—</span>') + '</td>' +
         '<td data-label="発送">' + (a.win && a.fixed ? '<label class="p211-check"><input type="checkbox" data-shipped="' + a.id + '"' + (a.shipped ? ' checked' : '') + (a.replied ? '' : ' disabled') + '> 発送済み</label>' : '<span class="p902-cell--muted">—</span>') + '</td></tr>';
