@@ -352,6 +352,8 @@
     sel.insertAdjacentHTML('afterbegin', '<option value="' + it.id + '" selected>' + it.title + '（' + it.date + '）</option>');
     sel.value = it.id;
     document.getElementById('p6111Title').value = it.title;
+    /* 規約の版の発行といっしょに公開したお知らせ（P90-32）は、本文・対象・公開日も入れる（メールを送る前に文面を確かめられるように・2026-12-22） */
+    if (it.body) { [['p6111Body', it.body], ['p6111Target', it.target], ['p6111Cat', it.tag === 'ニュース' ? 'news' : 'recommend'], ['p6111Date', String(it.date || '').replace(/\./g, '-')], ['p6111TopUntil', String(it.until || '').replace(/\./g, '-')]].forEach(function (p) { var el = document.getElementById(p[0]); if (!el) return; el.value = p[1]; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }); }
   });
 
   /* 規約の管理（P90-32）の「お知らせを作る →」から（?terms=規約&v=版・2026-12-22 ユーザー判断）：
@@ -360,16 +362,11 @@
     var qt = (location.search.match(/[?&]terms=(\w+)/) || [])[1], qv = +((location.search.match(/[?&]v=(\d+)/) || [])[1] || 0);
     if (!qt || !KTN.termsHist) return;
     var x = KTN.termsHist(qt).filter(function (h) { return h.v === qv; })[0]; if (!x) return;
-    var DOC = { site: ['利用規約', 'p60-9', 'user'], liaison: ['LIAISON+ 利用規約', 'p60-18', 'cg'], privacy: ['プライバシーポリシー', 'p60-10', 'user'] }[qt]; if (!DOC) return;
-    var ja = function (v) { var m = String(v).match(/^(\d{4})\.(\d{2})\.(\d{2})/); return m ? m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日' : v; };
+    var DOC = KTN.TERMS_INFO[qt], dr = KTN.termsNewsDraft(qt, x); if (!DOC || !dr) return;
     var set = function (id, v) { var el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
     set('p6111Cat', 'news');   /* 規約の変更はニュース（受け取る人が止められないメール） */
-    set('p6111Target', DOC[2]);
-    set('p6111Title', DOC[0] + 'の改定のお知らせ（' + ja(x.eff) + '施行）');
-    set('p6111Body', DOC[0] + 'を改定し、' + ja(x.eff) + 'に施行いたします（' + KTN.termsVer(x.v) + '）。\n\n' +
-      '■ 主な変更点\n' + x.what + '\n\n■ 施行日\n' + ja(x.eff) + '\n\n' +
-      (x.consent ? '施行日以降に初めてログインされたときに、改定後の' + DOC[0] + 'への同意をお願いいたします。ご同意いただけない場合は、ログインいただけません。\n\n' : '') +
-      '改定後の全文につきましては、' + DOC[0] + 'のページ（https://koten-navi.com/' + DOC[1] + '）をご確認ください。');
+    set('p6111Target', dr.target); set('p6111Title', dr.title); set('p6111Body', dr.body);
+    DOC = [DOC.name];
     var note = document.getElementById('p6111TermsDraft');
     if (note) { note.hidden = false; note.textContent = DOC[0] + 'の' + KTN.termsVer(x.v) + '（施行日 ' + x.eff + '）の記録から、タイトル・カテゴリ・対象・本文を下書きで入れました。読んで直してから公開してください。'; }
   });
