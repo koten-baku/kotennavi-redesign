@@ -2842,6 +2842,16 @@ function ktnTermsVerBanner(page) {
     html = '<strong>' + KTN.termsVer(cur.v) + '</strong>（' + ktnTermsDateJa(cur.eff) + '施行）';
     if (plan) html += '　' + ktnTermsDateJa(plan.eff) + 'から改定されます。 <a class="ktn-guide-link" href="' + self + '?ver=' + plan.v + '">新しい版を見る →</a>';
   }
+  /* 制定・改定の日付（タイトルの上の小さな表示と、末尾の「制定：…／改定：…」）も版のデータから出す（2026-12-22）。
+     表示している版（?ver= のときはその版）の改定日・施行日。発行していない版の日付は出さない。規約の本文の中の日付（付則など）は対象外 */
+  var sv = show || cur, est = all.filter(function (x) { return x.v === 1; })[0];
+  var ym = function (t) { var m = String(t || '').match(/^(\d{4})\.(\d{2})/); return m ? m[1] + '年' + (+m[2]) + '月' : ''; };
+  var up = document.querySelector('.p70-head__updated');
+  if (up && est) up.textContent = ym(est.at) + ' 制定' + (sv.v > 1 ? '・' + ym(sv.at) + ' 改定' : '');
+  [].forEach.call(document.querySelectorAll('[data-terms-dates]'), function (p) {
+    if (!est) return;
+    p.innerHTML = '制定：' + ktnTermsDateJa(KTN.termsDay(est.at)) + (sv.v > 1 ? '<br>改定：' + ktnTermsDateJa(KTN.termsDay(sv.at)) : '') + '（' + KTN.termsVer(sv.v) + '・' + ktnTermsDateJa(sv.eff) + '施行）';
+  });
   var el = document.getElementById('ktnTermsVer');
   if (!el) { el = document.createElement('p'); el.id = 'ktnTermsVer'; el.className = 'ktn-terms-ver'; inner.insertBefore(el, inner.firstChild); }
   el.classList.toggle('is-other', !!(show && show.v !== cur.v) || !!plan);

@@ -32068,6 +32068,7 @@ KTN.pages['p60-21'] = function () {
     fetch('./kotennavi-' + id + '.html').then(function (r) { return r.ok ? r.text() : null; }).then(function (html) {
       if (!html || cur !== id || dirty) return;
       var doc = new DOMParser().parseFromString(html, 'text/html'), blocks = [];
+      [].forEach.call(doc.querySelectorAll('[data-terms-dates]'), function (x) { x.remove(); });   /* 制定・改定の日付は版のデータから出すので、本文ではない */
       [].forEach.call(doc.querySelectorAll('[data-fee-rate]'), function (x) { x.replaceWith('{{rate}}'); });   /* 画面で埋める値は、差し込める値に戻す */
       [].forEach.call(doc.querySelectorAll('[data-fee-min]'), function (x) { x.replaceWith('{{minPrice}}'); });
       var txt = function (el) { var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith('\n'); }); return c.textContent.replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\{\{rate\}\}\s*[%％]/g, '{{rate}}').replace(/\{\{minPrice\}\}\s*円/g, '{{minPrice}}').trim(); };   /* {{rate}}＝「10%」・{{minPrice}}＝「1,000円」なので、ページの「%」「円」は取り込まない */
@@ -32094,6 +32095,7 @@ KTN.pages['p60-21'] = function () {
   function isA() { return KTN.ADMIN_LEVELS[KTN.adminLevel()].n >= KTN.ADMIN_LEVELS.A.n; }
   function termsMode(id) {
     var k = termsKey(id), note = $('p6021Terms'), save = $('p6021Save'), verBox = $('p6021Ver'), chg = $('p6021Change');
+    var howT = $('p6021HowtoTerms'); if (howT) howT.hidden = !k;
     if (!k) { chg.hidden = true; verBox.hidden = true; note.hidden = true; save.textContent = '保存する'; save.disabled = false; return; }
     var cur = KTN.termsCurrent(k), nx = KTN.termsNext(k), plan = KTN.termsPlanned(k);
     /* 開いたときに版を見せる（2026-12-21 ユーザー指示）：編集している版＝保存した次の版、まだ無ければ保存したときに付く番号 */
