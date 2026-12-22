@@ -2812,7 +2812,15 @@ KTN.termsToday = function () { var d = new Date(), z = function (n) { return (n 
 KTN.termsCurrent = function (k) { var t = KTN.termsToday(); return KTN.termsHist(k).filter(function (x) { return x.eff <= t; })[0] || {}; };
 KTN.termsPlanned = function (k) { var t = KTN.termsToday(); return KTN.termsHist(k).filter(function (x) { return x.eff > t; })[0] || null; };
 /* 次の版の本文（ガイドの編集で保存したもの・まだ発行していない）。val＝null で消す */
-KTN.termsNext = function (k, val) { var o = ktnTermsStore('ktn-p9032-next'); if (val === undefined) return o[k] && typeof o[k].v === 'number' ? o[k] : null; if (val) o[k] = val; else delete o[k]; ktnTermsStore('ktn-p9032-next', o); };
+/* 見本の未発行の版（2026-12-22 ユーザー指示＝現行版のあとに編集して、まだ発行していない版のデモ）。
+   利用規約の第3版＝12-19 に直した第6条・第6条の2。この画面で発行したり保存したりしたら、見本ではなく画面の記録を使う */
+KTN.TERMS_NEXT_SEED = { site: { v: 3, first: '2026.12.15 10:20', at: '2026.12.19 18:40', by: 'U-90001' } };
+KTN.termsNext = function (k, val) {
+  var o = ktnTermsStore('ktn-p9032-next');
+  if (val === undefined) { var x = k in o ? o[k] : KTN.TERMS_NEXT_SEED[k]; return x && typeof x.v === 'number' ? x : null; }
+  o[k] = val || 0;   /* 発行して空にしたときは 0 を残す（見本の未発行の版が戻ってこないように） */
+  ktnTermsStore('ktn-p9032-next', o);
+};
 /* 次の版の番号＝発行した版の番号＋1。発行するまでは、何度保存しても同じ番号（2026-12-22 ユーザー指示） */
 KTN.termsNextVer = function (k) { var nx = KTN.termsNext(k); return nx ? nx.v : ((KTN.termsHist(k)[0] || {}).v || 0) + 1; };
 function ktnTermsDateJa(v) { var m = String(v || '').match(/^(\d{4})\.(\d{2})\.(\d{2})$/); return m ? m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日' : v; }
