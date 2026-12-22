@@ -8100,16 +8100,12 @@ body.ktn-offline-page{background:var(--paper)}
 
 /* 共通ガイドリンク（補足の参照リンク・色はブランド青 --accent #005da7 ＝ロゴ kotennavi-logo3.svg と同色）。サイズは文脈継承。末尾「 →」はテキストで付与 */
 .ktn-guide-link{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-/* 共通のアコーディオン（.ktn-acc・2026-12-22 ユーザー判断）：details に付ける。見出し（summary）の右端の矢印が、開くと上向きに回る（P90-20 キャンペーンの行と同じ形）。
+/* 共通のアコーディオン（.ktn-acc・2026-12-22 ユーザー判断）：details に付ける。見出し（summary）の右端の矢印は、管理の表の「詳細 ∨」（.ktn-fold__arr）と同じ形で、開くと上向きに回る。
    よくある質問（.p70-faq-item などの ＋／－）は FAQ の決まった形なので対象外。枠・余白・文字の大きさは使う場所のクラスが持つ */
 .ktn-acc > summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
 .ktn-acc > summary::-webkit-details-marker{display:none}
-.ktn-acc > summary::after{content:'';flex:0 0 6px;width:6px;height:6px;margin-left:auto;margin-right:4px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .18s}
-.ktn-acc[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
-/* 開け閉めする操作ボタン（.ktn-op-btn--toggle）：押すと下にフォームなどが開くボタン。aria-expanded に合わせて、同じ矢印が回る */
-.ktn-op-btn--toggle{display:inline-flex;align-items:center;gap:8px}
-.ktn-op-btn--toggle::after{content:'';flex:0 0 6px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .18s}
-.ktn-op-btn--toggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+.ktn-acc > summary::after{content:'';flex:0 0 12px;width:12px;height:12px;margin-left:auto;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}
+.ktn-acc[open] > summary::after{transform:rotate(180deg)}
 .ktn-guide-link:hover{color:var(--accent-d)}
 
 /* 事実リスト（バリアフリー等の設備表示・全ページ共通／追174-56）。
@@ -14366,11 +14362,7 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p9032-list-empty{margin:14px 0 0;padding:8px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.7;color:var(--muted);border:1px dashed var(--border);border-radius:4px}
 .p9032-list-title{margin:18px 0 6px;font-family:var(--fn);font-size:.86rem;font-weight:700}
 
-.p9032-list tr:not(.p9032-ops-row):not(.p9032-panel-row) td{border-bottom:none}
-.p9032-ops-row td,.p9032-panel-row td{padding-top:0}
-.p9032-ops{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-bottom:6px}
-.p9032-ops__news{flex-basis:100%}
-.p9032-hist__next.is-saved td,.p9032-hist__next.is-saved + .p9032-ops-row td{background:rgba(0,93,167,.06)}
+.p9032-hist__next.is-saved td{background:rgba(0,93,167,.06)}
 .p9032-view{margin-left:10px}
 .p9021-ops{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .p9021-ops__item{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.6;color:var(--ink)}
