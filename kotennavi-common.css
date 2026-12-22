@@ -14355,8 +14355,12 @@ a.ktn-coupon--link:hover{opacity:.86}
 /* 新しい版を作る（上）と、版の一覧の各版の下の操作（2026-12-22） */
 .p9032-new{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .p9032-new__note{font-family:var(--fn);font-size:.76rem;color:var(--muted);line-height:1.6}
-.p9032-list-empty{margin:0 0 8px;padding:8px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.7;color:var(--muted);border:1px dashed var(--border);border-radius:4px}
+.p9032-list-empty{margin:14px 0 0;padding:8px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.7;color:var(--muted);border:1px dashed var(--border);border-radius:4px}
 .p9032-list-title{margin:18px 0 6px;font-family:var(--fn);font-size:.86rem;font-weight:700}
+.p9032-hist summary{cursor:pointer;list-style:none}
+.p9032-hist summary::-webkit-details-marker{display:none}
+.p9032-hist summary::after{content:'▽';margin-left:6px;font-size:.85em;font-weight:400}
+.p9032-hist[open] summary::after{content:'△'}
 .p9032-list tr:not(.p9032-ops-row):not(.p9032-panel-row) td{border-bottom:none}
 .p9032-ops-row td,.p9032-panel-row td{padding-top:0}
 .p9032-ops{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-bottom:6px}

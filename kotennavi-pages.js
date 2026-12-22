@@ -29313,9 +29313,10 @@ KTN.pages['p90-32'] = function () {
         '<div class="p9032-new">' + (nx
           ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" disabled>新しい版を作る</button><span class="p9032-new__note">未発行の' + KTN.termsVer(nx.v) + 'があります。下の版の一覧の' + KTN.termsVer(nx.v) + 'から、編集・発行してください。</span>'
           : '<a class="ktn-action-btn" href="' + edit + '" target="_blank" rel="noopener">新しい版を作る →</a><span class="p9032-new__note">' + KTN.termsVer(h[0] ? h[0].v : 0) + 'をもとに、ガイドの編集で' + KTN.termsVer(KTN.termsNextVer(d.key)) + 'の本文を作ります。保存すると、版の一覧に「未発行」で出ます。</span>') + '</div>' +
-        '<h4 class="p9032-list-title">版の一覧</h4>' +
         /* 未発行の版が無いと「版を発行する」はどこにも出ないので、出し方を書く（2026-12-22 ユーザー指摘「版の発行がなくなった」） */
         (nx ? '' : '<p class="p9032-list-empty">未発行の版はありません。上の「新しい版を作る →」で本文を保存すると、ここに「未発行」の版が出て、その下の「版を発行する」で発行できます。</p>') +
+        /* 版の一覧はアコーディオン（▽で開く・△で閉じる・2026-12-22 ユーザー指示で戻した）。未発行の版があるとき・保存して戻ってきたときは最初から開く（発行の操作が見えるように） */
+        '<details class="p9032-hist"' + (nx || saved === d.key ? ' open' : '') + '><summary class="p9032-list-title">版の一覧（' + (h.length + (nx ? 1 : 0)) + '）</summary>' +
         '<div class="p315-archive-table-wrap"><table class="p315-archive-table p9032-list"><thead><tr><th>版</th><th>最初の編集日</th><th>改定日・最終更新日<br><span class="p907-dt">制定日</span></th><th>施行日</th><th>同意</th><th>発行した管理者</th></tr></thead><tbody>' +
           (nx ? '<tr class="p9032-hist__next' + (saved === d.key ? ' is-saved' : '') + '"><td>' + KTN.termsVer(nx.v) + '<span class="p9032-hist__tag">未発行</span></td><td>' + KTN.termsDay(nx.first || nx.at) + '</td><td>' + KTN.termsDay(nx.at) + '（最終更新日）<br><span class="p907-dt">' + est + '</span></td><td>—</td><td>—</td><td>保存：' + esc(nx.by) + '</td></tr>' +
             ops('<a class="ktn-action-btn" href="' + edit + '" target="_blank" rel="noopener">本文を編集する →</a><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--primary p9032-toggle" data-new="' + d.key + '" aria-expanded="false">版を発行する</button>') + panel : '') +
@@ -29326,7 +29327,7 @@ KTN.pages['p90-32'] = function () {
             return '<tr><td>' + KTN.termsVer(x.v) + tag + '</td><td>' + KTN.termsDay(x.first || x.text || x.at) + '</td><td>' + (x.v === 1 ? '—' : KTN.termsDay(x.at)) + '<br><span class="p907-dt">' + est + '</span></td><td>' + esc(x.eff) + '</td><td>' + (x.consent ? '求めた' : '—') + '</td><td>' + esc(x.by) + '<br><span class="p907-dt">' + esc(x.at) + '</span>' + (x.editedAt ? '<br><span class="p907-dt">本文を直した日 ' + KTN.termsDay(x.editedAt) + '（' + esc(x.editedBy || '') + '）</span>' : '') + '</td></tr>' +
               ops('<a class="ktn-action-btn" href="' + url + (x.v === cur.v ? '' : '?ver=' + x.v) + '" target="_blank" rel="noopener">この版の本文を見る →</a><a class="ktn-action-btn" href="' + edit + '&amp;ver=' + x.v + '" target="_blank" rel="noopener">この版の本文を直す →</a>' + (news ? '<span class="p9032-ops__news">' + news + '</span>' : ''));
           }).join('') +
-        '</tbody></table></div>' +
+        '</tbody></table></div></details>' +
       '</section>';
     }).join('');
   }
