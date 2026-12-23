@@ -6717,7 +6717,7 @@ body.p6-dark.p6-plus{
 .p2-12-cand-filter__sort-lbl{font-family:var(--fn);font-size:.68rem;color:var(--muted)}
 .p2-12-cand-filter__sort-sel{font-family:var(--fn);font-size:.74rem;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:5px;padding:7px 8px;cursor:pointer}
 .p2-12-cand-filter__sort-sel:focus{outline:none;border-color:var(--accent)}
-.p2-12-cand-empty{margin:0 16px;padding:24px 12px;text-align:center;font-family:var(--fn);font-size:.76rem;color:var(--muted)}
+.p2-12-cand-empty{margin:0 16px}
 .p2-12-cand-empty[hidden]{display:none}
 /* ── フォームアクション（保存・キャンセル） ── */
 /* 保存エラーパネル（共通 .ktn-form-error）＝フォームアクション直上に配置。セクション枠内の inset のみページ側で持つ */
@@ -7213,7 +7213,7 @@ a.p3-works-liaison-band__title:hover{text-decoration:underline;text-underline-of
 .p3-1-year-group[open] summary::before{transform:rotate(90deg)}
 .p3-1-year-group .p3-1-card-list{padding-top:8px}
 
-.p3-1-empty{text-align:center;padding:40px 0;color:var(--muted);font-size:.9rem;display:none}
+.p3-1-empty{display:none}
 .p3-1-empty.is-visible{display:block}
 
 /* p3-1 幅：p3-head・p3-tabnav・ktn-content はデフォルト(--w-entity)を使用 */
@@ -7255,7 +7255,7 @@ a.p3-works-liaison-band__title:hover{text-decoration:underline;text-underline-of
 .p3-2-year-cards{display:flex;flex-direction:column;gap:8px;padding-top:8px;padding-bottom:4px}
 .p3-2-year-cards .lc[hidden]{display:none}
 
-.p3-2-empty{text-align:center;padding:40px 0;color:var(--muted);font-size:.9rem;display:none}
+.p3-2-empty{display:none}
 .p3-2-empty.is-visible{display:block}
 
 /* p3-2 幅：p3-head・p3-tabnav・ktn-content はデフォルト(--w-entity)を使用 */
@@ -7284,7 +7284,7 @@ a.p3-works-liaison-band__title:hover{text-decoration:underline;text-underline-of
 .p3-3-grid .aw{width:calc(33.333% - 11px)}
 .p3-3-grid .aw[hidden]{display:none}
 
-.p3-3-empty{text-align:center;padding:40px 0;color:var(--muted);font-size:.9rem;display:none}
+.p3-3-empty{display:none}
 .p3-3-empty.is-visible{display:block}
 
 @media(max-width:600px){.p3-3-grid .aw{width:calc(50% - 8px)}}
@@ -8291,7 +8291,7 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 /* p514 modal buttons → ktn-op-btn */
 
 /* ── 空状態 ── */
-.p514-empty{padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.p514-empty{display:flex;flex-direction:column;align-items:center;gap:10px}
 .p514-empty[hidden]{display:none}
 .p514-empty__icon{opacity:.22}
 .p514-empty__text{font-family:var(--fn);font-size:.75rem;color:var(--muted)}
@@ -9103,7 +9103,7 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .p315-tab-panel.p315-filter-urgent .p315-exh-block:not(.p315-exh-card):not(:has(.p315-witem--yours)){display:none}   /* 一覧の展覧会のまとまり（.p315-exh-card）は data-urgent で決める（2026-11-04） */
 .p315-tab-panel.p315-filter-urgent .p315-witem:not(.p315-witem--yours){display:none}
 .p315-tab-panel.p315-filter-urgent .p315-witem--yours .p315-txn-row:not(.p315-txn-row--active){display:none}
-.p315-urgent-filter__empty{margin:24px 0 0;padding:16px;text-align:center;font-family:var(--fn);font-size:.8rem;color:var(--muted);background:var(--paper);border-radius:4px}
+.p315-urgent-filter__empty{margin:24px 0 0}
 /* 展覧会タブ 作品リスト（簡略版） */
 
 .p315-exh-work-item__info{flex:1;min-width:0}
@@ -9869,7 +9869,6 @@ a.p314-hist__name:hover{color:var(--page-accent)}
 .p314-memo__input:focus{outline:none;border-color:var(--page-accent);box-shadow:0 0 0 2px var(--page-accent-bg)}
 .p314-memo__foot{display:flex;justify-content:flex-end;margin-top:8px}
 /* ゼロ状態 */
-.p314-empty{padding:36px 20px;text-align:center}
 .p314-empty__msg{font-size:.85rem;color:var(--muted)}
 @media(max-width:540px){
   .p314-toolbar{flex-direction:column;align-items:stretch}
@@ -9915,7 +9914,7 @@ a.p314-hist__name:hover{color:var(--page-accent)}
 .p414-picker__opt-verify{margin-left:auto;flex:0 0 auto;font-family:var(--fn);font-size:.72rem;color:var(--accent);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .p414-picker__opt-verify:hover{color:var(--accent-d)}
 .p414-picker__opt-select{flex:0 0 auto;white-space:nowrap}
-.p414-picker__empty{margin:14px 0 0;font-size:.8rem;text-align:center;color:var(--muted)}
+.p414-picker__empty{margin:14px 0 0;font-size:.76rem;text-align:center;color:var(--muted)}
 /* レスポンシブは .p314-* の @media(max-width:540px) が共通適用（toolbar/filter/item） */
 
 /* ══ P3-19 記事管理（クリエイター版）══
@@ -9989,7 +9988,8 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
 .p319-dup-modal__item-badges{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .p319-dup-modal__item .ktn-action-btn{flex-shrink:0}
 .p319-dup-modal__hint{margin:14px 0 0;font-family:var(--fn);font-size:.76rem;color:var(--muted);line-height:1.7}
-.p319-empty{padding:36px 20px;text-align:center}
+/* 空の表示（一覧に何もないとき・共通・2026-12-23 に9種類を1つの定義にまとめた＝中央寄せ・薄い文字・上下の余白。表示の切り替え〔hidden・is-visible〕と位置の余白は各ページのクラスが持つ。名前の付け直しは React に移すとき） */
+.p319-empty,.p313-empty,.p314-empty,.p3-1-empty,.p3-2-empty,.p3-3-empty,.p514-empty,.p315-urgent-filter__empty,.kc-empty,.p2-12-cand-empty{padding:36px 20px;text-align:center;font-family:var(--fn);font-size:.85rem;line-height:1.7;color:var(--muted);background:none;border:0;border-radius:0}
 .p319-empty__msg{font-size:.85rem;color:var(--muted)}
 /* ── P3-18/P4-18 展覧会管理 専用：公開中／公開前（page-local・sb-* とは別カテゴリのため badge system に加えない）
    開催期間（開催前/もうすぐ/開催中/終了）はこのバッジでは表現しない＝公開・確認軸のみ（2026-08-16 簡素化）。
@@ -10516,7 +10516,6 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 .p313-memo__input{width:100%;min-height:64px;padding:8px 10px;border:1px solid var(--border);border-radius:4px;background:#fff;font-family:var(--fn);font-size:.78rem;line-height:1.6;color:var(--ink);resize:vertical}
 .p313-memo__foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .p313-memo__note{font-family:var(--fn);font-size:.66rem;color:var(--muted)}
-.p313-empty{padding:36px 20px;text-align:center}
 .p313-empty__msg{font-size:.85rem;color:var(--muted)}
 /* ビュー切替（人にフォーカスするオーディエンスリスト／展覧会にフォーカスするチェックインリスト）
    下段の.p313-tabs（フィルター）とは階層が違うため、色反転の独立したセグメントで視覚的に上位を示す */
@@ -11240,7 +11239,7 @@ body.p5-zero:not(.p5-other) .p5-watch-onboard{display:block}
 .p513-dev__name{font-size:.8rem;color:var(--ink)}
 .p513-dev__this{display:inline-block;margin-left:8px;padding:1px 7px;font-size:.66rem;font-weight:600;color:#fff;background:var(--page-accent);border-radius:10px;vertical-align:1px}
 .p513-dev__meta{margin-top:2px;font-size:.72rem;color:var(--muted)}
-.p513-devices__empty{margin:8px 0 0;font-size:.75rem;color:var(--muted)}
+.p513-devices__empty{margin:8px 0 0;font-size:.76rem;color:var(--muted)}
 .p513-devices__empty[hidden]{display:none}
 .p513-push-note{margin-top:8px;padding:8px 12px;background:var(--paper);border-radius:4px;font-size:.75rem;line-height:1.6;color:var(--ink)}
 .p513-push-note[hidden]{display:none}
@@ -14714,7 +14713,7 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 .kc-now__t:hover,.kc-row__t:hover{text-decoration:underline}
 .kc-now__do{font-size:.82rem;font-weight:600;color:#7a1800}
 .kc-thumb{flex:0 0 40px;width:40px;height:40px;border-radius:4px;background:linear-gradient(135deg,#e6e0d6,#bfb6a8)}
-.kc-empty{margin:0;padding:12px 14px;font-size:.84rem;color:var(--muted);background:#fff;border:1px solid var(--border);border-radius:6px}
+.kc-empty{margin:0}
 .kc-sec .ktn-pwa-line{margin:8px 0 0}
 .kc-tabs{margin-bottom:10px}
 .kc-works{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:6px}
