@@ -31754,10 +31754,11 @@ KTN.pages['p90-3'] = function () {
   nav.addEventListener('click', function (e) { var b = e.target.closest('.p902-tab-btn'); if (b) show(b.dataset.tab); });
   /* 「タグ」のタブ（2026-12-21 ユーザー指示・handoff 追174-542・E 以上）：タグは登録する人の自由入力なので、表記ゆれ（油絵／油彩）や不適切なタグを整理する。
      まとめる＝そのタグを、付いているコンテンツすべてでまとめ先のタグに置き換える／外す＝付いているコンテンツから外す（理由は必須）。どちらも操作の記録に残る。
-     デモの数は見本（本番は API で集計・置き換え） */
+     まとめたタグは、まとめ先の行に「まとめたタグ：# …」と残す（2026-12-23 ユーザー指摘「まとめたあと、どのタグがまとめられたのか分からない」）。
+     この記録は、まとめ元のタグで検索に来たときに、まとめ先で探すためにも使う（本番の検索の側）。デモの数は見本（本番は API で集計・置き換え） */
   (function () {
     var TAGS = [
-      { tag: '油彩', n: 1240, where: '展覧会・作品・クリエイター' }, { tag: '油絵', n: 86, where: '展覧会・作品' }, { tag: '抽象画', n: 430, where: '展覧会・作品' },
+      { tag: '油彩', n: 1240, where: '展覧会・作品・クリエイター' }, { tag: '油絵', n: 86, where: '展覧会・作品' }, { tag: '抽象画', n: 430, where: '展覧会・作品', merged: ['抽象的'] },
       { tag: '抽象', n: 212, where: '展覧会・作品' }, { tag: '版画', n: 318, where: '展覧会・作品・クリエイター' }, { tag: 'はんが', n: 4, where: '作品' },
       { tag: 'オノマトペ', n: 12, where: '展覧会・作品・記事' }, { tag: '写真', n: 905, where: '展覧会・作品・クリエイター' }, { tag: '激安セール', n: 3, where: '作品' }
     ];
@@ -31770,9 +31771,9 @@ KTN.pages['p90-3'] = function () {
       '<datalist id="p903TagDL"></datalist></div>');
     var list = document.getElementById('p903TagList'), q = document.getElementById('p903TagQ');
     function render() {
-      var kw = q.value.trim(), rows = TAGS.filter(function (t) { return !kw || t.tag.indexOf(kw) >= 0; }).sort(function (a, b) { return b.n - a.n; });
+      var kw = q.value.trim(), rows = TAGS.filter(function (t) { return !kw || t.tag.indexOf(kw) >= 0 || (t.merged || []).some(function (x) { return x.indexOf(kw) >= 0; }); }).sort(function (a, b) { return b.n - a.n; });
       list.innerHTML = rows.map(function (t) {
-        return '<tr><td data-label="タグ"># ' + esc(t.tag) + '</td><td data-label="付いている数">' + t.n.toLocaleString() + '</td><td data-label="使われている所">' + esc(t.where) + '</td>' +
+        return '<tr><td data-label="タグ"># ' + esc(t.tag) + ((t.merged || []).length ? '<span class="p90cm-sub">まとめたタグ：' + t.merged.map(function (x) { return '# ' + esc(x); }).join('・') + '</span>' : '') + '</td><td data-label="付いている数">' + t.n.toLocaleString() + '</td><td data-label="使われている所">' + esc(t.where) + '</td>' +
           '<td data-label="操作"><div class="p90cm-acts"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-tag-merge="' + esc(t.tag) + '">まとめる</button><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-tag-drop="' + esc(t.tag) + '">外す</button></div></td></tr>';
       }).join('');
       document.getElementById('p903TagCount').innerHTML = '<strong>' + rows.length + '</strong>件';
@@ -31796,7 +31797,8 @@ KTN.pages['p90-3'] = function () {
           var to = m.querySelector('#p903TagTo').value.trim().replace(/^#\s*/, '');
           if (!to) return 'まとめ先のタグを入れてください。';
           if (to === t.tag) return 'まとめ先には、ほかのタグを入れてください。';
-          var d = find(to); if (d) d.n += t.n; else TAGS.push({ tag: to, n: t.n, where: t.where });
+          var from = [t.tag].concat(t.merged || []), d = find(to);
+          if (d) { d.n += t.n; d.merged = (d.merged || []).concat(from); } else TAGS.push({ tag: to, n: t.n, where: t.where, merged: from });
           TAGS.splice(TAGS.indexOf(t), 1);
           KTN.auditRecord('タグをまとめる', { t: 'setting', name: '# ' + t.tag }, '', '「' + t.tag + '」→「' + to + '」（' + t.n + '件）');
           render(); KTN.toast('「' + t.tag + '」を「' + to + '」にまとめました（デモ）'); return '';
