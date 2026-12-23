@@ -8873,6 +8873,9 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p315-archive-table th:nth-child(2),.p315-archive-table td:nth-child(2){min-width:85px;padding-left:10px;padding-right:10px}
 .p315-archive-table th:nth-child(6),.p315-archive-table td:nth-child(6){padding-left:10px;padding-right:10px}
 .p315-archive-table th:last-child,.p315-archive-table td:last-child{padding-left:10px;padding-right:16px}
+/* 管理者のページ（P90 系）の表は、セルの左右の余白を1つにそろえる（2026-12-23・P90-2 型＝左右10px・先頭と最後は16px。前は表の種類〔P90-1 型・P90-9 型・ページごと〕で列ごとに余白がまちまちだった）。
+   PC の幅だけ（スマホは表がカードの形になる規則が持つ）。:where() で優先度を下げ、ページの事情の調整（P90-13 の狭い幅など）が勝つように */
+@media (min-width:541px){:where(body[class^="p90"]) .p315-archive-table th:nth-child(n),:where(body[class^="p90"]) .p315-archive-table td:nth-child(n){padding-left:10px;padding-right:10px}:where(body[class^="p90"]) .p315-archive-table th:first-child,:where(body[class^="p90"]) .p315-archive-table td:first-child{padding-left:16px}:where(body[class^="p90"]) .p315-archive-table th:last-child,:where(body[class^="p90"]) .p315-archive-table td:last-child{padding-right:16px}}
 .p315-archive-table tr:last-child td{border-bottom:none}
 .p315-archive-table__detail-btn{font-family:var(--fn);font-size:.72rem;color:var(--accent);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .p315-archive-table__detail-btn:hover{color:var(--accent-d)}
@@ -10029,11 +10032,13 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
    案内メール・差し戻し連絡メールでも再利用する（2026-08-09）。 */
 
 /* タブ（未処理・処理中／処理完了・.p315-tab-nav と同値のページ専用ネームスペース） */
-.p902-tab-nav{display:flex;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
-.p902-tab-nav::-webkit-scrollbar{display:none}
-.p902-tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 16px;font-family:var(--fn);font-size:.82rem;font-weight:400;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
-.p902-tab-btn:hover:not(.is-active){color:var(--ink)}
-.p902-tab-btn.is-active{color:var(--page-accent);border-bottom-color:var(--page-accent);font-weight:600}
+/* 管理画面のタブ（共通・2026-12-23 に P90-9 型〔.p909-tab-*〕と P90-17 の種類〔.p9017-kind〕を同じ定義にまとめた＝間隔と見た目を1つに。名前の付け直しは React に移すとき） */
+.p902-tab-nav,.p909-tab-nav,.p9017-kind{display:flex;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
+.p902-tab-nav::-webkit-scrollbar,.p909-tab-nav::-webkit-scrollbar,.p9017-kind::-webkit-scrollbar{display:none}
+.p902-tab-btn,.p909-tab-btn,.p9017-kind__btn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 16px;font-family:var(--fn);font-size:.82rem;font-weight:400;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
+.p902-tab-btn:hover:not(.is-active),.p909-tab-btn:hover:not(.is-active),.p9017-kind__btn:hover:not(.is-active){color:var(--ink)}
+.p902-tab-btn.is-active,.p909-tab-btn.is-active,.p9017-kind__btn.is-active{color:var(--page-accent,#3a4a5a);border-bottom-color:var(--page-accent,#3a4a5a);font-weight:600}
+.p902-tab-btn.is-active .ktn-count--pill,.p909-tab-btn.is-active .ktn-count--pill{background:var(--page-accent,#3a4a5a);color:#fff;font-weight:600}   /* 選んでいるタブの件数はロールの色の塗り（CLAUDE.md カウンター共通ルール） */
 .p902-tab-btn[hidden]{display:none}   /* 担当で出さないタブ（P90-21 の LIAISON+ など）。display の指定が hidden に勝たないように（2026-11-17） */
 .p902-tab-panel[hidden]{display:none}
 
@@ -10105,12 +10110,6 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
 .p909-table td.p909-cell--title{font-size:inherit}   /* 行の名前（発火イベント・テンプレート名・メール）は表のほかの文字と同じ大きさ（.82rem・スマホ .75rem）にそろえる（3つの表とも・2026-11-14 ユーザー指示） */
 
 /* P90-9 タブ（手動送信／自動送信・.p315-tab-nav と同値のページ専用ネームスペース・is-active方式） */
-.p909-tab-nav{display:flex;border-bottom:2px solid var(--border);margin:4px 0 16px;overflow-x:auto;scrollbar-width:none}
-.p909-tab-nav::-webkit-scrollbar{display:none}
-.p909-tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 4px;margin-right:20px;font-family:var(--fn);font-size:.82rem;font-weight:400;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
-.p909-tab-btn:hover:not(.is-active){color:var(--ink)}
-.p909-tab-btn.is-active{color:var(--page-accent,#3a4a5a);border-bottom-color:var(--page-accent,#3a4a5a);font-weight:600}
-.p909-tab-btn.is-active .ktn-count--pill{background:var(--page-accent,#3a4a5a);color:#fff;font-weight:600}
 .p909-tab-panel[hidden]{display:none}
 
 /* P90-9 自動送信タブ（可視化・読み取り専用テーブル。カテゴリごとにグルーピング・表本体は手動送信タブと
@@ -10362,11 +10361,6 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 
 /* 種別セレクタ（検索の設定タブの中・展覧会／作品／クリエイター／ギャラリー）。
    こちらは一覧の切替ではなく「どの検索の設定を見るか」なので下線タブを使う（内部タブと同列の粒度）。 */
-.p9017-kind{display:flex;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none}
-.p9017-kind::-webkit-scrollbar{display:none}
-.p9017-kind__btn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 16px;font-family:var(--fn);font-size:.82rem;font-weight:400;color:var(--muted);cursor:pointer;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
-.p9017-kind__btn:hover:not(.is-active){color:var(--ink)}
-.p9017-kind__btn.is-active{color:var(--page-accent);border-bottom-color:var(--page-accent);font-weight:600}
 /* 特集（軸）の設定タブに入った状態では作品／クリエイターは選べない（追174-197・.ktn-op-btn:disabledと同じ表現） */
 .p9017-kind__btn:disabled{opacity:.4;cursor:not-allowed}
 
@@ -14604,8 +14598,6 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 .p9020-grants .p9020-grants__adm{width:56px;white-space:nowrap;font-family:var(--fm)}
 .p9020-grant-more[hidden]{display:none}
 @media (max-width:540px){.p9020-grants .p9020-grants__adm{width:auto}}
-/* 管理者のページのタブ（.p909-tab-nav・P90-9／18／19／20）：スマホの幅では折り返して、すべてのタブを見せる（横に送ると最後のタブが隠れて気づけないため・2026-11-02） */
-@media (max-width:540px){.p909-tab-nav{flex-wrap:wrap;overflow-x:visible;column-gap:16px}.p909-tab-nav .p909-tab-btn{margin-right:0}}
 /* P90-12 展覧会の一覧：出品・売約は数字だけ、会期／販売期間は小さめ（ほかの項目を見やすく・2026-11-02） */
 .p9012-table .p907-dt{font-size:.66rem;line-height:1.6}
 .p9012-num{display:block;font-family:var(--fm);font-size:.86rem;font-weight:600;color:var(--ink)}
@@ -14648,7 +14640,7 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 /* P90-12 のタブの「申込＋取引中」の印：選んでいるタブでも同じ見た目（選択で色が変わると別の数に見えるため）。色は行の「申込・取引中」と同じブランド青（2026-11-03） */
 .p9012-tab-legend{margin:-8px 0 12px;font-size:.74rem;line-height:1.8;color:var(--muted)}
 /* 管理者のページの下線タブ（.p902-tab-nav・P90-2／3／4／5／11／12／13／17／21）も、スマホの幅では折り返してすべて見せる（.p909-tab-nav と同じ・2026-11-03） */
-@media (max-width:540px){.p902-tab-nav{flex-wrap:wrap;overflow-x:visible}.p902-tab-nav .p902-tab-btn{padding-left:10px;padding-right:10px}}
+@media (max-width:540px){.p902-tab-nav,.p909-tab-nav,.p9017-kind{flex-wrap:wrap;overflow-x:visible}.p902-tab-btn,.p909-tab-btn,.p9017-kind__btn{padding-left:10px;padding-right:10px}}   /* 管理画面のタブはスマホの幅で折り返して、すべてのタブを見せる（3つの定義をまとめた・2026-12-23） */
 .p9012-works-note{margin:0 0 10px;font-size:.78rem;line-height:1.7;color:var(--muted)}   /* P90-12 出品作品のタブの説明（2026-11-03） */
 /* P90-12 展覧会の作品（行の下のアコーディオン）・作品で探したときの件数（2026-11-03） */
 .p9012-wrow[hidden]{display:none}
@@ -14673,9 +14665,8 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 /* 下線のタブ（.p315-tab-nav・.p314-tabs・.p902-tab-nav・.p909-tab-nav）の選んだタブの下線（2026-11-04）。
    タブの列は横に送れるよう overflow-x:auto にしていて、選んだタブの下線（margin-bottom:-2px で列の下の線に重ねていた）が列の枠で切られ、
    パソコンの幅では見えていなかった（スマホの幅は折り返しで overflow を外したので見えていた）。列の下の線を内側の影で描き、タブの下線をその上に重ねる＝どの幅でも見える */
-.p315-tab-nav,.p314-tabs,.p902-tab-nav,.p909-tab-nav{border-bottom:0;box-shadow:inset 0 -2px 0 var(--border)}
-.p315-tab-btn,.p314-tab,.p902-tab-btn,.p909-tab-btn{margin-bottom:0}
-.p902-tab-btn.is-active{color:var(--page-accent,#3a4a5a);border-bottom-color:var(--page-accent,#3a4a5a)}
+.p315-tab-nav,.p314-tabs,.p902-tab-nav,.p909-tab-nav,.p9017-kind{border-bottom:0;box-shadow:inset 0 -2px 0 var(--border)}
+.p315-tab-btn,.p314-tab,.p902-tab-btn,.p909-tab-btn,.p9017-kind__btn{margin-bottom:0}
 .p9013-bd__link{margin:10px 0 0;font-size:.78rem}   /* P90-13 内訳：この作品の出品を見る（P90-12・2026-11-04） */
 /* 理由のモーダルの「選ぶ欄」（KTN.adminDelete の o.choice・2026-11-04） */
 .ktn-admin-choice{display:flex;align-items:flex-start;gap:6px;margin:6px 0 0;font-size:.82rem;line-height:1.7}
