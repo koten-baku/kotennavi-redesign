@@ -201,34 +201,34 @@
             <h3 class="ktn-section__title">一覧<span class="ktn-sec-en">List</span></h3>
           </div>
 
-          <nav class="p313-view-tabs" id="p413ViewTabs" aria-label="表示切替">
-            <button type="button" class="p313-view-tab is-active" data-view="audience">オーディエンスリスト</button>
-            <button type="button" class="p313-view-tab" data-view="exhibition">展覧会別チェックイン</button>
+          <!-- 上の切り替え＝共通のタブ（2026-12-23・前は丸いボタンの独自の切り替え） -->
+          <nav class="p902-tab-nav p313-view-tabs" id="p413ViewTabs" aria-label="表示切替" role="tablist">
+            <button type="button" class="p902-tab-btn p313-view-tab is-active" data-view="audience">オーディエンスリスト</button>
+            <button type="button" class="p902-tab-btn p313-view-tab" data-view="exhibition">展覧会別チェックイン</button>
           </nav>
 
           <!-- オーディエンスリスト（人にフォーカス） -->
           <div class="p313-view-panel" id="p413ViewAudience">
-            <nav class="p313-tabs" id="p413FilterTabs" aria-label="フィルター">
-              <button type="button" class="p313-tab is-active" data-filter="all">すべて <span class="ktn-count ktn-count--pill">242</span></button>
-              <button type="button" class="p313-tab" data-filter="watch">ウォッチャー <span class="ktn-count ktn-count--pill is-idle">218</span></button>
-              <button type="button" class="p313-tab" data-filter="checkin">チェックイン <span class="ktn-count ktn-count--pill is-idle">96</span></button>
-              <button type="button" class="p313-tab" data-filter="both">ウォッチャー×チェックイン <span class="ktn-count ktn-count--pill is-idle">72</span></button>
-            </nav>
 
-            <div class="p313-toolbar">
-              <div class="p313-toolbar__filters">
-                <label class="p313-filter" id="p413ExhFilterWrap" hidden>
-                  <span class="p313-filter__label">展覧会</span>
-                  <select class="p313-filter__sel" id="p413CkFilterExh">
+            <div class="p319-toolbar p313-toolbar">
+              <div class="p319-toolbar__filters">
+                <!-- 表示（2026-12-23・前は絞り込みのタブ＝上の切り替えと2段のタブになっていた） -->
+                <label class="p319-filter">
+                  <span class="p319-filter__label">表示</span>
+                  <select class="p319-filter__sel" id="p413FilterSel"><option value="all">すべて（242）</option><option value="watch">ウォッチャー（218）</option><option value="checkin">チェックイン（96）</option><option value="both">ウォッチャー×チェックイン（72）</option></select>
+                </label>
+                <label class="p319-filter" id="p413ExhFilterWrap" hidden>
+                  <span class="p319-filter__label">展覧会</span>
+                  <select class="p319-filter__sel" id="p413CkFilterExh">
                     <option value="">すべて</option>
                     <option value="g4">色彩のかけら、その先へ</option>
                     <option value="g5">かたちなきものたちの声</option>
                     <option value="g7">路地裏の詩、冬の記録</option>
                   </select>
                 </label>
-                <label class="p313-filter">
-                  <span class="p313-filter__label">並べ替え</span>
-                  <select class="p313-filter__sel" id="p413Sort">
+                <label class="p319-filter">
+                  <span class="p319-filter__label">並べ替え</span>
+                  <select class="p319-filter__sel" id="p413Sort">
                     <option value="since-desc">ウォッチが新しい順</option>
                     <option value="checkin-desc">チェックインが新しい順</option>
                     <option value="count-desc">チェックイン回数が多い順</option>

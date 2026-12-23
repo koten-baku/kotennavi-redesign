@@ -15226,10 +15226,10 @@ KTN.pages['p3-13'] = function () {
   var sortSel  = document.getElementById('p313Sort');
   var countEl  = document.getElementById('p313Count');
   var pagerEl  = document.getElementById('p313Pagination');
-  var filterNav = document.getElementById('p313FilterTabs');
+  var filterSel = document.getElementById('p313FilterSel');   /* 表示＝絞り込みの帯の選択欄（2026-12-23・前は絞り込みのタブ） */
   var exhWrap  = document.getElementById('p313ExhFilterWrap');
   var exhSel   = document.getElementById('p313CkFilterExh');
-  if (!listEl || !sortSel || !filterNav) return;
+  if (!listEl || !sortSel || !filterSel) return;
 
   var page = 1;
   var PER_PAGE = 8;
@@ -15292,13 +15292,10 @@ KTN.pages['p3-13'] = function () {
 
   function renderReset() { page = 1; render(); }
 
-  filterNav.querySelectorAll('.p313-tab').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      viewFilter = btn.dataset.filter;
-      filterNav.querySelectorAll('.p313-tab').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      syncExhVisibility();
-      renderReset();
-    });
+  filterSel.addEventListener('change', function () {
+    viewFilter = filterSel.value;
+    syncExhVisibility();
+    renderReset();
   });
   if (exhSel) exhSel.addEventListener('change', renderReset);
   sortSel.addEventListener('change', renderReset);
@@ -15597,10 +15594,10 @@ KTN.pages['p4-13'] = function () {
   var sortSel  = document.getElementById('p413Sort');
   var countEl  = document.getElementById('p413Count');
   var pagerEl  = document.getElementById('p413Pagination');
-  var filterNav = document.getElementById('p413FilterTabs');
+  var filterSel = document.getElementById('p413FilterSel');   /* 表示＝絞り込みの帯の選択欄（2026-12-23・前は絞り込みのタブ） */
   var exhWrap  = document.getElementById('p413ExhFilterWrap');
   var exhSel   = document.getElementById('p413CkFilterExh');
-  if (!listEl || !sortSel || !filterNav) return;
+  if (!listEl || !sortSel || !filterSel) return;
 
   var page = 1;
   var PER_PAGE = 8;
@@ -15663,13 +15660,10 @@ KTN.pages['p4-13'] = function () {
 
   function renderReset() { page = 1; render(); }
 
-  filterNav.querySelectorAll('.p313-tab').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      viewFilter = btn.dataset.filter;
-      filterNav.querySelectorAll('.p313-tab').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      syncExhVisibility();
-      renderReset();
-    });
+  filterSel.addEventListener('change', function () {
+    viewFilter = filterSel.value;
+    syncExhVisibility();
+    renderReset();
   });
   if (exhSel) exhSel.addEventListener('change', renderReset);
   sortSel.addEventListener('change', renderReset);

@@ -3064,7 +3064,7 @@ line-clamp:2;}
 /* タブ件数は親タブの is-active で active 表示に戻す（.is-idle を上書き）。
    creator/gallery は淡tint(rgba .1)が --tag-bg とほぼ同色で active が視認できないため、
    全ロール共通でロール色ソリッド塗り＋白文字にして idle(中立グレー)との差を明確化 */
-.p5-type-tab.is-active .ktn-count--pill,.p514-tab.is-active .ktn-count--pill,.p315-tab-btn.is-active .ktn-count--pill,.p314-tab.is-active .ktn-count--pill,.p313-tab.is-active .ktn-count--pill,.p902-tab-btn.is-active .ktn-count--pill{background:var(--page-accent,#b8608c);color:#fff;font-weight:600}
+.p5-type-tab.is-active .ktn-count--pill,.p514-tab.is-active .ktn-count--pill,.p315-tab-btn.is-active .ktn-count--pill,.p314-tab.is-active .ktn-count--pill .ktn-count--pill,.p902-tab-btn.is-active .ktn-count--pill{background:var(--page-accent,#b8608c);color:#fff;font-weight:600}
 
 /* ── 編集ページ共通タイトルヘッダー .ktn-edit-head ── */
 .ktn-edit-head{margin-bottom:20px}
@@ -7799,10 +7799,6 @@ body.p5-1-page .ktn-content{max-width:800px}
 .p5-3-interest-date{font-family:var(--fm);font-size:.54rem;color:var(--accent);opacity:.72;letter-spacing:.04em;margin-left:auto;text-align:right}
 .p5-3-pane[data-pane="ended"] .ec{opacity:.65;filter:grayscale(.3)}
 /* ── p5-type-tabs: p5-1/2/3 タイプタブ（軸①） ─── */
-.p5-type-tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:0}
-.p5-type-tab{background:none;border:none;padding:9px 16px;font-size:.82rem;color:var(--muted);cursor:pointer;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .15s,border-color .15s;white-space:nowrap}
-.p5-type-tab:hover{color:var(--ink)}
-.p5-type-tab.is-active{color:var(--page-accent,#b8608c);border-bottom-color:var(--page-accent,#b8608c);font-weight:600}
 .p5-list-tab__count{margin-left:2px} /* 他は .ktn-count--pill(.is-idle)＋親is-active に統合 */
 /* ── p5-cbox: p5-1/2/3 コンテンツボックス（軸②フィルター内蔵） ─── */
 .p5-cbox{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:24px}
@@ -8215,11 +8211,7 @@ body.mgmt-page .ktn-content:has(> .ktn-mgmt-context){padding-top:0}
 .p514-banner__desc{font-family:var(--fn);font-size:.72rem;color:#8b2800;margin-top:2px}
 
 /* ── タブ ── */
-.p514-tabs{display:flex;border-bottom:2px solid var(--border)}
 .p514-tabs[hidden]{display:none}
-.p514-tab{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:.82rem;font-weight:400;padding:9px 16px;border:none;background:none;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
-.p514-tab.is-active{color:var(--page-accent,#b8608c);border-bottom-color:var(--page-accent,#b8608c);font-weight:600}
-.p514-tab:hover:not(.is-active){color:var(--ink)}
 .p514-tab__count{margin-left:2px} /* 他は .ktn-count--pill(.is-idle)＋親is-active に統合 */
 
 /* ── タブペイン ── */
@@ -9037,11 +9029,7 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .p315-wrap > .p315-faq{margin-top:20px}
 /* タブナビゲーション */
 /* タブは p5-14（.p514-tab）に揃える（active も is-active 方式に統一）。件数は .ktn-count--pill(.is-idle)＋親 .p315-tab-btn.is-active に統合 */
-.p315-tab-nav{display:flex;border-bottom:2px solid var(--border);padding-left:20px;overflow-x:auto;scrollbar-width:none}
-.p315-tab-nav::-webkit-scrollbar{display:none}
-.p315-tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 16px;font-family:var(--fn);font-size:.82rem;font-weight:400;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
-.p315-tab-btn:hover:not(.is-active){color:var(--ink)}
-.p315-tab-btn.is-active{color:var(--page-accent);border-bottom-color:var(--page-accent);font-weight:600}
+.p315-tab-nav{padding-left:20px}   /* 見た目は共通のタブ（.p902-tab-nav の定義） */
 .p315-tab-panel{padding:16px 20px 0}
 .p315-tab-panel[hidden]{display:none}
 
@@ -9779,10 +9767,6 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .p314-filter__label{font-family:var(--fm);font-size:.58rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .p314-filter__sel{font-family:var(--fn);font-size:.82rem;padding:7px 10px;border:1px solid var(--border);border-radius:4px;background:#fff;color:var(--ink);min-width:140px}
 /* 作品タブ（登録済み／売約済＝取引完了。2026-07-21 セクション見出しを2バケットのタブへ。件数は共通 .ktn-count--pill・active は親 .is-active で page-accent 化） */
-.p314-tabs{display:flex;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none}
-.p314-tabs::-webkit-scrollbar{display:none}
-.p314-tab{background:none;border:none;border-bottom:2px solid transparent;padding:9px 16px;font-family:var(--fn);font-size:.82rem;font-weight:400;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
-.p314-tab.is-active{color:var(--page-accent);border-bottom-color:var(--page-accent);font-weight:600}
 /* 売約済タブの注記（取引完了作品の説明） */
 .p314-sold-notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:4px;font-size:.78rem;line-height:1.65;background:var(--paper);border:1px solid var(--border);color:var(--ink)}
 .p314-sold-notice[hidden]{display:none}
@@ -10032,12 +10016,13 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
    案内メール・差し戻し連絡メールでも再利用する（2026-08-09）。 */
 
 /* タブ（未処理・処理中／処理完了・.p315-tab-nav と同値のページ専用ネームスペース） */
-/* 管理画面のタブ（共通・2026-12-23 に P90-9 型〔.p909-tab-*〕を同じ定義にまとめた。P90-17 の種類は絞り込みの帯の選択欄に変えた＝間隔と見た目を1つに。名前の付け直しは React に移すとき） */
-.p902-tab-nav,.p909-tab-nav{display:flex;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
-.p902-tab-nav::-webkit-scrollbar,.p909-tab-nav::-webkit-scrollbar{display:none}
-.p902-tab-btn,.p909-tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 16px;font-family:var(--fn);font-size:.82rem;font-weight:400;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
-.p902-tab-btn:hover:not(.is-active),.p909-tab-btn:hover:not(.is-active){color:var(--ink)}
-.p902-tab-btn.is-active,.p909-tab-btn.is-active{color:var(--page-accent,#3a4a5a);border-bottom-color:var(--page-accent,#3a4a5a);font-weight:600}
+/* タブ（共通・2026-12-23 に P90-9 型〔.p909-tab-*〕・P3-15・P3-14・P3-13・P5-14・P5-1/P5-3/P3-12・P61 のタブを同じ定義にまとめた。P90-17 の種類は絞り込みの帯の選択欄に変えた＝間隔と見た目を1つに。名前の付け直しは React に移すとき） */
+.p902-tab-nav,.p909-tab-nav,.p315-tab-nav,.p314-tabs,.p514-tabs,.p5-type-tabs,.p61-tabs{display:flex;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.p902-tab-nav,.p909-tab-nav{margin-bottom:16px}
+.p902-tab-nav::-webkit-scrollbar,.p909-tab-nav::-webkit-scrollbar,.p315-tab-nav::-webkit-scrollbar,.p314-tabs::-webkit-scrollbar::-webkit-scrollbar,.p514-tabs::-webkit-scrollbar,.p5-type-tabs::-webkit-scrollbar,.p61-tabs::-webkit-scrollbar{display:none}
+.p902-tab-btn,.p909-tab-btn,.p315-tab-btn,.p314-tab,.p514-tab,.p5-type-tab,.p61-tab{background:none;border:none;border-bottom:2px solid transparent;padding:9px 16px;font-family:var(--fn);font-size:.82rem;font-weight:400;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
+.p902-tab-btn:hover:not(.is-active),.p909-tab-btn:hover:not(.is-active),.p315-tab-btn:hover:not(.is-active),.p314-tab:hover:not(.is-active),.p514-tab:hover:not(.is-active),.p5-type-tab:hover:not(.is-active),.p61-tab:hover:not(.is-active){color:var(--ink)}
+.p902-tab-btn.is-active,.p909-tab-btn.is-active,.p315-tab-btn.is-active,.p314-tab.is-active,.p514-tab.is-active,.p5-type-tab.is-active,.p61-tab.is-active{color:var(--page-accent,#3a4a5a);border-bottom-color:var(--page-accent,#3a4a5a);font-weight:600}
 .p902-tab-btn.is-active .ktn-count--pill,.p909-tab-btn.is-active .ktn-count--pill{background:var(--page-accent,#3a4a5a);color:#fff;font-weight:600}   /* 選んでいるタブの件数はロールの色の塗り（CLAUDE.md カウンター共通ルール） */
 .p902-tab-btn[hidden]{display:none}   /* 担当で出さないタブ（P90-21 の LIAISON+ など）。display の指定が hidden に勝たないように（2026-11-17） */
 .p902-tab-panel[hidden]{display:none}
@@ -10474,17 +10459,8 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 .p313-notify-row__title{font-family:var(--fn);font-size:.86rem;font-weight:600;color:var(--ink);margin:0 0 4px}
 .p313-notify-row__desc{font-family:var(--fn);font-size:.78rem;color:var(--muted);margin:0;line-height:1.6}
 .p313-notify-link{flex-shrink:0;font-size:.78rem;white-space:nowrap}
-.p313-tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:14px}
-.p313-tab{display:inline-flex;align-items:center;gap:6px;font-family:var(--fn);font-size:.82rem;font-weight:400;padding:9px 16px;border:none;background:none;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
-.p313-tab:hover:not(.is-active){color:var(--ink)}
-.p313-tab.is-active{color:var(--page-accent);border-bottom-color:var(--page-accent);font-weight:600}
 
-.p313-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.p313-toolbar__filters{display:flex;gap:14px;flex-wrap:wrap}
-.p313-filter{display:flex;flex-direction:column;gap:4px}
-.p313-filter[hidden]{display:none}
-.p313-filter__label{font-family:var(--fm);font-size:.58rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.p313-filter__sel{font-family:var(--fn);font-size:.82rem;padding:7px 10px;border:1px solid var(--border);border-radius:4px;background:#fff;color:var(--ink);min-width:140px}
+.p313-toolbar{margin-bottom:14px}   /* 見た目は共通の絞り込みの帯（.p319-toolbar） */
 /* カード内訳を横並びに（左＝バッジ/名前/カウンター、右＝ウォッチ/チェックイン関係テキスト）＝カード高さの圧縮
    .p2-watcher-item__infoは他ページのウォッチャーモーダル（kotennavi-common.js）とも共有のため、
    ここでは併記クラス.p313-item-infoにだけflexレイアウトを適用し他ページへ影響させない */
@@ -10517,12 +10493,7 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 .p313-memo__foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .p313-memo__note{font-family:var(--fn);font-size:.66rem;color:var(--muted)}
 .p313-empty__msg{font-size:.85rem;color:var(--muted)}
-/* ビュー切替（人にフォーカスするオーディエンスリスト／展覧会にフォーカスするチェックインリスト）
-   下段の.p313-tabs（フィルター）とは階層が違うため、色反転の独立したセグメントで視覚的に上位を示す */
-.p313-view-tabs{display:flex;gap:8px;margin-bottom:16px}
-.p313-view-tab{font-family:var(--fn);font-size:.8rem;font-weight:600;padding:8px 18px;border:1px solid var(--border);border-radius:20px;background:#fff;color:var(--muted);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.p313-view-tab:hover:not(.is-active){color:var(--ink);border-color:rgba(0,0,0,.18)}
-.p313-view-tab.is-active{background:var(--page-accent);border-color:var(--page-accent);color:#fff}
+/* ビュー切替（オーディエンスリスト／展覧会別チェックイン）＝共通のタブ。絞り込みは帯の「表示」の選択欄（2026-12-23） */
 .p313-view-panel[hidden]{display:none}
 /* 展覧会別チェックインリスト（チェックインが1件もない展覧会はJS側で自然に除外） */
 .p313-exh-ck-list{display:flex;flex-direction:column;gap:10px}
@@ -10542,15 +10513,8 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 .p313-exh-ck-item__visitors .p2-watcher-list{padding-left:0}
 @media(max-width:540px){
   .p313-notify-row{flex-direction:column;align-items:flex-start}
-  .p313-tab{padding:9px 12px}
-  .p313-toolbar{flex-direction:column;align-items:stretch}
-  .p313-toolbar__filters{flex-direction:column}
-  .p313-filter__sel{min-width:0;width:100%}
-  .p313-toolbar .ktn-count--result{margin-left:0}
   .p313-item-info{flex-direction:column}
   .p313-rel{min-width:0}
-  .p313-view-tabs{flex-wrap:wrap}
-  .p313-view-tab{flex:1 1 auto;text-align:center;padding:8px 10px;font-size:.76rem}
   .p313-exh-ck-item__visitors{padding:0 12px}
 }
 
@@ -13695,9 +13659,7 @@ a.p10-preset{text-decoration:none}
 
 /* ══ P61 お知らせ一覧：あなた宛／ニュースの2タブ・未読（2026-09-28・docs/notifications.md）══ */
 .p61-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.p61-tabs{display:flex;border-bottom:2px solid var(--border)}
 .p61-tabs[hidden]{display:none}
-.p61-tab{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:.84rem;padding:9px 16px;border:none;background:none;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap}
 .p61-tab.is-active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 .p61-tab .ktn-count--pill[hidden]{display:none}
 .p61-tab.is-active .ktn-count--pill{background:var(--accent);color:#fff;font-weight:600}
@@ -14625,8 +14587,8 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 /* 下線のタブ（.p315-tab-nav・.p314-tabs・.p902-tab-nav・.p909-tab-nav）の選んだタブの下線（2026-11-04）。
    タブの列は横に送れるよう overflow-x:auto にしていて、選んだタブの下線（margin-bottom:-2px で列の下の線に重ねていた）が列の枠で切られ、
    パソコンの幅では見えていなかった（スマホの幅は折り返しで overflow を外したので見えていた）。列の下の線を内側の影で描き、タブの下線をその上に重ねる＝どの幅でも見える */
-.p315-tab-nav,.p314-tabs,.p902-tab-nav,.p909-tab-nav{border-bottom:0;box-shadow:inset 0 -2px 0 var(--border)}
-.p315-tab-btn,.p314-tab,.p902-tab-btn,.p909-tab-btn{margin-bottom:0}
+.p902-tab-nav,.p909-tab-nav,.p315-tab-nav,.p314-tabs,.p514-tabs,.p5-type-tabs,.p61-tabs{border-bottom:0;box-shadow:inset 0 -2px 0 var(--border)}
+.p902-tab-btn,.p909-tab-btn,.p315-tab-btn,.p314-tab,.p514-tab,.p5-type-tab,.p61-tab{margin-bottom:0}
 .p9013-bd__link{margin:10px 0 0;font-size:.78rem}   /* P90-13 内訳：この作品の出品を見る（P90-12・2026-11-04） */
 /* 理由のモーダルの「選ぶ欄」（KTN.adminDelete の o.choice・2026-11-04） */
 .ktn-admin-choice{display:flex;align-items:flex-start;gap:6px;margin:6px 0 0;font-size:.82rem;line-height:1.7}
@@ -15119,7 +15081,6 @@ body.is-admin-view [aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 /* タブレット幅（管理の箱が 760px より狭くなる幅）では、管理の表の1行の決まり（P90-2／P90-11 の nowrap など）を外して折り返し、横に送らない（2026-12-01）。PC では今までどおり1行 */
 @media(max-width:960px){.p902-table td,.p902-table th,.p90cm-table td,.p90cm-table th{white-space:normal}.p90cm-table .p90cm-sub,.p902-table td{overflow-wrap:anywhere}.p90cm-table th,.p90cm-table td{padding-left:6px;padding-right:6px}.p90cm-table th:first-child,.p90cm-table td:first-child{padding-left:10px}}
 /* 狭い幅で横に送らない（2026-12-01）：P3-13／P4-13 のタブは折り返す、P4-11 の料金の行も折り返す */
-.p313-tabs{flex-wrap:wrap}
 .p211-facility-price{flex-wrap:wrap}
 /* P90-29 のスマホ：表をカードの形に（1行目＝太字の見出し、ほかのセルは見出しの言葉を上に小さく・2026-12-01） */
 @media(max-width:540px){
