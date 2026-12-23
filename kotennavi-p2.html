@@ -1464,7 +1464,7 @@
         var html = items.slice(0, RV_LIMIT).join('');
         if (extra.length) {
           html += '<div class="p2-rv-more" id="p2RvMore">' + extra.join('') + '</div>';
-          html += '<button class="p2-rv-toggle" id="p2RvToggle" type="button">残り' + extra.length + '件を見る</button>';
+          html += '<button class="p2-rv-toggle" id="p2RvToggle" type="button" aria-expanded="false"><span>残りのレビュー（' + extra.length + '件）</span>' + KTN_FOLD_ARR + '</button>';   /* 見出しは変えず、矢印の向きで開閉を示す（P6 系の「過去のコメント」と同じ形・2026-12-23） */
         }
         list.innerHTML = html;
         if (extra.length) {
@@ -1472,7 +1472,7 @@
             var moreEl = document.getElementById('p2RvMore');
             var open = moreEl.style.display === 'block';
             moreEl.style.display = open ? '' : 'block';
-            this.textContent = open ? '残り' + extra.length + '件を見る' : '閉じる';
+            this.setAttribute('aria-expanded', open ? 'false' : 'true');
           });
         }
         var cnt = document.getElementById('p2RvCount');
