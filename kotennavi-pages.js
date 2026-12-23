@@ -2544,8 +2544,8 @@ function _p6Init(opts) {
         var older   = sorted.slice(SHOW);
         var html = visible.map(cardHtml).join('');
         if (older.length) {
-          html += '<button class="cmt-more-btn" id="cmtMoreBtn" onclick="toggleCmtOlder()">' +
-            '過去のコメントを見る（' + older.length + '件）</button>' +
+          html += '<button class="cmt-more-btn" id="cmtMoreBtn" aria-expanded="false" aria-controls="cmtOlder" onclick="toggleCmtOlder()">' +
+            '<span>過去のコメント（' + older.length + '件）</span>' + KTN_FOLD_ARR + '</button>' +
             '<div class="cmt-older" id="cmtOlder" hidden>' + older.map(cardHtml).join('') + '</div>';
         }
         el.innerHTML = html;
@@ -2681,9 +2681,7 @@ function _p6Init(opts) {
     if (!btn || !older) return;
     var opening = older.hidden;
     older.hidden = !opening;
-    btn.textContent = opening
-      ? '折りたたむ ▲'
-      : '過去のコメントを見る（' + older.querySelectorAll('.cmt-card').length + '件）';
+    btn.setAttribute('aria-expanded', opening ? 'true' : 'false');   /* 見出しは変えず、矢印の向きで開閉を示す（2026-12-23） */
   };
   window.deleteCmt          = function(cid) {
     /* 管理者が消すときは、ほかのコンテンツと同じ理由のモーダル（KTN.adminDelete＋A-D-01J）を通す（2026-10-29） */
@@ -3204,6 +3202,8 @@ function ktnFoldSet(b, open) {
    本の行に class="p9013-has-trow" を付け、すぐ下にこの行、その下に中身の行（id＝bodyId・hidden）を置く。開け閉めは共通の .ktn-fold の処理 */
 /* 探す欄は、1字入力するごとではなく、欄から離れたとき（change）・Enter・✕で消したとき（search）に探す（2026-11-18 ユーザー指示＝管理の画面で同じ形） */
 function ktnSearchOn(el, fn) { if (!el) return; el.addEventListener('change', fn); el.addEventListener('search', fn); }
+/* 開け閉めの矢印（共通・2026-12-23）＝管理の表の「詳細 ∨」と同じ形。aria-expanded="true" の要素の中に置くと上向きに回る（common.css） */
+var KTN_FOLD_ARR = '<svg class="ktn-fold__arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" width="12" height="12" aria-hidden="true"><path d="M3.5 5.25 7 8.75l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function ktnRowFold(cols, bodyId, label, cls) {
   var open = !!window.ktnFoldOpen[bodyId];
   return '<tr class="p9013-trow' + (cls || '') + '"><td colspan="' + cols + '"><button type="button" class="ktn-fold ktn-fold--sub p9013-bd-btn" aria-expanded="' + open + '" aria-controls="' + bodyId + '"><span>' + (label || '詳細') + '</span>' +
@@ -7900,7 +7900,7 @@ KTN.pages['p3-14'] = function () {
       /* 下書きの説明は一覧上部のバナー（#p314DraftBanner）に集約。カードは編集再開のみ */
       '<div class="p314-item__actions' + (draft ? ' p314-item__actions--draft' : '') + '">' +
         /* 下書きは出品歴/メモの展開トグルを出さない（完成が先） */
-        (draft ? '' : '<button type="button" class="p314-item__toggle" aria-expanded="' + open + '">' + (open ? '出品歴・メモを閉じる ▴' : '出品歴・メモを表示 ▾') + '</button>') +
+        (draft ? '' : '<button type="button" class="p314-item__toggle" aria-expanded="' + open + '"><span>出品歴・メモ</span>' + KTN_FOLD_ARR + '</button>') +
         /* 削除／下書き破棄（確認モーダルで確定）。出品中＝ライブ・取引完了＝凍結のため出さない */
         (canDelete ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline p314-item__del">' + (draft ? '下書きを破棄' : '削除') + '</button>' : '') +
         /* 下書き＝編集の再開のみ（クローンは完成作品向けなので出さない） */
@@ -8298,7 +8298,7 @@ KTN.pages['p4-14'] = function () {
       /* 下書きの説明は一覧上部のバナー（#p414DraftBanner）に集約。カードは編集再開のみ */
       '<div class="p314-item__actions' + (draft ? ' p314-item__actions--draft' : '') + '">' +
         /* 下書きは出品歴/メモの展開トグルを出さない（完成が先） */
-        (draft ? '' : '<button type="button" class="p314-item__toggle" aria-expanded="' + open + '">' + (open ? '出品歴・メモを閉じる ▴' : '出品歴・メモを表示 ▾') + '</button>') +
+        (draft ? '' : '<button type="button" class="p314-item__toggle" aria-expanded="' + open + '"><span>出品歴・メモ</span>' + KTN_FOLD_ARR + '</button>') +
         /* 削除／下書き破棄（確認モーダルで確定）。出品中＝ライブ・取引完了＝凍結のため出さない */
         (canDelete ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline p314-item__del">' + (draft ? '下書きを破棄' : '削除') + '</button>' : '') +
         /* 下書き＝編集の再開のみ（クローンは完成作品向けなので出さない） */
@@ -15190,7 +15190,7 @@ KTN.pages['p3-13'] = function () {
     }).join('') + '</div>' : '';
     /* トリガーは右カラム（.p313-rel）内・リスト本体は左右カラムの下に全幅で展開＝
        position別のためnative<details>でなくJS制御（aria-expanded＋hidden）で連結 */
-    var toggleBtnHtml = visitsSorted.length ? '<button type="button" class="p313-ck-trigger" aria-expanded="false" aria-controls="' + ckId + '">来場履歴を見る（' + visitsSorted.length + '件）</button>' : '';
+    var toggleBtnHtml = visitsSorted.length ? '<button type="button" class="p313-ck-trigger" aria-expanded="false" aria-controls="' + ckId + '"><span>来場履歴を見る（' + visitsSorted.length + '件）</span>' + KTN_FOLD_ARR + '</button>' : '';
     /* 非公開メモ：ウォッチ/チェックインの記録とは別スコープ（(オーナー,この人物)ペアに紐づく独立データ）＝
        ウォッチ解除・チェックイン取消があっても消えない設計を想定（デモではPEOPLE配列上のp.memoに保持） */
     var memoBtnHtml = '<button type="button" class="p313-memo-trigger" aria-expanded="false" aria-controls="' + memoId + '">' + (p.memo ? 'メモを見る・編集' : 'メモを追加') + '</button>';
@@ -15399,7 +15399,7 @@ KTN.pages['p3-13'] = function () {
           '<a class="p313-exh-ck-item__name" href="kotennavi-p2.html" onclick="event.stopPropagation()">' + group.exhName + '</a>' +
           '<span class="p313-exh-ck-item__period">' + group.period + '</span>' +
         '</span>' +
-        '<span class="ktn-count">' + group.people.length + '人</span>' +
+        '<span class="ktn-count">' + group.people.length + '人</span>' + KTN_FOLD_ARR +
       '</div>' +
       reasonBreakdownHtml(group.reasonCounts) +
       '<div class="p313-exh-ck-item__visitors" id="' + bodyId + '" hidden><div class="p2-watcher-list">' + cardsHtml + '</div></div>' +
@@ -15561,7 +15561,7 @@ KTN.pages['p4-13'] = function () {
     }).join('') + '</div>' : '';
     /* トリガーは右カラム（.p313-rel）内・リスト本体は左右カラムの下に全幅で展開＝
        position別のためnative<details>でなくJS制御（aria-expanded＋hidden）で連結 */
-    var toggleBtnHtml = visitsSorted.length ? '<button type="button" class="p313-ck-trigger" aria-expanded="false" aria-controls="' + ckId + '">来場履歴を見る（' + visitsSorted.length + '件）</button>' : '';
+    var toggleBtnHtml = visitsSorted.length ? '<button type="button" class="p313-ck-trigger" aria-expanded="false" aria-controls="' + ckId + '"><span>来場履歴を見る（' + visitsSorted.length + '件）</span>' + KTN_FOLD_ARR + '</button>' : '';
     /* 非公開メモ：ウォッチ/チェックインの記録とは別スコープ（(オーナー,この人物)ペアに紐づく独立データ）＝
        ウォッチ解除・チェックイン取消があっても消えない設計を想定（デモではPEOPLE配列上のp.memoに保持） */
     var memoBtnHtml = '<button type="button" class="p313-memo-trigger" aria-expanded="false" aria-controls="' + memoId + '">' + (p.memo ? 'メモを見る・編集' : 'メモを追加') + '</button>';
@@ -15770,7 +15770,7 @@ KTN.pages['p4-13'] = function () {
           '<a class="p313-exh-ck-item__name" href="kotennavi-p2.html" onclick="event.stopPropagation()">' + group.exhName + '</a>' +
           '<span class="p313-exh-ck-item__period">' + group.period + '</span>' +
         '</span>' +
-        '<span class="ktn-count">' + group.people.length + '人</span>' +
+        '<span class="ktn-count">' + group.people.length + '人</span>' + KTN_FOLD_ARR +
       '</div>' +
       reasonBreakdownHtml(group.reasonCounts) +
       '<div class="p313-exh-ck-item__visitors" id="' + bodyId + '" hidden><div class="p2-watcher-list">' + cardsHtml + '</div></div>' +

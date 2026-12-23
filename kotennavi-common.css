@@ -5952,7 +5952,7 @@ margin: 0 auto;
 .cmt-login-link{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border:1px solid var(--border);border-radius:20px;color:var(--accent);font-size:.75rem;cursor:pointer;transition:background .15s;background:none;font-family:inherit}
 .cmt-login-link:hover{background:rgba(0,93,167,.06)}
 /* 折りたたみ */
-.cmt-more-btn{display:block;width:100%;padding:9px;margin:8px 0 0;background:none;border:1px dashed var(--border);border-radius:4px;color:var(--accent);font-size:.75rem;cursor:pointer;transition:background .15s;font-family:inherit}
+.cmt-more-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px;margin:8px 0 0;background:none;border:1px dashed var(--border);border-radius:4px;color:var(--accent);font-size:.75rem;cursor:pointer;transition:background .15s;font-family:inherit}
 .cmt-more-btn:hover{background:rgba(0,93,167,.05)}
 .cmt-delete-btn{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.75rem;padding:2px 5px;border-radius:3px;opacity:.45;transition:opacity .15s,background .15s,color .15s;line-height:1;flex-shrink:0}
 .cmt-delete-btn:hover{opacity:1;background:rgba(200,50,50,.1);color:#c03030}
@@ -6076,6 +6076,7 @@ body.p6-dark.p6-plus{
 /* 新要素ダーク対応 */
 .p6-dark .cmt-more-btn{color:rgba(255,255,255,.55);border-color:var(--lborder)}
 .p6-dark .cmt-more-btn:hover{background:rgba(255,255,255,.05)}
+.cmt-more-btn .ktn-fold__arr{color:inherit}   /* 矢印は文字と同じ色（ダークのページでも見えるように） */
 .p6-dark .cmt-delete-btn{color:rgba(255,255,255,.35)}
 .p6-dark .cmt-delete-btn:hover{background:rgba(255,100,100,.15);color:rgba(255,120,120,.9)}
 
@@ -8939,10 +8940,7 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p317-hero--carry .p317-hero__amt{color:var(--muted)}
 .p317-hero__date{font-family:var(--fn);font-size:.82rem;color:var(--ink);line-height:1.6;margin:8px 0 0}
 .p317-hero__more{margin-top:10px}
-.p317-hero__more summary{display:flex;align-items:center;gap:5px;cursor:pointer;list-style:none;font-family:var(--fn);font-size:.74rem;color:var(--accent);user-select:none}
-.p317-hero__more summary::-webkit-details-marker{display:none}
-.p317-hero__more summary::before{content:'›';display:inline-block;transition:transform .2s;color:var(--accent)}
-.p317-hero__more[open] summary::before{transform:rotate(90deg)}
+.p317-hero__more > summary{display:inline-flex;font-family:var(--fn);font-size:.74rem;color:var(--accent);user-select:none}
 .p317-hero__more p{font-family:var(--fn);font-size:.78rem;color:var(--muted);line-height:1.7;margin:8px 0 0}
 
 /* ── C-3 精算設定チェックリスト（2026-07-30・長文の.p114-privacy-noteに代えて設定状況を一目化。
@@ -9837,7 +9835,7 @@ body.p4-15-page{--page-accent:#8b5e3c}
 /* 公開状態＝共通トグルスイッチ .ktn-switch を使用（2026-07-20 チップ→スイッチ化・旧 .p314-pub チップCSSは廃止） */
 /* 操作行（詳細トグル・クローン・編集） */
 .p314-item__actions{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--border)}
-.p314-item__toggle{margin-right:auto;background:none;border:none;padding:4px 0;font-family:var(--fn);font-size:.74rem;color:var(--muted);cursor:pointer}
+.p314-item__toggle{display:inline-flex;align-items:center;gap:4px;margin-right:auto;background:none;border:none;padding:4px 0;font-family:var(--fn);font-size:.74rem;color:var(--muted);cursor:pointer}
 .p314-item__toggle:hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 /* 詳細アコーディオン */
 .p314-item__detail{border-top:1px solid var(--border);background:var(--paper);border-radius:0 0 4px 4px;padding:4px 16px 16px}
@@ -10513,8 +10511,6 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 /* 来場履歴トグル：トリガーは右カラム（.p313-rel）内・リスト本体は左右カラムの下に全幅で展開＝
    トリガーとリストの位置を分離する必要があるためnative<details>でなくbutton+hidden属性のJS制御 */
 .p313-ck-trigger{display:flex;align-items:center;gap:4px;margin-top:2px;padding:0;border:0;background:none;font-family:var(--fn);font-size:.72rem;color:var(--accent);cursor:pointer;user-select:none}
-.p313-ck-trigger::before{content:'›';display:inline-block;transition:transform .2s;color:var(--accent)}
-.p313-ck-trigger[aria-expanded="true"]::before{transform:rotate(90deg)}
 .p313-ck-visits{flex:0 0 100%;display:flex;flex-direction:column;gap:4px;margin-top:4px;padding-left:14px}
 .p313-ck-visits[hidden]{display:none}
 .p313-ck-visit{display:flex;flex-direction:column;gap:3px;font-family:var(--fn);font-size:.74rem;color:var(--muted);line-height:1.5}
@@ -10546,8 +10542,6 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 .p313-exh-ck-list{display:flex;flex-direction:column;gap:10px}
 .p313-exh-ck-item{border:1px solid var(--border);border-radius:4px;background:#fff;overflow:hidden}
 .p313-exh-ck-item__head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:0;background:none;cursor:pointer;text-align:left;font-family:inherit}
-.p313-exh-ck-item__head::after{content:'›';flex-shrink:0;color:var(--muted);transition:transform .2s;margin-left:8px}
-.p313-exh-ck-item__head[aria-expanded="true"]::after{transform:rotate(90deg)}
 .p313-exh-ck-item__main{display:flex;flex-direction:column;gap:2px;min-width:0}
 .p313-exh-ck-item__name{font-family:var(--fs);font-size:.93rem;font-weight:600;color:var(--ink);text-decoration:none}
 .p313-exh-ck-item__name:hover{text-decoration:underline}
@@ -14478,7 +14472,7 @@ a.p905-who--link{color:var(--accent);text-decoration:underline;text-underline-of
 .ktn-fold{display:flex;align-items:center;gap:8px;width:100%;padding:0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .ktn-fold__arr{flex-shrink:0;color:var(--muted);transition:transform .15s}
 .ktn-fold > span:first-child + .ktn-fold__arr{margin-left:auto}
-.ktn-fold[aria-expanded="true"] .ktn-fold__arr{transform:rotate(180deg)}
+.ktn-fold[aria-expanded="true"] .ktn-fold__arr,[aria-expanded="true"] > .ktn-fold__arr{transform:rotate(180deg)}   /* 開け閉めするボタン・見出しの中の矢印（KTN_FOLD_ARR）は、開くと上向きに回る（2026-12-23） */
 .ktn-fold:hover .p2-12-section-head__title{color:var(--page-accent,var(--accent))}
 .ktn-fold--sub{width:auto;gap:4px;margin-top:6px;font-size:.74rem;color:var(--muted)}
 .ktn-fold--sub:hover{color:var(--ink)}
