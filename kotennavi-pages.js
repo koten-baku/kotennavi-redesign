@@ -29531,7 +29531,6 @@ function ktnAdminContentPage(cfg, root) {
     if (cfg.editUrl) a.push('<a class="ktn-action-btn" href="' + cfg.editUrl(r) + '">編集 →</a>');
     if (cfg.cloneUrl && lvN >= KTN.ADMIN_LEVELS[cfg.cloneLevel || 'E'].n) a.push('<a class="ktn-action-btn" href="' + cfg.cloneUrl(r) + '">クローン →</a>');
     a.push('<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-act="toggle" data-id="' + r.id + '">' + (r.status === 'hidden' ? '公開に戻す' : '非公開にする') + '</button>');
-    if (cfg.merge && lvN >= KTN.ADMIN_LEVELS.A.n && r.status !== 'hidden') a.push('<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-act="merge" data-id="' + r.id + '">ほかのページにまとめる</button>');   /* 重複したページをまとめる（P90-7・P90-8・A だけ・2026-12-21） */
     if (lvN >= KTN.ADMIN_LEVELS[cfg.deleteLevel || 'E'].n) a.push('<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-act="delete" data-id="' + r.id + '">削除</button>');
     return '<div class="p90cm-acts">' + a.join('') + '</div>';
   }
@@ -29579,7 +29578,6 @@ function ktnAdminContentPage(cfg, root) {
     if (!r) return;
     if (cfg.onAct && cfg.onAct(b.dataset.act, r, { render: render, remove: function () { rows = rows.filter(function (x) { return x !== r; }); render(); } })) return;
     var tg = { t: cfg.auditType || '', nid: r.nid || r.code || r.uid, name: r.title, url: r.url };
-    if (b.dataset.act === 'merge') { ktnMergePage(cfg, r, rows, render); return; }
     if (b.dataset.act === 'toggle') {
       if (r.status === 'hidden') { r.status = 'public'; render(); KTN.auditRecord('公開に戻す', tg); KTN.toast('公開に戻しました（デモ）'); }
       else KTN.adminHide({ kind: cfg.kind, name: r.title, mail: ktnHideMail(window.ktnState && ktnState.page, r.owner || (r.who || '').replace(/（.*$/, ''), cfg.kind, r.title, r.url), onDone: function (x) { r.status = 'hidden'; render(); KTN.auditRecord('非公開', tg, KTN.reasonText(x)); } });   /* 非公開は理由が必須（2026-11-01） */
@@ -29725,45 +29723,6 @@ function ktnAppNid(a, page, label) {
   return '<a class="p907-nid" href="kotennavi-' + page + '.html' + (a.id ? '?id=' + a.id : '') + '">' + (label || '') + a.nid + '</a>';
 }
 function ktnLp5(k) { return KTN_LP_STATE[k] ? '<span class="ktn-review-status ktn-review-status--' + KTN_LP_STATE[k][1] + (k === 'stripe' ? ' ktn-review-status--asis' : '') + '">' + KTN_LP_STATE[k][0] + '</span>' : ''; }   /* P90-11 の一覧の状態＝P90-7・P90-8 と同じ5つ（2026-11-29・詳しい内容は対応履歴で） */
-/* 重複したページをまとめる（P90-7・P90-8・A だけ・2026-12-21 ユーザー指示・handoff 追174-541）。
-   まとめ先を ID・URL で選び、理由を書いて実行する。まとめた側は削除せず非公開（管理者には (Hidden)）＝あとで出展者として入力されても作り直さずに済む。
-   つながっている展覧会・記事はまとめ先に移す（本番は API）。まとめた側にオーナーがいるときはまとめない（オーナーのページが見えなくなるため＝オーナーのいる方をまとめ先にする）。
-   両方にオーナーがいるときもまとめない（本人どうしのことなので、お問合わせで確かめる） */
-function ktnMergePage(cfg, r, rows, render) {
-  if (r.owner) { KTN.opConfirm({ title: 'このページは、まとめられる側にできません', okLabel: '閉じる', done: false, note: '「' + r.title + '」にはオーナー（' + r.owner + '）がいます。オーナーのいるページを非公開にすると、オーナーが自分のページを見られなくなります。重複しているもう一方のページを開き、こちらをまとめ先にしてください。' }); return; }
-  var m = document.getElementById('ktnMergeModal');
-  if (!m) { m = document.createElement('div'); m.className = 'p211-modal'; m.id = 'ktnMergeModal'; m.hidden = true; document.body.appendChild(m);
-    m.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) m.hidden = true; }); }
-  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-  m.innerHTML = '<div class="p211-modal__overlay" data-close></div><div class="p211-modal__box" role="dialog" aria-modal="true" style="max-height:calc(100vh - 40px);overflow-y:auto">' +
-    '<p class="p211-modal__title">「' + esc(r.title) + '」をほかのページにまとめる</p>' +
-    '<p class="p211-modal__note">まとめた側（このページ）は削除せず非公開になり、管理者には「(Hidden)」付きで見えます。つながっている展覧会・記事は、まとめ先に移ります。</p>' +
-    '<div class="p211-field"><label class="p211-label" for="ktnMergeTo">まとめ先（ID・URL）<span class="ktn-req">必須</span></label>' +
-    '<div class="p9021-link__row"><input class="p211-input p90cm-nid" id="ktnMergeTo" placeholder="例：' + (cfg.auditType === 'gallery' ? 'GA-0533・gallery/gallery-soil-shibuya' : 'CR-1042・creator/tanaka-toru') + '"><button type="button" class="ktn-op-btn ktn-op-btn--sm" id="ktnMergeFind">確かめる</button></div>' +
-    '<p class="p211-help" id="ktnMergeFound"></p></div>' +
-    '<div class="p211-field"><label class="p211-label" for="ktnMergeWhy">理由<span class="ktn-req">必須</span></label><textarea class="p211-textarea" id="ktnMergeWhy" rows="3" maxlength="500" placeholder="例：同じギャラリーのページが2つあった（名前の表記ゆれ）。住所と電話番号が同じ"></textarea></div>' +
-    '<p class="p90cm-err" id="ktnMergeErr" hidden></p>' +
-    '<div class="p211-modal__foot"><button type="button" class="ktn-op-btn" data-close>キャンセル</button><button type="button" class="ktn-op-btn ktn-op-btn--primary" id="ktnMergeOk">まとめる</button></div></div>';
-  m.hidden = false;
-  var target = null, found = m.querySelector('#ktnMergeFound'), err = m.querySelector('#ktnMergeErr');
-  function find() {
-    var v = m.querySelector('#ktnMergeTo').value.trim(); target = null; err.hidden = true;
-    var t = v ? rows.filter(function (x) { return ktnMatchId(x, v) || ktnMatchId({ nid: x.code }, v); })[0] : null;
-    if (!t) { found.textContent = '見つかりません。ID か URL を確かめてください。'; return null; }
-    if (t === r) { found.textContent = 'このページ自身です。まとめ先には、もう一方のページを選んでください。'; return null; }
-    if (t.status === 'hidden') { found.textContent = '「' + t.title + '」は非公開です。公開しているページをまとめ先にしてください。'; return null; }
-    target = t; found.innerHTML = 'まとめ先：<strong>' + esc(t.title) + '</strong>（' + esc(t.code) + (t.owner ? '・オーナー ' + esc(t.owner) : '・オーナーなし') + '）';
-    return t;
-  }
-  m.querySelector('#ktnMergeFind').onclick = find;
-  m.querySelector('#ktnMergeOk').onclick = function () {
-    var why = m.querySelector('#ktnMergeWhy').value.trim();
-    if (!find() || !why) { err.textContent = !target ? 'まとめ先を確かめてください。' : '理由を書いてください。'; err.hidden = false; return; }
-    r.status = 'hidden'; r.note = 'まとめ先：' + target.title + '（' + target.code + '）';
-    KTN.auditRecord('ページをまとめる', { t: cfg.auditType || '', nid: r.code, name: r.title, url: r.url }, why, '→ ' + target.title + '（' + target.code + '）にまとめた・このページは非公開');
-    m.hidden = true; render(true); KTN.toast('「' + target.title + '」にまとめました（デモ）');
-  };
-}
 /* P90-7・P90-8 のページの削除（A だけ・2026-11-29 ユーザー指示）：LIAISON+ が「申込なし」か「取消」のときだけ削除できる。
    それ以外（申込中・確認中・承認済・Stripe設定中・利用可能）は、取引の状態を確かめて LIAISON+ を取り消してから（P90-11-1 の審査で取消・承認の取消）。
    削除すると、そのクリエイター・ギャラリーが作ったコンテンツのうち、展覧会以外（作品・記事など）も削除される（展覧会は残る） */
@@ -29812,7 +29771,6 @@ KTN.CM_CFG.creator = function () {
     editUrl: function () { return 'kotennavi-p3-11.html'; },
     cloneUrl: function () { return 'kotennavi-p3-11.html?mode=clone'; },   /* クローンは P3-11 の ?mode=clone */
     deleteLevel: 'A',   /* ページの削除は A だけ（2026-11-29 ユーザー指示） */
-    merge: true,   /* 重複したページをまとめる（A だけ・2026-12-21） */
     beforeDelete: ktnPageDeleteGuard('クリエイター'), deleteNote: ktnPageDeleteNote('クリエイター')
   });
 };
@@ -29834,7 +29792,6 @@ KTN.CM_CFG.gallery = function () {
     editUrl: function () { return 'kotennavi-p4-11.html'; },
     cloneUrl: function () { return 'kotennavi-p4-11.html?mode=clone'; },   /* クローンは P4-11 の ?mode=clone */
     deleteLevel: 'A',   /* ページの削除は A だけ（2026-11-29 ユーザー指示） */
-    merge: true,   /* 重複したページをまとめる（A だけ・2026-12-21） */
     beforeDelete: ktnPageDeleteGuard('ギャラリー'), deleteNote: ktnPageDeleteNote('ギャラリー')
   });
 };
@@ -31893,7 +31850,7 @@ KTN.pages['p90-3'] = function () {
 KTN.AUDIT = (function () {
   var ADM = { 'U-90001': ['山本', 'A'], 'U-90002': ['鈴木', 'L'], 'U-90003': ['佐藤', 'E'] };
   /* 操作の種類（docs/admin-audit-log.md「記録する操作」と同じ並び） */
-  var ACTS = ['規約の改定', '規約の版の変更', 'ページをまとめる', 'タグをまとめる', 'タグを外す', 'メモ', '編集', '確認', '公開', '非公開', '公開に戻す', '内容の問い合わせ', '出品者への連絡', '削除', '削除の依頼を断る', 'クローン', '強制退会', 'アカウントのブロック', '料率・キャンペーンの変更', '個別の適用', '機能申込の審査', 'ロールの変更', '管理者の追加', 'LIAISON+ での購入の停止', '注意行為の確認', '注意行為の連絡', '取引の期限の変更', '注意行為の目安の変更', '作品の出品停止', 'お問合わせ・報告の更新', '取引の事務局の操作', '返金の手続き', '強制キャンセル', 'Stripe で回答済み', '出品者への費用の請求', '費用の支払いの記録', '振込の調整', '取引の状態の訂正', 'A への依頼', 'A への依頼の処理', '文面・ガイド・お知らせ・特集の変更', 'Q&A の削除'];   /* docs/admin-audit-log.md「記録する操作」と同じ並び（2026-11-14 に31種類へそろえた・2026-11-15 に「振込の調整」「アカウントのブロック」を足して33種類・2026-11-17 に「削除の依頼を断る」を足して34種類） */
+  var ACTS = ['規約の改定', '規約の版の変更', 'タグをまとめる', 'タグを外す', 'メモ', '編集', '確認', '公開', '非公開', '公開に戻す', '内容の問い合わせ', '出品者への連絡', '削除', '削除の依頼を断る', 'クローン', '強制退会', 'アカウントのブロック', '料率・キャンペーンの変更', '個別の適用', '機能申込の審査', 'ロールの変更', '管理者の追加', 'LIAISON+ での購入の停止', '注意行為の確認', '注意行為の連絡', '取引の期限の変更', '注意行為の目安の変更', '作品の出品停止', 'お問合わせ・報告の更新', '取引の事務局の操作', '返金の手続き', '強制キャンセル', 'Stripe で回答済み', '出品者への費用の請求', '費用の支払いの記録', '振込の調整', '取引の状態の訂正', 'A への依頼', 'A への依頼の処理', '文面・ガイド・お知らせ・特集の変更', 'Q&A の削除'];   /* docs/admin-audit-log.md「記録する操作」と同じ並び（2026-11-14 に31種類へそろえた・2026-11-15 に「振込の調整」「アカウントのブロック」を足して33種類・2026-11-17 に「削除の依頼を断る」を足して34種類） */
   var T = { exh: '展覧会', article: '記事', review: 'レビュー', comment: 'コメント', work: '作品', creator: 'クリエイター', gallery: 'ギャラリー', user: 'ユーザー', setting: '設定', guide: 'ガイド', txn: '取引', news: 'お知らせ' };
   var L = [
     { at: '2026.10.31 14:20', by: 'U-90003', act: '非公開', t: 'review', nid: '52310', name: '静かな熱量', url: 'kotennavi-p8.html', why: '問題報告への対応：個人の名前が書かれている（本人の確認を待つあいだ）' },
