@@ -29250,7 +29250,7 @@ KTN.pages['p90-32'] = function () {
             '<td data-label="改定日・最終更新日／制定日" class="p902-cell--muted">' + KTN.termsDay(nx.at) + '（最終更新日）<br><span class="p907-dt">' + est + '</span></td>' +
             '<td data-label="施行日" class="p902-cell--muted">—</td><td data-label="同意">—</td>' +
             '<td data-label="操作" class="p90cm-acts"><a class="ktn-action-btn" href="' + edit + '" target="_blank" rel="noopener">本文を編集する →</a><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--primary" data-new="' + d.key + '" data-bd="' + nb + '">版を発行する</button></td>') +
-          ktnRowFold(6, nb, '詳細・版の発行') +
+          ktnRowFold(6, nb, '詳細') +
           body(nb, dl([['変更点', esc(nx.what || '（まだ書いていません。ガイドの編集の管理者の欄で書きます）')], ['保存した管理者', esc(nx.by || '') + '（' + esc(nx.at) + '）']]) + form);
       }
       rows += h.map(function (x) {
