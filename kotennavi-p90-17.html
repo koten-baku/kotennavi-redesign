@@ -129,9 +129,10 @@
 
         <!-- ページタブ（外側）。内側の「軸ページ一覧」が下線タブを持つので、
              ここはセグメント型にして2階層を見分けられるようにする（追174-90）。 -->
-        <div class="p9017-maintab" role="tablist" id="p9017MainTab">
-          <button type="button" class="p9017-maintab__btn is-active" role="tab" aria-selected="true" data-pane="search">検索の設定</button>
-          <button type="button" class="p9017-maintab__btn" role="tab" aria-selected="false" data-pane="axis">特集（軸）の設定</button>
+        <!-- 上の切り替え＝共通のタブ（2026-12-23・前は灰色の地に白いボタンの独自の切り替え） -->
+        <div class="p902-tab-nav" role="tablist" id="p9017MainTab">
+          <button type="button" class="p902-tab-btn is-active" role="tab" aria-selected="true" data-pane="search">検索の設定</button>
+          <button type="button" class="p902-tab-btn" role="tab" aria-selected="false" data-pane="axis">特集（軸）の設定</button>
         </div>
 
         <!-- ══════ タブA：検索の設定 ══════ -->
@@ -143,11 +144,14 @@
              ギャラリーの特集設定（追174-182）へ切り替える見える手段が無かった（URLパラメータでしか
              届かなかった）。作品／クリエイターは特集（軸）の設定を持たないため、特集タブ表示中は
              syncPane() がこの2つのボタンをdisabledにする（展覧会／ギャラリーは常に選べる）。 -->
-        <div class="p9017-kind" role="tablist" id="p9017Kind">
-          <button type="button" class="p9017-kind__btn is-active" role="tab" aria-selected="true" data-kind="exh">展覧会</button>
-          <button type="button" class="p9017-kind__btn" role="tab" aria-selected="false" data-kind="work">作品</button>
-          <button type="button" class="p9017-kind__btn" role="tab" aria-selected="false" data-kind="creator">クリエイター</button>
-          <button type="button" class="p9017-kind__btn" role="tab" aria-selected="false" data-kind="gallery">ギャラリー</button>
+        <!-- 種類＝共通の絞り込みの帯の選択欄（2026-12-23・前は2段目のタブ＝2段とも下線のタブだと階層が分からないため） -->
+        <div class="p319-toolbar">
+          <div class="p319-toolbar__filters">
+            <label class="p319-filter">
+              <span class="p319-filter__label">種類</span>
+              <select class="p319-filter__sel" id="p9017Kind"><option value="exh">展覧会</option><option value="work">作品</option><option value="creator">クリエイター</option><option value="gallery">ギャラリー</option></select>
+            </label>
+          </div>
         </div>
 
         <!-- サイト共通のルール：新着と NEW の印（2026-10-07・運用で管理者が参照する場所。どの種別でも出す＝data-kind なし）。
@@ -231,7 +235,7 @@
               </div>
             </div>
             <div class="p315-archive-table-wrap p9017-picks-wrap">
-              <table class="p70-table p9017-picks-table" aria-label="ピックアップマスタ">
+              <table class="p315-archive-table p9017-picks-table" aria-label="ピックアップマスタ">
                 <thead>
                   <tr><th>ラベル</th><th>条件</th><th>掲載期間</th><th>掲載</th><th>判定</th></tr>
                 </thead>
@@ -294,7 +298,7 @@
             </div>
 
             <div class="p315-archive-table-wrap">
-              <table class="p70-table p9017-season-table" aria-label="季節の言葉（12か月）">
+              <table class="p315-archive-table p9017-season-table" aria-label="季節の言葉（12か月）">
                 <thead>
                   <tr><th>月</th><th>言葉</th><th>対象（4つの軸・組み合わせ可）</th><th>状態</th></tr>
                 </thead>
@@ -346,7 +350,7 @@
             </dl>
 
             <div class="p315-archive-table-wrap p9017-picks-wrap">
-              <table class="p70-table p9017-picks-table" aria-label="ピックアップマスタ（簡易版）">
+              <table class="p315-archive-table p9017-picks-table" aria-label="ピックアップマスタ（簡易版）">
                 <thead>
                   <tr><th>ラベル</th><th>条件</th><th>該当件数</th><th>再回遊帯に出す</th></tr>
                 </thead>

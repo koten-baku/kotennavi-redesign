@@ -14591,16 +14591,9 @@ KTN.pages['p90-17'] = function () {
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
     }
+    /* 種類＝絞り込みの帯の選択欄（2026-12-23）。特集（軸）の設定では、作品・クリエイターは選べない */
     var kn = $('p9017Kind');
-    if (kn) Array.prototype.forEach.call(kn.querySelectorAll('[data-kind]'), function (b) {
-      var dk = b.getAttribute('data-kind');
-      var on = dk === kind;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-      var noAxis = pane === 'axis' && (dk === 'work' || dk === 'creator');
-      b.disabled = noAxis;
-      b.setAttribute('aria-disabled', noAxis ? 'true' : 'false');
-    });
+    if (kn) { kn.value = kind; Array.prototype.forEach.call(kn.options, function (o) { o.disabled = pane === 'axis' && (o.value === 'work' || o.value === 'creator'); }); }
     /* 空状態ブロック（#p9017-noaxis）の文言は作品／クリエイターで出し分ける（追174-196）。 */
     var NOAXIS = {
       work:    { label: '作品',       en: 'Work',    rank: 'P10-5-1' },
@@ -14949,9 +14942,8 @@ KTN.pages['p90-17'] = function () {
     pane = b.getAttribute('data-pane'); syncPane();
   });
   var kindTab = $('p9017Kind');
-  if (kindTab) kindTab.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-kind]'); if (!b) return;
-    kind = b.getAttribute('data-kind'); syncPane();
+  if (kindTab) kindTab.addEventListener('change', function () {
+    kind = kindTab.value; syncPane();
     renderPicksLite();
   });
   syncPane();

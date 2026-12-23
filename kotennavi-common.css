@@ -10032,12 +10032,12 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
    案内メール・差し戻し連絡メールでも再利用する（2026-08-09）。 */
 
 /* タブ（未処理・処理中／処理完了・.p315-tab-nav と同値のページ専用ネームスペース） */
-/* 管理画面のタブ（共通・2026-12-23 に P90-9 型〔.p909-tab-*〕と P90-17 の種類〔.p9017-kind〕を同じ定義にまとめた＝間隔と見た目を1つに。名前の付け直しは React に移すとき） */
-.p902-tab-nav,.p909-tab-nav,.p9017-kind{display:flex;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
-.p902-tab-nav::-webkit-scrollbar,.p909-tab-nav::-webkit-scrollbar,.p9017-kind::-webkit-scrollbar{display:none}
-.p902-tab-btn,.p909-tab-btn,.p9017-kind__btn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 16px;font-family:var(--fn);font-size:.82rem;font-weight:400;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
-.p902-tab-btn:hover:not(.is-active),.p909-tab-btn:hover:not(.is-active),.p9017-kind__btn:hover:not(.is-active){color:var(--ink)}
-.p902-tab-btn.is-active,.p909-tab-btn.is-active,.p9017-kind__btn.is-active{color:var(--page-accent,#3a4a5a);border-bottom-color:var(--page-accent,#3a4a5a);font-weight:600}
+/* 管理画面のタブ（共通・2026-12-23 に P90-9 型〔.p909-tab-*〕を同じ定義にまとめた。P90-17 の種類は絞り込みの帯の選択欄に変えた＝間隔と見た目を1つに。名前の付け直しは React に移すとき） */
+.p902-tab-nav,.p909-tab-nav{display:flex;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;margin-bottom:16px}
+.p902-tab-nav::-webkit-scrollbar,.p909-tab-nav::-webkit-scrollbar{display:none}
+.p902-tab-btn,.p909-tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 16px;font-family:var(--fn);font-size:.82rem;font-weight:400;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:-2px;transition:color .15s;white-space:nowrap}
+.p902-tab-btn:hover:not(.is-active),.p909-tab-btn:hover:not(.is-active){color:var(--ink)}
+.p902-tab-btn.is-active,.p909-tab-btn.is-active{color:var(--page-accent,#3a4a5a);border-bottom-color:var(--page-accent,#3a4a5a);font-weight:600}
 .p902-tab-btn.is-active .ktn-count--pill,.p909-tab-btn.is-active .ktn-count--pill{background:var(--page-accent,#3a4a5a);color:#fff;font-weight:600}   /* 選んでいるタブの件数はロールの色の塗り（CLAUDE.md カウンター共通ルール） */
 .p902-tab-btn[hidden]{display:none}   /* 担当で出さないタブ（P90-21 の LIAISON+ など）。display の指定が hidden に勝たないように（2026-11-17） */
 .p902-tab-panel[hidden]{display:none}
@@ -10354,15 +10354,9 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
    さらに内部タブ（.p902-tab-nav＝エリア／ジャンル／…）を持つ。**タブが2階層になるので、
    外側は下線タブ（.p902-tab-nav / .p315-tab-nav と同じ見た目）を使わない**＝同じ形だと
    どちらがページの切替でどちらが一覧の絞り込みか読めなくなる。外側はセグメント（囲み）にする。 */
-.p9017-maintab{display:flex;gap:4px;padding:4px;background:var(--tag-bg);border:1px solid var(--border);border-radius:4px}
-.p9017-maintab__btn{flex:1 1 0;background:none;border:none;border-radius:3px;padding:10px 14px;font-family:var(--fn);font-size:.84rem;font-weight:500;color:var(--muted);cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
-.p9017-maintab__btn:hover:not(.is-active){color:var(--ink)}
-.p9017-maintab__btn.is-active{background:#fff;color:var(--page-accent);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 
 /* 種別セレクタ（検索の設定タブの中・展覧会／作品／クリエイター／ギャラリー）。
    こちらは一覧の切替ではなく「どの検索の設定を見るか」なので下線タブを使う（内部タブと同列の粒度）。 */
-/* 特集（軸）の設定タブに入った状態では作品／クリエイターは選べない（追174-197・.ktn-op-btn:disabledと同じ表現） */
-.p9017-kind__btn:disabled{opacity:.4;cursor:not-allowed}
 
 /* ピックアップマスタの一覧（P90-17 検索の設定タブ）＝追174-90 追記2 */
 .p9017-picks-table th,.p9017-picks-table td{vertical-align:top}
@@ -14608,7 +14602,7 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 /* P90-12 のタブの「申込＋取引中」の印：選んでいるタブでも同じ見た目（選択で色が変わると別の数に見えるため）。色は行の「申込・取引中」と同じブランド青（2026-11-03） */
 .p9012-tab-legend{margin:-8px 0 12px;font-size:.74rem;line-height:1.8;color:var(--muted)}
 /* 管理者のページの下線タブ（.p902-tab-nav・P90-2／3／4／5／11／12／13／17／21）も、スマホの幅では折り返してすべて見せる（.p909-tab-nav と同じ・2026-11-03） */
-@media (max-width:540px){.p902-tab-nav,.p909-tab-nav,.p9017-kind{flex-wrap:wrap;overflow-x:visible}.p902-tab-btn,.p909-tab-btn,.p9017-kind__btn{padding-left:10px;padding-right:10px}}   /* 管理画面のタブはスマホの幅で折り返して、すべてのタブを見せる（3つの定義をまとめた・2026-12-23） */
+@media (max-width:540px){.p902-tab-nav,.p909-tab-nav{flex-wrap:wrap;overflow-x:visible}.p902-tab-btn,.p909-tab-btn{padding-left:10px;padding-right:10px}}   /* 管理画面のタブはスマホの幅で折り返して、すべてのタブを見せる（3つの定義をまとめた・2026-12-23） */
 .p9012-works-note{margin:0 0 10px;font-size:.78rem;line-height:1.7;color:var(--muted)}   /* P90-12 出品作品のタブの説明（2026-11-03） */
 /* P90-12 展覧会の作品（行の下のアコーディオン）・作品で探したときの件数（2026-11-03） */
 .p9012-wrow[hidden]{display:none}
@@ -14633,8 +14627,8 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 /* 下線のタブ（.p315-tab-nav・.p314-tabs・.p902-tab-nav・.p909-tab-nav）の選んだタブの下線（2026-11-04）。
    タブの列は横に送れるよう overflow-x:auto にしていて、選んだタブの下線（margin-bottom:-2px で列の下の線に重ねていた）が列の枠で切られ、
    パソコンの幅では見えていなかった（スマホの幅は折り返しで overflow を外したので見えていた）。列の下の線を内側の影で描き、タブの下線をその上に重ねる＝どの幅でも見える */
-.p315-tab-nav,.p314-tabs,.p902-tab-nav,.p909-tab-nav,.p9017-kind{border-bottom:0;box-shadow:inset 0 -2px 0 var(--border)}
-.p315-tab-btn,.p314-tab,.p902-tab-btn,.p909-tab-btn,.p9017-kind__btn{margin-bottom:0}
+.p315-tab-nav,.p314-tabs,.p902-tab-nav,.p909-tab-nav{border-bottom:0;box-shadow:inset 0 -2px 0 var(--border)}
+.p315-tab-btn,.p314-tab,.p902-tab-btn,.p909-tab-btn{margin-bottom:0}
 .p9013-bd__link{margin:10px 0 0;font-size:.78rem}   /* P90-13 内訳：この作品の出品を見る（P90-12・2026-11-04） */
 /* 理由のモーダルの「選ぶ欄」（KTN.adminDelete の o.choice・2026-11-04） */
 .ktn-admin-choice{display:flex;align-items:flex-start;gap:6px;margin:6px 0 0;font-size:.82rem;line-height:1.7}
