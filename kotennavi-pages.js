@@ -32528,7 +32528,7 @@ KTN.pages['p90-12'] = function () {
   nav.classList.add('p9012-tabs');
   nav.innerHTML = TABS.map(function (t, i) { return '<button type="button" class="p902-tab-btn' + (i ? '' : ' is-active') + '" role="tab" data-tab="' + t[0] + '" aria-selected="' + (i ? 'false' : 'true') + '"><span class="p9012-tab__main">' + t[1] + openOf(t[0]) + '</button>'; }).join('');
   /* タブの数字の説明（すぐ下に1行・2026-11-03） */
-  nav.insertAdjacentHTML('afterend', '<p class="p9012-tab-legend">LIAISON+ の展覧会を、作品の販売期間で分けています。販売期間中＝いま購入の申込を受け付けている／開始前＝販売期間がまだ始まっていない／終了＝販売期間が終わった（終わったあとも続いている取引は、このタブで見ます）。<br>2段目の数字：未終了の取引＝順番を待っている申込と取引中の取引。事務局が対応する取引の件（取引の相談・発送期限の超過・支払いの異議・止めている申込）は取引管理（P90-13）で扱い、ここでは作品の行の「取引管理で操作 →」と、展覧会の「取引管理 →」の赤い形で分かります。</p>');
+  nav.insertAdjacentHTML('afterend', '<p class="p9012-tab-legend">LIAISON+ の展覧会を、作品の販売期間で分けています。販売期間中＝いま購入の申込を受け付けている／開始前＝販売期間がまだ始まっていない／終了＝販売期間が終わった（終わったあとも続いている取引は、このタブで見ます）。<br>2段目の数字：未終了の取引＝順番を待っている申込と取引中の取引。事務局の対応が要る取引（取引の相談・発送期限の超過・支払いの異議・止めている申込）は取引管理（P90-13）で扱い、ここでは作品の行の「取引管理で操作 →」と、展覧会の「取引管理 →」の赤い形で分かります。</p>');
   host.innerHTML = TABS.map(function (t, i) {
     return '<div class="p902-tab-panel" role="tabpanel" data-panel="' + t[0] + '"' + (i ? ' hidden' : '') + '>' +
       '<div class="p319-toolbar"><div class="p319-toolbar__filters" data-cm="filters"></div><p class="ktn-count ktn-count--result" data-cm="count"></p></div>' +
