@@ -8264,8 +8264,6 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p514-modal{background:#fff;border-radius:6px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,.18);overflow:hidden}
 .p514-modal__head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
 .p514-modal__title{font-family:var(--fn);font-size:.9rem;font-weight:600;color:var(--ink)}
-.p514-modal__close{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1rem;padding:2px 6px;border-radius:3px;transition:color .12s;line-height:1}
-.p514-modal__close:hover{color:var(--ink)}
 .p514-modal__body{padding:20px}
 
 .p514-modal__desc{font-family:var(--fn);font-size:.75rem;color:var(--muted);line-height:1.75;margin-top:8px}
@@ -8590,9 +8588,9 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p515-modal{background:#fff;border-radius:6px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,.18);overflow:hidden}
 .p515-modal__head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
 .p515-modal__title{font-family:var(--fn);font-size:.9rem;font-weight:600;color:var(--ink)}
-/* パネル・モーダルを閉じる「×」（共通・2026-12-23 に取引のモーダル・P4-14 の選択の2種類を1つの定義に） */
-.p515-modal__close,.p414-picker__close{flex:0 0 auto;min-width:26px;height:26px;padding:0 6px;background:none;border:none;border-radius:4px;font-size:1rem;line-height:1;color:var(--muted);cursor:pointer;transition:background .12s,color .12s}
-.p515-modal__close:hover,.p414-picker__close:hover{background:var(--paper);color:var(--ink)}
+/* パネル・モーダルを閉じる「×」（共通・2026-12-23 に取引のモーダル・P5-14 のモーダル・P4-14 の選択の3種類を1つの定義に） */
+.p515-modal__close,.p514-modal__close,.p414-picker__close{flex:0 0 auto;min-width:26px;height:26px;padding:0 6px;background:none;border:none;border-radius:4px;font-size:1rem;line-height:1;color:var(--muted);cursor:pointer;transition:background .12s,color .12s}
+.p515-modal__close:hover,.p514-modal__close:hover,.p414-picker__close:hover{background:var(--paper);color:var(--ink)}
 .p2-12-add-panel__close{font-size:.75rem;color:var(--muted);background:none;border:none;cursor:pointer;padding:2px 6px;border-radius:3px}   /* 文字の「閉じる」（× ではない） */
 .p2-12-add-panel__close:hover{background:rgba(0,0,0,.06);color:var(--ink)}
 .p515-modal__body{padding:20px}
@@ -9794,14 +9792,6 @@ body.p4-15-page{--page-accent:#8b5e3c}
 /* 下書きのアクション行はトグルが無い。「下書きを破棄」＋「編集を再開 →」を右にまとめて隣接配置（破棄が再開の左横） */
 .p314-item__actions--draft{justify-content:flex-end}
 /* 削除／下書き破棄 確認モーダル（p3-14/p4-14 共有・破壊操作の confirm。.p515-modal と同レシピ） */
-.p314-del-modal{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:20px}
-.p314-del-modal[hidden]{display:none}
-.p314-del-modal__bg{position:absolute;inset:0;background:rgba(0,0,0,.48)}
-.p314-del-modal__panel{position:relative;background:#fff;border-radius:6px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,.18);padding:22px 22px 20px}
-.p314-del-modal__title{font-family:var(--fn);font-size:.98rem;font-weight:700;color:var(--ink);margin:0 0 12px}
-.p314-del-modal__desc{font-family:var(--fn);font-size:.82rem;color:#333a41;line-height:1.8;margin:0}
-.p314-del-modal__name{display:block;font-family:var(--fs);font-size:.92rem;font-weight:600;color:var(--ink);margin-bottom:6px}
-.p314-del-modal__actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 .p314-item__side{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 /* 一覧の販売状態＋価格表示（.p314-item__last 系）は廃止（2026-07-20 詳細の出品歴内へ集約） */
 /* 登録日・更新日（p5-1 .p5-1-watch-date と同レシピ＝さりげなく右下） */
@@ -9940,14 +9930,23 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
 .p319-item__dates-text{font-family:var(--fm);font-size:.54rem;color:var(--accent);opacity:.72;letter-spacing:.04em;margin-left:auto}
 .p319-item__dates-sep{margin:0 5px;opacity:.6}
 .p319-item__actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:8px 14px;border-top:1px solid var(--border)}
-.p319-del-modal{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:20px}
-.p319-del-modal[hidden]{display:none}
-.p319-del-modal__bg{position:absolute;inset:0;background:rgba(0,0,0,.48)}
-.p319-del-modal__panel{position:relative;background:#fff;border-radius:6px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,.18);padding:22px 22px 20px}
-.p319-del-modal__title{font-family:var(--fn);font-size:.98rem;font-weight:700;color:var(--ink);margin:0 0 12px}
-.p319-del-modal__desc{font-family:var(--fn);font-size:.82rem;color:#333a41;line-height:1.8;margin:0}
-.p319-del-modal__name{display:block;font-family:var(--fs);font-size:.92rem;font-weight:600;color:var(--ink);margin-bottom:6px}
-.p319-del-modal__actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.p319-del-modal,.p314-del-modal{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:20px}
+.p319-del-modal[hidden],.p314-del-modal[hidden]{display:none}
+.p319-del-modal__bg,.p314-del-modal__bg{position:absolute;inset:0;background:rgba(0,0,0,.48)}
+.p319-del-modal__panel,.p314-del-modal__panel{position:relative;background:#fff;border-radius:6px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,.18);padding:22px 22px 20px}
+.p319-del-modal__title,.p314-del-modal__title{font-family:var(--fn);font-size:.98rem;font-weight:700;color:var(--ink);margin:0 0 12px}
+.p319-del-modal__desc,.p314-del-modal__desc{font-family:var(--fn);font-size:.82rem;color:#333a41;line-height:1.8;margin:0}
+.p319-del-modal__name,.p314-del-modal__name{display:block;font-family:var(--fs);font-size:.92rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+.p319-del-modal__actions,.p314-del-modal__actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+/* モーダルの枠（共通・2026-12-23 に P2-11・P3-15・P2-12・削除の確認・取引・P5-14・共通の確認のモーダルの見た目を1つに＝背景の暗さ・角の丸み 6px・影・題 .98rem/700・本文 .82rem・ボタンの間隔 10px。
+   見出しの帯が無い形と、帯がある形〔取引・P5-14〕の2つの作りは残す。幅・中の欄〔理由・注意・チェック〕はページのクラスが持つ。名前の付け直しは React に移すとき） */
+.p211-modal__overlay,.p319-del-modal__bg,.p314-del-modal__bg,.p315-modal__bg,.p2-12-modal__bg{background:rgba(0,0,0,.48)}
+.p211-modal__box,.p319-del-modal__panel,.p314-del-modal__panel,.p315-modal__box,.p2-12-modal__box,.p515-modal,.p514-modal{background:#fff;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.18)}
+.p211-modal__box,.p319-del-modal__panel,.p314-del-modal__panel,.p315-modal__box,.p2-12-modal__box{padding:22px 22px 20px}
+.p211-modal__title,.p319-del-modal__title,.p314-del-modal__title,.p315-modal__title,.p2-12-modal__title,.p515-modal__title,.p514-modal__title,.ktn-confirm-modal__title{font-family:var(--fn);font-size:.98rem;font-weight:700;color:var(--ink)}
+.p211-modal__title,.p319-del-modal__title,.p314-del-modal__title,.p315-modal__title,.p2-12-modal__title{margin:0 0 12px}
+.p319-del-modal__desc,.p314-del-modal__desc,.p315-modal__body,.p515-modal__desc,.p514-modal__desc,.ktn-confirm-modal__msg{font-family:var(--fn);font-size:.82rem;line-height:1.8;color:var(--ink)}
+.p211-modal__foot,.p319-del-modal__actions,.p314-del-modal__actions,.p315-modal__foot,.p2-12-modal__foot,.p515-modal__foot,.p514-modal__foot,.ktn-confirm-modal__foot{display:flex;justify-content:flex-end;gap:10px}
 /* ── 新規作成の重複確認モーダル（.p319-del-modal のシェルを共用・リスト部のみ追加） ── */
 .p319-dup-modal .p319-del-modal__panel{max-width:460px}
 .p319-dup-modal__list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto}
