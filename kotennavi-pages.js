@@ -3204,6 +3204,23 @@ function ktnFoldSet(b, open) {
 function ktnSearchOn(el, fn) { if (!el) return; el.addEventListener('change', fn); el.addEventListener('search', fn); }
 /* 開け閉めの矢印（共通・2026-12-23）＝管理の表の「詳細 ∨」と同じ形。aria-expanded="true" の要素の中に置くと上向きに回る（common.css） */
 var KTN_FOLD_ARR = '<svg class="ktn-fold__arr" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" width="12" height="12" aria-hidden="true"><path d="M3.5 5.25 7 8.75l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* 「もっと見る」の開け閉め（共通・2026-12-23 ユーザー判断＝どのページも「もっと見る ⇄ 閉じる」で開け閉めできる形に。前は P3・P4 の見出しが押すと開いてボタンが消える形で、同じ処理が7か所に重なっていた）。
+   btn を押すと、text の is-expanded を付け外しし、ボタンの文字（span があればその中・無ければ最初の文字）と矢印の向き（.is-expanded）・aria-expanded を変える。
+   opts.checkShort＝文が短くて全部見えているときはボタンを出さない（そのとき opts.onShort）。opts.onToggle(expanded)＝開け閉めのあとに呼ぶ */
+function ktnMoreToggle(btn, text, opts) {
+  opts = opts || {};
+  if (!btn || !text) return;
+  if (opts.checkShort && text.scrollHeight <= text.clientHeight) { btn.style.display = 'none'; if (opts.onShort) opts.onShort(); return; }
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', function () {
+    var ex = text.classList.toggle('is-expanded'), t = ex ? '閉じる' : 'もっと見る';
+    btn.classList.toggle('is-expanded', ex); btn.setAttribute('aria-expanded', ex ? 'true' : 'false');
+    var sp = btn.querySelector('span');
+    if (sp) sp.textContent = t;
+    else { for (var i = 0; i < btn.childNodes.length; i++) { if (btn.childNodes[i].nodeType === 3 && btn.childNodes[i].nodeValue.trim()) { btn.childNodes[i].nodeValue = t + ' '; break; } } }
+    if (opts.onToggle) opts.onToggle(ex);
+  });
+}
 function ktnRowFold(cols, bodyId, label, cls) {
   var open = !!window.ktnFoldOpen[bodyId];
   return '<tr class="p9013-trow' + (cls || '') + '"><td colspan="' + cols + '"><button type="button" class="ktn-fold ktn-fold--sub p9013-bd-btn" aria-expanded="' + open + '" aria-controls="' + bodyId + '"><span>' + (label || '詳細') + '</span>' +
@@ -4515,18 +4532,7 @@ KTN.pages['p3'] = function () {
   }
   document.fonts.ready.then(function(){
     if (!bioText || !bioToggle || !bioLink) return;
-    if (bioText.scrollHeight <= bioText.clientHeight) {
-      // clampが効いていない（短いテキスト）→ toggle不要・リンクを直接表示
-      bioToggle.style.display = 'none';
-      bioLink.classList.add('is-visible');
-    } else {
-      // clamp効いている → toggleクリックで展開
-      bioToggle.addEventListener('click', function(){
-        bioText.classList.add('is-expanded');
-        bioToggle.style.display = 'none';
-        bioLink.classList.add('is-visible');
-      });
-    }
+    ktnMoreToggle(bioToggle, bioText, { checkShort: true, onShort: function () { bioLink.classList.add('is-visible'); }, onToggle: function (ex) { bioLink.classList.toggle('is-visible', ex); } });   /* 開け閉め（共通・2026-12-23） */
   });
 
   // 3. 写真ライトボックス
@@ -5031,16 +5037,7 @@ KTN.pages['p3-1'] = function () {
     var bioText   = document.getElementById('p3HeadBioText');
     var bioLink   = document.getElementById('p3HeadBioProfileLink');
     if (!bioText || !bioToggle || !bioLink) return;
-    if (bioText.scrollHeight <= bioText.clientHeight) {
-      bioToggle.style.display = 'none';
-      bioLink.classList.add('is-visible');
-    } else {
-      bioToggle.addEventListener('click', function(){
-        bioText.classList.add('is-expanded');
-        bioToggle.style.display = 'none';
-        bioLink.classList.add('is-visible');
-      });
-    }
+    ktnMoreToggle(bioToggle, bioText, { checkShort: true, onShort: function () { bioLink.classList.add('is-visible'); }, onToggle: function (ex) { bioLink.classList.toggle('is-visible', ex); } });   /* 開け閉め（共通・2026-12-23） */
   });
 
   // 4. フィルター絞り込み
@@ -5192,16 +5189,7 @@ KTN.pages['p3-2'] = function () {
     var bioText   = document.getElementById('p3HeadBioText');
     var bioLink   = document.getElementById('p3HeadBioProfileLink');
     if (!bioText || !bioToggle || !bioLink) return;
-    if (bioText.scrollHeight <= bioText.clientHeight) {
-      bioToggle.style.display = 'none';
-      bioLink.classList.add('is-visible');
-    } else {
-      bioToggle.addEventListener('click', function(){
-        bioText.classList.add('is-expanded');
-        bioToggle.style.display = 'none';
-        bioLink.classList.add('is-visible');
-      });
-    }
+    ktnMoreToggle(bioToggle, bioText, { checkShort: true, onShort: function () { bioLink.classList.add('is-visible'); }, onToggle: function (ex) { bioLink.classList.toggle('is-visible', ex); } });   /* 開け閉め（共通・2026-12-23） */
   });
 
   // 4. 記事フィルター絞り込み
@@ -5338,16 +5326,7 @@ KTN.pages['p3-3'] = function () {
     var bioText   = document.getElementById('p3HeadBioText');
     var bioLink   = document.getElementById('p3HeadBioProfileLink');
     if (!bioText || !bioToggle || !bioLink) return;
-    if (bioText.scrollHeight <= bioText.clientHeight) {
-      bioToggle.style.display = 'none';
-      bioLink.classList.add('is-visible');
-    } else {
-      bioToggle.addEventListener('click', function(){
-        bioText.classList.add('is-expanded');
-        bioToggle.style.display = 'none';
-        bioLink.classList.add('is-visible');
-      });
-    }
+    ktnMoreToggle(bioToggle, bioText, { checkShort: true, onShort: function () { bioLink.classList.add('is-visible'); }, onToggle: function (ex) { bioLink.classList.toggle('is-visible', ex); } });   /* 開け閉め（共通・2026-12-23） */
   });
 
   // 5. 作品フィルター絞り込み・並べ替え
@@ -5500,16 +5479,7 @@ KTN.pages['p4'] = function () {
   }
   document.fonts.ready.then(function(){
     if (!bioText || !bioToggle || !bioLink) return;
-    if (bioText.scrollHeight <= bioText.clientHeight) {
-      bioToggle.style.display = 'none';
-      bioLink.classList.add('is-visible');
-    } else {
-      bioToggle.addEventListener('click', function(){
-        bioText.classList.add('is-expanded');
-        bioToggle.style.display = 'none';
-        bioLink.classList.add('is-visible');
-      });
-    }
+    ktnMoreToggle(bioToggle, bioText, { checkShort: true, onShort: function () { bioLink.classList.add('is-visible'); }, onToggle: function (ex) { bioLink.classList.toggle('is-visible', ex); } });   /* 開け閉め（共通・2026-12-23） */
   });
 
   // 3. 写真ライトボックス
@@ -5867,16 +5837,7 @@ KTN.pages['p4-1'] = function () {
     var bioText   = document.getElementById('p4HeadBioText');
     var bioLink   = document.getElementById('p4HeadBioProfileLink');
     if (!bioText || !bioToggle || !bioLink) return;
-    if (bioText.scrollHeight <= bioText.clientHeight) {
-      bioToggle.style.display = 'none';
-      bioLink.classList.add('is-visible');
-    } else {
-      bioToggle.addEventListener('click', function(){
-        bioText.classList.add('is-expanded');
-        bioToggle.style.display = 'none';
-        bioLink.classList.add('is-visible');
-      });
-    }
+    ktnMoreToggle(bioToggle, bioText, { checkShort: true, onShort: function () { bioLink.classList.add('is-visible'); }, onToggle: function (ex) { bioLink.classList.toggle('is-visible', ex); } });   /* 開け閉め（共通・2026-12-23） */
   });
 
   // 4. フィルター絞り込み
@@ -6020,16 +5981,7 @@ KTN.pages['p4-2'] = function () {
     var bioText   = document.getElementById('p4HeadBioText');
     var bioLink   = document.getElementById('p4HeadBioProfileLink');
     if (!bioText || !bioToggle || !bioLink) return;
-    if (bioText.scrollHeight <= bioText.clientHeight) {
-      bioToggle.style.display = 'none';
-      bioLink.classList.add('is-visible');
-    } else {
-      bioToggle.addEventListener('click', function(){
-        bioText.classList.add('is-expanded');
-        bioToggle.style.display = 'none';
-        bioLink.classList.add('is-visible');
-      });
-    }
+    ktnMoreToggle(bioToggle, bioText, { checkShort: true, onShort: function () { bioLink.classList.add('is-visible'); }, onToggle: function (ex) { bioLink.classList.toggle('is-visible', ex); } });   /* 開け閉め（共通・2026-12-23） */
   });
 
   // 4. 記事フィルター絞り込み
@@ -6483,11 +6435,7 @@ KTN.pages['p5'] = function () {
       var bioText   = document.getElementById('p5HeadBioText');
       var bioToggle = document.getElementById('p5HeadBioToggle');
       if (!bioText || !bioToggle) return;
-      bioToggle.addEventListener('click', function () {
-        var expanded = bioText.classList.toggle('is-expanded');
-        bioToggle.classList.toggle('is-expanded', expanded);
-        bioToggle.querySelector('span') && (bioToggle.querySelector('span').textContent = expanded ? '閉じる' : 'もっと見る');
-      });
+      ktnMoreToggle(bioToggle, bioText);   /* 開け閉め（共通・2026-12-23） */
     }());
 
     // 初期描画
