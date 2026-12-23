@@ -4196,8 +4196,9 @@ top:calc(var(--dh,32px) + var(--hh,50px));
 .p811-body{min-height:180px}
 .p811-photos{display:flex;flex-wrap:wrap;gap:10px}
 .p811-photo{position:relative;width:110px;height:110px;border-radius:4px;border:1px solid var(--border);overflow:hidden}
-.p811-photo__remove{position:absolute;top:4px;right:4px;width:22px;height:22px;border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.p811-photo__remove:hover{background:rgba(0,0,0,.75)}
+/* 画像の上に重ねる「×」（共通・2026-12-23 に P8-11 の写真と取引のコメントの画像の2種類を1つの定義に＝濃い丸・白い ×） */
+.p811-photo__remove,.p515-comments__preview-del{position:absolute;top:4px;right:4px;width:22px;height:22px;border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.p811-photo__remove:hover,.p515-comments__preview-del:hover{background:rgba(0,0,0,.75)}
 .p811-photo-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:110px;height:110px;border:1px dashed var(--border);border-radius:4px;color:var(--muted);font-family:var(--fn);font-size:.68rem;cursor:pointer;transition:border-color .15s,color .15s}
 .p811-photo-add:hover{border-color:var(--page-accent);color:var(--page-accent)}
 
@@ -6650,8 +6651,6 @@ body.p6-dark.p6-plus{
 .p2-12-add-panel[hidden]{display:none}
 .p2-12-add-panel__head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#f0f4f8;border-bottom:1px solid var(--border)}
 .p2-12-add-panel__head-title{font-size:.75rem;font-weight:700;color:var(--ink)}
-.p2-12-add-panel__close{font-size:.75rem;color:var(--muted);background:none;border:none;cursor:pointer;padding:2px 6px;border-radius:3px}
-.p2-12-add-panel__close:hover{background:rgba(0,0,0,.06);color:var(--ink)}
 .p2-12-candidate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px}
 .p2-12-candidate-card{position:relative;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .p2-12-candidate-card:hover:not(.is-added){border-color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.08)}
@@ -8522,7 +8521,6 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p515-comments__preview{position:relative;display:inline-block;width:64px;height:64px;align-self:flex-start}
 .p515-comments__preview[hidden]{display:none}
 .p515-comments__preview-img{width:100%;height:100%;object-fit:cover;border-radius:4px;border:1px solid var(--border)}
-.p515-comments__preview-del{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 @media (max-width:540px){
   .p515-comments__form-row{flex-wrap:wrap}
   .p515-comments__input{flex:1 1 100%;width:100%}
@@ -8592,8 +8590,9 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p515-modal{background:#fff;border-radius:6px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,.18);overflow:hidden}
 .p515-modal__head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
 .p515-modal__title{font-family:var(--fn);font-size:.9rem;font-weight:600;color:var(--ink)}
-.p515-modal__close{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1rem;padding:2px 6px;border-radius:3px;transition:color .12s;line-height:1}
-.p515-modal__close:hover{color:var(--ink)}
+/* パネル・モーダルを閉じる「×」（共通・2026-12-23 に取引のモーダル・P4-14 の選択・P2-12 の追加のパネルの3種類を1つの定義に） */
+.p515-modal__close,.p414-picker__close,.p2-12-add-panel__close{flex:0 0 auto;min-width:26px;height:26px;padding:0 6px;background:none;border:none;border-radius:4px;font-size:1rem;line-height:1;color:var(--muted);cursor:pointer;transition:background .12s,color .12s}
+.p515-modal__close:hover,.p414-picker__close:hover,.p2-12-add-panel__close:hover{background:var(--paper);color:var(--ink)}
 .p515-modal__body{padding:20px}
 .p515-modal__desc{font-family:var(--fn);font-size:.88rem;color:var(--ink);line-height:1.75;margin:0}
 .p515-modal__warn{font-size:.78rem;color:#b43c14;margin-top:8px;line-height:1.6}
@@ -9385,8 +9384,9 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .p211-tag-area{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border:1px solid var(--border);border-radius:4px;background:#fff;min-height:44px;cursor:text;transition:border-color .12s}
 .p211-tag-area:focus-within{border-color:#2a7fa8}
 .p211-tag{display:inline-flex;align-items:center;gap:4px;background:#eef5fa;border:1px solid #c4dcee;border-radius:3px;padding:2px 8px 2px 10px;font-size:.75rem;color:#1a4a6a;white-space:nowrap}
-.p211-tag__del{background:none;border:none;padding:0;cursor:pointer;color:#2a7fa8;font-size:.9em;line-height:1;display:flex;align-items:center}
-.p211-tag__del:hover{color:#c0392b}
+/* 一覧の中で消す「×」（共通・2026-12-23 にタグ・画像の行・ブロック・除外の行の4種類を1つの定義に。押せる色は薄い文字・重ねると赤） */
+.p211-tag__del,.p211-img-uploaded__del,.p711-block__del,.p211-exc-row__del{background:none;border:none;padding:2px 4px;border-radius:3px;cursor:pointer;color:var(--muted);font-size:.85rem;line-height:1;display:inline-flex;align-items:center;flex-shrink:0;transition:color .12s}
+.p211-tag__del:hover,.p211-img-uploaded__del:hover,.p711-block__del:hover,.p211-exc-row__del:hover{color:#b43c14}
 .p211-tag-input{border:none;outline:none;font-size:.82rem;font-family:inherit;color:var(--ink);background:transparent;min-width:80px;flex:1}
 .p211-tag-hint{font-size:.75rem;color:var(--muted);padding:0 2px;align-self:center}
 
@@ -9397,8 +9397,6 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .p211-img-uploaded__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .p211-img-uploaded__row{display:flex;align-items:center;gap:8px}
 .p211-img-uploaded__name{font-size:.75rem;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.p211-img-uploaded__del{background:none;border:none;cursor:pointer;color:var(--muted);font-size:.9rem;padding:4px;border-radius:3px;transition:color .12s;flex-shrink:0}
-.p211-img-uploaded__del:hover{color:#c0392b}
 .p211-img-caption{width:100%;box-sizing:border-box;padding:6px 9px;border:1px solid var(--border);border-radius:4px;font-size:.75rem;font-family:var(--fn);color:var(--ink);background:#fff;transition:border-color .12s}
 .p211-img-caption::placeholder{color:var(--muted)}
 .p211-img-caption:focus{outline:none;border-color:#2a7fa8}
@@ -9460,8 +9458,6 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .p211-exc-row input:focus{outline:none;border-color:#2a7fa8}
 .p211-exc-row .p211-select{width:auto}
 .p211-exc-row__sep{font-size:.8rem;color:var(--muted)}
-.p211-exc-row__del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:4px 6px;line-height:1}
-.p211-exc-row__del:hover{color:#b43c14}
 
 /* 開催スケジュール詳細：日別カレンダー（ハイブリッド＝基本ルールを下地に個別日をクリックで上書き） */
 .p211-sched-cal{margin-top:12px;border:1px solid var(--border);border-radius:6px;padding:14px}
@@ -9695,8 +9691,7 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .p711-block__handle{cursor:grab;color:var(--muted);font-size:.9rem;line-height:1;user-select:none}
 .p711-block__handle:active{cursor:grabbing}
 .p711-block__tag{font-family:var(--fm);font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--page-accent,#2a5f7a)}
-.p711-block__del{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.8rem;line-height:1;padding:2px 4px}
-.p711-block__del:hover{color:#b43c14}
+.p711-block__del{margin-left:auto}   /* 見た目は共通の「×」（.p211-tag__del の定義） */
 .p711-block__body{padding:12px}
 .p711-block__subtitle{margin-bottom:8px;font-family:var(--fs);font-size:.92rem;font-weight:600}
 .p711-pair-imgs{display:flex;gap:10px;margin-bottom:8px}
@@ -9871,8 +9866,6 @@ a.p314-hist__name:hover{color:var(--page-accent)}
 .p414-picker__panel{position:relative;width:100%;max-width:420px;background:#fff;border:1px solid var(--border);border-top:3px solid var(--page-accent,var(--accent));border-radius:4px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:22px 24px 24px}
 .p414-picker__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .p414-picker__title{margin:0;font-family:var(--fn);font-size:1rem;font-weight:700;color:var(--ink)}
-.p414-picker__close{flex:0 0 auto;width:26px;height:26px;background:none;border:none;font-size:1rem;line-height:1;color:var(--muted);cursor:pointer;border-radius:4px}
-.p414-picker__close:hover{background:var(--paper);color:var(--ink)}
 .p414-picker__desc{margin:8px 0 14px;font-size:.78rem;line-height:1.7;color:var(--muted)}
 .p414-picker__search{position:relative;display:flex;align-items:center}
 .p414-picker__search-icon{position:absolute;left:11px;color:var(--muted);pointer-events:none}
