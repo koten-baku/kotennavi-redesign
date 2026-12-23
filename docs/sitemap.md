@@ -300,19 +300,19 @@
 | P90-7 | 管理者-クリエイター管理（登録済みのページを探して編集・クローン・非公開・削除。全件を20件ずつ。新規・クローンは P3-11 の ?mode=new｜clone） |  |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-7.html | Fix済 |
 | P90-8 | 管理者-ギャラリー管理（登録済みのページを探して編集・クローン・非公開・削除。全件を20件ずつ。新規・クローンは P4-11 の ?mode=new｜clone） |  |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-8.html | Fix済 |
 | P90-9 | 管理者-メールテンプレート管理 |  |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-9.html | 調整中 |
-| P90-10 | 管理者-リエゾンプラスダッシュボード | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-10.html | 調整中 |
+| P90-10 | 管理者-リエゾンプラスダッシュボード | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-10.html | Fix済 |
 | P90-11 | 管理者-リエゾンプラス機能申込管理 | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-11.html | Fix済 |
 | P90-11-1 | 管理者-リエゾンプラス機能申込審査 | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-11-1.html | Fix済 |
-| P90-12 | 管理者-リエゾンプラスコンソール（LIAISON+ の展覧会を進行中・開始前・終了で＋すべての作品・2026-11-02 作り直し） | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-12.html | 調整中 |
+| P90-12 | 管理者-リエゾンプラスコンソール（LIAISON+ の展覧会を進行中・開始前・終了で＋すべての作品・2026-11-02 作り直し） | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-12.html | Fix済 |
 | P90-13 | 管理者-取引管理（2026-11-09 に「取引デスク」から改名＝出品者の取引デスク P3-16／P4-16 と区別） | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-13.html | Fix済 |
 | P90-13-1 | 管理者-対応待ちの詳細（取引の相談・発送期限の超過・支払いの異議の内容・返信・状態・対応履歴。中身は P90-21-1 と同じ部品・2026-12-08 新設） |  |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-13-1.html | Fix済 |
-| P90-14 | 管理者-販売代金管理 | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-14.html | 調整中 |
-| P90-15 | 管理者-リエゾンプラス申込者一覧 | L+ |  |  |  |  |  | R/W | --w-article | kotennavi-p90-15.html | 調整中 |
-| P90-16 | 管理者-作品購入ユーザー一覧 | L+ |  |  |  |  |  | R/W | --w-article | kotennavi-p90-16.html | 調整中 |
+| P90-14 | 管理者-販売代金管理 | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-14.html | Fix済 |
+| P90-15 | 管理者-リエゾンプラス申込者一覧 | L+ |  |  |  |  |  | R/W | --w-article | kotennavi-p90-15.html | Fix済 |
+| P90-16 | 管理者-作品購入ユーザー一覧 | L+ |  |  |  |  |  | R/W | --w-article | kotennavi-p90-16.html | Fix済 |
 | P90-17 | 管理者-検索・特集管理 |  |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-17.html | 調整中 |
 | P90-18 | 管理者-お知らせ・やることの文言管理 |  |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-18.html | 調整中 |
 | P90-19 | 管理者-トップページの管理 |  |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-19.html | 調整中 |
-| P90-20 | 管理者-LIAISON+ の設定 | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-20.html | 調整中 |
+| P90-20 | 管理者-LIAISON+ の設定 | L+ |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-20.html | Fix済 |
 | P90-21 | 管理者-お問合わせ・報告（一般＝お問合わせ・ご要望・問題報告・修正依頼・E が対応・2026-10-28 新設。2026-12-07 に LIAISON+ の件は P90-12・P90-13 の「対応待ち」へ、A への依頼は P90-25 へ） |  |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-21.html | Fix済 |
 | P90-21-1 | 管理者-お問合わせ・報告の詳細（返信・担当・状態・履歴・2026-10-28 新設） |  |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-21-1.html | Fix済 |
 | P90-22 | 管理者-更新の記録（見守り：展覧会の更新・記事とレビュー・退会・2026-10-28 新設） |  |  |  |  |  |  | R/W | --w-detail | kotennavi-p90-22.html | 調整中 |
