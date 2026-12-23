@@ -31794,11 +31794,12 @@ KTN.pages['p90-3'] = function () {
         var t = find(mb.dataset.tagMerge);
         modal('「# ' + esc(t.tag) + '」をほかのタグにまとめる', '<p class="p211-modal__note">このタグが付いているコンテンツ（' + t.n.toLocaleString() + '件）で、このタグをまとめ先のタグに置き換えます。まとめ先が付いていなければ、まとめ先が付きます。</p>' +
           '<div class="p211-field"><label class="p211-label" for="p903TagTo">まとめ先のタグ<span class="ktn-req">必須</span></label><input class="p211-input" id="p903TagTo" list="p903TagDL" placeholder="例：油彩"></div>', 'まとめる', false, function (m) {
-          var to = m.querySelector('#p903TagTo').value.trim().replace(/^#\s*/, '');
+          var to = KTN.tagNormalize(m.querySelector('#p903TagTo').value).tag;
           if (!to) return 'まとめ先のタグを入れてください。';
           if (to === t.tag) return 'まとめ先には、ほかのタグを入れてください。';
           var from = [t.tag].concat(t.merged || []), d = find(to);
           if (d) { d.n += t.n; d.merged = (d.merged || []).concat(from); } else TAGS.push({ tag: to, n: t.n, where: t.where, merged: from });
+          var add = {}; from.forEach(function (x) { add[x] = to; }); KTN.tagAlias(add);   /* まとめた記録＝編集画面でまとめ元の言葉を入れたら、まとめ先に置き換える（KTN.tagNormalize） */
           TAGS.splice(TAGS.indexOf(t), 1);
           KTN.auditRecord('タグをまとめる', { t: 'setting', name: '# ' + t.tag }, '', '「' + t.tag + '」→「' + to + '」（' + t.n + '件）');
           render(); KTN.toast('「' + t.tag + '」を「' + to + '」にまとめました（デモ）'); return '';

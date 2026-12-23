@@ -1529,6 +1529,46 @@ PAGE_TAGS['p7'] = { search: 'p10', items: ktnComposeTags(['p6', 'p3'], [{ to: '.
 /* 検索の受け口：URL の ?f=tag:… に、タグの選択肢に無い言葉があれば、選択肢の一覧に足して返す（2026-10-14）。
    タグは自由入力なので、ページのタグから来た言葉が選択肢の例に無いことがある。選択肢を作る前に呼ぶ（作ったあとに足すと、押したときの処理が付かない）。
    本番は選択肢が「実際に使われているタグ」すべてなので、ふつうは足すものが無い */
+/* ══ タグの表記をそろえる（2026-12-23 ユーザー判断・handoff 追174-544）══
+   ① 機械的なゆれ：文字の正規化（NFKC＝全角の英数字→半角・半角のカタカナ→全角・①→1 など）と、前後・続く空白、先頭の「#」を外す。
+      ひらがなとカタカナは自動でそろえない（作品名や固有名詞に近い言葉で使い分けていることがあるため＝管理者が「まとめる」で判断する）
+   ② まとめた記録（まとめ元 → まとめ先＝P90-3 の「タグ」のタブで管理者がまとめたもの）にあれば、まとめ先に置き換える
+   本番：保存のとき（と検索のとき）に同じ規則で直す。まとめた記録はタグのデータに持つ。デモの記録は見本＋このタブで P90-3 でまとめたもの（sessionStorage） */
+KTN.TAG_ALIAS_SEED = { '抽象的': '抽象画' };
+KTN.tagAlias = function (add) {
+  var o = {}; try { o = JSON.parse(sessionStorage.getItem('ktn-tag-alias') || '{}'); } catch (e) {}
+  if (add) { Object.keys(add).forEach(function (k) { o[k] = add[k]; }); Object.keys(o).forEach(function (k) { if (add[o[k]]) o[k] = add[o[k]]; }); try { sessionStorage.setItem('ktn-tag-alias', JSON.stringify(o)); } catch (e) {} }
+  var m = {}; Object.keys(KTN.TAG_ALIAS_SEED).forEach(function (k) { m[k] = KTN.TAG_ALIAS_SEED[k]; }); Object.keys(o).forEach(function (k) { m[k] = o[k]; });
+  return m;
+};
+KTN.tagNormalize = function (v) {
+  var t = String(v || '').normalize ? String(v || '').normalize('NFKC') : String(v || '');
+  t = t.replace(/^[#＃]\s*/, '').replace(/\s+/g, ' ').trim();
+  var al = KTN.tagAlias(), to = al[t];
+  return to ? { tag: to, from: t } : { tag: t, from: '' };
+};
+/* 編集画面のタグの欄（共通・P2-11・P6-11・P7-11）：.p211-tag-area の中の入力欄で Enter／空白を押すとタグを足す。
+   表記をそろえ（KTN.tagNormalize）、同じタグはもう一度足さない。まとめ先に置き換えたときは、その場で知らせる。
+   前は3つのページに同じ処理が別々にあった（P6-11・P7-11 は入れた文字をそのまま差し込んでいた） */
+document.addEventListener('keydown', function (e) {
+  var inp = e.target; if (!inp || !inp.classList || !inp.classList.contains('p211-tag-input')) return;
+  var area = inp.parentNode; if (!area || !area.classList.contains('p211-tag-area')) return;
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  var r = KTN.tagNormalize(inp.value); if (!r.tag) { inp.value = ''; return; }
+  var have = [].some.call(area.querySelectorAll('.p211-tag'), function (s) { return (s.firstChild && s.firstChild.nodeValue || '').trim() === r.tag; });
+  if (!have) {
+    var tag = document.createElement('span'); tag.className = 'p211-tag is-added';
+    tag.appendChild(document.createTextNode(r.tag));
+    var del = document.createElement('button'); del.type = 'button'; del.className = 'p211-tag__del'; del.textContent = '✕'; del.setAttribute('aria-label', '外す');
+    del.addEventListener('click', function () { tag.remove(); });
+    tag.appendChild(del); area.insertBefore(tag, inp);
+  }
+  inp.value = '';
+  if (KTN.charCount) try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch (x) {}
+  if (r.from && KTN.toast) KTN.toast('「' + r.from + '」は「' + r.tag + '」として登録しました（同じ意味のタグをそろえています）');
+  else if (have && KTN.toast) KTN.toast('「' + r.tag + '」はもう付いています');
+});
 KTN.urlTags = function (list) {
   var out = (list || []).slice();
   try { new URLSearchParams(location.search).getAll('f').forEach(function (f) {

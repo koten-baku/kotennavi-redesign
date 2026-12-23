@@ -725,24 +725,6 @@ document.querySelectorAll('.p211-pill-group').forEach(function (group) {
 });
 
 /* ── タグ入力（Enter で追加） ── */
-(function () {
-  var tagInput = document.getElementById('p611TagInput');
-  var tagArea  = document.getElementById('p611TagArea');
-  if (!tagInput) return;
-  tagInput.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      var val = tagInput.value.trim();
-      if (!val) return;
-      var tag = document.createElement('span');
-      tag.className = 'p211-tag';
-      tag.innerHTML = val + '<button class="p211-tag__del" type="button">✕</button>';
-      tag.querySelector('.p211-tag__del').addEventListener('click', function () { tag.remove(); });
-      tagArea.insertBefore(tag, tagInput);
-      tagInput.value = '';
-    }
-  });
-})();
 
 /* ── 制作年モード切替（年（西暦）/不明で入力欄を出し分け） ── */
 (function p611YearMode() {

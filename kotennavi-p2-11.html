@@ -1856,30 +1856,6 @@ document.querySelectorAll('.p211-pill-group').forEach(function (group) {
   });
 });
 
-/* ── タグ入力（Enter で追加） ── */
-function addTagSpan(val) {
-  var tagInput = document.getElementById('p211TagInput');
-  var tagArea  = document.getElementById('p211TagArea');
-  if (!tagInput || !tagArea) return;
-  var tag = document.createElement('span');
-  tag.className = 'p211-tag is-added';
-  tag.innerHTML = escHtml(val) + '<button class="p211-tag__del" type="button">✕</button>';
-  tag.querySelector('.p211-tag__del').addEventListener('click', function () { tag.remove(); });
-  tagArea.insertBefore(tag, tagInput);
-}
-(function () {
-  var tagInput = document.getElementById('p211TagInput');
-  if (!tagInput) return;
-  tagInput.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      var val = tagInput.value.trim();
-      if (!val) return;
-      addTagSpan(val);
-      tagInput.value = '';
-    }
-  });
-})();
 
 /* ── 会場利用案内 show/hide ── */
 function toggleFacility(key) {
