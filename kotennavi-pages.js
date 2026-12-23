@@ -31762,21 +31762,36 @@ KTN.pages['p90-3'] = function () {
       { tag: '抽象', n: 212, where: '展覧会・作品' }, { tag: '版画', n: 318, where: '展覧会・作品・クリエイター' }, { tag: 'はんが', n: 4, where: '作品' },
       { tag: 'オノマトペ', n: 12, where: '展覧会・作品・記事' }, { tag: '写真', n: 905, where: '展覧会・作品・クリエイター' }, { tag: '激安セール', n: 3, where: '作品' }
     ];
+    /* デモの見本を足す（タグはとても多いので、並べ替え・絞り込み・ページ送りで探す・2026-12-23 ユーザー指示） */
+    ['陶芸|780|展覧会・作品・クリエイター', '水彩|640|展覧会・作品・クリエイター', '日本画|520|展覧会・作品・クリエイター・ギャラリー', '彫刻|410|展覧会・作品・クリエイター', 'ガラス|260|作品・クリエイター', 'テキスタイル|190|展覧会・作品', '木版画|150|作品', '銅版画|140|作品・クリエイター', 'シルクスクリーン|120|展覧会・作品', 'イラスト|880|展覧会・作品・クリエイター', '現代美術|1010|展覧会・作品・クリエイター・ギャラリー', 'インスタレーション|230|展覧会・クリエイター', '映像|170|展覧会・作品', 'ドローイング|360|展覧会・作品', 'コラージュ|95|作品', '書|330|展覧会・作品・クリエイター', '工芸|450|展覧会・作品・ギャラリー', '金工|70|作品', '漆|60|作品・クリエイター', '染織|85|展覧会・作品', '制作日記|210|記事', 'インタビュー|130|記事', '展評|90|記事', 'ワークショップ|160|展覧会・記事・ギャラリー', '展示替え|40|記事', '動物|300|作品', '風景|540|作品', '人物|470|作品', '花|390|作品', '猫|260|作品', 'モノクロ|180|作品', 'ミニチュア|55|作品', '立体|240|作品・クリエイター', 'レンタルギャラリー|120|ギャラリー', '企画展|310|展覧会・ギャラリー'].forEach(function (x) { var a = x.split('|'); TAGS.push({ tag: a[0], n: +a[1], where: a[2] }); });
     var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     nav.insertAdjacentHTML('beforeend', '<button type="button" class="p902-tab-btn" role="tab" data-tab="tags" aria-selected="false">タグ</button>');
     host.insertAdjacentHTML('beforeend', '<div class="p902-tab-panel" role="tabpanel" data-panel="tags" hidden>' +
       '<p class="p902-review-section__note">タグは、登録する人が自由に入力します。表記ゆれ（例：油絵と油彩）は「まとめる」で1つにそろえ、不適切なタグは「外す」で、付いているコンテンツから外します。どちらも操作の記録に残ります。</p>' +
-      '<div class="p319-toolbar"><div class="p319-toolbar__filters"><label class="p319-filter"><span class="p319-filter__label">タグを探す</span><input class="p211-input" id="p903TagQ" placeholder="例：油"></label></div><p class="ktn-count ktn-count--result" id="p903TagCount"></p></div>' +
+      '<div class="p319-toolbar"><div class="p319-toolbar__filters"><label class="p319-filter"><span class="p319-filter__label">タグを探す</span><input class="p211-input" id="p903TagQ" placeholder="例：油"></label>' +
+        '<label class="p319-filter"><span class="p319-filter__label">使われている所</span><select class="p319-filter__sel" id="p903TagWhere"><option value="">すべて</option><option>展覧会</option><option>作品</option><option>クリエイター</option><option>ギャラリー</option><option>記事</option></select></label>' +
+        '<label class="p319-filter"><span class="p319-filter__label">並べ替え</span><select class="p319-filter__sel" id="p903TagSort"><option value="n-desc">付いている数が多い順</option><option value="n-asc">付いている数が少ない順</option><option value="name">名前順</option></select></label>' +
+        '</div><p class="ktn-count ktn-count--result" id="p903TagCount"></p></div>' +
       '<div class="p315-archive-table-wrap"><table class="p315-archive-table p90cm-table" aria-label="タグ"><thead><tr><th>タグ</th><th>付いている数</th><th>使われている所</th><th>操作</th></tr></thead><tbody id="p903TagList"></tbody></table></div>' +
+      '<div class="p319-empty" id="p903TagEmpty" hidden><p class="p319-empty__msg">該当するタグはありません。</p></div>' +
+      '<nav class="ktn-pagination" id="p903TagPager" aria-label="ページ送り" hidden></nav>' +
       '<datalist id="p903TagDL"></datalist></div>');
-    var list = document.getElementById('p903TagList'), q = document.getElementById('p903TagQ');
-    function render() {
-      var kw = q.value.trim(), rows = TAGS.filter(function (t) { return !kw || t.tag.indexOf(kw) >= 0 || (t.merged || []).some(function (x) { return x.indexOf(kw) >= 0; }); }).sort(function (a, b) { return b.n - a.n; });
+    var list = document.getElementById('p903TagList'), q = document.getElementById('p903TagQ'), whereSel = document.getElementById('p903TagWhere'), sortSel = document.getElementById('p903TagSort'), pager = document.getElementById('p903TagPager');
+    var PAGE = 1, PER = 20;
+    function render(keep) {
+      if (!keep) PAGE = 1;
+      var kw = KTN.tagNormalize(q.value).tag, wh = whereSel.value, so = sortSel.value;
+      var all = TAGS.filter(function (t) { return (!kw || t.tag.indexOf(kw) >= 0 || (t.merged || []).some(function (x) { return x.indexOf(kw) >= 0; })) && (!wh || t.where.indexOf(wh) >= 0); })
+        .sort(so === 'name' ? function (a, b) { return a.tag.localeCompare(b.tag, 'ja'); } : so === 'n-asc' ? function (a, b) { return a.n - b.n; } : function (a, b) { return b.n - a.n; });
+      var pages = Math.max(1, Math.ceil(all.length / PER)); if (PAGE > pages) PAGE = pages;
+      var rows = all.slice((PAGE - 1) * PER, PAGE * PER);
+      document.getElementById('p903TagEmpty').hidden = all.length !== 0;
+      if (KTN.pagination) KTN.pagination.render(pager, { page: PAGE, totalPages: pages, onGoto: function (p) { PAGE = p; render(true); } });
       list.innerHTML = rows.map(function (t) {
         return '<tr><td data-label="タグ"># ' + esc(t.tag) + ((t.merged || []).length ? '<span class="p90cm-sub">まとめたタグ：' + t.merged.map(function (x) { return '# ' + esc(x); }).join('・') + '</span>' : '') + '</td><td data-label="付いている数">' + t.n.toLocaleString() + '</td><td data-label="使われている所">' + esc(t.where) + '</td>' +
           '<td data-label="操作"><div class="p90cm-acts"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-tag-merge="' + esc(t.tag) + '">まとめる</button><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-tag-drop="' + esc(t.tag) + '">外す</button></div></td></tr>';
       }).join('');
-      document.getElementById('p903TagCount').innerHTML = '<strong>' + rows.length + '</strong>件';
+      document.getElementById('p903TagCount').innerHTML = '<strong>' + all.length.toLocaleString() + '</strong>件';
       document.getElementById('p903TagDL').innerHTML = TAGS.map(function (t) { return '<option value="' + esc(t.tag) + '"></option>'; }).join('');
     }
     function modal(title, bodyHtml, okLabel, danger, onOk) {
@@ -31802,7 +31817,7 @@ KTN.pages['p90-3'] = function () {
           var add = {}; from.forEach(function (x) { add[x] = to; }); KTN.tagAlias(add);   /* まとめた記録＝編集画面でまとめ元の言葉を入れたら、まとめ先に置き換える（KTN.tagNormalize） */
           TAGS.splice(TAGS.indexOf(t), 1);
           KTN.auditRecord('タグをまとめる', { t: 'setting', name: '# ' + t.tag }, '', '「' + t.tag + '」→「' + to + '」（' + t.n + '件）');
-          render(); KTN.toast('「' + t.tag + '」を「' + to + '」にまとめました（デモ）'); return '';
+          render(true); KTN.toast('「' + t.tag + '」を「' + to + '」にまとめました（デモ）'); return '';
         });
       }
       if (db) {
@@ -31813,11 +31828,11 @@ KTN.pages['p90-3'] = function () {
           if (!why) return '理由を書いてください。';
           TAGS.splice(TAGS.indexOf(t2), 1);
           KTN.auditRecord('タグを外す', { t: 'setting', name: '# ' + t2.tag }, why, t2.n + '件から外した');
-          render(); KTN.toast('「' + t2.tag + '」を外しました（デモ）'); return '';
+          render(true); KTN.toast('「' + t2.tag + '」を外しました（デモ）'); return '';
         });
       }
     });
-    q.addEventListener('input', render);
+    q.addEventListener('input', function () { render(); }); whereSel.addEventListener('change', function () { render(); }); sortSel.addEventListener('change', function () { render(); });
     render();
   })();
   /* 上の「NID・URL で探す」 */
