@@ -9892,6 +9892,7 @@ a.p314-hist__name:hover{color:var(--page-accent)}
 .p319-notice__icon{flex-shrink:0;margin-top:2px;color:var(--muted)}
 .p319-notice__body strong{font-weight:700}
 .p319-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.p319-toolbar + .p315-archive-table-wrap,.p319-toolbar + .p319-empty{margin-top:16px}   /* 絞り込みの帯と、そのすぐ下の表・空の表示のあいだ（共通・2026-12-23。ページごとの下の余白 16px とは重なっても 16px のまま） */
 .p319-toolbar__filters{display:flex;gap:14px;flex-wrap:wrap}
 .p319-filter{display:flex;flex-direction:column;gap:4px}
 .p319-filter[hidden]{display:none}
