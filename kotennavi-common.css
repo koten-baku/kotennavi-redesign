@@ -10090,7 +10090,6 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
 /* 編集・削除ボタンを縦並びにする共通ラッパー（手動送信・自動送信タブで共有）。
    <td>自体にdisplay:flexを付けると table-cell から外れ行の高さストレッチに参加できず罫線がずれるため、
    flex化するのはtd内側のこのラッパーのみに留める */
-.p909-actions-stack{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .p909-table td{vertical-align:middle}
 /* 自動送信タブ：カテゴリごとに独立した<table>のため、既定(auto)のままだと内容の違いで列幅・列位置が表ごとにずれる。
    table-layout:fixedで共通幅を明示し、3表とも同じx位置に列を揃える（件名列のみ幅指定を持たせず残り幅を吸収） */
@@ -15156,7 +15155,6 @@ body.is-txn-paused .p515-comments__form{display:none}
 /* 「事務局が非公開」の印が、縦に並べた枠（flex の縦）の中で横いっぱいに伸びないように（2026-12-02） */
 .ktn-admin-hidden-tag{align-self:flex-start;flex:0 0 auto}
 /* P90-9 のスマホ：手動送信の操作（編集・削除など）を横に並べる（2026-12-02） */
-@media(max-width:640px){.p909-actions-stack{flex-direction:row;flex-wrap:wrap}}
 .p9024-catmap{margin-top:10px}.p9024-catmap summary{cursor:pointer;font-size:.8rem;font-weight:600}.p9024-catmap__table{width:100%;font-size:.78rem}.p9024-catmap__table tbody td:last-child{white-space:normal;font-family:var(--fn);font-weight:400}   /* P90-24 の導入文のカテゴリとページの表（2026-12-03） */
 /* 招待券プレゼント（P2 の右カラム・P90-31-1・2026-12-04） */
 .p2-invite{display:flex;flex-direction:column;gap:6px}

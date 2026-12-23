@@ -13077,7 +13077,7 @@ KTN.pages['p90-9'] = function () {
               '<td data-label="件名" class="p909-cell--meta">' + ((a.subject || '').trim() ? a.subject : '<span class="p909-cell--muted">—</span>') + '</td>' +
               '<td data-label="更新日" class="p909-cell--muted">' + (a.updatedAt || '—') + '</td>' +
               '<td data-label="操作" class="p909-cell--actions">' +
-                '<div class="p909-actions-stack">' +
+                '<div class="p90cm-acts">' +
                   '<button type="button" class="ktn-op-btn ktn-op-btn--sm p909-auto-row__editbtn">編集</button>' +
                   '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline p909-auto-row__delbtn">削除</button>' +
                 '</div>' +
@@ -13700,7 +13700,7 @@ KTN.pages['p90-9'] = function () {
       '<td data-label="テンプレート名" class="p909-cell--title">' + t.name + sameNote(TEMPLATE_MAIL_ID[t.id] || '') + '</td>' +   /* 送信元・送信先は「詳細」へ（2026-11-14） */
       '<td data-label="更新日" class="p909-cell--muted">' + t.updatedAt + '</td>' +
       '<td data-label="状態">' + (t.status === 'archived' ? '<span class="ktn-review-status ktn-review-status--returned">廃止</span>' : '<span class="ktn-review-status ktn-review-status--granted">有効</span>') + '</td>' +
-      '<td data-label="操作" class="p909-cell--actions"><div class="p909-actions-stack">' +
+      '<td data-label="操作" class="p909-cell--actions"><div class="p90cm-acts">' +
         '<button type="button" class="ktn-op-btn ktn-op-btn--sm p909-row__edit">編集</button>' +
         (t.status === 'active' ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline p909-row__del">削除</button>' : '') +
       '</div></td>';
