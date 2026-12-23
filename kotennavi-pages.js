@@ -29335,11 +29335,12 @@ KTN.pages['p90-32'] = function () {
         '<dl class="p902-review-grid"><dt>現行版</dt><dd>' + KTN.termsVer(cur.v) + '（施行日 ' + esc(cur.eff) + '）<a class="ktn-action-btn p9032-view" href="' + url + '" target="_blank" rel="noopener">現行版を見る →</a><br><span class="p907-dt">' + KTN.termsDates(cur) + '</span></dd>' +
         (plan ? '<dt>発行した次の版</dt><dd>' + KTN.termsVer(plan.v) + '（施行日 ' + esc(plan.eff) + '）<br><span class="p907-dt">' + KTN.termsDates(plan) + '</span><br>' + newsState(d.key, plan) + '</dd>' : '') +
         '<dt>同意の画面</dt><dd>' + (d.consent ? '対象＝' + d.who : '対象外（変わったことはお知らせで伝える）') + '</dd></dl>' +
-        /* 新しい版を作る＝前の版をもとに、ガイドの編集で次の版の本文を作る（共通の新規作成ボタン）。未発行の版があるあいだは作れない */
-        '<div class="ktn-mgmt-new">' + (nx
-          ? '<button type="button" class="ktn-action-btn ktn-mgmt-new__btn" disabled>新しい版を作る →</button>'
-          : '<a class="ktn-action-btn ktn-mgmt-new__btn" href="' + edit + '" target="_blank" rel="noopener">新しい版を作る →</a>') + '</div>' +
-        '<p class="p9032-new__note">' + (nx ? '未発行の' + KTN.termsVer(nx.v) + 'があります。下の版の一覧の' + KTN.termsVer(nx.v) + 'から、編集・発行してください。' : KTN.termsVer(h[0] ? h[0].v : 0) + 'をもとに、ガイドの編集で' + KTN.termsVer(KTN.termsNextVer(d.key)) + 'の本文を作ります。保存すると、版の一覧に「未発行」で出ます。') + '</p>' +
+        /* 新しい版を作る＝前の版をもとに、ガイドの編集で次の版の本文を作る。規約ごとのまとまりの中のボタンなので小さい枠線のボタン（ページ移動の形・P90-30 の作成ボタンと同じ大きさ。
+           ページに1つの大きい新規作成ボタン .ktn-mgmt-new は使わない＝規約が3つあり、3回並ぶため・2026-12-23 ユーザー判断）。未発行の版があるあいだは作れない */
+        '<div class="p9032-new">' + (nx
+          ? '<button type="button" class="ktn-action-btn" disabled>新しい版を作る →</button>'
+          : '<a class="ktn-action-btn" href="' + edit + '" target="_blank" rel="noopener">新しい版を作る →</a>') +
+        '<span class="p9032-new__note">' + (nx ? '未発行の' + KTN.termsVer(nx.v) + 'があります。下の版の一覧の' + KTN.termsVer(nx.v) + 'から、編集・発行してください。' : KTN.termsVer(h[0] ? h[0].v : 0) + 'をもとに、ガイドの編集で' + KTN.termsVer(KTN.termsNextVer(d.key)) + 'の本文を作ります。保存すると、版の一覧に「未発行」で出ます。') + '</span></div>' +
         (nx ? '' : '<p class="p9032-list-empty">未発行の版はありません。上の「新しい版を作る →」で本文を保存すると、ここに「未発行」の版が出て、その行の「版を発行する」で発行できます。</p>') +
         /* 版の一覧はアコーディオン。未発行の版があるとき・保存して戻ってきたときは最初から開く */
         '<details class="ktn-acc p9032-hist"' + (nx || saved === d.key ? ' open' : '') + '><summary class="p9032-list-title">版の一覧（' + (h.length + (nx ? 1 : 0)) + '）</summary>' +

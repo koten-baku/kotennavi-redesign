@@ -14357,8 +14357,9 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p6111-terms-info[hidden]{display:none}
 /* 開く・閉じる：閉じているときは ▽、開いているときは △（2026-12-22 ユーザー指示） */
 /* 新しい版を作る（上）と、版の一覧の各版の下の操作（2026-12-22） */
-.p9032-new__note{margin:0;text-align:center;font-family:var(--fn);font-size:.76rem;color:var(--muted);line-height:1.6}
-.ktn-mgmt-new__btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.p9032-new{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.p9032-new__note{font-family:var(--fn);font-size:.76rem;color:var(--muted);line-height:1.6}
+.p9032-new .ktn-action-btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
 .p9032-list-empty{margin:14px 0 0;padding:8px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.7;color:var(--muted);border:1px dashed var(--border);border-radius:4px}
 .p9032-list-title{margin:18px 0 6px;font-family:var(--fn);font-size:.86rem;font-weight:700}
 
