@@ -8590,9 +8590,11 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p515-modal{background:#fff;border-radius:6px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,.18);overflow:hidden}
 .p515-modal__head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
 .p515-modal__title{font-family:var(--fn);font-size:.9rem;font-weight:600;color:var(--ink)}
-/* パネル・モーダルを閉じる「×」（共通・2026-12-23 に取引のモーダル・P4-14 の選択・P2-12 の追加のパネルの3種類を1つの定義に） */
-.p515-modal__close,.p414-picker__close,.p2-12-add-panel__close{flex:0 0 auto;min-width:26px;height:26px;padding:0 6px;background:none;border:none;border-radius:4px;font-size:1rem;line-height:1;color:var(--muted);cursor:pointer;transition:background .12s,color .12s}
-.p515-modal__close:hover,.p414-picker__close:hover,.p2-12-add-panel__close:hover{background:var(--paper);color:var(--ink)}
+/* パネル・モーダルを閉じる「×」（共通・2026-12-23 に取引のモーダル・P4-14 の選択の2種類を1つの定義に） */
+.p515-modal__close,.p414-picker__close{flex:0 0 auto;min-width:26px;height:26px;padding:0 6px;background:none;border:none;border-radius:4px;font-size:1rem;line-height:1;color:var(--muted);cursor:pointer;transition:background .12s,color .12s}
+.p515-modal__close:hover,.p414-picker__close:hover{background:var(--paper);color:var(--ink)}
+.p2-12-add-panel__close{font-size:.75rem;color:var(--muted);background:none;border:none;cursor:pointer;padding:2px 6px;border-radius:3px}   /* 文字の「閉じる」（× ではない） */
+.p2-12-add-panel__close:hover{background:rgba(0,0,0,.06);color:var(--ink)}
 .p515-modal__body{padding:20px}
 .p515-modal__desc{font-family:var(--fn);font-size:.88rem;color:var(--ink);line-height:1.75;margin:0}
 .p515-modal__warn{font-size:.78rem;color:#b43c14;margin-top:8px;line-height:1.6}
