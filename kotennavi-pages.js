@@ -29219,8 +29219,12 @@ KTN.pages['p90-32'] = function () {
   /* 並び（2026-12-22 ユーザー指示）：上＝現行版の要約と「新しい版を作る →」（共通の新規作成ボタン）だけ。
      下＝版の一覧（アコーディオン）。表は管理の表の共通の形（P90-11・P90-21 と同じ＝右端の「操作」の列と、行の下の「詳細 ∨」＝ktnRowFold）。
      未発行の版の「版を発行する」は、その版の「詳細」を開いて、中の発行のフォームを出す */
+  /* 規約ごとのタブ（2026-12-24 ユーザー提案「規約が3つだからタブに」＝共通のタブ .p902-tab-nav。最初に開くタブ＝?saved（保存して戻ってきた規約）か ?doc、無ければ利用規約） */
+  var TAB = (location.search.match(/[?&](?:saved|doc)=(\w+)/) || [])[1] || 'site';
+  if (!DOCS.some(function (d) { return d.key === TAB; })) TAB = 'site';
   function render() {
-    box.innerHTML = DOCS.map(function (d) {
+    box.innerHTML = '<div class="p902-tab-nav" role="tablist">' + DOCS.map(function (d) { return '<button type="button" class="p902-tab-btn' + (d.key === TAB ? ' is-active' : '') + '" role="tab" aria-selected="' + (d.key === TAB) + '" data-tab="' + d.key + '">' + d.name + (KTN.termsNext(d.key) ? ' <span class="ktn-review-status ktn-review-status--pending">未発行</span>' : '') + '</button>'; }).join('') + '</div>' +
+      DOCS.map(function (d) {
       var h = KTN.termsHist(d.key), est = KTN.termsDay((h.filter(function (x) { return x.v === 1; })[0] || {}).at), cur = KTN.termsCurrent(d.key), plan = KTN.termsPlanned(d.key), nx = KTN.termsNext(d.key);
       var url = './kotennavi-' + d.page + '.html', edit = './kotennavi-p60-21.html?page=' + d.page;
       var dl = function (rows) { return '<div class="ktn-rowbody"><dl class="ktn-rowdl">' + rows.filter(Boolean).map(function (r) { return '<div class="ktn-rowdl__row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>'; };
@@ -29265,8 +29269,7 @@ KTN.pages['p90-32'] = function () {
           ktnRowFold(6, bid, '詳細') +
           body(bid, dl([['変更点', esc(x.what || '')], news ? ['告知のニュース', news] : null, ['発行した管理者', esc(x.by) + '（' + esc(x.at) + '）'], x.editedAt ? ['本文を直した日', KTN.termsDay(x.editedAt) + '（' + esc(x.editedBy || '') + '）'] : null]));
       }).join('');
-      return '<section class="p902-review-section" data-doc="' + d.key + '">' +
-        '<h3 class="p902-review-section__title">' + d.name + '</h3>' +
+      return '<section class="p902-review-section p902-tab-panel" role="tabpanel" data-doc="' + d.key + '"' + (d.key === TAB ? '' : ' hidden') + '>' +
         '<dl class="p902-review-grid"><dt>現行版</dt><dd>' + KTN.termsVer(cur.v) + '（施行日 ' + esc(cur.eff) + '）<br><a class="ktn-guide-link" href="' + url + '" target="_blank" rel="noopener">現行版を見る →</a><br><span class="p907-dt">' + KTN.termsDates(cur) + '</span></dd>' +
         (plan ? '<dt>発行した次の版</dt><dd>' + KTN.termsVer(plan.v) + '（施行日 ' + esc(plan.eff) + '）<br><span class="p907-dt">' + KTN.termsDates(plan) + '</span><br>' + newsState(d.key, plan) + '</dd>' : '') +
         '<dt>同意の画面</dt><dd>' + (d.consent ? '対象＝' + d.who : '対象外（変わったことはお知らせで伝える）') + '</dd></dl>' +
@@ -29286,6 +29289,7 @@ KTN.pages['p90-32'] = function () {
     }).join('');
   }
   box.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-tab]'); if (t) { TAB = t.dataset.tab; render(); return; }
     var b = e.target.closest('[data-new],[data-cancel],[data-publish]'); if (!b) return;
     var k = b.dataset.new || b.dataset.cancel || b.dataset.publish, sec = box.querySelector('[data-doc="' + k + '"]'), panel = sec.querySelector('[data-panel]');
     var fb = function () { var nb = sec.querySelector('[data-new]'); return nb && sec.querySelector('.ktn-fold[aria-controls="' + nb.dataset.bd + '"]'); };
