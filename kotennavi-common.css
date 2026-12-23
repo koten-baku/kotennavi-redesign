@@ -13953,41 +13953,9 @@ a.p10-preset{text-decoration:none}
 .p9020-page{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 .p9020-page .p211-select{flex:1 1 260px;width:auto}
 /* キャンペーンの一覧＝表（1行＝1回・2段目に実績・行を開くと設定）。作りは作品へのお問合わせの表（.ktn-inq-table）と同じ（2026-10-20） */
-.p9020-table{border:1px solid var(--border);border-radius:4px;background:#fff;overflow:hidden}
-.p9020-table__head,.p9020-camp__sum{display:flex;align-items:center;gap:12px;padding:10px 14px}
-.p9020-table__head{background:#faf7f1;border-bottom:1px solid var(--border)}
-.p9020-table__head .p9020-row__c{font-family:var(--fn);font-size:.7rem;font-weight:600;color:var(--muted)}
-.p9020-camp{border-top:1px solid var(--border);scroll-margin-top:calc(var(--dh,0px) + var(--hh,50px) + 16px)}
-.p9020-table__head + .p9020-camp{border-top:none}
-.p9020-camp__sum{cursor:pointer;list-style:none}
-.p9020-camp__sum::-webkit-details-marker{display:none}
-.p9020-camp__sum:hover{background:var(--paper)}
-.p9020-camp[open] > .p9020-camp__sum{background:#faf7f1}
-.p9020-row__c{min-width:0;font-family:var(--fn);font-size:.8rem;color:var(--ink)}
-.p9020-row__c--id{flex:0 0 64px;font-family:var(--fm);font-size:.72rem;font-weight:600;color:var(--muted)}
-.p9020-row__c--name{flex:1 1 0;display:flex;flex-direction:column;gap:2px} /* 幅は残りから決める（auto だと、2段にした行で名前の長さぶんを取ろうとして右の列を次の段へ押し出し、見出しとずれる） */
-.p9020-row__name{font-size:.86rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.p9020-row__kind{font-size:.7rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.p9020-row__c--term{flex:0 0 96px}
-.p9020-row__c--who{flex:0 0 110px;font-size:.72rem;color:var(--muted)}
-.p9020-row__c--status{flex:0 0 96px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
-.p9020-row__c--status .p9020-dirty{margin-left:0}
-.p9020-row__chev{flex:0 0 14px;width:14px;height:14px;position:relative}
-.p9020-camp__sum .p9020-row__chev::before{content:'';position:absolute;left:3px;top:2px;width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .18s}
-.p9020-camp[open] > .p9020-camp__sum .p9020-row__chev::before{transform:translateY(4px) rotate(-135deg)}
 /* 行の2段目＝実績（下書き以外）（番号の列の幅だけ下げて、名前の列にそろえる） */
-.p9020-camp__sum:has(> .p9020-mon){flex-wrap:wrap}
-.p9020-camp__sum > .p9020-mon{padding-left:184px;box-sizing:border-box}
 /* 狭幅：見出し行を隠し、1行目に名前（主キー）、2行目に番号・期間・対象・状態、3行目に実績 */
-@media(max-width:600px){
-  .p9020-table__head{display:none}
-  .p9020-camp__sum{flex-wrap:wrap;gap:4px 10px;position:relative;padding-right:34px}
-  .p9020-row__c--name{flex:0 0 100%;order:-1}
-  .p9020-row__c--id,.p9020-row__c--term,.p9020-row__c--who,.p9020-row__c--status{flex:0 0 auto}
-  .p9020-camp__sum > .p9020-mon{padding-left:0}
-  .p9020-row__chev{position:absolute;right:12px;top:16px}
-}
-.p9020-camp__body{padding:12px 16px 16px;border-top:1px solid var(--border)}
+.p9020-camp{scroll-margin-top:calc(var(--dh,0px) + var(--hh,50px) + 16px)}   /* キャンペーンの設定（表の行の「設定・告知」の中・余白は詳細の行が持つ） */
 .p9020-camp__body .p211-select,.p9020-camp__body .p211-input[type="text"]{width:100%;box-sizing:border-box}
 .p9020-camp__body .p211-input[readonly]{background:var(--paper);color:var(--muted)}
 /* お知らせの時期の1項目（名前・対象・送る／送らない・日数） */
@@ -14001,7 +13969,7 @@ a.p10-preset{text-decoration:none}
 .p9020-read__text{margin:4px 0 0;font-size:.84rem;line-height:1.8;color:var(--ink)}
 .p9020-read__warn{margin:6px 0 0;font-size:.76rem;line-height:1.6;color:#b43c14}
 /* 一覧の行に出す今の数字（上限に対して）。上限の 80% を超えたら赤で知らせる */
-.p9020-mon{flex:0 0 100%;display:flex;gap:6px 20px;flex-wrap:wrap;font-family:var(--fn);font-size:.72rem;color:var(--muted)}
+.p9020-mon{margin-top:6px;display:flex;gap:6px 20px;flex-wrap:wrap;font-family:var(--fn);font-size:.72rem;color:var(--muted)}
 .p9020-mon__item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .p9020-mon__item b{font-family:var(--fm);font-weight:600;color:var(--ink)}
 .p9020-mon__bar{display:inline-block;width:64px;height:5px;background:var(--tag-bg);border-radius:3px;overflow:hidden}

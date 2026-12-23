@@ -28357,13 +28357,16 @@ KTN.pages['p90-20'] = function () {
     else if (st === 'stop') h += '<div class="p9020-ops">' + field('止めた理由<span class="ktn-req">必須</span>', '<input class="p211-input" type="text" maxlength="200" data-count' + at + ' data-k="stopNote" value="' + esc(c.stopNote || '') + '">') + '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-resume="' + i + '">キャンセル</button></div>';
     else if (st === 'draft') h += '<div class="p9020-ops"><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-del="' + i + '">下書きを消す</button></div>';
     h += campNews(c);
-    return '<details class="p9020-camp"' + (c.id === openId ? ' open' : '') + ' data-id="' + esc(c.id) + '"><summary class="p9020-camp__sum">' + sumHtml(c) + '</summary><div class="p9020-camp__body">' + h +
+    var bid = campBid(c); if (c.id === openId) window.ktnFoldOpen[bid] = true;   /* 作った・保存した・選び直したキャンペーンは開いておく */
+    return '<tr class="p902-row p9013-has-trow" data-camp-row="' + esc(c.id) + '">' + sumHtml(c) + '</tr>' +
+      ktnRowFold(5, bid, '設定・告知') +
+      '<tr class="p9013-bd-row" id="' + bid + '"' + (window.ktnFoldOpen[bid] ? '' : ' hidden') + '><td colspan="5"><div class="p9020-camp" data-id="' + esc(c.id) + '"><div class="p9020-camp__body">' + h +
       /* キャンペーンごとの保存（2026-10-19 ユーザー指摘）。エラーはこのキャンペーンの中に出す */
       '<div class="ktn-form-error p9020-camp__err" role="alert" hidden><div class="ktn-form-error__head"><span class="ktn-form-error__title">保存できませんでした</span></div><ul class="ktn-form-error__list"></ul></div>' +
       '<div class="p9020-camp__save' + (isDirty(c) ? ' is-dirty' : '') + '"><span class="p9020-camp__save-note">このキャンペーンの変更は、ここで保存します。</span>' +
       '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-discard="' + i + '">変更を取り消す</button>' +
       '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--primary" data-save="' + i + '">保存する</button></div>' +
-      '</div></details>';
+      '</div></div></td></tr>';
   }
   /* 作る・編集は新しいタブで開く（キャンペーンの内容を見ながら書くため）。つないだニュースのカテゴリは「おすすめ」に決まる（2026-11-02 ユーザー指示）
      告知のニュース（キャンペーン・料率設定で共通）：1つにつなげるニュースは1つだけ（2026-11-02 ユーザー指示＝ニュースを作るとリンク付きのメールを送るので、
@@ -28392,19 +28395,18 @@ KTN.pages['p90-20'] = function () {
   function savedOf(id) { return C.load().campaigns.filter(function (x) { return x.id === id; })[0] || null; }
   function isDirty(c) { var s = savedOf(c.id); return !s || JSON.stringify(s) !== JSON.stringify(c); }
   /* 一覧の1行（表・1段）：番号（回の id）・キャンペーン（名前＋種別）・実施期間・対象・状態（＋未保存の印）、2段目に実績（下書き以外・人数と負担は上限に対する割合も）（2026-10-20） */
+  function campBid(c) { return 'p9020Bd' + String(c.id).replace(/\W/g, ''); }
   function sumHtml(c) {
     var t = C.TYPES[c.kind];
-    return '<span class="p9020-row__c p9020-row__c--term">' + C.termHtml(c) + '</span>' +
-      '<span class="p9020-row__c p9020-row__c--id">' + esc(c.id) + '</span>' +
-      '<span class="p9020-row__c p9020-row__c--name"><span class="p9020-row__name">' + esc(c.name || '（名前が未入力）') + '</span><span class="p9020-row__kind">' + esc(t.code + '　' + t.label) + '</span></span>' +
-      '<span class="p9020-row__c p9020-row__c--who">' + esc(C.WHO[c.who] || '') + '</span>' +
-      '<span class="p9020-row__c p9020-row__c--status">' + C.statusChip(c) + (isDirty(c) ? '<span class="p9020-dirty">' + (savedOf(c.id) ? '未保存の変更' : '未保存') + '</span>' : '') + '</span>' +
-      '<span class="p9020-row__chev" aria-hidden="true"></span>' +
-      (C.stateOf(c) !== 'draft' ? C.monitor(c) : '');
+    return '<td data-label="実施期間" class="p902-cell--muted">' + C.termHtml(c) + '</td>' +
+      '<td data-label="番号" class="p902-cell--muted">' + esc(c.id) + '</td>' +
+      '<td data-label="キャンペーン" class="p902-cell--name">' + esc(c.name || '（名前が未入力）') + '<span class="p90cm-sub">' + esc(t.code + '　' + t.label) + '</span>' + (C.stateOf(c) !== 'draft' ? C.monitor(c) : '') + '</td>' +
+      '<td data-label="対象" class="p902-cell--muted">' + esc(C.WHO[c.who] || '') + '</td>' +
+      '<td data-label="状態">' + C.statusChip(c) + (isDirty(c) ? '<span class="p9020-dirty">' + (savedOf(c.id) ? '未保存の変更' : '未保存') + '</span>' : '') + '</td>';
   }
-  var LIST_HEAD = '<div class="p9020-table__head" aria-hidden="true"><span class="p9020-row__c p9020-row__c--term">実施期間</span><span class="p9020-row__c p9020-row__c--id">番号</span><span class="p9020-row__c p9020-row__c--name">キャンペーン</span><span class="p9020-row__c p9020-row__c--who">対象</span><span class="p9020-row__c p9020-row__c--status">状態</span><span class="p9020-row__chev"></span></div>';
+  var LIST_HEAD = '<div class="p315-archive-table-wrap"><table class="p315-archive-table p902-table" aria-label="キャンペーン"><thead><tr><th>実施期間</th><th>番号</th><th>キャンペーン</th><th>対象</th><th>状態</th></tr></thead><tbody>';
   function syncDirty(det, c) {
-    det.querySelector('.p9020-camp__sum').innerHTML = sumHtml(c);
+    var row = listEl.querySelector('tr[data-camp-row="' + c.id + '"]'); if (row) row.innerHTML = sumHtml(c);
     var bar = det.querySelector('.p9020-camp__save'); if (bar) bar.classList.toggle('is-dirty', isDirty(c));
   }
   function readHtml(c) {
@@ -28422,7 +28424,7 @@ KTN.pages['p90-20'] = function () {
       b.querySelector('.ktn-count').textContent = (b.dataset.list === 'now' ? now : over).length;
     });
     var idx = listTab === 'now' ? now : over;
-    listEl.innerHTML = idx.length ? LIST_HEAD + idx.map(function (i) { return campHtml(data.campaigns[i], i); }).join('') : '<p class="p9019-empty">' + (listTab === 'now' ? '実施中・予定のキャンペーンはありません。' : '終了したキャンペーンはありません。') + '</p>';
+    listEl.innerHTML = idx.length ? LIST_HEAD + idx.map(function (i) { return campHtml(data.campaigns[i], i); }).join('') + '</tbody></table></div>' : '<p class="p9019-empty">' + (listTab === 'now' ? '実施中・予定のキャンペーンはありません。' : '終了したキャンペーンはありません。') + '</p>';
   }
   var _renderList = renderList;
   renderList = function () { _renderList(); var tot = document.getElementById('p9020Totals'); if (tot) tot.innerHTML = C.totalsHtml(); listEl.querySelectorAll('.p9020-camp').forEach(function (det) { var c = data.campaigns.filter(function (x) { return x.id === det.dataset.id; })[0]; if (c) applyLock(det, c); }); if (KTN.charCount) listEl.querySelectorAll('[data-count][maxlength]').forEach(KTN.charCount); };   /* 描き直しのたびに字数を出す */
@@ -28453,7 +28455,7 @@ KTN.pages['p90-20'] = function () {
   if (newBtn) newBtn.addEventListener('click', function () { var c = C.newCampaign(newKind.value, data); data.campaigns.push(c); openId = c.id; listTab = 'now'; renderList(); KTN.toast(C.TYPES[c.kind].code + ' ' + C.TYPES[c.kind].label + 'の下書きを作りました'); });
   listEl.addEventListener('input', onEdit);
   listEl.addEventListener('change', onEdit);
-  listEl.addEventListener('toggle', function (e) { if (e.target.open) openId = e.target.dataset.id; }, true);
+  listEl.addEventListener('click', function (e) { var f = e.target.closest('.ktn-fold'); if (!f) return; var tr = f.closest('tr') && f.closest('tr').previousElementSibling; if (tr && tr.dataset.campRow && f.getAttribute('aria-expanded') === 'true') openId = tr.dataset.campRow; });
   listEl.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;
     var p, c;
