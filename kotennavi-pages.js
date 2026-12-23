@@ -29343,7 +29343,7 @@ KTN.pages['p90-32'] = function () {
         '<span class="p9032-new__note">' + (nx ? '未発行の' + KTN.termsVer(nx.v) + 'があります。下の版の一覧の' + KTN.termsVer(nx.v) + 'から、編集・発行してください。' : KTN.termsVer(h[0] ? h[0].v : 0) + 'をもとに、ガイドの編集で' + KTN.termsVer(KTN.termsNextVer(d.key)) + 'の本文を作ります。保存すると、版の一覧に「未発行」で出ます。') + '</span></div>' +
         (nx ? '' : '<p class="p9032-list-empty">未発行の版はありません。上の「新しい版を作る →」で本文を保存すると、ここに「未発行」の版が出て、その行の「版を発行する」で発行できます。</p>') +
         /* 版の一覧はアコーディオン。未発行の版があるとき・保存して戻ってきたときは最初から開く */
-        '<details class="ktn-acc p9032-hist"' + (nx || saved === d.key ? ' open' : '') + '><summary class="p9032-list-title">版の一覧（' + (h.length + (nx ? 1 : 0)) + '）</summary>' +
+        '<details class="ktn-acc ktn-acc--bar p9032-hist"' + (nx || saved === d.key ? ' open' : '') + '><summary>版の一覧（' + (h.length + (nx ? 1 : 0)) + '）</summary>' +
         '<div class="p315-archive-table-wrap"><table class="p315-archive-table p902-table p9032-list" aria-label="' + d.name + 'の版の一覧"><thead><tr><th>版</th><th>最初の編集日</th><th>改定日・最終更新日<br><span class="p907-dt">制定日</span></th><th>施行日</th><th>同意</th><th>操作</th></tr></thead><tbody>' +
           rows +
         '</tbody></table></div></details>' +

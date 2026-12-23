@@ -8106,6 +8106,13 @@ body.ktn-offline-page{background:var(--paper)}
 .ktn-acc > summary::-webkit-details-marker{display:none}
 .ktn-acc > summary::after{content:'';flex:0 0 12px;width:12px;height:12px;margin-left:auto;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .15s}
 .ktn-acc[open] > summary::after{transform:rotate(180deg)}
+/* 帯の形（.ktn-acc--bar・2026-12-23 ユーザー指摘「アコーディオンとわからない」）：ページの中の大きなまとまりを開け閉めするとき。枠つきの帯・マウスを乗せると色が変わる・開いているとクリーム色（P90-20 のキャンペーンの行と同じ見せ方） */
+.ktn-acc--bar{border:1px solid var(--border);border-radius:4px;background:#fff}
+.ktn-acc--bar > summary{padding:10px 14px;font-family:var(--fn);font-size:.86rem;font-weight:700;color:var(--ink);border-radius:4px}
+.ktn-acc--bar > summary:hover{background:var(--paper)}
+.ktn-acc--bar[open] > summary{background:#faf7f1;border-bottom:1px solid var(--border);border-radius:4px 4px 0 0}
+.ktn-acc--bar > summary::after{background:var(--ink)}
+.ktn-acc--bar > :not(summary){margin:0}
 .ktn-guide-link:hover{color:var(--accent-d)}
 
 /* 事実リスト（バリアフリー等の設備表示・全ページ共通／追174-56）。
@@ -14361,7 +14368,7 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p9032-new__note{font-family:var(--fn);font-size:.76rem;color:var(--muted);line-height:1.6}
 .p9032-new .ktn-action-btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
 .p9032-list-empty{margin:14px 0 0;padding:8px 12px;font-family:var(--fn);font-size:.78rem;line-height:1.7;color:var(--muted);border:1px dashed var(--border);border-radius:4px}
-.p9032-list-title{margin:18px 0 6px;font-family:var(--fn);font-size:.86rem;font-weight:700}
+.p9032-hist{margin-top:16px}
 
 .p9032-hist__next.is-saved td{background:rgba(0,93,167,.06)}
 .p9032-view{margin-left:10px}
