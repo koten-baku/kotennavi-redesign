@@ -2806,7 +2806,7 @@ function ktnLiaisonGate() {
   wrap.insertAdjacentHTML('beforebegin', '<div class="ktn-liaison-gate" id="ktnLiaisonGate" role="note">' +
     '<p class="ktn-liaison-gate__head"><span class="ktn-review-status ktn-review-status--pending">' + (draft ? '下書き' : '確認待ち') + '</span>この展覧会は、まだ事務局の確認が済んでいないため、作品の登録・展示の設定はできません。</p>' +
     '<ol class="ktn-liaison-gate__steps">' +
-      '<li class="' + (draft ? '' : 'is-done') + '">展覧会を保存して確認依頼する' + (draft ? '（まだです。展覧会の編集から「保存して確認依頼」をしてください）' : '（済）') + '</li>' +
+      '<li class="' + (draft ? '' : 'is-done') + '">展覧会を保存して確認依頼する' + (draft ? '（まだ）' : '（済）') + '</li>' +
       '<li>事務局が内容を確認する（開催場所・出展クリエイターのページとのリンク付けなど。日数をいただく場合があります）</li>' +
       '<li>確認が済むと、メール「展覧会の内容を確認しました」でお知らせします。この画面で作品の登録・展示の設定ができるようになります</li>' +
     '</ol>' +

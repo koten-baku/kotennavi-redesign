@@ -27101,8 +27101,7 @@ KTN.CAMPAIGN = (function () {
     /* キャンペーンが1つもないとき（実施中・開始前の特典もクーポンもない）＝2つの区分けを出さず、1つの案内にまとめる（2026-10-21） */
     var coupons = buyerCouponsForSeller(d, rate, role);
     if (!fee && !coupons) return group(LP_BADGE, 'LIAISON+ のキャンペーン', '',
-      '<div class="ktn-terms-empty"><p class="ktn-terms-empty__title">いま実施中・開始前のキャンペーンはありません</p>' +
-      '<p class="ktn-terms-empty__text">キャンペーンが決まると、このページに内容を表示します。お知らせでもお伝えします。</p></div>');
+      '<div class="ktn-terms-empty"><p class="ktn-terms-empty__title">いま実施中・開始前のキャンペーンはありません</p></div>');
     return group(LP_BADGE, 'LIAISON+ のキャンペーン', 'あなたが持っている特典と、LIAISON+ の展覧会の作品の購入者が使えるクーポンです。どちらも条件を満たすと自動で適用され、取引ごとの金額は取引デスクと振込の明細で確認できます。',
       block('あなたが持っている特典', 'YOUR BENEFITS', fee || '<div class="ktn-terms__row"><div class="ktn-terms__v">あなたが持っている特典はありません。</div></div>', '適用中の特典が複数あるときは、割引の大きい方が自動的に適用されます。') +
       coupons);
@@ -29264,7 +29263,7 @@ KTN.pages['p90-32'] = function () {
           ? '<button type="button" class="ktn-action-btn" disabled>新しい版を作る →</button>'
           : '<a class="ktn-action-btn" href="' + edit + '" target="_blank" rel="noopener">新しい版を作る →</a>') +
         '<span class="p211-help">' + (nx ? '未発行の' + KTN.termsVer(nx.v) + 'があります。下の版の一覧の' + KTN.termsVer(nx.v) + 'から、編集・発行してください。' : KTN.termsVer(h[0] ? h[0].v : 0) + 'をもとに、ガイドの編集で' + KTN.termsVer(KTN.termsNextVer(d.key)) + 'の本文を作ります。保存すると、版の一覧に「未発行」で出ます。') + '</span></div>' +
-        (nx ? '' : '<div class="p319-empty"><p class="p319-empty__msg">未発行の版はありません。上の「新しい版を作る →」で本文を保存すると、版の一覧に「未発行」の版が出て、その行の「版を発行する」で発行できます。</p></div>') +
+        (nx ? '' : '<div class="p319-empty"><p class="p319-empty__msg">未発行の版はありません。</p></div>') +
         /* 版の一覧は表をそのまま出す（ほかの P90 の一覧と同じ・見出しも置かない・2026-12-24） */
         '<div class="p315-archive-table-wrap"><table class="p315-archive-table p902-table" aria-label="' + d.name + 'の版の一覧"><thead><tr><th>版</th><th>最初の編集日</th><th>改定日・最終更新日<br><span class="p907-dt">制定日</span></th><th>施行日</th><th>同意</th><th>操作</th></tr></thead><tbody>' +
           rows +
@@ -32084,7 +32083,7 @@ KTN.pages['p60-21'] = function () {
     }
     /* 開いたときに版を見せる（2026-12-21 ユーザー指示）：編集している版＝未発行の次の版（発行するまで番号は増えない） */
     verBox.innerHTML = box([
-      ['編集している版', '<strong>' + KTN.termsVer(KTN.termsNextVer(k)) + '</strong>' + st('pending', '未発行') + (nx ? '' : '（まだ保存していません）')],
+      ['編集している版', '<strong>' + KTN.termsVer(KTN.termsNextVer(k)) + '</strong>' + st('pending', '未発行')],
       nx ? ['最初の編集日', KTN.termsDay(nx.first || nx.at)] : null,
       nx ? ['最終更新日', KTN.termsDay(nx.at) + '（' + esc(nx.by || '') + '）'] : null,
       ['現行版', KTN.termsVer(cur.v) + '（施行日 ' + esc(cur.eff || '') + '・' + KTN.termsDates(cur) + '・公開のページ）'],
@@ -32111,7 +32110,7 @@ KTN.pages['p60-21'] = function () {
           if (f[2] === 'check') return '<label class="p211-check p6021-block__check"><input type="checkbox" data-k="' + f[0] + '"' + (b[f[0]] ? ' checked' : '') + '> <span>' + f[1] + '</span></label>';
           return '<label class="p6021-block__f"><span>' + f[1] + '</span>' + (f[2] === 'textarea' ? '<textarea class="p211-textarea" rows="' + (b.t === 'p' || b.t === 'note' ? 4 : 3) + '" data-k="' + f[0] + '">' + v + '</textarea>' : '<input class="p211-input" type="text" data-k="' + f[0] + '" value="' + v + '">') + '</label>';
         }).join('') + '</div>';
-    }).join('') || '<p class="p211-help">ブロックがありません。下のボタンで足してください。</p>';
+    }).join('') || '<p class="p211-help">ブロックがありません。</p>';
   }
   $('p6021Blocks').addEventListener('input', function (e) {
     var bl = e.target.closest('.p6021-block'), k = e.target.dataset.k; if (!bl || !k) return;
