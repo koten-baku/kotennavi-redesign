@@ -29240,7 +29240,7 @@ KTN.pages['p90-32'] = function () {
             '<td data-label="施行日" class="p902-cell--muted">—</td><td data-label="同意">—</td>' +
             '<td data-label="操作" class="p90cm-acts"><a class="ktn-action-btn" href="' + edit + '" target="_blank" rel="noopener">本文を編集する →</a><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--primary" data-new="' + d.key + '">版を発行する</button></td>') +
           ktnRowFold(6, nb, '詳細') +
-          body(nb, dl([['変更点', esc(nx.what || '（まだ書いていません。ガイドの編集の管理者の欄で書きます）')], ['保存した管理者', esc(nx.by || '') + '（' + esc(nx.at) + '）']]));
+          body(nb, dl([['変更点', esc(nx.what || '—')], ['保存した管理者', esc(nx.by || '') + '（' + esc(nx.at) + '）']]));
       }
       rows += h.map(function (x) {
         var bid = 'p9032Bd' + d.key + x.v, tag = x.v === cur.v ? ' ' + '<span class="ktn-review-status ktn-review-status--granted">現行版</span>' : x.eff > dot(today()) ? ' ' + '<span class="ktn-review-status ktn-review-status--new">施行前</span>' : '';
