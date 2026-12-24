@@ -158,7 +158,7 @@
           <svg class="ktn-txn-alert__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 2.5 1.8 17h16.4z"/><line x1="10" y1="8" x2="10" y2="12.2"/><circle cx="10" cy="14.8" r=".7" fill="currentColor" stroke="none"/></svg>
           <div class="ktn-txn-alert__body">
             <span class="ktn-txn-alert__title">決済連携の確認が必要です</span>
-            <span class="ktn-txn-alert__text">Stripeとの連携が確認できません。通常、LIAISON+ お申込み時に連携済みのため、これはStripe側で追加確認が必要になった場合などの例外的な状態です。<strong>連携が完了するまで、精算設定・振込先口座の変更はできません。</strong></span>
+            <span class="ktn-txn-alert__text">Stripeとの連携が確認できません。<strong>連携が完了するまで、精算設定・振込先口座の変更はできません。</strong></span>
             <div style="display:flex;justify-content:flex-end;margin-top:6px">
               <button class="ktn-op-btn ktn-op-btn--primary" type="button" id="p317StripeConnectBtn">Stripeの利用規約に同意して連携する</button>
             </div>
@@ -213,7 +213,7 @@
           </div>
           <div class="p211-block__body">
 
-            <p class="p211-help">精算下限額・振込先口座は<strong>翌月20日の振込までに設定を完了</strong>してください（精算は月末締め・翌月20日払い。20日が金融機関休業日の場合は翌営業日）。「設定変更」から内容の確認・変更ができます。</p>
+            <p class="p211-help">精算下限額・振込先口座は<strong>翌月20日の振込までに設定を完了</strong>してください（精算は月末締め・翌月20日払い。20日が金融機関休業日の場合は翌営業日）。</p>
 
             <div class="p317-setup-checklist">
 
@@ -250,7 +250,7 @@
                   <button class="p317-setup-checklist__toggle" type="button" id="p317BankToggle" aria-expanded="false" aria-controls="p317BankPanel">設定変更</button>
                 </div>
                 <div class="p317-setup-checklist__panel" id="p317BankPanel" hidden>
-                  <p class="p211-help">振込先口座情報は決済パートナーである<strong>Stripe社</strong>が管理しており、個展なびでは口座番号などの詳細を保持していません。ボタンを押すとStripe社にご登録済みの内容（一部マスク）を確認できます。</p>
+                  <p class="p211-help">振込先口座情報は決済パートナーである<strong>Stripe社</strong>が管理しており、個展なびでは口座番号などの詳細を保持していません。</p>
 
                   <!-- 未確認状態：確認ボタンのみ（Stripeからの取得はボタン押下時のみ行う） -->
                   <div id="p317BankUnrevealed">
