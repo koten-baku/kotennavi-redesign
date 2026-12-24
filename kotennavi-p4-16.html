@@ -559,9 +559,10 @@
                   <div class="p316-ship-form__field p316-ship-form__field--date">
                     <label class="p316-ship-form__label">発送可能日<span class="ktn-req">必須</span></label>
                     <div class="p316-ship-form__date-row">
-                      <input class="p316-ship-form__input" id="p416ShipReadyDate" type="date" value="2026-03-20">
+                      <input class="p316-ship-form__input" id="p416ShipReadyDate" data-ship-ready type="date" value="2026-03-20">
                       <span class="p316-ship-form__date-suffix">以降</span>
                     </div>
+                    <p class="ktn-modal__err-msg" id="p416ShipReadyErr" hidden></p>
                   </div>
                 </div>
                 <span class="p316-ship-form__help">この作品を確実に発送できる日付を入力してください。会期中の作品は会期終了後が目安です。購入者はこの日以降で配達希望日を選べます。</span>
@@ -1507,7 +1508,13 @@ KTN.renderQA('#p416QaTxn', { category: 'liaison-txn', side: 'seller', style: 'de
   var confirmModalClose = document.getElementById('p416ConfirmModalClose');
   var confirmModalBack  = document.getElementById('p416ConfirmModalBack');
   var confirmModalOk    = document.getElementById('p416ConfirmModalOk');
+  /* 発送可能日の範囲（2026-12-24・KTN.shipReadyRange＝今日〜発送期限。会期の終わりはデモの展覧会の会期）。範囲の外の値（デモの日付）は範囲の中に寄せる */
+  (function () { var el = document.getElementById('p416ShipReadyDate'); if (!el) return; var r = KTN.shipReadyRange((KTN.exh.term || [])[1]); el.min = r.min; el.max = r.max; if (el.value < r.min) el.value = r.min; if (el.value > r.max) el.value = r.max; })();
   function openConfirmModal() {
+    var srIn = document.getElementById('p416ShipReadyDate'), srE = document.getElementById('p416ShipReadyErr');
+    if (srIn && srE) { var srV = srIn.value;
+      var srMsg = !srV ? '発送可能日を選んでください。' : (srV < srIn.min || srV > srIn.max) ? '発送可能日は、今日から発送期限まで（' + srIn.min.replace(/-/g, '.') + '〜' + srIn.max.replace(/-/g, '.') + '）の日付を選んでください。' : '';
+      srE.textContent = srMsg; srE.hidden = !srMsg; if (srMsg) { srIn.focus(); return; } }
     var ship = parseInt((shipFeeInput && shipFeeInput.value) || 0, 10);
     var pack = parseInt((packFeeInput && packFeeInput.value) || 0, 10);
     var cv = carrierSelect ? carrierSelect.value : 'ヤマト宅急便';

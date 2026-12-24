@@ -145,7 +145,7 @@
             <!-- チェックイン日 -->
             <div class="p211-field">
               <label class="p211-label" for="p811Date">チェックイン日<span class="ktn-req">必須</span></label>
-              <input class="p211-input" id="p811Date" type="date" value="2026-02-20">
+              <input class="p211-input" id="p811Date" type="date" value="2026-02-20" min="2026-02-18" max="2026-03-05">
               <p class="p211-help">実際に展覧会を訪れた日を選択してください。</p>
             </div>
 
@@ -202,6 +202,14 @@
         <!-- 公開の状態と削除（管理者のときだけ。common.js ktnAdminOps が描く・2026-11-01） -->
         <div class="ktn-admin-note ktn-admin-ops" data-admin-ops="レビュー" data-audit-type="review" data-name="静かな熱量" data-nid="52310" data-status="hidden" data-back="kotennavi-p90-3.html?tab=review" hidden></div>
 
+        <div class="ktn-form-error" id="p811SaveError" role="alert" hidden>
+          <div class="ktn-form-error__head">
+            <svg class="ktn-form-error__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span class="ktn-form-error__title">保存できませんでした</span>
+          </div>
+          <ul class="ktn-form-error__list" id="p811SaveErrorList"></ul>
+        </div>
+
         <!-- 送信バー -->
         <div class="p211-submit-bar">
           <a class="p211-submit-bar__cancel ktn-op-btn" href="kotennavi-p8.html">キャンセル</a>
@@ -238,16 +246,13 @@ KTN.init({ page: 'p8-11', role: 'user+' });
   if (saveBtn) saveBtn.addEventListener('click', function () {
     var body  = (document.getElementById('p811Body')  || {}).value || '';
     var stars = document.querySelectorAll('#p811Stars .ktn-modal__star.on').length;
-    if (!body.trim()) {
-      KTN.toast('レビュー本文を入力してください');
-      var t = document.getElementById('p811Body');
-      if (t) t.focus();
-      return;
-    }
-    if (stars < 1) {
-      KTN.toast('評価を選択してください');
-      return;
-    }
+    var di = document.getElementById('p811Date'), errs = [];
+    var dm = KTN.ciDateErr(di.value, { min: di.min, max: KTN.ciRange(di.min, di.max).max }); if (dm) errs.push(dm);   /* チェックイン日＝会期の初日〜今日（2026-12-24） */
+    if (stars < 1) errs.push('評価を選んでください。');
+    if (!body.trim()) errs.push('レビューの本文を入れてください。');
+    var box = document.getElementById('p811SaveError');
+    document.getElementById('p811SaveErrorList').innerHTML = errs.map(function (m) { return '<li class="ktn-form-error__item">' + m + '</li>'; }).join('');
+    box.hidden = !errs.length; if (errs.length) return;
     KTN.toast('レビューを保存しました');
   });
 }());

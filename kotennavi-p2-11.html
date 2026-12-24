@@ -1764,6 +1764,7 @@ function addAttRow() {
     '<input maxlength="40" data-count type="text" placeholder="メモ（例：午後のみ）" style="width:160px">' +
     '<button class="p211-exc-row__del" type="button" title="削除" onclick="delExcRow(this)">✕</button>';
   list.appendChild(row);
+  if (list.id === 'p211AttList') p211SyncDateBounds();
 }
 
 function clearForm() {
@@ -2270,6 +2271,38 @@ function confirmSave() {
 function clearFieldErrors() {
   document.querySelectorAll('.p211-field.is-error').forEach(function (f) { f.classList.remove('is-error'); });
 }
+/* 日付の範囲（2026-12-24 ユーザー判断・日付の欄はサイトで同じ考え方）：
+   開催期間＝終わりは始まり以降／公開日を指定する＝今日以降・会期の終わりまで（公開したあとは見ない）／在廊の日＝会期の中。
+   イベントは会期の外も入れられる（今の決まり）。臨時休業・時間の変更は会期のカレンダーの上で選ぶので、範囲の外にならない */
+function p211DateIssues() {
+  var out = [], g = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+  var from = g('p211DateFrom'), to = g('p211DateTo'), fm = function (d) { return d.replace(/-/g, '.'); };
+  var fieldOf = function (el) { return el.closest('.p211-field') || el.closest('.p211-acc-panel') || el; };
+  if (from && to && to < from) out.push({ msg: '開催期間の終わりが、始まりより前です。', field: fieldOf(document.getElementById('p211DateTo')) });
+  var sch = document.querySelector('input[name="p211publish"][value="scheduled"]'), pub = document.querySelector('#p211PublishDatetime input[type=date]');
+  if (sch && sch.checked && pub && pub.value && !(KTN.exh && KTN.exh.publishArrived && window.demoMode !== 'new' && window.demoMode !== 'clone')) {
+    if (pub.value < KTN.today()) out.push({ msg: '公開日は、今日以降にしてください。', field: fieldOf(pub) });
+    else if (to && pub.value > to) out.push({ msg: '公開日は、会期の終わり（' + fm(to) + '）までにしてください。', field: fieldOf(pub) });
+  }
+  if (from && to && to >= from) [].forEach.call(document.querySelectorAll('#p211AttList .p211-exc-row'), function (row, i) {
+    if (row.style.display === 'none') return;
+    var ds = row.querySelectorAll('input[type=date]'), a = ds[0] && ds[0].value, b = ds[1] && ds[1].value;
+    if ((a && (a < from || a > to)) || (b && (b < from || b > to))) out.push({ msg: '在廊の日（' + (i + 1) + '行目）が会期（' + fm(from) + '〜' + fm(to) + '）の外です。', field: row });
+    else if (a && b && b < a) out.push({ msg: '在廊の日（' + (i + 1) + '行目）の終わりが、始まりより前です。', field: row });
+  });
+  return out;
+}
+/* 選べる範囲を欄に付ける（公開日＝今日〜会期の終わり・在廊の日＝会期の中） */
+function p211SyncDateBounds() {
+  var from = (document.getElementById('p211DateFrom') || {}).value || '', to = (document.getElementById('p211DateTo') || {}).value || '';
+  var pub = document.querySelector('#p211PublishDatetime input[type=date]');
+  if (pub) { pub.min = KTN.today(); if (to) pub.max = to; else pub.removeAttribute('max'); }
+  [].forEach.call(document.querySelectorAll('#p211AttList input[type=date]'), function (el) { if (from) el.min = from; if (to) el.max = to; });
+}
+document.addEventListener('DOMContentLoaded', function () {
+  ['p211DateFrom', 'p211DateTo'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('change', p211SyncDateBounds); });
+  p211SyncDateBounds();
+});
 function validateRequired() {
   clearFieldErrors();
   var errBox  = document.getElementById('p211SaveError');
@@ -2349,6 +2382,23 @@ function validateRequired() {
       errBox.hidden = false;
       errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+    return false;
+  }
+  var issues = p211DateIssues();   /* 日付の範囲（必須がそろってから見る） */
+  if (issues.length && errBox && errList) {
+    errList.innerHTML = '';
+    issues.forEach(function (m) {
+      if (m.field && m.field.classList) m.field.classList.add('is-error');
+      var li = document.createElement('li');
+      li.className = 'ktn-form-error__item';
+      li.appendChild(document.createTextNode(m.msg + ' '));
+      var jump = document.createElement('button');
+      jump.type = 'button'; jump.className = 'ktn-form-error__jump'; jump.textContent = '該当箇所へ →';
+      jump.addEventListener('click', function () { m.field.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      li.appendChild(jump); errList.appendChild(li);
+    });
+    errBox.hidden = false;
+    errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return false;
   }
   if (errBox) errBox.hidden = true;

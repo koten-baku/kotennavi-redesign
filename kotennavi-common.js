@@ -2766,6 +2766,21 @@ window.p2GotoWorks = p2GotoWorks;
 /* 展覧会の会期・確認状態（デモ用グローバル状態）。setPeriod()/setLiaison()（p2.html）・
    setConfirmed()/toggleLiaisonMode()（p2-11.html）が直接プロパティを書き換えてから ktnRender() を呼ぶ。 */
 KTN.exh = { phase: 'during', confirmed: true, publishArrived: true, liaison: 'plus', salesOver: false, articles: 'yes', works: 'yes', draft: false, exhibited: true };
+KTN.exh.term = ['2026-02-18', '2026-03-05'];   /* デモの展覧会の会期（P2「あなたが知らないオノマトペ」・本番は展覧会のデータ） */
+/* 日付の範囲（2026-12-24 ユーザー判断・日付の欄はサイトで同じ考え方）：KTN.today()＝今日（YYYY-MM-DD）。
+   チェックイン日＝会期の初日〜今日（会期が終わっていれば会期の終わり）。会期の外の日付を入れられると、会期中にチェックインした人に渡すチェックインクーポンの決まりが崩れるため */
+KTN.today = function () { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
+KTN.ciRange = function (from, to) { var t = KTN.today(), max = to && to < t ? to : t; return { min: from || '', max: max }; };
+KTN.ciDateErr = function (v, r) { if (!v) return 'チェックイン日を選んでください。'; if ((r.min && v < r.min) || v > r.max) return 'チェックイン日は、会期の中の今日までの日付（' + (r.min ? r.min.replace(/-/g, '.') + '〜' : '') + r.max.replace(/-/g, '.') + '）を選んでください。'; return ''; };
+/* 発送可能日＝今日〜発送期限。購入を確定する時点では支払いの日が決まっていないので、上限は「会期終了の◯日後」と「今日から◯日後」（支払いがいちばん早い場合）の遅い方＝発送期限より後にならない日（P90-20 の取引の期限・KTN.txnDl） */
+KTN.shipReadyRange = function (exhEnd) {
+  var dl = KTN.txnDl(), add = function (iso, n) { var t = new Date(iso + 'T00:00:00'); t.setDate(t.getDate() + n); var z = function (x) { return (x < 10 ? '0' : '') + x; }; return t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate()); };
+  var t = KTN.today(), a = exhEnd ? add(exhEnd, dl.shipEnd) : '', b = add(t, dl.shipPay);
+  return { min: t, max: a > b ? a : b };
+};
+/* 今日より後を選べない日付の欄（生年月日など）＝ data-max-today を付ける */
+document.addEventListener('DOMContentLoaded', function () { [].forEach.call(document.querySelectorAll('input[type=date][data-max-today]'), function (el) { el.max = KTN.today(); }); });
+KTN.ciClamp = function (v, r) { return r.min && v < r.min ? r.min : v > r.max ? r.max : v; };
 function ktnExhState() {
   var e = KTN.exh || {};
   var num;
@@ -5274,6 +5289,7 @@ function openCheckinModal() {
   {
     var now = new Date();
     var defaultDate = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    var ciT = (KTN.exh && KTN.exh.term) || [], ciR = KTN.ciRange(ciT[0], ciT[1]);   /* この展覧会の会期の初日〜今日 */
     html =
       '<div class="ktn-auth-overlay" id="ktnCheckinModal" onclick="if(event.target===this)closeCheckinModal()">' +
       '<div class="ktn-auth-modal">' +
@@ -5284,8 +5300,9 @@ function openCheckinModal() {
       '</div>' +
       '<div class="ktn-auth-body">' +
       '<div class="ktn-modal__form-row">' +
-      '<div class="ktn-modal__label">チェックイン日時</div>' +
-      '<input type="date" class="ktn-modal__input" id="ktnCiDate" value="' + defaultDate + '">' +
+      '<div class="ktn-modal__label">チェックイン日</div>' +
+      '<input type="date" class="ktn-modal__input" id="ktnCiDate" value="' + KTN.ciClamp(defaultDate, ciR) + '" min="' + ciR.min + '" max="' + ciR.max + '">' +
+      '<div class="ktn-modal__err-msg" id="ktnCiDateErr" hidden></div>' +
     '</div>' +
     '<div class="ktn-modal__form-row" id="ktnCiReasonRow">' +
     '<div class="ktn-modal__label">来場のきっかけ<span class="ktn-req">必須</span></div>' +
@@ -5344,6 +5361,8 @@ function ktnSubmitCheckin() {
   }
   if (reasonRow) reasonRow.classList.remove('is-error');
   if (reasonErr) reasonErr.hidden = true;
+  var ciIn = document.getElementById('ktnCiDate'), ciE = document.getElementById('ktnCiDateErr');
+  if (ciIn) { var ciMsg = KTN.ciDateErr(ciIn.value, { min: ciIn.min, max: ciIn.max }); if (ciE) { ciE.textContent = ciMsg; ciE.hidden = !ciMsg; } if (ciMsg) { ciIn.focus(); return; } }
   showToast('チェックインしました');   /* 旧「投稿しました！」＝レビューが無いチェックインもあるため（2026-10-24） */
   ktnCheckinShowWatchStep();
 }
@@ -5426,7 +5445,8 @@ function openCheckinEditModal(opts) {
     '<div class="ktn-auth-body">' +
     '<div class="ktn-modal__form-row">' +
     '<div class="ktn-modal__label">\u30c1\u30a7\u30c3\u30af\u30a4\u30f3\u65e5</div>' +
-    '<input type="date" class="ktn-modal__input" id="ktnCiDate" value="' + (opts.date || '') + '">' +
+    '<input type="date" class="ktn-modal__input" id="ktnCiDate" value="' + (opts.date || '') + '" min="' + KTN.ciRange(opts.from, opts.to).min + '" max="' + KTN.ciRange(opts.from, opts.to).max + '">' +
+    '<div class="ktn-modal__err-msg" id="ktnCiDateErr" hidden></div>' +
     '</div>' +
     '<div class="ktn-modal__form-row" id="ktnCiReasonRow">' +
     '<div class="ktn-modal__label">\u6765\u5834\u306e\u304d\u3063\u304b\u3051<span class="ktn-req">\u5fc5\u9808</span></div>' +
@@ -5467,6 +5487,8 @@ function openCheckinEditModal(opts) {
       reasonSel.focus();
       return;
     }
+    var ciIn2 = document.getElementById('ktnCiDate'), ciE2 = document.getElementById('ktnCiDateErr');
+    if (ciIn2) { var ciMsg2 = KTN.ciDateErr(ciIn2.value, { min: ciIn2.min, max: ciIn2.max }); if (ciE2) { ciE2.textContent = ciMsg2; ciE2.hidden = !ciMsg2; } if (ciMsg2) { ciIn2.focus(); return; } }
     var d = (document.getElementById('ktnCiDate') || {}).value || '';
     var rs = reasonSel ? reasonSel.value : (opts.reason || '');
     var s = document.querySelectorAll('.ktn-modal__star.on').length;

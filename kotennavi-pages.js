@@ -6629,7 +6629,9 @@ KTN.pages['p5-2'] = function () {
             if (!/opacity/.test(s.getAttribute('style') || '')) stars++;
         });
         var reason = card.getAttribute('data-reason') || '';
-        return { iso: iso, review: review, stars: stars, reason: reason };
+        var db = card.querySelector('.ec__datebar-dates'), yr = db && db.querySelector('.year') ? db.querySelector('.year').textContent.replace(/\D/g, '') : '', md = db ? [].map.call(db.querySelectorAll('strong'), function (x) { return x.textContent.trim().replace('.', '-'); }) : [];
+        var from = yr && md[0] ? yr + '-' + md[0] : '', to = yr && md[1] ? yr + '-' + md[1] : '';   /* カードの会期（チェックイン日の範囲に使う） */
+        return { iso: iso, review: review, stars: stars, reason: reason, from: from, to: to };
     }
 
     function applyCardData(card, data) {
@@ -6681,13 +6683,13 @@ KTN.pages['p5-2'] = function () {
         var hasReview = card.getAttribute('data-has-review') === '1';
         if (act === 'editDate') {
             openCheckinEditModal({
-                title: 'チェックインを編集', date: cur.iso, reason: cur.reason, stars: cur.stars, review: cur.review,
+                title: 'チェックインを編集', date: cur.iso, from: cur.from, to: cur.to, reason: cur.reason, stars: cur.stars, review: cur.review,
                 onSave: function (d) { applyCardData(card, d); }
             });
         } else if (act === 'review') {
             openCheckinEditModal({
                 title: hasReview ? 'レビューを編集' : 'レビューを書く',
-                date: cur.iso, reason: cur.reason, stars: cur.stars, review: cur.review, focusReview: true,
+                date: cur.iso, from: cur.from, to: cur.to, reason: cur.reason, stars: cur.stars, review: cur.review, focusReview: true,
                 onSave: function (d) { applyCardData(card, d); }
             });
         } else if (act === 'delReview') {
@@ -26293,7 +26295,7 @@ KTN.pages['p90-19'] = function () {
   function renderDated() {
     datedEl.innerHTML = data.opDated.length ? data.opDated.map(function (d, i) {
       return '<tr>' +
-        '<td data-label="日付"><input class="p211-input" type="date" data-dated="' + i + '" data-k="date" value="' + esc(d.date) + '"></td>' +
+        '<td data-label="日付"><input class="p211-input" type="date" data-dated="' + i + '" data-k="date" value="' + esc(d.date) + '"' + (!d.date || d.date >= KTN.today() ? ' min="' + KTN.today() + '"' : '') + '></td>' +
         '<td data-label="見出し"><input class="p211-input" type="text" data-dated="' + i + '" data-k="ja" value="' + esc(d.ja) + '"></td>' +
         '<td data-label="欧文サブ"><input class="p211-input" type="text" data-dated="' + i + '" data-k="en" value="' + esc(d.en) + '"></td>' +
         '<td data-label="操作"><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-del-dated="' + i + '">外す</button></td>' +
@@ -26327,8 +26329,8 @@ KTN.pages['p90-19'] = function () {
         '<div class="p9019-pick__find"><input class="p211-input p90cm-nid" data-find="' + i + '" value="' + (x ? T.nidOf(x) : '') + '" placeholder="例：198713・exhibition/198713" aria-label="展覧会の NID・URL"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-find-btn="' + i + '">' + (x ? '展覧会を変える' : '展覧会を探す') + '</button></div>' +
         '<div class="p9019-pick__row">' +
           '<label class="p9019-pick__f"><span class="p211-label">種類</span><select class="p211-select" data-pick="' + i + '" data-k="type"><option value="pr"' + (p.type === 'pr' ? ' selected' : '') + '>PR（有料会員）</option><option value="ad"' + (p.type === 'ad' ? ' selected' : '') + '>広告</option></select></label>' +
-          '<label class="p9019-pick__f"><span class="p211-label">掲載の開始日</span><input class="p211-input" type="date" data-pick="' + i + '" data-k="from" value="' + esc(p.from) + '"></label>' +
-          '<label class="p9019-pick__f"><span class="p211-label">掲載の終了日</span><input class="p211-input" type="date" data-pick="' + i + '" data-k="to" value="' + esc(p.to) + '"></label>' +
+          '<label class="p9019-pick__f"><span class="p211-label">掲載の開始日</span><input class="p211-input" type="date" data-pick="' + i + '" data-k="from" value="' + esc(p.from) + '"' + (!p.from || p.from >= KTN.today() ? ' min="' + KTN.today() + '"' : '') + '></label>' +
+          '<label class="p9019-pick__f"><span class="p211-label">掲載の終了日</span><input class="p211-input" type="date" data-pick="' + i + '" data-k="to" value="' + esc(p.to) + '"' + (!p.to || p.to >= KTN.today() ? ' min="' + KTN.today() + '"' : '') + '></label>' +
         '</div>' +
         '<label class="p211-label">欧文サブ（任意）</label><input class="p211-input" type="text" data-pick="' + i + '" data-k="en" value="' + esc(p.en) + '" placeholder="' + esc(x ? T.enOf(x) || '空なら出しません' : '') + '">' +
         '<label class="p211-label">リード文（任意）</label><textarea class="p211-textarea" rows="3" data-pick="' + i + '" data-k="lead" placeholder="' + esc(x ? T.leadOf(x) : '') + '">' + esc(p.lead) + '</textarea>' +
@@ -28432,6 +28434,7 @@ KTN.pages['p90-20'] = function () {
     if (c.stopped && !String(c.stopNote || '').trim()) errs.push(n + '止めた理由が未入力です。');
     if (!String(c.name).trim()) errs.push(n + '名前が未入力です。');
     if (live && !c.start) errs.push(n + '実施期間の始まりが未入力です。');
+    if (live && c.start && lockOf(c) === 'open' && c.start < C.DEMO.today) errs.push(n + '実施期間の始まりを、今日（' + C.day(C.DEMO.today) + '）より前にはできません（さかのぼると、過去の取引に割引がかかるため）。');   /* 有効にするとき（実施前）・2026-12-24 */
     if (c.kind === 'early' && live && !c.end) errs.push(n + '実施期間の終わり（申込の締切）が未入力です。');
     if (c.start && c.end && c.start > c.end) errs.push(n + '実施期間の始まりが終わりよりあとです。');
     if (c.kind === 'early' && !c.benefit.until) errs.push(n + '有効期間の終わりが未入力です。');
@@ -30599,10 +30602,14 @@ KTN.pages['p90-13'] = function () {
     },
     extend: function (r) {
       var t = TURN[r.st];
+      /* 新しい期限は、今の期限より後だけ（延ばす操作なので・2026-12-24）。今の期限＝表の「あと N 日」（超過・本日は今日） */
+      var dk = dueKey(r), base = new Date(KTN.today() + 'T00:00:00'); if (dk > 0 && dk < 9999) base.setDate(base.getDate() + dk);
+      var z2 = function (n) { return (n < 10 ? '0' : '') + n; }, curIso = base.getFullYear() + '-' + z2(base.getMonth() + 1) + '-' + z2(base.getDate());
+      base.setDate(base.getDate() + 1); var minIso = base.getFullYear() + '-' + z2(base.getMonth() + 1) + '-' + z2(base.getDate());
       opModal('期限を延ばす', '<p class="p211-modal__note">番が来ている<strong>' + t[0] + '</strong>の' + t[1] + 'の期限を延ばします。自動キャンセル・自動確定もその日に合わせます。</p>' +
-        '<div class="p211-field"><label class="p211-label">新しい期限<span class="ktn-req">必須</span></label><input class="p211-input" type="date" data-req data-k="date"></div>' +
+        '<div class="p211-field"><label class="p211-label">新しい期限<span class="ktn-req">必須</span></label><input class="p211-input" type="date" data-req data-k="date" min="' + minIso + '"><p class="p211-help">今の期限（' + curIso.replace(/-/g, '.') + '）より後の日付を選びます。</p></div>' +
         reasonField(['体調・けが', '災害・天候', '配送の遅れ', '当事者どうしで合意した', 'その他']) + mailBlock('extend', r, {}, '出品者・購入者（' + both(r) + '）', true),
-        '期限を延ばす', function (m) { var d = val(m, '[data-k="date"]').replace(/-/g, '.'); mark(r, 'is-ext', '延長：' + d); log(r, '期限を ' + d + ' に延ばした（' + val(m, '[data-k="reason"]') + '）'); KTN.toast('期限を延ばしました（デモ）'); }, false, '期限を延ばしました');
+        '期限を延ばす', function (m) { var dv = val(m, '[data-k="date"]'); if (dv < minIso) { var e9 = document.getElementById('p9013OpErr'); e9.textContent = '新しい期限は、今の期限（' + curIso.replace(/-/g, '.') + '）より後にしてください。'; e9.hidden = false; return false; } var d = dv.replace(/-/g, '.'); mark(r, 'is-ext', '延長：' + d); log(r, '期限を ' + d + ' に延ばした（' + val(m, '[data-k="reason"]') + '）'); KTN.toast('期限を延ばしました（デモ）'); }, false, '期限を延ばしました');
       bindMailSend(r);
     },
     pause: function (r, btn) {
@@ -32677,9 +32684,9 @@ function ktnTxnDeadlines() {
    個展なびだけが応募の受け付け・抽選・発送をする。応募は1人1つの展覧会につき1回まで。応募で集めるのは氏名（本名）だけ（メールはログインのアドレス）。
    抽選はオフラインで行い、管理者が当選者に印を付けて確定する。当選者にだけ S-G-01 を送り（手で）、メールの返信で送付先（住所・電話番号）を受け取った人にだけ発送する＝住所・電話番号はサイトに残さない。
    P2-11 は有無と、この招待券の設定へのリンクだけ。設定（応募期間・当選数・応募資格・フォーム）と応募の一覧は P90-31／P90-31-1。トップの PICK UP の候補にもなる（追174-515）。
-   デモは sessionStorage（ktnInvites4）に残す（2026-12-06 にデモの応募者・当選の確定〔fixed〕を作り直したので名前を変えた＝前の形のデータを読まない） */
+   デモは sessionStorage（ktnInvites5）に残す（2026-12-06 にデモの応募者・当選の確定〔fixed〕を作り直したので名前を変えた＝前の形のデータを読まない） */
 KTN.INVITE = (function () {
-  var KEY = 'ktnInvites4';
+  var KEY = 'ktnInvites5';   /* 2026-12-24 にデモの会期を今日から数える形にしたので、保存の名前を変えた */
   function d(off) { var t = new Date(); t.setDate(t.getDate() + off); var z = function (n) { return (n < 10 ? '0' : '') + n; }; return t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate()); }
   /* アンケート（固定の2問・任意・抽選に影響しない・2026-12-04）。2026-12-06 に設問を替えた：同じ人が何度も応募するので、毎回ちがう答えになる問いに
      ＝①最近ご覧になったおすすめの展覧会（展覧会名とひとこと・100字まで）②個展なびへのご要望（200字まで）。旧「どこで知ったか・感想」は1人1回で答えが変わらないためやめた */
@@ -32690,11 +32697,12 @@ KTN.INVITE = (function () {
     for (var i = 0; i < n; i++) { var p = PEOPLE[(i + off) % PEOPLE.length], k = i + seed.length;
       out.push({ id: seed + '-' + i, at: d(dayOff - (n - i)) + ' 1' + (i % 10) + ':0' + (i % 6), name: p[0], uid: p[1], mail: 'user' + p[1].slice(2) + '@example.com', survey: k % 3 === 2 ? null : { rec: k % 2 ? REC[k % REC.length] : '', wish: TXT[k % TXT.length] }, win: false, replied: false, shipped: false }); }
     return out; }
+  function tm(a, b) { return d(a).replace(/-/g, '.') + ' 〜 ' + d(b).replace(/-/g, '.'); }   /* デモの会期（今日から数える） */
   var DEF = [
-    { id: 'iv1', ex: { nid: '198650', title: '松田啓佑展 vol.2', venue: 'YUGEN Gallery', term: '2026.11.01 〜 2026.11.20', url: 'kotennavi-p2.html' }, from: d(-5), to: d(9), groups: 5, per: 2, roles: ['user', 'creator', 'gallery'], apps: apps(8, 'a', 0, 0), confirmed: false },
-    { id: 'iv2', ex: { nid: '185220', title: 'あなたが知らないオノマトペ', venue: 'Gallery SOIL 渋谷', term: '2026.02.18 〜 2026.03.05', url: 'kotennavi-p2.html' }, from: d(-20), to: d(-2), groups: 3, per: 2, roles: ['user'], apps: apps(12, 'bb', 2, -2), confirmed: false },
-    { id: 'iv3', ex: { nid: '197802', title: '金子靖 作品展 -或は光の中で-', venue: 'ギャラリーみなと', term: '2026.10.29 〜 2026.11.04', url: 'kotennavi-p2.html' }, from: d(-40), to: d(-25), groups: 2, per: 2, roles: ['user', 'creator', 'gallery'], apps: apps(6, 'ccc', 0, -25), confirmed: true },
-    { id: 'iv4', ex: { nid: '198612', title: '色彩の対話 — 現代絵画グループ展', venue: 'Gallery SOIL 渋谷', term: '2026.11.20 〜 2026.12.10', url: 'kotennavi-p2.html' }, from: d(6), to: d(20), groups: 5, per: 2, roles: ['user', 'creator', 'gallery'], apps: [], confirmed: false }
+    { id: 'iv1', ex: { nid: '198650', title: '松田啓佑展 vol.2', venue: 'YUGEN Gallery', term: tm(-10, 15), url: 'kotennavi-p2.html' }, from: d(-5), to: d(9), groups: 5, per: 2, roles: ['user', 'creator', 'gallery'], apps: apps(8, 'a', 0, 0), confirmed: false },
+    { id: 'iv2', ex: { nid: '185220', title: 'あなたが知らないオノマトペ', venue: 'Gallery SOIL 渋谷', term: tm(-25, -1), url: 'kotennavi-p2.html' }, from: d(-20), to: d(-2), groups: 3, per: 2, roles: ['user'], apps: apps(12, 'bb', 2, -2), confirmed: false },
+    { id: 'iv3', ex: { nid: '197802', title: '金子靖 作品展 -或は光の中で-', venue: 'ギャラリーみなと', term: tm(-45, -24), url: 'kotennavi-p2.html' }, from: d(-40), to: d(-25), groups: 2, per: 2, roles: ['user', 'creator', 'gallery'], apps: apps(6, 'ccc', 0, -25), confirmed: true },
+    { id: 'iv4', ex: { nid: '198612', title: '色彩の対話 — 現代絵画グループ展', venue: 'Gallery SOIL 渋谷', term: tm(0, 25), url: 'kotennavi-p2.html' }, from: d(6), to: d(20), groups: 5, per: 2, roles: ['user', 'creator', 'gallery'], apps: [], confirmed: false }
   ];
   DEF[2].apps[1].win = DEF[2].apps[4].win = DEF[2].apps[1].fixed = DEF[2].apps[4].fixed = true; DEF[2].apps[1].replied = DEF[2].apps[1].shipped = true;
   /* 終わった招待券（デモ・2026-12-06）：何度も応募する人を見せるため。応募者は決まった人たちの先頭から選ぶので、山田 花子は全部に応募して合計10回になる。
@@ -32825,7 +32833,11 @@ KTN.pages['p90-31-1'] = function () {
     $('p90311Status').innerHTML = isNew ? '' : '<span class="ktn-review-status ktn-review-status--' + st[1] + '">' + st[0] + '</span>';
     $('p90311Ex').innerHTML = iv.ex ? '<a class="p90cm-title" href="' + iv.ex.url + '" target="_blank" rel="noopener">' + esc(iv.ex.title) + '</a><span class="p90cm-sub">NID ' + iv.ex.nid + '・' + esc(iv.ex.venue) + '・会期 ' + esc(iv.ex.term) + '</span>' : '<span class="p902-cell--muted">展覧会の NID・URL を入れてください</span>';
   }
-  $('p90311From').value = iv.from; $('p90311To').value = iv.to; $('p90311Groups').value = iv.groups; $('p90311Per').value = iv.per;
+  $('p90311From').value = iv.from; $('p90311To').value = iv.to;
+  /* 応募期間の範囲（2026-12-24）：新しく作るときは開始が今日以降、終了は会期の終わりまで（招待券は会期中に使うため） */
+  function ivExEnd() { var m = iv.ex && String(iv.ex.term || '').match(/(\d{4})[.\-](\d{2})[.\-](\d{2})[^\d]*$/); return m ? m[1] + '-' + m[2] + '-' + m[3] : ''; }
+  function ivBounds() { if (isNew) $('p90311From').min = KTN.today(); else $('p90311From').removeAttribute('min'); var e = ivExEnd(); if (e) { $('p90311To').max = e; $('p90311From').max = e; } }
+  ivBounds(); $('p90311Groups').value = iv.groups; $('p90311Per').value = iv.per;
   document.querySelectorAll('[data-iv-role]').forEach(function (c) { c.checked = iv.roles.indexOf(c.dataset.ivRole) >= 0; });
   if (!isNew) $('p90311ExFind').hidden = true;
   $('p90311ExBtn').addEventListener('click', function () { var v = ($('p90311ExNid').value || '').replace(/\D/g, ''); if (!v) { KTN.toast('展覧会の NID を入れてください'); return; } iv.ex = { nid: v, title: '（デモ）展覧会 NID ' + v, venue: '—', term: '—', url: 'kotennavi-p2.html' }; renderHead(); });
@@ -32833,6 +32845,8 @@ KTN.pages['p90-31-1'] = function () {
     var roles = [].filter.call(document.querySelectorAll('[data-iv-role]'), function (c) { return c.checked; }).map(function (c) { return c.dataset.ivRole; });
     var err = [];
     if (!iv.ex) err.push('展覧会'); if (!$('p90311From').value || !$('p90311To').value || $('p90311From').value > $('p90311To').value) err.push('応募期間');
+    else if (isNew && $('p90311From').value < KTN.today()) err.push('応募期間（開始は今日以降）');
+    else if (ivExEnd() && $('p90311To').value > ivExEnd()) err.push('応募期間（終了は会期の終わり ' + ivExEnd().replace(/-/g, '.') + ' まで）');
     if (!(+$('p90311Groups').value > 0) || !(+$('p90311Per').value > 0)) err.push('当選数'); if (!roles.length) err.push('応募資格');
     if (err.length) { KTN.toast(err.join('・') + 'を確かめてください'); return; }
     iv.from = $('p90311From').value; iv.to = $('p90311To').value; iv.groups = +$('p90311Groups').value; iv.per = +$('p90311Per').value; iv.roles = roles;

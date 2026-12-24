@@ -1507,6 +1507,7 @@
         openCheckinEditModal({
           title: own.hasReview ? 'チェックイン&レビューを編集' : 'レビューを書く',
           date: own.checkinDate.replace(/\./g, '-'),
+          from: (KTN.exh.term || [])[0], to: (KTN.exh.term || [])[1],   /* この展覧会の会期 */
           reason: own.reason,
           stars: own.stars,
           review: own.hasReview ? own.review : '',
