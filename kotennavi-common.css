@@ -8095,6 +8095,7 @@ body.ktn-offline-page{background:var(--paper)}
 .ktn-acc[open] > summary::after{transform:rotate(180deg)}
 .p9032-wrap .p315-archive-table-wrap{margin-top:16px}   /* P90-32：版の一覧の表と、上の「新しい版を作る →」・空の表示のあいだ（絞り込みの帯のすぐ下の表と同じ 16px） */
 /* 押せないページ移動のボタン（例：P90-32 の「新しい版を作る」＝未発行の版があるあいだ） */
+[data-roles][hidden]{display:none}   /* ロールで出し分ける要素（common.js _applyRoleVis・2026-12-24） */
 .ktn-action-btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
 .ktn-guide-link:hover{color:var(--accent-d)}
 

@@ -4841,7 +4841,15 @@ KTN.init = function (opts) {
     if (h > 10) document.documentElement.style.setProperty('--hh', h + 'px');
   }
 
+  /* ロールで出し分ける要素（共通・2026-12-24）：data-roles="guest user creator gallery admin"（出すロールを空白で区切る）。
+     user＝ログインしたユーザー（クリエイター・ギャラリーでない人）、creator・gallery はユーザーの機能も含む本人。ロールが変わるたびに描き直す */
+  function _applyRoleVis() {
+    var r = (window.ktnState && window.ktnState.role) || 'guest';
+    var g = r === 'admin' ? 'admin' : r === 'guest' ? 'guest' : /creator/.test(r) ? 'creator' : /gallery/.test(r) ? 'gallery' : 'user';
+    [].forEach.call(document.querySelectorAll('[data-roles]'), function (el) { el.hidden = (' ' + el.getAttribute('data-roles') + ' ').indexOf(' ' + g + ' ') < 0; });
+  }
   function _renderHeader() {
+    _applyRoleVis();
     var page = window.ktnState.page;
     var role = window.ktnState.role;
     document.documentElement.style.setProperty('--w-page', getWidthVar());

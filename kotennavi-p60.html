@@ -177,8 +177,10 @@
 
     <!-- よくある質問 -->
     <h3 class="p70-subhead">よくある質問</h3>
+    <!-- ログインのロールで出し分ける（2026-12-24 ユーザー指示）：ゲスト＝一般／ユーザー＝一般・ユーザー／クリエイター＝＋クリエイター／ギャラリー＝＋ギャラリー／管理者＝すべて。
+         これから登録・申込をする人は「展覧会情報を探したい方へ」「展覧会を掲載したい方へ」「個展なびとは」から必要な情報を得る考え方 -->
     <div class="ktn-guide-nav-cards">
-      <a class="ktn-guide-nav-card ktn-guide-nav-card--neutral" href="kotennavi-p60-4.html">
+      <a class="ktn-guide-nav-card ktn-guide-nav-card--neutral" href="kotennavi-p60-4.html" data-roles="guest user creator gallery admin">
         <div class="ktn-guide-nav-card__icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"/>
@@ -193,7 +195,7 @@
         </div>
         <span class="ktn-guide-nav-card__arrow">→</span>
       </a>
-      <a class="ktn-guide-nav-card ktn-guide-nav-card--neutral" href="kotennavi-p60-5.html">
+      <a class="ktn-guide-nav-card ktn-guide-nav-card--neutral" href="kotennavi-p60-5.html" data-roles="user creator gallery admin">
         <div class="ktn-guide-nav-card__icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="8" r="4"/>
@@ -207,7 +209,7 @@
         </div>
         <span class="ktn-guide-nav-card__arrow">→</span>
       </a>
-      <a class="ktn-guide-nav-card ktn-guide-nav-card--neutral" href="kotennavi-p60-6.html">
+      <a class="ktn-guide-nav-card ktn-guide-nav-card--neutral" href="kotennavi-p60-6.html" data-roles="creator admin">
         <div class="ktn-guide-nav-card__icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 19l7-7 3 3-7 7-3-3z"/>
@@ -223,7 +225,7 @@
         </div>
         <span class="ktn-guide-nav-card__arrow">→</span>
       </a>
-      <a class="ktn-guide-nav-card ktn-guide-nav-card--neutral" href="kotennavi-p60-7.html">
+      <a class="ktn-guide-nav-card ktn-guide-nav-card--neutral" href="kotennavi-p60-7.html" data-roles="gallery admin">
         <div class="ktn-guide-nav-card__icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 21V9l9-6 9 6v12"/>
