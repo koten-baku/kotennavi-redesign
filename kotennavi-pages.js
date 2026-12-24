@@ -14083,10 +14083,8 @@ KTN.pages['p90-17'] = function () {
      数値は OUTLETS と現在の設定から計算する＝説明だけが古びることがない。 */
   function renderRot() {
     var pool = AX.rotatable().length;
-    var gpool = AX.AXIS_GENRES.filter(function (g) { return g.n >= minv; }).length;
     var put2 = function (id, v) { var el = $(id); if (el) el.textContent = v; };
-    put2('p9017PreviewLead', 'いちばん枠の多い' + OUTLETS[OUTLETS.length - 1].name
-      + '（' + MAX_SLOTS + '枠）まで出しています。上から順に、各ページが自分の枠数だけ使います。');
+    put2('p9017PreviewLead', '上から順に、各ページが自分の枠数だけ使います（多いのは' + OUTLETS[OUTLETS.length - 1].name + 'の' + MAX_SLOTS + '枠）。');
     put2('p9017RotPool', 'いまの候補は' + pool + '／' + AX.ALL.length + 'エリアです。');
     put2('p9017RotLead', '常設の件数を変えると、ローテーションが届く範囲も変わります。');
     var box = $('p9017Rot');
@@ -14103,9 +14101,7 @@ KTN.pages['p90-17'] = function () {
         + '<span class="p9017-rot__val">エリア1枠＋ジャンル1枠が常に日替わり</span></div>');
       box.innerHTML = rows.join('');
     }
-    put2('p9017RotNote', 'PICKSの2枠は常設を含めない列から取るので、常設の件数に関係なく毎日入れ替わります。'
-      + 'エリア枠は同じページの「エリアから探す」と重ならないよう1つ送って選びます。'
-      + 'ジャンル枠は同じしきい値で絞ったジャンル軸（' + gpool + '／' + AX.AXIS_GENRES.length + '区分）から回します。');
+    put2('p9017RotNote', 'PICKS の2枠は常設に関係なく毎日入れ替わり、「エリアから探す」と重ならないように選びます。');
   }
 
   function renderPreview() {
@@ -28118,7 +28114,7 @@ KTN.pages['p90-20'] = function () {
       (late ? '<p class="p9020-warn">知らせる日が過ぎています。日数を減らすか、開始日を遅らせてください。</p>' : '') +
       /* キャンペーンの「告知のニュース」と同じ形（field・作成済みの行・まだありません・ニュースを作る →） */
       newsBlock(news[0] || null, './kotennavi-p61-11.html?fee=' + esc(p.from),
-        '変わるのは、会期の初日が開始日以降の LIAISON+ の展覧会です（すでに会期が始まった展覧会は、そのまま）。変更を知らせるニュースは、お知らせの作成（P61-11）で「つなぐキャンペーン・料率設定」にこの料率設定を選んで作ります（1つの料率設定に1つだけ・作成済みなら編集）。公開日は知らせる日、対象は「LIAISON+ を利用中のクリエイター・ギャラリー」（出品中かどうかは問わない）、メールは「送る」にします。カテゴリは「おすすめ」に決まります（メールは、受け取る設定にしている人だけに届きます）。');
+        '変わるのは、会期の初日が開始日以降の展覧会です（会期が始まった展覧会はそのまま）。知らせるニュースは、お知らせの作成（P61-11）でこの料率設定につないで作ります（1つだけ）。');
     var prev = data.fee.schedule[i - 1];
     /* 最低価格を上げるとき：会期の初日が開始日以降の展覧会に、新しい最低価格より安い作品がある出品者へ（NT-15・FE-01・2026-11-09 に戻した＝料率と最低価格を会期の初日で決めるため） */
     if (prev && +p.minPrice > +prev.minPrice) h += '<p class="p9020-period__auto"><strong>対象の出品者へ（自動）：</strong>知らせる日に、会期の初日が ' + esc(String(p.from).replace(/-/g, '.')) + ' 以降の LIAISON+ の展覧会で、' + yenS(p.minPrice) + 'より安い価格の作品がある出品者へ、あなた宛のお知らせ（NT-15）とメール（FE-01）を、作品の名前を挙げて送ります。いまの対象：<strong>3人・5点</strong>（デモの数）</p>';
@@ -28189,7 +28185,7 @@ KTN.pages['p90-20'] = function () {
     notifyEl.innerHTML = '<div class="p9020-cond"><div class="p9020-cond__main"><span class="p9020-notify__name">販売期間がもうすぐ終わるお知らせ</span><span class="p9020-camp__who">ユーザー</span>' +
       '<button type="button" class="ktn-switch' + (v.on ? ' is-on' : '') + '" role="switch" aria-checked="' + (v.on ? 'true' : 'false') + '" data-notify="saleEnd"><span class="ktn-switch__track"><span class="ktn-switch__knob"></span></span><span class="ktn-switch__label">' + (v.on ? '送る' : '送らない') + '</span></button></div>' +
       '<div class="p9020-cond__period"><span class="p9020-unit">販売期間が終わる<input class="p211-input" type="number" min="1" max="60" data-notify-days="saleEnd" value="' + esc(v.days) + '"' + (v.on ? '' : ' disabled') + '>日前に送る</span></div>' +
-      '<p class="p211-help">興味あり！に入れた LIAISON+ の作品と、チェックインクーポンを持っている展覧会の作品について、販売期間が終わる前に本人へ知らせます（お知らせ NT-11・メールはリマインダーの項目）。チェックインクーポンは販売期間の終わりが使用期限なので、このお知らせが期限の知らせを兼ねます。売約済み・非売品になった作品と、本人がすでに申し込んだ作品は知らせません。</p></div>';
+      '<p class="p211-help">興味あり！の作品とチェックインクーポンの展覧会の作品について、販売期間が終わる前に本人へ知らせます（売約済み・非売品・申込済みの作品は除く）。</p></div>';
   }
   notifyEl.addEventListener('click', function (e) { var b = e.target.closest('[data-notify]'); if (b) { var v = data.notify[b.dataset.notify]; v.on = !v.on; renderNotify(); } });
   notifyEl.addEventListener('input', function (e) { var k = e.target.dataset.notifyDays; if (k) data.notify[k].days = e.target.value === '' ? '' : +e.target.value; });
@@ -28240,8 +28236,8 @@ KTN.pages['p90-20'] = function () {
     h += '<div class="p9020-grid">' +
       field('名前<span class="ktn-req">必須</span>', '<input class="p211-input" type="text" maxlength="30" data-count' + at + ' data-k="name" value="' + esc(c.name) + '">', 'この名前が、お知らせとメールの {{campaignName}} にそのまま入ります。利用者にも見えます。') +
       field('状態', '<select class="p211-select"' + at + ' data-k="pub">' + Object.keys(C.PUB).map(function (k) { return '<option value="' + k + '"' + (k === c.pub ? ' selected' : '') + '>' + C.PUB[k] + '</option>'; }).join('') + '</select>',
-        'いまの状態：' + C.statusChip(c) + '　有効にすると、実施期間から自動で「開始待ち → 実施中 → 終了」になります（デモの今日：' + C.day(C.DEMO.today) + '）。') +
-      field('実施期間', '<span class="p9020-range"><input class="p211-input" type="date"' + at + ' data-k="start" value="' + esc(c.start) + '">〜<input class="p211-input" type="date"' + at + ' data-k="end" value="' + esc(c.end) + '"></span>', c.kind === 'early' ? 'この期間に新しく LIAISON+ を申し込んだ人が対象です（申込の順に先着）。' : c.kind === 'venue' ? '会期の初日と販売期間の終わりが、どちらもこの期間の中にある LIAISON+ の展覧会が対象です（会期の途中や販売期間の途中で期間が切れる展覧会は対象にしません）。終わりは必ず入れます。' : c.kind === 'interest' ? '終わりを空にすると、止めるまで続きます。' : '終わりは必ず入れます（期間を決めて実施します）。') +
+        'いまの状態：' + C.statusChip(c) + '（有効にすると、実施期間から自動で開始待ち → 実施中 → 終了になります）') +
+      field('実施期間', '<span class="p9020-range"><input class="p211-input" type="date"' + at + ' data-k="start" value="' + esc(c.start) + '">〜<input class="p211-input" type="date"' + at + ' data-k="end" value="' + esc(c.end) + '"></span>', c.kind === 'early' ? 'この期間に新しく LIAISON+ を申し込んだ人が対象です（申込の順に先着）。' : c.kind === 'venue' ? '会期の初日と販売期間の終わりが、どちらもこの期間の中にある展覧会が対象です。終わりは必ず入れます。' : c.kind === 'interest' ? '終わりを空にすると、止めるまで続きます。' : '終わりは必ず入れます（期間を決めて実施します）。') +
       (c.kind === 'early' || c.kind === 'anniv' || c.kind === 'watch' ?
         field(c.kind === 'watch' ? '送れる人' : '対象', '<select class="p211-select"' + at + ' data-k="who">' + ['seller', 'creator', 'gallery'].map(function (k) { return '<option value="' + k + '"' + (k === c.who ? ' selected' : '') + '>' + C.WHO[k] + '</option>'; }).join('') + '</select>', c.kind === 'watch' ? '受け取るのは、送った人のウォッチャー（ユーザー）です。' : '')
         : field('受け取る人', '<input class="p211-input" type="text" value="' + C.WHO.buyer + '" readonly>')) +
@@ -28253,15 +28249,15 @@ KTN.pages['p90-20'] = function () {
       /* 任意の設定：対象の取引・対象の人（2026-10-26 ユーザー。はじめて割で売れなかった人の救済にも使える） */
       h += '<div class="p9020-grid">' +
         field('対象の取引', '<select class="p211-select"' + at + ' data-k="b.scope"><option value="all"' + (b.scope !== 'first' ? ' selected' : '') + '>期間中のすべての取引</option><option value="first"' + (b.scope === 'first' ? ' selected' : '') + '>期間中に会期が始まる、最初の LIAISON+ の展覧会の取引だけ（1人1つ）</option></select>',
-          '「最初の展覧会だけ」にすると、1人あたりの割引は展覧会1つ分に収まり、期間を長くしても負担は「対象の人数 × 展覧会1つ分」までになります。決め方は、はじめて割と同じ（会期が始まった時点で決まり、あとから変わらない）。') +
+          '「最初の展覧会だけ」にすると、負担は「対象の人数 × 展覧会1つ分」までに収まります。') +
         field('対象の人', '<select class="p211-select"' + at + ' data-k="b.people"><option value="all"' + (b.people !== 'nosale' ? ' selected' : '') + '>対象のクリエイター・ギャラリー全員</option><option value="nosale"' + (b.people === 'nosale' ? ' selected' : '') + '>実施期間の始まりの時点で、LIAISON+ の取引がまだ1件も完了していない人だけ</option></select>',
-          '「まだ売れていない人だけ」にすると、はじめて割で売上が上がらなかった人の救済などに使えます。判定は実施期間の始まりの時点で1回だけ。') +
+          '判定は、実施期間の始まりの時点で1回だけです。') +
       '</div>';
-      h += '<div class="p9020-grid">' + field('サービス利用料の割引率', unit('', at, 'b.off', b.off, '%', ' min="1" max="100"'), '期間中に購入の申込があった取引のサービス利用料（送料・梱包費の分も含む）を割り引きます。料率（10%）は変えず、「○% 割引」と見せます。') + '</div>';
+      h += '<div class="p9020-grid">' + field('サービス利用料の割引率', unit('', at, 'b.off', b.off, '%', ' min="1" max="100"'), '期間中に申込があった取引のサービス利用料（送料・梱包費の分も含む）を割り引きます。') + '</div>';
     } else if (b.type === 'fee') {
       h += '<div class="p9020-grid">' +
         field('サービス利用料の割引率', unit('', at, 'b.off', b.off, '%', ' min="1" max="100"'), '対象の展覧会の取引のサービス利用料（送料・梱包費の分も含む）を割り引きます。上限はありません。') +
-        field('有効期間の終わり<span class="ktn-req">必須</span>', '<input class="p211-input" type="date"' + at + ' data-k="b.until" value="' + esc(b.until) + '">', 'この日までに会期が始まる、最初の LIAISON+ の展覧会が対象です。その展覧会の取引は、販売期間がこの日をまたいでも、すべて割り引きます。人ごとではなく日付で持ちます（例：実施期間の終わりから1年後）。') +
+        field('有効期間の終わり<span class="ktn-req">必須</span>', '<input class="p211-input" type="date"' + at + ' data-k="b.until" value="' + esc(b.until) + '">', 'この日までに会期が始まる、最初の LIAISON+ の展覧会が対象です（その展覧会の取引は、販売期間がこの日をまたいでもすべて割り引きます）。') +
       '</div>';
     } else {
       h += '<div class="p315-archive-table-wrap"><table class="p315-archive-table p909-table"><thead><tr><th>購入金額</th><th>値引き額</th><th>操作</th></tr></thead><tbody>' +
@@ -28271,16 +28267,16 @@ KTN.pages['p90-20'] = function () {
             '<td data-label="操作">' + (c.kind === 'venue' ? '' : '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-del-tier="' + i + ':' + j + '">外す</button>') + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
         (c.kind === 'venue' ? '<p class="p211-help">チェックインクーポンの金額は1つだけです（来場者に一文で伝わるように）。</p>' : '<div class="p909-toolbar-row"><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-add-tier="' + i + '">＋ 段を追加</button></div>') +
-        '<p class="p211-help">購入金額に合う段の値引きが使われます（いちばん高い段）。購入金額は作品の販売価格（税込）で見ます。出品者の受け取る金額と利用料は、値引きの前の金額で計算します（値引き分は個展なびの負担）。出品者にはじめて割が適用されている取引でも、クーポンは使えます。</p>' +
+        '<p class="p211-help">購入金額（作品の販売価格・税込）に合う、いちばん高い段の値引きが使われます。値引き分は個展なびの負担で、出品者の受取金額は変わりません。</p>' +
         (c.kind === 'interest' ? field('使用期限<span class="ktn-req">必須</span>', '<input class="p211-input" type="date"' + at + ' data-k="b.until" value="' + esc(b.until) + '">', 'この日まで使えます。') : '');
     }
     /* 上限 */
     h += '<h4 class="p9020-sub">上限<span class="ktn-sec-en">Limit</span></h4><div class="p9020-grid">' +
-      (c.kind === 'anniv' ? '<p class="p211-help">上限は付けません。先着や予算で途中に打ち切ると、同じ期間の取引で割引を受けられる人と受けられない人が出て不公平になるためです。負担は、期間の長さと割引率で調整します。</p></div>' :
-       c.kind === 'watch' ? '<p class="p211-help">上限はありません（1人1枚・1回の購入に1枚。値引きはサービス利用料を超えないので、負担は売れた件数までに収まります）。負担の実績は一覧の行で見られます。</p></div>' :
-       c.kind === 'early' ? field('先着の人数<span class="ktn-req">必須</span>', unit('', at, 'l.people', c.limit.people, '人'), '3つの条件（申込・審査の承認と口座の登録・作品の登録）がそろった順に数えます。管理者が個別に適用した人（トラブルの対応・P3-11／P4-11）は数えません。1人あたりの割引に上限が無いので、負担の金額では止められません（負担は、実際に使われた額を見ながら、次に実施するときの割引率と人数で調整します）。') + '</div>' :
+      (c.kind === 'anniv' ? '<p class="p211-help">上限は付けません（途中で打ち切ると、同じ期間の取引で不公平になるため）。</p></div>' :
+       c.kind === 'watch' ? '<p class="p211-help">上限はありません（1人1枚・値引きはサービス利用料を超えないため、負担は売れた件数までに収まります）。</p></div>' :
+       c.kind === 'early' ? field('先着の人数<span class="ktn-req">必須</span>', unit('', at, 'l.people', c.limit.people, '人'), '3つの条件がそろった順に数えます（個別に適用した人は数えません）。') + '</div>' :
       field('対象になる人数の上限', unit('', at, 'l.people', c.limit.people, '人'), '空にすると上限なし。') +
-      field('個展なびの負担の上限', unit('', at, 'l.budget', c.limit.budget, '円', ' min="0" step="10000"'), '空にすると上限なし。<strong>負担の見込み</strong>（渡した分がすべて使われたときの金額）で判定します。特典は渡したあとに使われるので、使われた実績で止めると、止めたあとに上限を超えてしまうためです。人数と負担のどちらかの上限に達したら、新しく渡すのを自動で止めます（状態は「上限に達して停止」と出ます。上限を上げると再開します）。すでに渡した特典は有効です。受付が終わったことは、利用者の画面にも出ます。') +
+      field('個展なびの負担の上限', unit('', at, 'l.budget', c.limit.budget, '円', ' min="0" step="10000"'), '空にすると上限なし。<strong>負担の見込み</strong>（渡した分がすべて使われたときの金額）で判定し、人数か負担のどちらかの上限に達したら、新しく渡すのを自動で止めます（渡した分は有効）。') +
     '</div>');
     /* 読み方・注意 */
     h += '<div class="p9020-read">' + readHtml(c) + '</div>';
@@ -28322,7 +28318,7 @@ KTN.pages['p90-20'] = function () {
       '有効にしないままニュースの公開日になると、メールを受け取った人がページを開いても、このキャンペーンが出ません。</p>';
     if (!x && !campDatesOk(c)) return '<div class="p9020-camp__news">' + steps + field('告知のニュース', '<p class="p9020-news__none">まだありません。</p><span class="p9020-news__wait">ニュースは、実施期間を入れて保存してから作れます（ニュースの日付に実施期間を使うため）。</span>') + '</div>';
     return '<div class="p9020-camp__news">' + (c.pub === 'pub' ? '' : steps) + newsBlock(x, './kotennavi-p61-11.html?campaign=' + esc(c.id),
-      'キャンペーンを告知するニュースは、お知らせの作成（P61-11）で「つなぐキャンペーン」にこのキャンペーンを選んで作ります。<strong>1つのキャンペーンにつなげるニュースは1つだけ</strong>です（作るときにリンク付きのメールを送るため、同じキャンペーンで何度も送らないように）。作成済みのときは、そのニュースを編集します。お知らせ（あなた宛）とメールも、ニュースを作るときに一緒に設定します。カテゴリは「おすすめ」に決まります（メールが、受け取る設定にしている人だけに届くように）。') + '</div>';
+      '告知のニュースは、お知らせの作成（P61-11）でこのキャンペーンにつないで作ります（<strong>1つのキャンペーンに1つだけ</strong>）。カテゴリは「おすすめ」に決まります。') + '</div>';
   }
   /* 保存済みとの違い（キャンペーンごと）。新しく作って一度も保存していないものも未保存 */
   function savedOf(id) { return C.load().campaigns.filter(function (x) { return x.id === id; })[0] || null; }
@@ -29117,7 +29113,7 @@ KTN.pages['p90-21-1'] = function () {
     var hs = D.handlers(c); $('p9021Handlers').textContent = hs.length ? hs.join('・') : 'まだいません';
     $('p9021ReplyOpenBtn').hidden = !TPL.length;
     $('p9021BlankBtn').hidden = !isA();
-    $('p9021ReplyNote').textContent = noPeer ? '自動で届いたもの（発送期限の超過など）のため、知らせる相手はいません。出品者・購入者への連絡は、取引管理（P90-13）から送ります。' :
+    $('p9021ReplyNote').textContent = noPeer ? '自動で届いたもののため、知らせる相手はいません。出品者・購入者への連絡は、取引管理（P90-13）から送ります。' :
       (t.noReply ? 'ご要望には、原則として個別に返信しません。反映したときや、内容を確かめたいときだけ送ります。' : 'テンプレートは P90-9 で管理しています。本文を確かめ、直してから送ってください。') + '　掲載者（オーナー・投稿者）へのお知らせは、②で開いた画面から送ります（送る相手が違います）。' +
       (!isA() && !TPL.length ? '　この種類のテンプレートがありません。送るときは A に依頼してください。' : '');
     $('p9021DoneBtn').hidden = c.status === 'done';
@@ -31769,7 +31765,7 @@ KTN.pages['p90-3'] = function () {
     var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     nav.insertAdjacentHTML('beforeend', '<button type="button" class="p902-tab-btn" role="tab" data-tab="tags" aria-selected="false">タグ</button>');
     host.insertAdjacentHTML('beforeend', '<div class="p902-tab-panel" role="tabpanel" data-panel="tags" hidden>' +
-      '<p class="p902-review-section__note">タグは、登録する人が自由に入力します。表記ゆれ（例：油絵と油彩）は「まとめる」で1つにそろえ、不適切なタグは「外す」で、付いているコンテンツから外します。どちらも操作の記録に残ります。</p>' +
+      '<p class="p902-review-section__note">表記ゆれは「まとめる」で1つにそろえ、不適切なタグは「外す」で外します（どちらも操作の記録に残ります）。</p>' +
       '<div class="p319-toolbar"><div class="p319-toolbar__filters"><label class="p319-filter"><span class="p319-filter__label">タグを探す</span><input class="p211-input" id="p903TagQ" placeholder="例：油"></label>' +
         '<label class="p319-filter"><span class="p319-filter__label">使われている所</span><select class="p319-filter__sel" id="p903TagWhere"><option value="">すべて</option><option>展覧会</option><option>作品</option><option>クリエイター</option><option>ギャラリー</option><option>記事</option></select></label>' +
         '<label class="p319-filter"><span class="p319-filter__label">並べ替え</span><select class="p319-filter__sel" id="p903TagSort"><option value="n-desc">付いている数が多い順</option><option value="n-asc">付いている数が少ない順</option><option value="name">名前順</option></select></label>' +
