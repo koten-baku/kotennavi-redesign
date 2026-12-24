@@ -120,7 +120,7 @@
         <div class="ktn-mgmt-head">
           <h2 class="ktn-mgmt-head__title">検索・特集管理</h2>
           <p class="ktn-mgmt-head__en">SEARCH &amp; FEATURES</p>
-          <p class="ktn-mgmt-head__desc">展覧会の検索ページと特集ページの、運営が決める部分をまとめた画面です。<strong>検索の設定</strong>では、棚の差し込み枠とレールに出す条件（ピックアップマスタ）と、PICKS の季節の言葉を扱います。<strong>特集（軸）の設定</strong>では、軸ページの導入文と、ハブ「展覧会を探す」の注目枠への掲載を扱います。</p>
+          <p class="ktn-mgmt-head__desc">展覧会の検索ページと特集ページのうち、運営が決める部分の設定です。</p>
           <div class="ktn-mgmt-head__guides">
             <a class="ktn-guide-link" href="./kotennavi-p10.html">展覧会を探す（検索）を見る →</a>
             <a class="ktn-guide-link" href="./kotennavi-p10-4.html">展覧会を探す（ハブ）を見る →</a>
@@ -231,7 +231,7 @@
                   <option value="0" selected>掲載順の上から（固定）</option>
                   <option value="1">日替わりで入れ替える</option>
                 </select>
-                <p class="p211-help"><strong>日替わりは「その日1日は同じ顔ぶれ」</strong>です。開くたびに変わるランダムにはしません＝検索エンジンが見るたび棚の中身が変わると内部リンクが安定せず、同じ人が再訪したときに前に見たものを同じ場所で探せなくなるためです。日付で決まる並びなら、その2つは壊れないまま候補に順番が回ります。</p>
+                <p class="p211-help"><strong>日替わり＝その日1日は同じ顔ぶれ</strong>です（開くたびには変わりません）。</p>
               </div>
             </div>
             <div class="p315-archive-table-wrap p9017-picks-wrap">
@@ -406,7 +406,7 @@
                 <tr><td>展覧会を探す ハブ</td><td>エリアのみ</td><td class="p9017-exp__num">6</td><td>索引が全URLを毎日リンクしているので、注目枠は多めに日替わりへ回せる</td></tr>
               </tbody>
             </table>
-            <p class="p211-help">3つの入口は<strong>同じ並びを共有</strong>し、その先頭から自分の枠数だけ使います。同じ日はどの入口から入っても同じエリアが同じ順で出ます。枠数はそれぞれのページのレイアウトで決まるもので、この画面からは変えません。</p>
+            <p class="p211-help">3つの入口は<strong>同じ並びを使い</strong>、先頭から自分の枠数だけ出します。枠数はページのレイアウトで決まり、ここでは変えません。</p>
 
             <p class="p315-ops-guide__lead"><strong>開くたびに変わるランダムにはしません。</strong>内部リンクの張り先が表示のたびに変われば、クローラから見てどのURLにも評価が積み上がらず、<strong>SEO の効果が出ません</strong>。前に見たエリアを同じ場所で探せない、という使いにくさも出ます。<strong>日付で決まる並び</strong>なら、1日のあいだリンクは動かないまま、日をまたげば候補に順番が回るので、その2つを壊さずに露出を配れます。<strong>常設を置くのは</strong>、主要な入口だけは日によっても動かさないためです。本番では、この並びはページを組み立てる時点で確定させます（表示してから差し替えると、クローラに内部リンクとして数えてもらえません）。</p>
 
@@ -428,7 +428,7 @@
             <h3 class="p211-block__title">注目のエリアの選定<span class="p211-block__title-en">Area Highlights</span></h3>
           </div>
           <div class="p211-block__body">
-            <p class="p211-help p9017-blocknote">常設したエリアは毎日必ず出ます。<strong>残りの枠はローテーション</strong>が埋め、しきい値を超えたエリアに日付から決まる順で回ります。時間をかければどのエリアにも順番が回るので、個別に「今日はこれを出す」と指定する枠は設けていません。<strong>常設にしたエリアはローテーションの対象から外れます</strong>＝同じエリアが二重に出ることはありません。</p>
+            <p class="p211-help p9017-blocknote">常設したエリアは毎日出ます。<strong>残りの枠はローテーション</strong>で回ります（常設したエリアは二重に出ません）。</p>
             <div class="p211-field">
               <span class="p211-label">常設するエリア<span class="p211-label__unit">上から優先</span></span>
               <div class="p9017-prio" id="p9017Fixed"></div>
@@ -540,7 +540,7 @@
             <h3 class="p211-block__title">注目のギャラリーエリアの選定<span class="p211-block__title-en">Area Highlights — Galleries</span></h3>
           </div>
           <div class="p211-block__body">
-            <p class="p211-help p9017-blocknote">常設したエリアは毎日必ず出ます。<strong>残りの枠はローテーション</strong>が埋め、しきい値を超えたエリアに日付から決まる順で回ります。<strong>常設にしたエリアはローテーションの対象から外れます</strong>＝同じエリアが二重に出ることはありません。</p>
+            <p class="p211-help p9017-blocknote">常設したエリアは毎日出ます。<strong>残りの枠はローテーション</strong>で回ります（常設したエリアは二重に出ません）。</p>
             <div class="p211-field">
               <span class="p211-label">常設するエリア<span class="p211-label__unit">上から優先</span></span>
               <div class="p9017-prio" id="p9017GFixed"></div>
@@ -637,18 +637,18 @@
           <div class="p211-field">
             <label class="p211-label" for="p9017CondLabel">棚に出す見出し</label>
             <input data-count type="text" class="p211-input" id="p9017CondLabel" maxlength="30">
-            <p class="p211-help">条件の羅列（東京・現代美術）でも文（福岡で行くべき展覧会）でもよいですが、<strong>マスタ全体で語り口を揃えてください</strong>。条件の羅列だけだと軸ページと見分けがつきません。時制の語は使いません。</p>
+            <p class="p211-help"><strong>マスタ全体で語り口をそろえてください</strong>。時制の語は使いません。</p>
           </div>
 
           <div class="p211-field">
             <label class="p211-label" for="p9017CondDesc">着地したときの説明文</label>
             <textarea data-count class="p211-textarea" id="p9017CondDesc" rows="2" maxlength="90"></textarea>
-            <p class="p211-help">ピックアップを押した先の見出しの下に出る文です。<strong>条件から機械で書ける文ではないので運営が書きます</strong>（見出しと同じ扱い）。「自動生成」「条件」「タグ」のような<strong>運営側の言葉は使わず</strong>、〈何が集まっているか〉と〈そこで何ができるか・実物で何が分かるか〉の2文で書きます。空のままにすると説明行は出ません。</p>
+            <p class="p211-help">ピックアップを押した先の見出しの下に出る文です。〈何が集まっているか〉と〈そこで何ができるか〉の2文で書きます。空なら出ません。</p>
           </div>
 
           <div class="p211-field">
             <span class="p211-label">条件<span class="ktn-req">必須</span></span>
-            <p class="p211-help p9017-blocknote">指定した条件を<strong>すべて満たす</strong>ものへ着地します（AND）。掛けるほど該当は少なくなり、最小件数に届かない日は枠が出ません。指定なしの欄は条件に入りません。</p>
+            <p class="p211-help p9017-blocknote"><strong>すべての条件を満たす</strong>ものに着地します（AND）。最小件数に届かない日は枠が出ません。</p>
             <div class="p9017-axes" id="p9017CondAxes"></div>
             <datalist id="p9017PickTagList"></datalist>
           </div>
@@ -674,7 +674,7 @@
           <div class="p211-field">
             <label class="p211-label" for="p9017LeadText">導入文</label>
             <textarea maxlength="500" data-count class="p211-textarea p211-textarea--tall" id="p9017LeadText" placeholder="未記入のままにすると、下の自動生成の文が表示されます"></textarea>
-            <p class="p211-help">1行が1段落になります。件数・日付・「最新」など時間で古びる語は書かないでください（URLは恒久なので、文だけが先に古びます）。空にすると自動生成の文に戻ります。</p>
+            <p class="p211-help">1行が1段落です。件数・日付・「最新」など古びる語は書かないでください。空なら自動の文に戻ります。</p>
           </div>
           <div class="p9017-lead-auto">
             <span class="p9017-lead-auto__label">未記入のときに出る文</span>

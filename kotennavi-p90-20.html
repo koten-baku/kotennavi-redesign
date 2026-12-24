@@ -109,7 +109,7 @@
         <div class="ktn-mgmt-head">
           <h2 class="ktn-mgmt-head__title">LIAISON+ の設定</h2>
           <p class="ktn-mgmt-head__en">FEES &amp; CAMPAIGNS</p>
-          <p class="ktn-mgmt-head__desc">ここで決めた数字が、クリエイター・ギャラリーの「キャンペーン・特典」、ユーザーの「キャンペーン・クーポン」のページと、取引の計算に使われます。料率と作品の最低価格は、LIAISON+ の展覧会の会期の初日に当たる値を、その展覧会のすべての取引に使います。特典は、購入の申込があった時点のものです。</p>
+          <p class="ktn-mgmt-head__desc">ここで決めた数字が、キャンペーン・特典のページと取引の計算に使われます。料率と最低価格は展覧会の会期の初日の値、特典は購入の申込の時点の値を使います。</p>
         </div>
 
         <div class="p909-tab-nav" id="p9020Tabs" role="tablist">
@@ -127,14 +127,14 @@
           <p class="p909-auto-intro">料率は、作品代金・送料・梱包費の合計（税込）にかけます。決済にかかる費用はこの中に含みます。料率は期間（適用開始日〜適用終了日）ごとに決め、LIAISON+ の展覧会の会期の初日に当たる期間の料率・価格の区切り・作品の最低価格を、その展覧会のすべての取引に使います（はじめて割の「最初に会期が始まった展覧会」と同じ基準）。</p>
           <p class="p9019-today-line" id="p9020FeeNow"></p>
           <h3 class="p9019-sub">料率のスケジュール<span class="ktn-sec-en">Schedule</span></h3>
-          <p class="p211-help">入れるのは適用開始日だけです。適用終了日は、次の料率設定の開始日の前の日に自動で決まります（期間は途切れずにつながります）。作品の最低価格は、LIAISON+ で売れる作品の販売価格（税込）の下限です（決済できる最低の金額は 50円）。価格の区切りは、高額の作品だけ料率を変えるときに料率設定ごとに足します（作品の販売価格〔税込〕で見ます）。適用中の料率設定は変えられません。変えるときは、明日以降の開始日で料率設定を追加します。</p>
+          <p class="p211-help">入れるのは適用開始日だけです（終了日は、次の料率設定の前日に自動で決まります）。最低価格は作品の販売価格（税込）の下限です（決済できる最低は 50円）。価格の区切りは、高額の作品だけ料率を変えるときに足します。適用中の料率設定は変えられません（変えるときは、明日以降の開始日で追加します）。</p>
           <!-- 期間ごとのまとまり（適用中・予定）。中身は pages.js が描く -->
           <div class="p9020-periods" id="p9020Sched"></div>
           <div class="p909-toolbar-row"><button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9020AddPeriod">＋ 料率設定を追加</button></div>
           <!-- 終わった期間（見るだけ）。その期間に申込があった取引には、この値が使われている -->
           <h3 class="p9019-sub">過去の適用<span class="ktn-sec-en">History</span></h3>
           <div class="p9020-periods" id="p9020Past"></div>
-          <p class="p211-help">利用者向けのページ（作品販売ガイド・LIAISON+ の申込・利用規約・特定商取引法に基づく表示・FAQ・利用開始のメール）には、今の料率だけを出します。将来の料率の予定は載せません。料率を変えたときは、これらのページの文面もあわせて確かめてください。</p>
+          <p class="p211-help">利用者向けのページには今の料率だけを出します（将来の予定は載せません）。料率を変えたら、ガイド・規約・FAQ・メールの文面も確かめてください。</p>
         </div>
 
         <!-- キャンペーン -->
@@ -160,7 +160,7 @@
           <p class="p211-help">実施中と終了したキャンペーンの合計です（使われた取引と、個展なびの負担の実績）。保存した設定で数えます。</p>
           <div class="p9020-totals" id="p9020Totals"></div>
           <h4 class="p9020-sub">キャンペーンの一覧<span class="ktn-sec-en">History</span></h4>
-          <p class="p211-help">作ったキャンペーンを、実施期間の始まりの新しい順に並べています（始まりを決めていない下書きは先頭）。行を押すと、その回の設定が開きます。左の「C-0○」は種別です。同じ種別を、期間を重ねずに何回でも作れます。実施期間が過ぎたものは「終了」のタブにあります。<strong>変更は、キャンペーンごとに、その中の「保存する」で保存します</strong>（保存していないものには「未保存の変更」の印が付きます）。</p>
+          <p class="p211-help">実施期間の始まりの新しい順です（下書きは先頭）。同じ種別を、期間を重ねずに何回でも作れます。<strong>保存はキャンペーンごと</strong>です。</p>
           <div class="p909-tab-nav" id="p9020ListTabs" role="tablist">
             <button type="button" class="p909-tab-btn is-active" role="tab" data-list="now" aria-selected="true">実施中・予定<span class="ktn-count ktn-count--pill is-idle">0</span></button>
             <button type="button" class="p909-tab-btn" role="tab" data-list="over" aria-selected="false">終了<span class="ktn-count ktn-count--pill is-idle">0</span></button>
