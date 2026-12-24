@@ -179,7 +179,7 @@
             <div class="p211-field">
               <label class="p211-label" for="p6111Date">公開日<span class="ktn-req">必須</span></label>
               <input class="p211-input" id="p6111Date" type="date">
-              <p class="p211-help">指定日時から一覧・通知に表示されます。</p>
+              <p class="p211-help" id="p6111DateHelp">今日以降の日付を選びます（今日なら、保存した時点で公開されます）。</p>
             </div>
 
             <!-- つなぐキャンペーン（P90-20 のキャンペーン。つなぐと、ニュースにキャンペーンの内容の箱が自動で出る・2026-10-12） -->
@@ -350,6 +350,7 @@
 
   /* P90-20 の「ニュースを編集 →」から（?mode=edit&n=ニュースの id・2026-11-02）：編集で開き、そのニュースを選んでタイトルを入れる */
   document.addEventListener('DOMContentLoaded', function () {
+    p6111DateSync();   /* 新規：公開日は今日以降（2026-12-24） */
     var qm = (location.search.match(/[?&]mode=(\w+)/) || [])[1], qn = (location.search.match(/[?&]n=([\w-]+)/) || [])[1];
     if (qm !== 'edit' && qm !== 'clone') return;   /* P90-30 の「クローン」からも（?mode=clone&n=・2026-11-23） */
     setDemoMode(qm);
@@ -359,6 +360,9 @@
     sel.insertAdjacentHTML('afterbegin', '<option value="' + it.id + '" selected>' + it.title + '（' + it.date + '）</option>');
     sel.value = it.id;
     document.getElementById('p6111Title').value = it.title;
+    P6111_ORIG_DATE = qm === 'edit' ? String(it.date || '').replace(/\./g, '-') : '';
+    if (qm === 'edit') document.getElementById('p6111Date').value = P6111_ORIG_DATE;
+    p6111DateSync();
     /* 規約の版の発行といっしょに公開したお知らせ（P90-32）は、本文・対象・公開日も入れる（メールを送る前に文面を確かめられるように・2026-12-22） */
     if (it.body) { [['p6111Body', it.body], ['p6111Target', it.target], ['p6111Cat', it.tag === 'ニュース' ? 'news' : 'recommend'], ['p6111Date', String(it.date || '').replace(/\./g, '-')], ['p6111TopUntil', String(it.until || '').replace(/\./g, '-')]].forEach(function (p) { var el = document.getElementById(p[0]); if (!el) return; el.value = p[1]; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }); }
   });
@@ -418,6 +422,19 @@
     var submitBtn = document.getElementById('p6111SubmitBtn');
     if (submitBtn) submitBtn.textContent = mode === 'edit' ? '更新する' : (mode === 'clone' ? 'クローンして作成する' : '作成する');
     P6111_MODE = mode; P6111_SENT = ''; if (typeof p6111SyncMailSend === 'function') p6111SyncMailSend();
+    if (mode !== 'edit') P6111_ORIG_DATE = '';
+    p6111DateSync();
+  }
+  /* 公開日（2026-12-24 ユーザー判断）：新規・複製・公開前（予約中）のお知らせは今日以降だけ選べる。公開したお知らせは公開日を変えられない。
+     さかのぼった日付を入れると、規約の告知の期限（施行日の1か月前）の確認を通ってしまい、一覧の並び・未読の点・いつ知らせたかの記録とも食い違うため */
+  var P6111_ORIG_DATE = '';
+  function p6111Today() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
+  function p6111DateLocked() { return P6111_MODE === 'edit' && !!P6111_ORIG_DATE && P6111_ORIG_DATE <= p6111Today(); }
+  function p6111DateSync() {
+    var el = document.getElementById('p6111Date'), help = document.getElementById('p6111DateHelp'); if (!el) return;
+    var lock = p6111DateLocked();
+    el.disabled = lock; if (lock) el.removeAttribute('min'); else el.min = p6111Today();
+    if (help) help.textContent = lock ? '公開したお知らせの公開日は変えられません。' : '今日以降の日付を選びます（今日なら、保存した時点で公開されます）。';
   }
 
   /* ── 対象の説明：誰のお知らせ一覧（ニュース）に表示されるか（docs/notifications.md・2026-09-29 に5種類へ） ── */
@@ -586,6 +603,10 @@
       if (!tf.hidden && tu && pd && tu < pd) {
         tf.classList.add('is-error');
         errs.push({ field: tf, msg: '「表示期限」が公開日より前になっています。' });
+      }
+      if (pd && !p6111DateLocked() && pd < p6111Today()) {
+        var dpf = document.getElementById('p6111Date').closest('.p211-field'); dpf.classList.add('is-error');
+        errs.push({ field: dpf, msg: '「公開日」は今日以降にしてください。' });
       }
       var tx = p6111TermsVer(), tk = p6111TermsKey();
       if (tx && tx.consent && pd && pd.replace(/-/g, '.') > KTN.termsSubMonth(tx.eff)) {
