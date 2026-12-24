@@ -115,7 +115,35 @@
 </div>
 
 <main>
-  <div class="p70-wrap">
+  <!-- ロールで出し分け（2026-12-24 ユーザー指示・共通の data-roles）：本文は対象のロールと管理者だけ。ほかのロールには案内を出す -->
+  <div class="ktn-statepanel ktn-statepanel--page" data-roles="guest">
+    <p class="ktn-statepanel__en">Login Required</p>
+    <p class="ktn-statepanel__ttl">ギャラリー編のよくある質問は、ログインするとご覧いただけます</p>
+    <div class="ktn-statepanel__btns">
+      <button class="ktn-op-btn ktn-op-btn--primary" type="button" onclick="location.href=KTN.authUrl('kotennavi-p11.html')">ログイン</button>
+      <button class="ktn-op-btn" type="button" onclick="location.href=KTN.authUrl('kotennavi-p11-1.html')">新規ユーザー登録（無料）</button>
+    </div>
+    <div class="ktn-statepanel__alt">
+      <a class="ktn-action-btn" href="kotennavi-p60.html">ご利用ガイドへ →</a>
+    </div>
+  </div>
+  <div class="ktn-statepanel ktn-statepanel--page" data-roles="user">
+    <p class="ktn-statepanel__en">For Galleries</p>
+    <p class="ktn-statepanel__ttl">このページは、ギャラリーの方向けのよくある質問です</p>
+    <p class="ktn-statepanel__desc">ギャラリー機能につきましては、<a class="ktn-guide-link" href="kotennavi-p60-2.html">展覧会情報を掲載したい方へ</a>をご覧ください。</p>
+    <div class="ktn-statepanel__alt">
+      <a class="ktn-action-btn" href="kotennavi-p60.html">ご利用ガイドへ →</a>
+    </div>
+  </div>
+  <div class="ktn-statepanel ktn-statepanel--page" data-roles="creator">
+    <p class="ktn-statepanel__en">For Galleries</p>
+    <p class="ktn-statepanel__ttl">このページは、ギャラリーの方向けのよくある質問です</p>
+    
+    <div class="ktn-statepanel__alt">
+      <a class="ktn-action-btn" href="kotennavi-p60.html">ご利用ガイドへ →</a>
+    </div>
+  </div>
+  <div class="p70-wrap" data-roles="gallery admin">
 
     <!-- 目次 -->
     <nav class="p70-toc" aria-label="目次">
