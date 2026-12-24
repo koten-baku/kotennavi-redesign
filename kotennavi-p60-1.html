@@ -26,7 +26,7 @@
 <!-- デモバー -->
 <div class="dbar" id="dbar">
   <!-- ガイドの「管理者メニュー」→「編集」（P60-21・A だけ）を確かめる。「管理者」は共通の処理で 管理者-A／L／E に分かれる（2026-12-08） -->
-  <span class="dbar-sep">ロール：</span><button class="dbtn on" onclick="setR('guest',this)">ゲスト</button><button class="dbtn" onclick="setR('admin',this)">管理者</button>
+  <span class="dbar-sep">ロール：</span><button class="dbtn on" onclick="setR('guest',this)">ゲスト</button><button class="dbtn" onclick="setR('login',this)">ユーザー</button><button class="dbtn" onclick="setR('admin',this)">管理者</button>
   <span class="dbar-sep">ガイドページ</span>
 </div>
 
@@ -192,7 +192,7 @@
         <h2 class="p70-section__title">ウォッチ・興味あり！機能</h2>
         <span class="p70-section__en">Watch & Interest</span>
       </div>
-      <p class="p70-body">ログインすると、気になるクリエイター・ギャラリーを「ウォッチ」したり、興味のある展覧会に「興味あり！」を付けたりできます。ウォッチしたクリエイター・ギャラリーの新着展覧会は、myページにまとめて表示されます。</p>
+      <p class="p70-body">ログインすると、気になるクリエイター・ギャラリーを「ウォッチ」したり、興味のある展覧会に「興味あり！」を付けたりできます。ウォッチしたクリエイター・ギャラリーが新しい展覧会を公開すると、お知らせでお届けします（通知設定で、メールでも受け取れます）。</p>
 
       <div class="p70-callout">
         <div class="p70-callout__title">ウォッチと興味あり！の違い</div>
@@ -201,7 +201,16 @@
         </div>
       </div>
 
-      <p class="p70-body">まだアカウントをお持ちでない方は、閲覧のみであれば登録不要でご利用いただけます。ウォッチ・興味あり！機能を使うにはログインが必要です。</p>
+      <!-- ゲストにだけ、ユーザー登録の案内（2026-12-24 ユーザー指示・共通の data-roles と .ktn-statepanel） -->
+      <div class="ktn-statepanel" data-roles="guest">
+        <p class="ktn-statepanel__en">Sign Up</p>
+        <p class="ktn-statepanel__ttl">ユーザー登録（無料）で、ウォッチ・興味あり！・チェックインが使えます</p>
+        <p class="ktn-statepanel__desc">展覧会を見るだけなら、登録しなくてもご利用いただけます。<br>訪れた展覧会のチェックインは、myページに記録として残ります。</p>
+        <div class="ktn-statepanel__btns">
+          <button class="ktn-op-btn ktn-op-btn--primary" type="button" onclick="location.href=KTN.authUrl('kotennavi-p11-1.html')">新規ユーザー登録（無料）</button>
+          <button class="ktn-op-btn" type="button" onclick="location.href=KTN.authUrl('kotennavi-p11.html')">ログイン</button>
+        </div>
+      </div>
     </section>
 
     <!-- 3. お知らせ・タグで回遊する -->
@@ -211,7 +220,7 @@
         <h2 class="p70-section__title">お知らせ・タグで回遊する</h2>
         <span class="p70-section__en">Discover</span>
       </div>
-      <p class="p70-body">サイドバーの「お知らせ」には、新着展覧会や個展なびからのご案内が届きます。また、展覧会ページ下部の関連タグから、似たジャンル・テーマの展覧会をたどることもできます。目当ての展覧会が決まっていないときも、思わぬ出会いを見つけやすい設計にしています。</p>
+      <p class="p70-body">サイドバーの「お知らせ」には、新着展覧会や個展なびからのご案内が届きます。また、展覧会ページ下部の関連タグから、似たジャンル・テーマの展覧会をたどることもできます。目当ての展覧会が決まっていないときにもお使いいただけます。</p>
     </section>
 
     <!-- 4. さらに詳しく -->
