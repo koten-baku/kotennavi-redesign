@@ -120,7 +120,7 @@
 
     <!-- FAQ 誘導（問い合わせ前に） -->
     <div class="ktn-form-faqhint">
-      よくあるご質問は <a class="ktn-guide-link" href="./kotennavi-p60-6.html">よくある質問 — クリエイター編</a> ／ <a class="ktn-guide-link" href="./kotennavi-p60-7.html">ギャラリー編</a> にまとまっています。お問い合わせの前にあわせてご確認ください。
+      よくあるご質問は <a class="ktn-guide-link" href="./kotennavi-p60-6.html">よくある質問 — クリエイター編</a> ／ <a class="ktn-guide-link" href="./kotennavi-p60-7.html">ギャラリー編</a> にまとまっています。お問合わせの前にあわせてご確認ください。
     </div>
 
     <!-- 窓口の使い分け（返信するのはお問合わせだけ＝要望・掲載内容への苦情や削除要求がここへ集まらないように・2026-09-27） -->
@@ -128,7 +128,7 @@
       サービスへのご要望は <a class="ktn-guide-link" href="./kotennavi-p60-12.html">サービス機能改善要望</a>、掲載内容の誤りや問題は、各ページの「…」メニューの「修正を依頼する」「問題を報告する」からお知らせください（<a class="ktn-guide-link" href="./kotennavi-p60-16.html#window">ご連絡方法について</a>）。
     </div>
 
-    <!-- お問い合わせ元（?from / ?qa から自動セット・該当時のみ表示） -->
+    <!-- お問合わせ元（?from / ?qa から自動セット・該当時のみ表示） -->
     <div class="ktn-refbox" id="p6011Ref" hidden>
       <span class="ktn-refbox__label" id="p6011RefLabel">ご覧になっていたよくある質問</span>
       <p class="ktn-refbox__target" id="p6011RefPage"></p>
@@ -163,7 +163,7 @@
         </div>
 
         <div class="p211-field" style="margin-top:12px">
-          <label class="p211-label">お問い合わせ種別<span class="ktn-req">必須</span></label>
+          <label class="p211-label">お問合わせ種別<span class="ktn-req">必須</span></label>
           <select class="p211-select" id="p6011Cat">
             <option value="">選択してください</option>
             <option>アカウント・ログインについて</option>
@@ -184,8 +184,8 @@
         </div>
 
         <div class="p211-field" style="margin-top:12px">
-          <label class="p211-label">お問い合わせ内容<span class="ktn-req">必須</span></label>
-          <textarea maxlength="2000" data-count class="p211-textarea" id="p6011Body" rows="6" placeholder="お問い合わせの内容をできるだけ具体的にご記入ください。不具合のご報告の場合は、発生した操作・画面・日時などもあわせてお知らせいただけると、確認がスムーズです。"></textarea>
+          <label class="p211-label">お問合わせ内容<span class="ktn-req">必須</span></label>
+          <textarea maxlength="2000" data-count class="p211-textarea" id="p6011Body" rows="6" placeholder="お問合わせの内容をできるだけ具体的にご記入ください。不具合のご報告の場合は、発生した操作・画面・日時などもあわせてお知らせいただけると、確認がスムーズです。"></textarea>
         </div>
 
         <label class="p114-terms-agree" id="p6011AgreeLabel" style="margin-top:16px">
@@ -212,7 +212,7 @@
 
         <div class="p114-submit-wrap" style="margin-top:8px">
           <button class="ktn-op-btn ktn-op-btn--primary ktn-op-btn--lg" id="p6011SubmitBtn" disabled onclick="p6011Submit()">送信する</button>
-          <p class="p114-submit-note">内容を確認のうえ、ご入力のメールアドレス宛にご返信します。お問い合わせが集中する時期は、ご返信までにお時間をいただく場合があります。</p>
+          <p class="p114-submit-note">内容を確認のうえ、ご入力のメールアドレス宛にご返信します。お問合わせが集中する時期は、ご返信までにお時間をいただく場合があります。</p>
         </div>
 
       </div>
@@ -265,11 +265,11 @@ function p6011ApplyContext(from, qa) {
   document.getElementById('p6011FromPage').value = from;
   document.getElementById('p6011FromQa').value = qa;
   /* FAQ の「お問合わせフォーム」リンクから来たとき：読んでいた質問を主役に、ページ名は補足に回す（2026-09-28）。
-     「お問い合わせ元：〇〇（ページ）」だと、そのページ〔例：作品〕について問い合わせているように読めてしまうため。
+     「お問合わせ元：〇〇（ページ）」だと、そのページ〔例：作品〕について問い合わせているように読めてしまうため。
      ページ番号（p11-2 等）は利用者に見せない（hidden の from_page で事務局に渡す） */
   var pname = from ? ((typeof KTN.pageName === 'function') ? KTN.pageName(from) : from) : '';
   var item = qa ? (KTN.QA || []).filter(function (x) { return x.id === qa; })[0] : null;
-  document.getElementById('p6011RefLabel').textContent = item ? 'ご覧になっていたよくある質問' : 'お問い合わせ元';
+  document.getElementById('p6011RefLabel').textContent = item ? 'ご覧になっていたよくある質問' : 'お問合わせ元';
   refPage.textContent = item ? '「' + item.q + '」' : pname;
   refQa.textContent = item && pname ? '（' + pname + 'のページ）' : '';
   refQa.hidden = !(item && pname);
@@ -286,7 +286,7 @@ function p6011ReadContext() {
   if (q.get('about') === 'tokusho' && q.get('from') === 'p6-2' && q.get('work')) {
     var cat = document.getElementById('p6011Cat'); cat.value = '販売事業者の情報の開示（特定商取引法）'; cat.disabled = true;
     var sj = document.getElementById('p6011Subject'); if (sj && !sj.value) sj.value = '販売事業者の情報の開示の請求';
-    /* お問い合わせ内容の例を、開示の請求のための文に（2026-12-21 ユーザー指示） */
+    /* お問合わせ内容の例を、開示の請求のための文に（2026-12-21 ユーザー指示） */
     document.getElementById('p6011Body').placeholder = '例：この作品の購入を検討しています。特定商取引法に基づき、販売事業者（出品者）の氏名または屋号・住所・電話番号・メールアドレスの開示を請求します。';
     var esc = function (v) { return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var w = q.get('work'), aw = q.get('awid') || '', sl = q.get('seller') || '', sr = q.get('srole') === 'gallery' ? 'gallery' : 'creator', ex = q.get('exh') || '';
@@ -368,8 +368,8 @@ function p6011ValidateRequired() {
 function p6011Submit() {
   if (!p6011ValidateRequired()) return;
   KTN.submitDone({
-    title: 'お問い合わせを送信しました',
-    message: 'お問い合わせを受け付けました。<br>内容を確認のうえ、ご入力のメールアドレス宛にご返信します。',
+    title: 'お問合わせを送信しました',
+    message: 'お問合わせを受け付けました。<br>内容を確認のうえ、ご入力のメールアドレス宛にご返信します。',
     action: { label: 'トップページへ', href: './kotennavi-p1.html' }
   });
 }

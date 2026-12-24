@@ -228,7 +228,7 @@ const P2_SNS_TEXT_DATA = {
 const P2_SNS_MAIL_TEMPLATES = [
   { key: 'listing-notice', name: '展覧会情報掲載のお知らせ', from: 'info@koten-navi.com',
     subject: '【個展なび】展覧会情報掲載のお知らせ',
-    body: 'いつもお世話になっております。\n****************************\n展覧会情報掲載のお知らせ\n****************************\n展覧会情報をご連絡頂きありがとうございます。\n個展なびに以下の内容で掲載いたしました。\n\n　展覧会名：あなたが知らないオノマトペ\n　https://koten-navi.com/p2\n\n内容に相違がございましたら、お手数ですが下記までご連絡ください。\n　https://koten-navi.com/contact\n\nお問い合わせ：https://koten-navi.com/contact' }
+    body: 'いつもお世話になっております。\n****************************\n展覧会情報掲載のお知らせ\n****************************\n展覧会情報をご連絡頂きありがとうございます。\n個展なびに以下の内容で掲載いたしました。\n\n　展覧会名：あなたが知らないオノマトペ\n　https://koten-navi.com/p2\n\n内容に相違がございましたら、お手数ですが下記までご連絡ください。\n　https://koten-navi.com/contact\n\nお問合わせ：https://koten-navi.com/contact' }
 ];
 /* 掲載のお知らせの選択肢＝決まったもの＋ A が P90-9 で「掲載のお知らせ」の場面に足したもの（2026-11-23） */
 function ktnP2SnsTpls() {
@@ -1371,7 +1371,7 @@ function renderFooter() {
           <p class="ktn-footer__col-title">企業情報</p>
           <ul class="ktn-footer__links">
             <li><a href="/p60-8" onclick="handleNav(event,'p60-8','/p60-8')">会社概要</a></li>
-            <li><a href="/p60-11" onclick="handleNav(event,'p60-11','/p60-11')">お問い合わせ</a></li>
+            <li><a href="/p60-11" onclick="handleNav(event,'p60-11','/p60-11')">お問合わせ</a></li>
           </ul>
         </div>
 
@@ -1419,7 +1419,7 @@ function renderFooter() {
       <div class="ktn-footer__policy">
         <a href="/p60-10" onclick="handleNav(event,'p60-10','/p60-10')">プライバシーポリシー</a>
         <a href="/p60-9" onclick="handleNav(event,'p60-9','/p60-9')">利用規約</a>
-        <a href="/p60-11" onclick="handleNav(event,'p60-11','/p60-11')">お問い合わせ</a>
+        <a href="/p60-11" onclick="handleNav(event,'p60-11','/p60-11')">お問合わせ</a>
       </div>
     </div>
   `;
@@ -1741,7 +1741,7 @@ KTN.QA = [
   // A. はじめに・基本
   { id: 'EXH-01', cat: 'exhibition-edit', aud: 'common', grp: 'はじめに・基本', q: '誰が展覧会を登録できますか？', a: '登録済みのクリエイター・ギャラリーが、ご自分のページから登録できます。ゲスト・一般ユーザーは登録できません。' },
   { id: 'EXH-02', cat: 'exhibition-edit', aud: 'common', grp: 'はじめに・基本', q: '登録にどれくらい時間がかかりますか？', a: '「必須」項目だけなら約5分で公開申請できます。「＋ 追加項目」を入力するほど展覧会ページが充実し、来場のきっかけが増えます。' },
-  { id: 'EXH-03', cat: 'exhibition-edit', aud: 'common', grp: 'はじめに・基本', q: '必須項目はどれですか？', a: '「必須」マークの付いた項目（展覧会名・会期・会場・出展クリエイター・お問合せ先 など）です。これだけで公開申請できます。' },
+  { id: 'EXH-03', cat: 'exhibition-edit', aud: 'common', grp: 'はじめに・基本', q: '必須項目はどれですか？', a: '「必須」マークの付いた項目（展覧会名・会期・会場・出展クリエイター・お問合わせ先 など）です。これだけで公開申請できます。' },
   { id: 'EXH-04', cat: 'exhibition-edit', aud: 'common', grp: 'はじめに・基本', q: '入力を途中でやめても大丈夫ですか？（下書き）', a: '「下書き保存」で途中まで保存できます。次に同じ登録画面を開くと自動で続きが復元されます。下書きはサイトには公開されません。' },
   { id: 'EXH-05', cat: 'exhibition-edit', aud: 'gallery', grp: 'はじめに・基本', q: 'クリエイターとギャラリーで登録方法は違いますか？', a: '基本は同じです。ギャラリーは「誰の作品／誰の展覧会か（出展クリエイター）」を指定する点だけが異なります。' },
   // B. 公開までの流れ（管理者確認）
@@ -1824,7 +1824,7 @@ KTN.QA = [
   { id: 'INS-02', cat: 'insight', aud: 'common', grp: 'インサイト', q: '集計期間や対象の展覧会・作品は変更できますか？', a: '画面上部の「Period」「Target」から集計期間・対象を切り替えられます。' },
   { id: 'INS-03', cat: 'insight', aud: 'common', grp: 'インサイト', q: '「ページを伸ばすヒント」はどんな基準で表示されますか？', a: 'ウォッチャー数やチェックイン数の増加が閲覧数・継続率に与える傾向を、サイト全体の統計から算出して表示しています（個別の保証値ではありません）。' },
   { id: 'INS-04', cat: 'insight', aud: 'common', grp: 'インサイト', q: '「作品販売のうごき」は何を表していますか？', a: '作品ページの閲覧から興味あり登録・購入申込・取引成立までの流れを、段階ごとの人数で表示するファネルです。LIAISON+の出品がある場合のみ表示されます。' },
-  { id: 'INS-06', cat: 'insight', aud: 'common', grp: 'インサイト', q: '作品ごとのインサイトと、クリエイター/ギャラリー全体のインサイトの違いは何ですか？', a: '作品のインサイトは、その作品1点の閲覧数・興味あり！・お問い合わせ・購入申込のみを集計します。クリエイター/ギャラリー全体のインサイトは、ご自身のページ本体と、出品しているすべての展覧会・作品・記事を横断して合算した数値です。' },
+  { id: 'INS-06', cat: 'insight', aud: 'common', grp: 'インサイト', q: '作品ごとのインサイトと、クリエイター/ギャラリー全体のインサイトの違いは何ですか？', a: '作品のインサイトは、その作品1点の閲覧数・興味あり！・お問合わせ・購入申込のみを集計します。クリエイター/ギャラリー全体のインサイトは、ご自身のページ本体と、出品しているすべての展覧会・作品・記事を横断して合算した数値です。' },
 
   /* ─── cat:'audience-mgmt'（オーディエンス管理＝p3-13／p4-13・p60-6/p60-7 FAQ「オーディエンス管理」章） ─── */
   { id: 'AUD-01', cat: 'audience-mgmt', aud: 'common', grp: 'オーディエンス管理', q: '「ウォッチャー」「チェックイン」の一覧は何を表示していますか？', a: 'あなたをウォッチしているユーザー、あなたの展覧会にチェックインしたユーザーの一覧です。' },
@@ -4479,7 +4479,7 @@ KTN.applyFlow = function (o) {
     /* 本人が取り下げたときは、前の内容を使わず、最初からやり直す（2026-11-23 ユーザー指示）。事務局の取消のときは、前の内容が入ったフォームで申し込み直す */
     var acts = b.querySelector('[data-apply-again]'); if (acts) acts.remove();
     b.insertAdjacentHTML('beforeend', blocked
-      ? '<p class="p114-status-notice__acts" data-apply-again>改めてのお申込みは、お受けしておりません。ご不明な点につきましては、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">お問い合わせ</a>ください。</p>'
+      ? '<p class="p114-status-notice__acts" data-apply-again>改めてのお申込みは、お受けしておりません。ご不明な点につきましては、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">お問合わせ</a>ください。</p>'
       : self ? '<p class="p114-status-notice__acts" data-apply-again>改めてお申し込みいただく場合は、最初からお手続きください。<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-apply-reapply data-fresh>最初から申し込む</button></p>'
       : '<p class="p114-status-notice__acts" data-apply-again>改めてお申し込みいただけます。前回の内容が入っていますので、ご確認のうえお申し込みください。<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-apply-reapply>改めて申し込む</button></p>');
     var rb = b.querySelector('[data-apply-reapply]');

@@ -414,7 +414,7 @@
             </div>
 
             <!-- LIAISON+ 取消（事務局の取消・デモ：dbarLpCancelled・2026-12-02）。改めて申し込める＝P11-4 の取消の帯の「改めて申し込む」へ。
-                 事務局が「再申込を受け付けない」を選んだとき（P11-4 のデモバー「再申込：受け付けない」）は、お問い合わせの案内だけ。本人の取り下げは未申請と同じ（最初から申し込む） -->
+                 事務局が「再申込を受け付けない」を選んだとき（P11-4 のデモバー「再申込：受け付けない」）は、お問合わせの案内だけ。本人の取り下げは未申請と同じ（最初から申し込む） -->
             <div id="p311LpCancelled" hidden>
               <div class="p114-privacy-note">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -552,7 +552,7 @@ function setLpMode(mode) {
     var no = mode === 'cancelledNo';
     try { sessionStorage.setItem('ktnApplyCancel:p11-4', JSON.stringify({ by: 'office', no: no })); } catch (e) {}   /* P11-4 を開いたときも同じ取消になる */
     var box = document.getElementById('p311LpCancelled');
-    box.querySelector('[data-lp-cancel-text]').innerHTML = no ? '前回のリエゾンプラスのお申込みは、取消となりました。改めてのお申込みは、お受けしておりません。ご不明な点につきましては、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">お問い合わせ</a>ください。' : '前回のリエゾンプラスのお申込みは、取消となりました。理由につきましては、お送りしたメールをご確認ください。改めてお申し込みいただけます。';
+    box.querySelector('[data-lp-cancel-text]').innerHTML = no ? '前回のリエゾンプラスのお申込みは、取消となりました。改めてのお申込みは、お受けしておりません。ご不明な点につきましては、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">お問合わせ</a>ください。' : '前回のリエゾンプラスのお申込みは、取消となりました。理由につきましては、お送りしたメールをご確認ください。改めてお申し込みいただけます。';
     box.querySelector('[data-lp-cancel-link]').hidden = no;
   }
   document.getElementById('dbarLpNone').classList.toggle('on', mode === 'none');

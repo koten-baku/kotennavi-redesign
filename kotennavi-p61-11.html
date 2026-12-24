@@ -253,11 +253,11 @@
                 <div class="p902-flow-panel__row">
                   <input type="text" class="p902-flow-panel__input" id="p6111MailFrom" readonly>
                 </div>
-                <!-- お問い合わせ先（差出人の noreply@ は返信を受けないので、本文の {{contactGuide}} に入れる・2026-11-14） -->
-                <label class="p902-flow-panel__label" for="p6111MailContact">お問い合わせ先</label>
+                <!-- お問合わせ先（差出人の noreply@ は返信を受けないので、本文の {{contactGuide}} に入れる・2026-11-14） -->
+                <label class="p902-flow-panel__label" for="p6111MailContact">お問合わせ先</label>
                 <div class="p902-flow-panel__row">
                   <select class="p211-select" id="p6111MailContact">
-                    <option value="site">お問い合わせページ（ふつうのお知らせ）</option>
+                    <option value="site">お問合わせページ（ふつうのお知らせ）</option>
                     <option value="liaison">liaison@koten-navi.com（LIAISON+ のお知らせ）</option>
                   </select>
                 </div>
@@ -268,7 +268,7 @@
                 </div>
                 <label class="p902-flow-panel__label" for="p6111MailBody">本文</label>
                 <textarea class="p902-flow-panel__textarea" id="p6111MailBody" rows="14"></textarea>
-                <p class="p902-flow-panel__hint">{{userName}}（宛先の人の名前）・{{noticeTitle}}（タイトル）・{{noticeBody}}（本文）・{{noticeUrl}}（このお知らせのページ）・{{contactGuide}}（上で選んだお問い合わせ先）は、送るときに置き換わります。{{commonFooter}} は全メール共通のフッターです。編集した内容はこのお知らせを保存すると一緒に保存され、テンプレートそのもの（メールテンプレート管理）は変わりません。</p>
+                <p class="p902-flow-panel__hint">{{userName}}（宛先の人の名前）・{{noticeTitle}}（タイトル）・{{noticeBody}}（本文）・{{noticeUrl}}（このお知らせのページ）・{{contactGuide}}（上で選んだお問合わせ先）は、送るときに置き換わります。{{commonFooter}} は全メール共通のフッターです。編集した内容はこのお知らせを保存すると一緒に保存され、テンプレートそのもの（メールテンプレート管理）は変わりません。</p>
 
                 <!-- 送られるメールのプレビュー（{{トークン}} を例の値に置き換えて表示・KTN.mailPreview） -->
                 <div class="ktn-mail-preview" id="p6111MailPreview">
@@ -454,7 +454,7 @@
     return { noticeTitle: t || '（タイトル未入力）', noticeBody: b || '（本文未入力）', contactGuide: KTN.NOTICE_CONTACT[document.getElementById('p6111MailContact').value] };
   });
   ['p6111Title', 'p6111Body'].forEach(function (id) { document.getElementById(id).addEventListener('input', function () { p6111MailPreview(); }); });
-  /* お問い合わせ先：キャンペーン・料率設定につないだら liaison@ に（あとから手で変えられる） */
+  /* お問合わせ先：キャンペーン・料率設定につないだら liaison@ に（あとから手で変えられる） */
   document.getElementById('p6111MailContact').addEventListener('change', function () { p6111MailPreview(); });
   document.getElementById('p6111Campaign').addEventListener('change', function () {
     if (this.value) { document.getElementById('p6111MailContact').value = 'liaison'; p6111MailPreview(); }
