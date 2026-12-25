@@ -9393,8 +9393,8 @@ KTN.pages['p7-11'] = function () {
     const bcEl = document.getElementById('ktnBc');
     if (bcEl && typeof renderBc === 'function') {
       const bc = isGallery
-        ? [['Top', '/'], ['ギャラリー', 'kotennavi-p10-3.html'], ['Gallery SOIL 渋谷', 'kotennavi-p4.html'], ['編集', null]]
-        : [['Top', '/'], ['クリエイター', 'kotennavi-p10-2.html'], ['田中 透', 'kotennavi-p3.html'], ['編集', null]];
+        ? [['Top', '/'], ['ギャラリー', 'kotennavi-p10-3.html'], ['Gallery SOIL 渋谷', 'kotennavi-p4.html'], ['記事を編集', null]]
+        : [['Top', '/'], ['クリエイター', 'kotennavi-p10-2.html'], ['田中 透', 'kotennavi-p3.html'], ['記事を編集', null]];
       bcEl.innerHTML = renderBc('p7-11', bc);
     }
   }
