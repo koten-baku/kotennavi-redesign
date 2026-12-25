@@ -243,7 +243,7 @@
 | P60-8 | 個展なびとは |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-8.html | 調整中 |
 | P60-9 | 利用規約 |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-9.html | 調整中 |
 | P60-18 | LIAISON+ 利用規約（出品者のための規約。P11-4 の申込の画面にあった条文をここへ移し、申込の画面からは全文へのリンク・2026-11-07 新設） |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-18.html | 調整中 |
-| P60-10 | プライバシポリシー |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-10.html | 調整中 |
+| P60-10 | プライバシーポリシー |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-10.html | 調整中 |
 | P60-11 | お問合わせ |  | W | W | W | W | W |  | --w-detail | kotennavi-p60-11.html | Fix済 |
 | P60-12 | サービス機能改善要望 |  | W | W | W | W | W |  | --w-detail | kotennavi-p60-12.html | Fix済 |
 | P60-13 | 問題を報告する |  | W | W | W | W | W |  | --w-detail | kotennavi-p60-13.html | Fix済 |
