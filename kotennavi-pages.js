@@ -2216,7 +2216,7 @@ var _p6DemoComments = {
     { user:'T.K', type:'comment', bg:'linear-gradient(135deg,#d0d8f0,#8899cc)', date:'2026.03.15',
       purchased:false, stars:4,
       body:'会場で拝見しました。緑の色が穏やかで、ずっと見ていられる作品です。次回作も楽しみにしています。' },
-    { user:'Y.M', type:'comment', bg:'linear-gradient(135deg,#b8d8cc,#6a9e8a)', date:'2026.03.28',
+    { user:'Y.M', mine:true, type:'comment', bg:'linear-gradient(135deg,#b8d8cc,#6a9e8a)', date:'2026.03.28',   /* mine＝ログインしている人が書いたコメント（デモ・本番は投稿者の UID で判定） */
       purchased:true, stars:5,
       body:'展覧会で実物を見て一目惚れし、申込みました。自宅に届いて改めて向き合うと、光の当たり方によって全く違う表情を見せてくれます。大切にしていきます。' },
   ],
@@ -2265,6 +2265,8 @@ function _p6Init(opts) {
   function isOwner()    { return curRole() === 'user+creator'; }
   /* 公開のページの管理者の操作（コメントの削除）は admin だけ（案2・2026-10-29） */
   function isAdmin()    { return curRole() === 'admin' && (!KTN.isFullAdmin || KTN.isFullAdmin()); }
+  /* 書いた本人も自分のコメントを削除できる（2026-12-25 ユーザー指示）。管理者はユーザーのロールを持たないので対象外 */
+  function isMine(c)   { return !!(c && c.mine) && isLoggedIn() && curRole() !== 'admin'; }
 
   function dbtnGroup(fn) {
     document.querySelectorAll('.dbar .dbtn').forEach(function(b) {
@@ -2534,7 +2536,7 @@ function _p6Init(opts) {
             '<span class="cb cb-user">user</span>' +
             '<span class="cmt-user-name">' + c.user + '</span>' +
             '<span class="cmt-user-date">' + c.date + '</span>' +
-            ((isOwner() || isAdmin()) ? '<button class="cmt-delete-btn" onclick="deleteCmt(' + c._cid + ')" title="削除">✕</button>' : '') +
+            ((isOwner() || isAdmin() || isMine(c)) ? '<button class="cmt-delete-btn" onclick="deleteCmt(' + c._cid + ')" title="削除">✕</button>' : '') +
             '</div>' +
             (opts.noRating ? '' : '<div class="cmt-stars">' + starsHtml(c.stars) + '</div>') +
             '</div></div>' +
@@ -2599,7 +2601,7 @@ function _p6Init(opts) {
     var id = WORK.id;
     if (!_localComments[id]) _localComments[id] = [];
     _localComments[id].push({
-      user:'あなた', bg:'linear-gradient(135deg,#ddeeff,#88aadd)',
+      user:'あなた', mine:true, bg:'linear-gradient(135deg,#ddeeff,#88aadd)',
       date: new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/\//g,'.'),
       type: 'comment',
       purchased: _applyState === 'applied', stars: _selectedStars, body: txt,
