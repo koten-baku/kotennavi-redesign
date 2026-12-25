@@ -3275,6 +3275,13 @@ function ktnAppHistRows(a, cols, idp) {
 /* 申込日時を2段に（日付／時刻）・申込者を2段に（UID／ログインメールアドレス） */
 function ktnAppWhen(t) { var p = String(t || '').split(' '); return '<span class="p907-dt">' + p[0] + '</span>' + (p[1] ? '<span class="p907-dt">' + p[1] + '</span>' : ''); }
 function ktnAppWho(a) { return '<span class="p902-who-uid">' + a.uid + '</span><span class="p902-who-mail">' + a.email + '</span>'; }
+/* 公開に戻したあとの、オーナー・投稿者へのお知らせ（S-FR-03・任意・2026-12-25）。オーナーのいないものは null＝欄を出さない */
+function ktnUnhideMail(screen, owner, kind, name, url) {
+  if (!owner || owner === '—' || /admin/.test(owner)) return null;
+  return { screen: screen, keys: ['notice-republished'], heading: 'オーナーへのお知らせ（任意）', lead: owner + ' さんに、公開に戻したことを知らせるかどうかを選んでください。',
+    tokens: function () { return { userName: owner, targetType: kind, targetName: name, targetUrl: url ? 'https://koten-navi.com/' + url.replace(/^\.?\/?kotennavi-|\.html.*$/g, '') : '', commonFooter: '（共通のフッター）' }; },
+    done: 'お知らせを送りました（デモ）', onSent: function (m) { if (KTN.caseLink) KTN.caseLink.fromBack('掲載者にお知らせを送った（' + (m.no || 'S-FR-03') + '・件名「' + m.subject + '」）'); } };
+}
 /* 非公開にしたあとの、オーナー・投稿者へのお知らせ（S-FR-02・必須・2026-12-19 ユーザー指示）。オーナーのいないもの（事務局が作ったクリエイター・ギャラリーのページなど）は null＝欄を出さない */
 function ktnHideMail(screen, owner, kind, name, url) {
   if (!owner || owner === '—') return null;
@@ -12246,7 +12253,7 @@ function ktnMailTemplates() {
     { id: 'mt-p6013-2', screenId: 'p60-13', screens: ['p60-13', 'p90-5', 'p2-11', 'p3-11', 'p4-11', 'p6-11', 'p7-11', 'p8-11', 'p90-3', 'p90-7', 'p90-8', 'p90-23'], pattern: 'abnormal', variantKey: 'notice-hidden', from: 'improper@koten-navi.com',   /* 非公開にしたら必ず送る＝編集画面の「公開の状態と削除」と P90 の一覧の非公開からも（2026-12-19） */
       name: "掲載を一時的に非公開にしたことのご連絡（掲載者の方へ）", subject: "【個展なび】{{targetType}}「{{targetName}}」の掲載を一時的に非公開にしました", body: "{{userName}} 様\n\n個展なびをご利用いただき、ありがとうございます。\n\n掲載いただいている{{targetType}}「{{targetName}}」について、\n掲載内容に関するご連絡がありました。\n内容を確認するため、一時的に非公開とさせていただきました。\n\n──────────────────────────────\n 対象：{{targetType}}「{{targetName}}」\n 　{{targetUrl}}\n 理由：{{reportReason}}\n──────────────────────────────\n\nお手数ですが、このメールへのご返信で、掲載の経緯や\nご事情をお知らせいただけますでしょうか。\nいただいた内容を確認のうえ、再公開するかどうかをご連絡します。\n\n※ご連絡くださった方の情報はお伝えできません。\n※掲載内容に関する対応方針は、こちらをご覧ください。\n　{{policyUrl}}\n\n{{commonFooter}}",
       status: 'active', usageNote: "依頼・報告を受けて非公開にしたとき、掲載者（オーナー・投稿者）へ知らせ、事情を確かめる（S-FR-02・docs/moderation-policy.md）。編集画面の「公開の状態と削除」と P90 の一覧の非公開で、操作のあとに出る（送るのが基本・送るかどうかは選ぶ・2026-12-20）。依頼した人の情報は書かない。", updatedAt: '2026.12.20' },
-    { id: 'mt-p6013-3', screenId: 'p60-13', pattern: 'normal', variantKey: 'notice-republished', from: 'improper@koten-navi.com',
+    { id: 'mt-p6013-3', screenId: 'p60-13', screens: ['p60-13', 'p90-5', 'p2-11', 'p3-11', 'p4-11', 'p6-11', 'p7-11', 'p8-11', 'p90-3', 'p90-7', 'p90-8', 'p90-23'], pattern: 'normal', variantKey: 'notice-republished', from: 'improper@koten-navi.com',
       name: "確認のうえ再公開したことのご連絡（掲載者の方へ）", subject: "【個展なび】{{targetType}}「{{targetName}}」の掲載を再開しました", body: "{{userName}} 様\n\n先日、一時的に非公開とさせていただいた{{targetType}}「{{targetName}}」について、\n内容を確認し、掲載を再開しました。\nご対応いただき、ありがとうございました。\n\n　{{targetUrl}}\n\nご迷惑をおかけし、申し訳ございませんでした。\n\n{{commonFooter}}",
       status: 'active', usageNote: "S-FR-02 で一時非公開にした掲載を、確認のうえ再公開したとき（S-FR-03）。", updatedAt: '2026.10.5' },
     { id: 'mt-p6013-4', screenId: 'p60-13', pattern: 'abnormal', variantKey: 'notice-kept-hidden', from: 'improper@koten-navi.com',
@@ -29507,7 +29514,7 @@ function ktnAdminContentPage(cfg, root) {
   var LK = cfg.lookup || null;
 
   /* 絞り込み：状態・キーワード（＋ページごとの1つ） */
-  var html = LK ? '' : '<label class="p319-filter"><span class="p319-filter__label">状態</span><select class="p319-filter__sel" data-f="status">' +
+  var html = (LK && !LK.status) ? '' : '<label class="p319-filter"><span class="p319-filter__label">状態</span><select class="p319-filter__sel" data-f="status">' +
     (cfg.statusOptions || [['', 'すべて'], ['public', '公開中'], ['hidden', '非公開']]).map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></label>';
   if (cfg.extraFilter) {
     html += '<label class="p319-filter"><span class="p319-filter__label">' + cfg.extraFilter.label + '</span><select class="p319-filter__sel" data-f="extra">' +
@@ -29568,7 +29575,7 @@ function ktnAdminContentPage(cfg, root) {
       return true;
     });
     /* P90-3：何も探していないときは最新の LK.latest 件だけ（ページ送りなし） */
-    var typed = !!(kw || state.nid.trim() || state.who.trim() || state.ref.trim() || state.extra || (cfg.extraSearch && String(state[cfg.extraSearch.f] || '').trim()));
+    var typed = !!(kw || state.nid.trim() || state.who.trim() || state.ref.trim() || state.extra || (LK && LK.status && state.status) || (cfg.extraSearch && String(state[cfg.extraSearch.f] || '').trim()));
     var searching = !LK || LK.all || typed;   /* lookup.all＝全件を20件ずつのページ送り（P90-1・2026-11-01） */
     if (!searching) all = all.slice(0, LK.latest || 10);
     var pages = searching ? Math.max(1, Math.ceil(all.length / PER)) : 1;
@@ -29594,7 +29601,7 @@ function ktnAdminContentPage(cfg, root) {
     if (cfg.onAct && cfg.onAct(b.dataset.act, r, { render: render, remove: function () { rows = rows.filter(function (x) { return x !== r; }); render(); } })) return;
     var tg = { t: cfg.auditType || '', nid: r.nid || r.code || r.uid, name: r.title, url: r.url };
     if (b.dataset.act === 'toggle') {
-      if (r.status === 'hidden') { r.status = 'public'; render(); KTN.auditRecord('公開に戻す', tg); KTN.toast('公開に戻しました（デモ）'); }
+      if (r.status === 'hidden') KTN.adminUnhide({ kind: cfg.kind, name: r.title, mail: ktnUnhideMail(window.ktnState && ktnState.page, r.owner || (r.who || '').replace(/（.*$/, ''), cfg.kind, r.title, r.url), onDone: function (x) { r.status = 'public'; render(); KTN.auditRecord('公開に戻す', tg, KTN.reasonText(x)); } });
       else KTN.adminHide({ kind: cfg.kind, name: r.title, mail: ktnHideMail(window.ktnState && ktnState.page, r.owner || (r.who || '').replace(/（.*$/, ''), cfg.kind, r.title, r.url), onDone: function (x) { r.status = 'hidden'; render(); KTN.auditRecord('非公開', tg, KTN.reasonText(x)); } });   /* 非公開は理由が必須（2026-11-01） */
     } else {
       if (cfg.beforeDelete && cfg.beforeDelete(r) === false) return;   /* 削除できない状態なら、理由のモーダルを出して止める（P90-7・P90-8 の LIAISON+・2026-11-29） */
@@ -29634,7 +29641,7 @@ KTN.pages['p90-23'] = function () {
 KTN.CM_CFG.article = function () {
   return ({
     kind: '記事', auditType: 'article', kwPlaceholder: 'タイトル・投稿者', cols: ['記事', '投稿者', '日付'],
-    lookup: { latest: 10, ref: { key: 'exhNid', label: '展覧会', placeholder: '例：185220・exhibition/185220' } },
+    lookup: { all: true, status: true, ref: { key: 'exhNid', label: '展覧会', placeholder: '例：185220・exhibition/185220' } },
     rows: [
       { id: 'a1', nid: '41201', title: '制作日記 vol.3', url: 'kotennavi-p7.html', who: '田中透', whoIds: ['U-10003', 'CR-1042'], date: '2026.10.27', updated: '2026.10.29', status: 'public', on: '作品《オノマトペの庭》' },
       { id: 'a2', nid: '41188', title: '展示レポート — 音と色が交差する空間へ', url: 'kotennavi-p7.html', who: 'YUGEN Gallery', whoIds: ['U-10120', 'GA-0412'], date: '2026.10.24', status: 'public', on: '展覧会「松田啓佑展 vol.2」', exhNid: '198650' },
@@ -29648,7 +29655,7 @@ KTN.CM_CFG.article = function () {
 KTN.CM_CFG.review = function () {
   return ({
     kind: 'レビュー', auditType: 'review', kwPlaceholder: 'タイトル・投稿者・展覧会', cols: ['レビュー', '投稿者', '日付'],
-    lookup: { latest: 10, ref: { key: 'exhNid', label: '展覧会', placeholder: '例：185220・exhibition/185220' } },
+    lookup: { all: true, status: true, ref: { key: 'exhNid', label: '展覧会', placeholder: '例：185220・exhibition/185220' } },
     rows: [
       { id: 'v1', nid: '52310', title: '静かな熱量', url: 'kotennavi-p8.html', who: '伊藤さくら', whoIds: ['U-10511'], date: '2026.10.26', updated: '2026.10.27', status: 'public', on: '松田啓佑展 vol.2', exhNid: '198650' },
       { id: 'v2', nid: '52244', title: '言葉が色になる瞬間', url: 'kotennavi-p8.html', who: '山田 花子', whoIds: ['U-10027'], date: '2026.10.12', status: 'public', on: 'あなたが知らないオノマトペ', exhNid: '185220' },
@@ -29663,7 +29670,7 @@ KTN.CM_CFG.review = function () {
 KTN.CM_CFG.comment = function () {
   return ({
     kind: 'コメント', auditType: 'comment', kwPlaceholder: 'コメント・投稿者・作品', cols: ['コメント', '投稿者', '日付'],
-    lookup: { latest: 10, ref: { key: 'workNid', label: '作品', placeholder: '例：31024・artwork/31024' } },
+    lookup: { all: true, status: true, ref: { key: 'workNid', label: '作品', placeholder: '例：31024・artwork/31024' } },
     rows: [
       { id: 'c1', nid: '60318', title: '作品《オノマトペの庭》', workNid: '31024', text: 'もう少しお安くなりませんか？ 直接ご連絡したいです。', url: 'kotennavi-p6-2.html', who: '匿名ユーザー', whoIds: ['U-10602'], date: '2026.10.28', status: 'public', lp: true },
       { id: 'c2', nid: '60307', title: '作品《ざわざわ No.2》', workNid: '31025', text: '実物の質感がすばらしかったです。', url: 'kotennavi-p6-2.html', who: '高橋蓮', whoIds: ['U-10544'], date: '2026.10.25', status: 'public', lp: true },
@@ -29842,7 +29849,8 @@ function ktnExhListActions() {
           var whoTd = tr.querySelector('td[data-label="投稿者"] .p905-who, td[data-label="投稿者"]'), whoName = whoTd ? whoTd.textContent.trim().split(/\s+/)[0] : '';   /* オーナー（投稿者）へ必ず知らせる（2026-12-19） */
           KTN.adminHide({ kind: '展覧会', name: nm, mail: /admin/.test(whoName) ? null : ktnHideMail('p90-5', whoName, '展覧会', nm, 'kotennavi-p2.html'), onDone: function (x) { b.textContent = '公開に戻す'; tr.classList.add('is-hidden'); KTN.auditRecord('非公開', { t: 'exh', name: nm }, KTN.reasonText(x)); } });
         } else {
-          b.textContent = '非公開にする'; tr.classList.remove('is-hidden'); KTN.auditRecord('公開に戻す', { t: 'exh', name: nm }); KTN.toast('公開に戻しました（デモ）');
+          var whoTd2 = tr.querySelector('td[data-label="投稿者"] .p905-who, td[data-label="投稿者"]'), whoName2 = whoTd2 ? whoTd2.textContent.trim().split(/\s+/)[0] : '';
+          KTN.adminUnhide({ kind: '展覧会', name: nm, mail: ktnUnhideMail('p90-5', whoName2, '展覧会', nm, 'kotennavi-p2.html'), onDone: function (x) { b.textContent = '非公開にする'; tr.classList.remove('is-hidden'); KTN.auditRecord('公開に戻す', { t: 'exh', name: nm }, KTN.reasonText(x)); } });
         }
       } else {
         /* 確認待ちの展覧会＝確認の結果としての削除。理由を選ぶと、オーナーに A-D-06 が自動で届く（2026-11-14） */
@@ -31710,7 +31718,7 @@ KTN.CM_CFG.exh = function () {
   rows.forEach(function (r) { r.whoIds = [r.uid]; });   /* 投稿者の UID で探す（P90-3） */
   return ({
     kind: '展覧会', kwPlaceholder: '展覧会名・投稿者', idPlaceholder: '例：197069・exhibition/197069', cols: ['展覧会名', '会期', '投稿者', '日付'],
-    lookup: { latest: 10 },
+    lookup: { all: true, status: true },
     statusOptions: [['', 'すべて'], ['live', '公開中'], ['wait', '公開待ち'], ['hidden', '非公開'], ['draft', '下書き'], ['review', '確認待ち']],
     statusHtml: function (r) { var s = ST[r.status]; return '<span class="ktn-review-status ktn-review-status--' + s[0] + '">' + s[1] + '</span>'; },
     rows: rows,
@@ -31732,7 +31740,7 @@ KTN.CM_CFG.exh = function () {
     onAct: function (act, r, api) {
       if (act !== 'vis') return false;
       var tg = { t: 'exh', nid: r.nid, name: r.title, url: 'kotennavi-p2.html' };
-      if (r.status === 'hidden') { r.status = r.prev || 'live'; KTN.auditRecord('公開に戻す', tg); KTN.toast('公開に戻しました（デモ）'); api.render(); }
+      if (r.status === 'hidden') KTN.adminUnhide({ kind: '展覧会', name: r.title, mail: r.role === 'admin' ? null : ktnUnhideMail('p90-3', r.who, '展覧会', r.title, 'kotennavi-p2.html'), onDone: function (x) { r.status = r.prev || 'live'; KTN.auditRecord('公開に戻す', tg, KTN.reasonText(x)); api.render(); } });
       else KTN.adminHide({ kind: '展覧会', name: r.title, mail: r.role === 'admin' ? null : ktnHideMail('p90-5', r.who, '展覧会', r.title, 'kotennavi-p2.html'), onDone: function (x) { r.prev = r.status; r.status = 'hidden'; KTN.auditRecord('非公開', tg, KTN.reasonText(x)); api.render(); } });
       return true;
     }

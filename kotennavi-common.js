@@ -2285,9 +2285,10 @@ document.addEventListener('click', function (e) {
         mail: typeof ktnHideMail === 'function' ? ktnHideMail(ktnState.page, own, kind, name, location.pathname.split('/').pop()) : null,   /* オーナー・投稿者へ必ず知らせる（2026-12-19） */
         onDone: function (r) { el.dataset.status = 'hidden'; ktnAdminOpsRecord(el, '非公開', KTN.reasonText(r)); ktnAdminOps(); } });
     } else {
-      ktnConfirmModal({ title: kind + '「' + name + '」を公開に戻しますか？', danger: false, confirmLabel: '公開に戻す',
-        message: dirtyNote + '<p>公開のページに、もう一度表示されます。</p>',
-        onConfirm: function () { el.dataset.status = 'public'; ktnAdminOpsRecord(el, '公開に戻す'); ktnAdminOps(); KTN.toast('公開に戻しました（デモ）'); } });
+      var own2 = el.dataset.owner || ((document.querySelector('.ktn-mgmt-context__owner a') || {}).textContent || '').trim();
+      KTN.adminUnhide({ kind: kind, name: name, pre: ktnEditDirty ? '保存していない変更があります（保存されません）。' : '',
+        mail: typeof ktnUnhideMail === 'function' ? ktnUnhideMail(ktnState.page, own2, kind, name, location.pathname.split('/').pop()) : null,
+        onDone: function (r) { el.dataset.status = 'public'; ktnAdminOpsRecord(el, '公開に戻す', KTN.reasonText(r)); ktnAdminOps(); } });
     }
   } else {
     if (ktnOpsApply(el)) return;   /* 申込があるあいだは削除しない */
@@ -4658,6 +4659,14 @@ KTN.adminHide = function (o) {
     reasons: o.reasons || KTN.HIDE_REASONS, placeholder: o.placeholder || '例：問題報告（R-1024）を受け、内容を確かめるあいだ一時的に非公開にする',
     note: (o.pre || '') + '公開のページに表示されなくなります。あとで公開に戻せます。理由は操作の記録に残ります。',
     choice: o.choice, done: o.done || '非公開にしました（デモ）', onDone: o.onDone, mail: o.mail });
+};
+/* 公開に戻す（2026-12-25 ユーザー指示）：どの画面でも同じ理由のモーダル。オーナー・投稿者へのお知らせ（S-FR-03・任意）の欄を操作のボタンの下に出す（非公開と同じ形） */
+KTN.UNHIDE_REASONS = ['確認の結果、問題がなかった', '掲載者が内容を直した', '異議の申出を受けて確かめた', '誤って非公開にしていた', 'その他'];
+KTN.adminUnhide = function (o) {
+  KTN.adminDelete({ kind: o.kind, name: o.name, verb: '公開に戻す', title: (o.kind || '') + '「' + (o.name || '') + '」を公開に戻しますか？', label: '公開に戻す', okLabel: '公開に戻す', danger: false,
+    reasons: o.reasons || KTN.UNHIDE_REASONS, placeholder: o.placeholder || '例：報告（R-1024）の内容を確かめ、掲載の方針に反していないと判断した',
+    note: (o.pre || '') + '公開のページに、もう一度表示されます。理由は操作の記録に残ります。',
+    done: o.done || '公開に戻しました（デモ）', onDone: o.onDone, mail: o.mail });
 };
 /* 操作の記録に1行足す（デモ。本番はサーバーが操作の API の中で足す）。t＝対象の種類（KTN.AUDIT.T のキー） */
 /* 確認済の展覧会の削除の依頼（P2-11 → P90-5・2026-11-17）。状態＝requested（依頼中）／declined（断られた）。
