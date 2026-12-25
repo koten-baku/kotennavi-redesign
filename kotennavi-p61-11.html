@@ -407,6 +407,7 @@
   });
 
   function setDemoMode(mode) {
+    if (KTN.setBcLast) KTN.setBcLast({ new: 'ニュースを作成', edit: 'ニュースを編集', clone: 'ニュースをクローンで作成' }[mode]);   /* パンくずも形に合わせる（2026-12-25） */
     ['New', 'Edit', 'Clone'].forEach(function (m) {
       var btn = document.getElementById('dbar' + m);
       if (btn) btn.classList.toggle('on', m.toLowerCase() === mode);

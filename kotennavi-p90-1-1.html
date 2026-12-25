@@ -403,6 +403,7 @@
   function setDemoMode(mode) {
     ['New', 'Clone', 'Edit'].forEach(function (key) { var btn = document.getElementById('dbar' + key); if (btn) btn.classList.toggle('on', key.toLowerCase() === mode); });
     document.getElementById('p901PageTitle').textContent = MODE_TITLES[mode];
+    if (KTN.setBcLast) KTN.setBcLast(MODE_TITLES[mode] || MODE_TITLES.new);   /* パンくずも形に合わせる（2026-12-25） */
     document.title = MODE_TITLES[mode] + ' — 管理者 | 個展なび';
     var banner = document.getElementById('p901ModeBanner'), bannerText = document.getElementById('p901ModeBannerText');
     if (mode === 'clone') MODE_BANNER.clone = '既存のユーザー「<strong>' + DEMO_USER.nick + '</strong>」の設定（通知設定）を元に新しいアカウントを作成します。メールアドレスとニックネームは新しいものを入れてください。';

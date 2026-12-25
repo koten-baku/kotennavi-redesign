@@ -532,6 +532,7 @@ function setDemoMode(mode) {
   });
 
   document.getElementById('p611PageTitle').textContent = MODE_TITLES[mode];
+  if (KTN.setBcLast) KTN.setBcLast(MODE_TITLES[mode]);   /* パンくずも形に合わせる（2026-12-25） */
   document.getElementById('p611SubmitBtn').textContent = MODE_SUBMIT[mode];
   /* 下書き＝まだ作品として保存していないもの（新規・クローン）だけ。編集（既存の作品）では「保存前の確認」ごと出さない（P2-11 とそろえる・2026-10-26） */
   var presave = document.getElementById('p611Presave');

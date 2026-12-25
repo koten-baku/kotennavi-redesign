@@ -23103,7 +23103,7 @@ KTN.pages['p10-7-2'] = function () {
 
   function syncBc(full) {
     if (typeof PAGES === 'undefined' || !PAGES['p10-7-2']) return;
-    PAGES['p10-7-2'].bc = [['Top', '/'], ['検索', 'kotennavi-p10-3.html'], ['特集', 'kotennavi-p10-7.html'], [full + 'のギャラリー', null]];
+    PAGES['p10-7-2'].bc = [['Top', '/'], ['ギャラリーを探す', 'kotennavi-p10-3.html'], ['エリアから探す', 'kotennavi-p10-7.html'], [full + 'のギャラリー', null]];
   }
   function setMeta(id, attr, val) { var el = document.getElementById(id); if (el) el.setAttribute(attr, val); }
 
@@ -23762,7 +23762,7 @@ KTN.pages['p10-4-2'] = function () {
   function syncBc(full) {
     if (typeof PAGES === 'undefined' || !PAGES['p10-4-2']) return;
     /* 交差時は場所軸を親として1段深くする＝URLの階層（/exhibitions/{pref}/genre/{g}）と一致させる */
-    var bc = [['Top', '/'], ['検索', 'kotennavi-p10.html'], ['特集', 'kotennavi-p10-4.html']];
+    var bc = [['Top', '/'], ['展覧会を探す', 'kotennavi-p10.html'], ['エリア・ジャンルから探す', 'kotennavi-p10-4.html']];
     if (X) { bc.push([full + 'の展覧会', '?ax=' + axis], [X.label, null]); }
     else { bc.push([full + 'の展覧会', null]); }
     PAGES['p10-4-2'].bc = bc;
