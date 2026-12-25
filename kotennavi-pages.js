@@ -9778,17 +9778,17 @@ function P902Data() {
         'いただいた内容を確認したところ、下記の点についてご確認をお願いしたく、ご連絡いたしました。\n\n' +
         '──────────────────────────────\n 申込NID：{{applyId}}\n 確認事項：（ここに具体的な不足・誤りの内容を記載してください）\n──────────────────────────────\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、上記についてご回答いただけますと幸いです。\nご回答をもって、あらためて内容を確認のうえ対応いたします。\n\n' +
-        '※本メールへの返信がない場合、恐れ入りますが今回のお申込みは取消とさせていただく場合がございます。\n\n{{commonFooter}}',
+        '{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '入力内容に不足・誤りの疑いがある時、取消を確定する前に事情を確認する1通（S-M-06パターン①）。', updatedAt: '2026.8.8' },
     { id: 'mt-6', screenId: 'p90-2', screenLabel: 'クリエイター/ギャラリー機能申込管理', pattern: 'abnormal', variantKey: 'confirm-duplicate', from: 'register@koten-navi.com',
       name: '重複申込の可能性', subject: '【個展なび】{{roleName}}機能のお申込みについて確認のお願い（重複申込の可能性）',
       body: '{{userName}} 様\n\nこのたびは個展なびの{{roleName}}機能にお申し込みいただき、ありがとうございます。\n' +
         '確認したところ、以前に別のアカウントで同様のお申込みをいただいている可能性がございます。\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、以前にお申込みいただいたアカウント（メールアドレス等）についてご確認いただけますと幸いです。\n\n' +
-        '※ご返信内容を確認のうえ、重複が確認できた場合は、今回のお申込みを取消とさせていただきます。\n\n{{commonFooter}}',
+        '※ご返信内容を確認のうえ、重複が確認できた場合は、今回のお申込みを取消とさせていただきます。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '以前に別アカウントで同様の申込がある疑いがある時に事情を確認する1通（S-M-06パターン②）。', updatedAt: '2026.8.8' },
     { id: 'mt-6c', screenId: 'p90-2', screenLabel: 'クリエイター/ギャラリー機能申込管理', pattern: 'abnormal', variantKey: 'confirm-claim', from: 'register@koten-navi.com',
-      name: '既存の掲載ページの管理についての確認', subject: "【個展なび】{{roleName}}機能のお申込みについて確認のお願い（既存の掲載ページ）", body: "{{userName}} 様\n\nこのたびは個展なびの{{roleName}}機能にお申し込みいただき、ありがとうございます。\nお申込みの際にお知らせいただいた掲載ページについて、\nこのページを引き継げるかどうかを確認しております。\n\n──────────────────────────────\n 申込NID：{{applyId}}\n お知らせいただいたページ：{{claimPageName}}\n 　{{claimPageUrl}}\n──────────────────────────────\n\nお手数をおかけいたしますが、このページがご自身のもの\n（{{roleName}}ご本人・運営者の方）であることが分かる情報\n（公式サイトやSNSのアカウントなど）を、本メールへの返信でお知らせいただけますと幸いです。\n\nお申込みの際にご案内しておりますとおり、確認の結果、すでに別の方が管理しているページの場合など、\nご希望に沿えないことがございます。あらかじめご了承ください。\n\n※本メールへの返信がない場合、恐れ入りますがページの引き継ぎは見送らせていただく場合がございます\n（{{roleName}}機能のお申込みそのものは、あらためて確認のうえ対応いたします）。\n\n{{supportUrl}}\n\n{{commonFooter}}",
+      name: '既存の掲載ページの管理についての確認', subject: "【個展なび】{{roleName}}機能のお申込みについて確認のお願い（既存の掲載ページ）", body: "{{userName}} 様\n\nこのたびは個展なびの{{roleName}}機能にお申し込みいただき、ありがとうございます。\nお申込みの際にお知らせいただいた掲載ページについて、\nこのページを引き継げるかどうかを確認しております。\n\n──────────────────────────────\n 申込NID：{{applyId}}\n お知らせいただいたページ：{{claimPageName}}\n 　{{claimPageUrl}}\n──────────────────────────────\n\nお手数をおかけいたしますが、このページがご自身のもの\n（{{roleName}}ご本人・運営者の方）であることが分かる情報\n（公式サイトやSNSのアカウントなど）を、本メールへの返信でお知らせいただけますと幸いです。\n\nお申込みの際にご案内しておりますとおり、確認の結果、すでに別の方が管理しているページの場合など、\nご希望に沿えないことがございます。あらかじめご了承ください。\n\n※本メールへの返信がない場合、恐れ入りますがページの引き継ぎは見送らせていただく場合がございます\n（{{roleName}}機能のお申込みそのものは、あらためて確認のうえ対応いたします）。\n\n{{supportUrl}}\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}",
       status: 'active', usageNote: '申込者が「既存の掲載ページ」を申告したとき、そのページを引き継げるかどうかを確かめる1通（S-M-06パターン③・2026-09-28）。オーナーの有無は書かない。返信がなければページの引き継ぎだけを見送る。', updatedAt: '2026.9.28' },
     /* クリエイター名の確認（S-M-06④・2026-11-17 ユーザー指示＝クリエイター名に展覧会名・団体名・会社名など、作品を制作する単位ではない名前が使われることが多いため）。クリエイターの申込だけ（role） */
     { id: 'mt-6n', screenId: 'p90-2', screenLabel: 'クリエイター/ギャラリー機能申込管理', pattern: 'abnormal', variantKey: 'confirm-creator-name', role: 'creator', from: 'register@koten-navi.com',
@@ -9798,7 +9798,7 @@ function P902Data() {
         '──────────────────────────────\n 申込NID：{{applyId}}\n クリエイター名：{{userName}}\n──────────────────────────────\n\n' +
         'クリエイターのページは、作品を制作する方（個人、またはユニットなど作品を制作する単位）ごとのページです。展覧会名・団体名・会社名・ギャラリー名などは、クリエイター名としてお使いいただけません（展覧会は展覧会のページ、ギャラリー・会場はギャラリーのページで掲載いたします）。\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、作品を制作されている方のお名前（作家名・ユニット名）をお知らせいただけますと幸いです。\nご回答をもって、あらためて内容を確認のうえ対応いたします。\n\n' +
-        '※本メールへの返信がない場合、恐れ入りますが今回のお申込みは取消とさせていただく場合がございます。\n\n{{commonFooter}}',
+        '{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: 'クリエイター名に、展覧会名・団体名・会社名・ギャラリー名など、作品を制作する単位ではない名前が使われているときに確かめる1通（S-M-06④・クリエイターの申込だけ）。', updatedAt: '2026.11.17' },
     /* ギャラリーとのご関係の確認（S-M-06⑤・2026-11-17 ユーザー指示＝ギャラリーの申込では、オーナー・運営者／スタッフ／ギャラリーから直接依頼された代理の方のどれかを確かめる）。ギャラリーの申込だけ（role） */
     { id: 'mt-6g', screenId: 'p90-2', screenLabel: 'クリエイター/ギャラリー機能申込管理', pattern: 'abnormal', variantKey: 'confirm-gallery-relation', role: 'gallery', from: 'register@koten-navi.com',
@@ -9811,7 +9811,7 @@ function P902Data() {
         '　・ギャラリーのスタッフ：オーナー・運営者の方のお名前と、スタッフとして掲載されているページ、または公式のメールアドレスからのご返信\n' +
         '　・ギャラリーから直接依頼された代理の方：ギャラリーからの依頼がわかるもの（依頼のメールなど）と、ギャラリーのご連絡先\n\n' +
         'ご回答をもって、必要に応じてギャラリーにも確認のうえ、対応いたします。\n\n' +
-        '※本メールへの返信がない場合、恐れ入りますが今回のお申込みは取消とさせていただく場合がございます。\n\n{{commonFooter}}',
+        '{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: 'お申込みの方が、ギャラリーのオーナー・運営者／スタッフ／ギャラリーから直接依頼された代理の方のどれかを確かめる1通（S-M-06⑤・ギャラリーの申込だけ）。確認できるもの（公式のメールアドレスからの返信・掲載ページ・依頼のメールなど）もお願いする。', updatedAt: '2026.11.17' },
     /* 活動・展覧会の予定の確認（S-M-06⑥・2026-11-17 ユーザー指示＝クリエイター・ギャラリーとしての活動を確認できるもの、または展覧会の予定を教えてもらう）。クリエイター・ギャラリーの両方 */
     { id: 'mt-6a', screenId: 'p90-2', screenLabel: 'クリエイター/ギャラリー機能申込管理', pattern: 'abnormal', variantKey: 'confirm-activity', from: 'register@koten-navi.com',
@@ -9823,7 +9823,7 @@ function P902Data() {
         '　・{{roleName}}としての活動が確認できるもの（これまでの展覧会、作品や活動を掲載しているウェブサイト・SNS など）\n' +
         '　・これから開催予定の展覧会（展覧会名・会場・会期の予定。決まっている範囲で構いません）\n\n' +
         'ご回答をもって、あらためて内容を確認のうえ対応いたします。\n\n' +
-        '※本メールへの返信がない場合、恐れ入りますが今回のお申込みは取消とさせていただく場合がございます。\n\n{{commonFooter}}',
+        '{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '申込の内容から活動の様子を確認できないとき、活動が確認できるもの（これまでの展覧会・ウェブサイト・SNS など）か、開催予定の展覧会を教えてもらう1通（S-M-06⑥・クリエイター・ギャラリーの両方）。', updatedAt: '2026.11.17' },
     { id: 'mt-7', screenId: 'p90-2', screenLabel: 'クリエイター/ギャラリー機能申込管理', pattern: 'abnormal', variantKey: 'cancel-input-error', from: 'register@koten-navi.com',
       name: '入力不足・入力誤り', subject: '【個展なび】{{roleName}}機能のお申込みの取消について', body: MAIL_CANCEL_BODY_STD,
@@ -9872,6 +9872,7 @@ function P902Data() {
       userName: a.name,
       roleName: ROLE_LABEL[a.role],
       applyId: a.nid,
+      replyDeadlineNote: '※' + KTN.applyReplyDeadline(a.inquiry && a.inquiry.date) + 'までにご返信（または出し直し）がない場合は、お申込みを取り下げとし、ご提出いただいた本人確認の情報を削除します。',   /* 確認のお願いの返信の期限（30日・2026-12-25） */
       pageUrl: a.linkedPage ? a.linkedPage.url : '',
       pageName: a.linkedPage ? a.linkedPage.name : a.name,
       contactName: a.contact ? a.contact.name : '',          /* ギャラリーの申込のご担当者（S-M-06⑤） */
@@ -10120,7 +10121,7 @@ function P902Data() {
       cols = ['クリエイター名', 'フリガナ', 'ローマ字表記', 'ジャンル', 'HP/SNS(複数)', '郵便番号', '住所(都道府県+市区町村・町名)', '電話番号',
         '性別', '本名', '本名フリガナ', '生年月日', '本人/代理人', '本人との関係', '代理人氏名', '代理人フリガナ', '連絡事項'];
       vals = [a.name, a.kana, a.romaji, a.genre, (a.links || []).join(';'), a.kyc.zip, a.kyc.pref + a.kyc.addr, a.kyc.tel,
-        a.kyc.gender, a.kyc.realName, a.kyc.realKana, a.kyc.birth,
+        a.status === 'pending' ? a.kyc.gender : '', a.kyc.realName, a.kyc.realKana, a.status === 'pending' ? a.kyc.birth : '',
         a.applicantType === 'self' ? '本人' : '代理人',
         a.agent ? a.agent.relation : '', a.agent ? a.agent.name : '', a.agent ? a.agent.kana : '',
         a.notes || ''];
@@ -10146,7 +10147,7 @@ function P902Data() {
         ]) + '</div>';
       html += '<div class="p902-review-section"><h4 class="p902-review-section__title">非公開・本人確認のための情報</h4>' +
         fieldsHtml([
-          ['本名（フルネーム）', a.kyc.realName], ['フリガナ（全角カナ）', a.kyc.realKana], ['生年月日', a.kyc.birth], ['性別', a.kyc.gender],
+          ['本名（フルネーム）', a.kyc.realName], ['フリガナ（全角カナ）', a.kyc.realKana], ['生年月日', a.status === 'pending' ? a.kyc.birth : '審査のあと削除しました'], ['性別', a.status === 'pending' ? a.kyc.gender : '審査のあと削除しました'],
           ['郵便番号', a.kyc.zip], ['都道府県', a.kyc.pref], ['市区町村・番地以降', a.kyc.addr], ['電話番号', a.kyc.tel],
         ]) + '</div>';
       html += '<div class="p902-review-section"><h4 class="p902-review-section__title">申込者について</h4>' +
@@ -10575,6 +10576,7 @@ KTN.pages['p90-2-1'] = function () {
         inquiryNoteEl.innerHTML = '<strong>確認メール送信済み</strong>'
           + '<span class="p902-inquiry-note__meta">'
           + '<span class="p902-inquiry-note__meta-item"><span class="p902-inquiry-note__meta-label">送信日時</span><span class="p902-inquiry-note__meta-value">' + a.inquiry.date + '</span></span>'
+          + '<span class="p902-inquiry-note__meta-item"><span class="p902-inquiry-note__meta-label">返信の期限</span><span class="p902-inquiry-note__meta-value">' + KTN.applyReplyDeadline(a.inquiry.date) + '（過ぎたら取り下げ・本人確認の情報を削除・7日前にリマインダー）</span></span>'
           + '<span class="p902-inquiry-note__meta-item"><span class="p902-inquiry-note__meta-label">種別</span><span class="p902-inquiry-note__meta-value">' + (D.CANCEL_REASON_LABEL[a.inquiry.reason] || '') + '</span></span>'
           + '</span>';
       } else {
@@ -11022,32 +11024,32 @@ function P9011Data() {
       name: '本人確認書類が不鮮明', subject: '【個展なび】本人確認書類について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         'ご提出いただいた本人確認書類の内容を確認したところ、画像が不鮮明なため氏名・住所・生年月日を確認できませんでした。\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にて、鮮明な画像を再度ご提出いただけますと幸いです。\nご提出いただき次第、あらためて内容を確認いたします。\n\n{{commonFooter}}',
+        'お手数をおかけいたしますが、本メールへの返信にて、鮮明な画像を再度ご提出いただけますと幸いです。\nご提出いただき次第、あらためて内容を確認いたします。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '本人確認書類の画像が不鮮明で内容を確認できない時に送る。', updatedAt: '2026.8.10' },
     { id: 'mt-p9011-3', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'confirm-info-mismatch', from: 'liaison@koten-navi.com',
       name: '登録情報と書類の不一致', subject: '【個展なび】ご登録情報と本人確認書類について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         'ご登録いただいた情報と、ご提出いただいた本人確認書類に記載の内容が一致しない箇所がございました。\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にて、現在の情報が確認できる書類とあわせてご回答いただけますと幸いです。\n\n{{commonFooter}}',
+        'お手数をおかけいたしますが、本メールへの返信にて、現在の情報が確認できる書類とあわせてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '登録情報と本人確認書類の記載内容が一致しない時に送る。', updatedAt: '2026.8.10' },
     { id: 'mt-p9011-4', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'confirm-resp-info', from: 'liaison@koten-navi.com',
       name: '責任者情報の不備（ギャラリーのみ）', subject: '【個展なび】責任者情報について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         'ご登録いただいた責任者情報の内容に不備があり、本人確認を進められない状態です。\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にて、責任者情報の不足箇所についてご回答いただけますと幸いです。\n\n{{commonFooter}}',
+        'お手数をおかけいたしますが、本メールへの返信にて、責任者情報の不足箇所についてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: 'ギャラリーの責任者情報に不備がある時に送る。', updatedAt: '2026.8.10' },
     { id: 'mt-p9011-5', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'confirm-missing-fields', from: 'liaison@koten-navi.com',
       name: '必須項目の未入力・記載不足', subject: '【個展なび】お申込み内容について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         '必須項目に未入力・記載不足の箇所があり、本人確認を進められない状態です。\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にて、不足箇所についてご回答いただけますと幸いです。\n\n{{commonFooter}}',
+        'お手数をおかけいたしますが、本メールへの返信にて、不足箇所についてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '必須項目の未入力・記載不足がある時に送る。', updatedAt: '2026.8.10' },
     { id: 'mt-p9011-6', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'confirm-other', from: 'liaison@koten-navi.com',
       name: 'その他', subject: '【個展なび】お申込み内容について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         '下記の点についてご確認をお願いしたく、ご連絡いたしました。\n\n' +
         '──────────────────────────────\n 確認事項：（ここに具体的な内容を記載してください）\n──────────────────────────────\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にてご回答いただけますと幸いです。\n\n{{commonFooter}}',
+        'お手数をおかけいたしますが、本メールへの返信にてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '上記に当てはまらない理由で確認する時に送る。', updatedAt: '2026.8.10' },
     { id: 'mt-p9011-7', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'cancel-document-unclear', from: 'liaison@koten-navi.com',
       name: '本人確認書類が不鮮明', subject: '【個展なび】LIAISON+機能のお申込みの取消について', body: MAIL_CANCEL_BODY_STD,
@@ -11074,6 +11076,7 @@ function P9011Data() {
       userName: a.name,
       roleName: ROLE_LABEL[a.role],
       applyId: a.nid,
+      replyDeadlineNote: '※' + KTN.applyReplyDeadline(a.inquiry && a.inquiry.date) + 'までにご返信（または出し直し）がない場合は、お申込みを取り下げとし、ご提出いただいた本人確認の情報を削除します。',   /* 確認のお願いの返信の期限（30日・2026-12-25） */
       pageUrl: 'kotennavi-p11-4.html',
       commonFooter: 'お問合わせ：https://koten-navi.com/contact',
     };
@@ -11262,10 +11265,10 @@ function P9011Data() {
     var vals = [a.uid, a.email, a.submitted, a.nid, a.role === 'creator' ? 'C' : 'G', a.existingNid || '', extractAlias(a.existingUrl) || '', a.name];
     if (a.role === 'creator') {
       cols = cols.concat(['価格帯（目安）', '展覧会規模（年間）', '理由・目的', '作品の発送地', '適格請求書発行事業者登録番号', '本名', '本名フリガナ', '', '', '生年月日', '郵便番号', '住所(都道府県+住所)', '電話番号']);
-      vals = vals.concat([a.priceRange, a.exhibitionScale, a.purpose, a.shipPref, a.invoiceNumber, a.kyc.realName, a.kyc.realNameKana, '', '', a.kyc.birth, a.kyc.zip, a.kyc.pref + a.kyc.addr, a.kyc.tel]);
+      vals = vals.concat([a.priceRange, a.exhibitionScale, a.purpose, a.shipPref, a.invoiceNumber, a.kyc.realName, a.kyc.realNameKana, '', '', a.status === 'pending' ? a.kyc.birth : '', a.kyc.zip, a.kyc.pref + a.kyc.addr, a.kyc.tel]);
     } else {
       cols = cols.concat(['価格帯（目安）', '展覧会規模（年間）', '理由・目的', '作品の発送地', '適格請求書発行事業者登録番号', '責任者お名前', '責任者フリガナ', 'ギャラリーとの関係', '法人番号', '生年月日', '郵便番号', '住所(都道府県+住所)', '電話番号']);
-      vals = vals.concat([a.priceRange, a.exhibitionScale, a.purpose, a.shipPref, a.invoiceNumber, a.resp.name, a.resp.kana, a.resp.relation, a.resp.corpNumber, a.resp.birth, a.resp.zip, a.resp.pref + a.resp.addr, a.resp.tel]);
+      vals = vals.concat([a.priceRange, a.exhibitionScale, a.purpose, a.shipPref, a.invoiceNumber, a.resp.name, a.resp.kana, a.resp.relation, a.resp.corpNumber, a.status === 'pending' ? a.resp.birth : '', a.resp.zip, a.resp.pref + a.resp.addr, a.resp.tel]);
     }
     return cols.map(csvEscape).join(',') + '\n' + vals.map(csvEscape).join(',');
   }
@@ -11280,7 +11283,7 @@ function P9011Data() {
       html += '<div class="p902-review-section"><h4 class="p902-review-section__title">非公開・本人確認のための情報</h4>' +
         '<p class="p902-review-section__note">クリエイター基本情報から読み込んだ内容です。申込時点では申込者側で変更できません。</p>' +
         fieldsHtml([
-          ['本名', a.kyc.realName], ['本名フリガナ', a.kyc.realNameKana], ['生年月日', a.kyc.birth],
+          ['本名', a.kyc.realName], ['本名フリガナ', a.kyc.realNameKana], ['生年月日', a.status === 'pending' ? a.kyc.birth : '審査のあと削除しました'],
           ['住所', '〒' + a.kyc.zip + ' ' + a.kyc.pref + a.kyc.addr], ['電話番号', a.kyc.tel],
         ]) + '</div>';
     } else {
@@ -11292,7 +11295,7 @@ function P9011Data() {
         '<p class="p902-review-section__note">ギャラリー基本情報のご担当者とは別の方の場合があります。この申込にあたり入力された内容です。</p>' +
         fieldsHtml([
           ['責任者お名前', a.resp.name], ['ふりがな', a.resp.kana], ['ギャラリーとの関係', a.resp.relation],
-          ['法人番号', a.resp.corpNumber], ['生年月日', a.resp.birth],
+          ['法人番号', a.resp.corpNumber], ['生年月日', a.status === 'pending' ? a.resp.birth : '審査のあと削除しました'],
           ['住所', '〒' + a.resp.zip + ' ' + a.resp.pref + a.resp.addr], ['電話番号', a.resp.tel],
         ]) + '</div>';
     }
@@ -11692,6 +11695,7 @@ KTN.pages['p90-11-1'] = function () {
         inquiryNoteEl.innerHTML = '<strong>確認メール送信済み</strong>'
           + '<span class="p902-inquiry-note__meta">'
           + '<span class="p902-inquiry-note__meta-item"><span class="p902-inquiry-note__meta-label">送信日時</span><span class="p902-inquiry-note__meta-value">' + a.inquiry.date + '</span></span>'
+          + '<span class="p902-inquiry-note__meta-item"><span class="p902-inquiry-note__meta-label">返信の期限</span><span class="p902-inquiry-note__meta-value">' + KTN.applyReplyDeadline(a.inquiry.date) + '（過ぎたら取り下げ・本人確認の情報を削除・7日前にリマインダー）</span></span>'
           + '<span class="p902-inquiry-note__meta-item"><span class="p902-inquiry-note__meta-label">種別</span><span class="p902-inquiry-note__meta-value">' + (D.REVIEW_REASON_LABEL[a.inquiry.reason] || '') + '</span></span>'
           + '</span>';
       } else {
@@ -11939,17 +11943,17 @@ function ktnMailTemplates() {
         'いただいた内容を確認したところ、下記の点についてご確認をお願いしたく、ご連絡いたしました。\n\n' +
         '──────────────────────────────\n 申込NID：{{applyId}}\n 確認事項：（ここに具体的な不足・誤りの内容を記載してください）\n──────────────────────────────\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、上記についてご回答いただけますと幸いです。\nご回答をもって、あらためて内容を確認のうえ対応いたします。\n\n' +
-        '※本メールへの返信がない場合、恐れ入りますが今回のお申込みは取消とさせていただく場合がございます。\n\n{{commonFooter}}',
+        '{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '入力内容に不足・誤りの疑いがある時、取消を確定する前に事情を確認する1通（S-M-06パターン①）。', updatedAt: '2026.8.8' },
     { id: 'mt-6', screenId: 'p90-2', pattern: 'abnormal', variantKey: 'confirm-duplicate', from: 'register@koten-navi.com',
       name: '重複申込の可能性', subject: '【個展なび】{{roleName}}機能のお申込みについて確認のお願い（重複申込の可能性）',
       body: '{{userName}} 様\n\nこのたびは個展なびの{{roleName}}機能にお申し込みいただき、ありがとうございます。\n' +
         '確認したところ、以前に別のアカウントで同様のお申込みをいただいている可能性がございます。\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、以前にお申込みいただいたアカウント（メールアドレス等）についてご確認いただけますと幸いです。\n\n' +
-        '※ご返信内容を確認のうえ、重複が確認できた場合は、今回のお申込みを取消とさせていただきます。\n\n{{commonFooter}}',
+        '※ご返信内容を確認のうえ、重複が確認できた場合は、今回のお申込みを取消とさせていただきます。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '以前に別アカウントで同様の申込がある疑いがある時に事情を確認する1通（S-M-06パターン②）。', updatedAt: '2026.8.8' },
     { id: 'mt-6c', screenId: 'p90-2', pattern: 'abnormal', variantKey: 'confirm-claim', from: 'register@koten-navi.com',
-      name: '既存の掲載ページの管理についての確認', subject: "【個展なび】{{roleName}}機能のお申込みについて確認のお願い（既存の掲載ページ）", body: "{{userName}} 様\n\nこのたびは個展なびの{{roleName}}機能にお申し込みいただき、ありがとうございます。\nお申込みの際にお知らせいただいた掲載ページについて、\nこのページを引き継げるかどうかを確認しております。\n\n──────────────────────────────\n 申込NID：{{applyId}}\n お知らせいただいたページ：{{claimPageName}}\n 　{{claimPageUrl}}\n──────────────────────────────\n\nお手数をおかけいたしますが、このページがご自身のもの\n（{{roleName}}ご本人・運営者の方）であることが分かる情報\n（公式サイトやSNSのアカウントなど）を、本メールへの返信でお知らせいただけますと幸いです。\n\nお申込みの際にご案内しておりますとおり、確認の結果、すでに別の方が管理しているページの場合など、\nご希望に沿えないことがございます。あらかじめご了承ください。\n\n※本メールへの返信がない場合、恐れ入りますがページの引き継ぎは見送らせていただく場合がございます\n（{{roleName}}機能のお申込みそのものは、あらためて確認のうえ対応いたします）。\n\n{{supportUrl}}\n\n{{commonFooter}}",
+      name: '既存の掲載ページの管理についての確認', subject: "【個展なび】{{roleName}}機能のお申込みについて確認のお願い（既存の掲載ページ）", body: "{{userName}} 様\n\nこのたびは個展なびの{{roleName}}機能にお申し込みいただき、ありがとうございます。\nお申込みの際にお知らせいただいた掲載ページについて、\nこのページを引き継げるかどうかを確認しております。\n\n──────────────────────────────\n 申込NID：{{applyId}}\n お知らせいただいたページ：{{claimPageName}}\n 　{{claimPageUrl}}\n──────────────────────────────\n\nお手数をおかけいたしますが、このページがご自身のもの\n（{{roleName}}ご本人・運営者の方）であることが分かる情報\n（公式サイトやSNSのアカウントなど）を、本メールへの返信でお知らせいただけますと幸いです。\n\nお申込みの際にご案内しておりますとおり、確認の結果、すでに別の方が管理しているページの場合など、\nご希望に沿えないことがございます。あらかじめご了承ください。\n\n※本メールへの返信がない場合、恐れ入りますがページの引き継ぎは見送らせていただく場合がございます\n（{{roleName}}機能のお申込みそのものは、あらためて確認のうえ対応いたします）。\n\n{{supportUrl}}\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}",
       status: 'active', usageNote: '申込者が「既存の掲載ページ」を申告したとき、そのページを引き継げるかどうかを確かめる1通（S-M-06パターン③）。オーナーの有無は書かない。返信がなければページの引き継ぎだけを見送る。', updatedAt: '2026.9.27' },
     /* クリエイター名の確認（S-M-06④・2026-11-17 ユーザー指示＝クリエイター名に展覧会名・団体名・会社名など、作品を制作する単位ではない名前が使われることが多いため）。クリエイターの申込だけ（role） */
     { id: 'mt-6n', screenId: 'p90-2', pattern: 'abnormal', variantKey: 'confirm-creator-name', role: 'creator', from: 'register@koten-navi.com',
@@ -11959,7 +11963,7 @@ function ktnMailTemplates() {
         '──────────────────────────────\n 申込NID：{{applyId}}\n クリエイター名：{{userName}}\n──────────────────────────────\n\n' +
         'クリエイターのページは、作品を制作する方（個人、またはユニットなど作品を制作する単位）ごとのページです。展覧会名・団体名・会社名・ギャラリー名などは、クリエイター名としてお使いいただけません（展覧会は展覧会のページ、ギャラリー・会場はギャラリーのページで掲載いたします）。\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、作品を制作されている方のお名前（作家名・ユニット名）をお知らせいただけますと幸いです。\nご回答をもって、あらためて内容を確認のうえ対応いたします。\n\n' +
-        '※本メールへの返信がない場合、恐れ入りますが今回のお申込みは取消とさせていただく場合がございます。\n\n{{commonFooter}}',
+        '{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: 'クリエイター名に、展覧会名・団体名・会社名・ギャラリー名など、作品を制作する単位ではない名前が使われているときに確かめる1通（S-M-06④・クリエイターの申込だけ）。', updatedAt: '2026.11.17' },
     /* ギャラリーとのご関係の確認（S-M-06⑤・2026-11-17 ユーザー指示＝ギャラリーの申込では、オーナー・運営者／スタッフ／ギャラリーから直接依頼された代理の方のどれかを確かめる）。ギャラリーの申込だけ（role） */
     { id: 'mt-6g', screenId: 'p90-2', pattern: 'abnormal', variantKey: 'confirm-gallery-relation', role: 'gallery', from: 'register@koten-navi.com',
@@ -11972,7 +11976,7 @@ function ktnMailTemplates() {
         '　・ギャラリーのスタッフ：オーナー・運営者の方のお名前と、スタッフとして掲載されているページ、または公式のメールアドレスからのご返信\n' +
         '　・ギャラリーから直接依頼された代理の方：ギャラリーからの依頼がわかるもの（依頼のメールなど）と、ギャラリーのご連絡先\n\n' +
         'ご回答をもって、必要に応じてギャラリーにも確認のうえ、対応いたします。\n\n' +
-        '※本メールへの返信がない場合、恐れ入りますが今回のお申込みは取消とさせていただく場合がございます。\n\n{{commonFooter}}',
+        '{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: 'お申込みの方が、ギャラリーのオーナー・運営者／スタッフ／ギャラリーから直接依頼された代理の方のどれかを確かめる1通（S-M-06⑤・ギャラリーの申込だけ）。確認できるもの（公式のメールアドレスからの返信・掲載ページ・依頼のメールなど）もお願いする。', updatedAt: '2026.11.17' },
     /* 活動・展覧会の予定の確認（S-M-06⑥・2026-11-17 ユーザー指示＝クリエイター・ギャラリーとしての活動を確認できるもの、または展覧会の予定を教えてもらう）。クリエイター・ギャラリーの両方 */
     { id: 'mt-6a', screenId: 'p90-2', pattern: 'abnormal', variantKey: 'confirm-activity', from: 'register@koten-navi.com',
@@ -11984,7 +11988,7 @@ function ktnMailTemplates() {
         '　・{{roleName}}としての活動が確認できるもの（これまでの展覧会、作品や活動を掲載しているウェブサイト・SNS など）\n' +
         '　・これから開催予定の展覧会（展覧会名・会場・会期の予定。決まっている範囲で構いません）\n\n' +
         'ご回答をもって、あらためて内容を確認のうえ対応いたします。\n\n' +
-        '※本メールへの返信がない場合、恐れ入りますが今回のお申込みは取消とさせていただく場合がございます。\n\n{{commonFooter}}',
+        '{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '申込の内容から活動の様子を確認できないとき、活動が確認できるもの（これまでの展覧会・ウェブサイト・SNS など）か、開催予定の展覧会を教えてもらう1通（S-M-06⑥・クリエイター・ギャラリーの両方）。', updatedAt: '2026.11.17' },
     { id: 'mt-7', screenId: 'p90-2', pattern: 'abnormal', variantKey: 'cancel-input-error', from: 'register@koten-navi.com',
       name: '入力不足・入力誤り', subject: '【個展なび】{{roleName}}機能のお申込みの取消について', body: CANCEL_BODY_STD,
@@ -12039,32 +12043,32 @@ function ktnMailTemplates() {
       name: '本人確認書類が不鮮明', subject: '【個展なび】本人確認書類について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         'ご提出いただいた本人確認書類の内容を確認したところ、画像が不鮮明なため氏名・住所・生年月日を確認できませんでした。\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にて、鮮明な画像を再度ご提出いただけますと幸いです。\nご提出いただき次第、あらためて内容を確認いたします。\n\n{{commonFooter}}',
+        'お手数をおかけいたしますが、本メールへの返信にて、鮮明な画像を再度ご提出いただけますと幸いです。\nご提出いただき次第、あらためて内容を確認いたします。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '本人確認書類の画像が不鮮明で内容を確認できない時に送る（申込審査の画面）。', updatedAt: '2026.8.11' },
     { id: 'mt-p9011-3', screenId: 'p90-11', pattern: 'abnormal', variantKey: 'confirm-info-mismatch', from: 'liaison@koten-navi.com',
       name: '登録情報と書類の不一致', subject: '【個展なび】ご登録情報と本人確認書類について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         'ご登録いただいた情報と、ご提出いただいた本人確認書類に記載の内容が一致しない箇所がございました。\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にて、現在の情報が確認できる書類とあわせてご回答いただけますと幸いです。\n\n{{commonFooter}}',
+        'お手数をおかけいたしますが、本メールへの返信にて、現在の情報が確認できる書類とあわせてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '登録情報と本人確認書類の記載内容が一致しない時に送る（申込審査の画面）。', updatedAt: '2026.8.11' },
     { id: 'mt-p9011-4', screenId: 'p90-11', pattern: 'abnormal', variantKey: 'confirm-resp-info', from: 'liaison@koten-navi.com',
       name: '責任者情報の不備（ギャラリーのみ）', subject: '【個展なび】責任者情報について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         'ご登録いただいた責任者情報の内容に不備があり、本人確認を進められない状態です。\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にて、責任者情報の不足箇所についてご回答いただけますと幸いです。\n\n{{commonFooter}}',
+        'お手数をおかけいたしますが、本メールへの返信にて、責任者情報の不足箇所についてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: 'ギャラリーの責任者情報に不備がある時に送る（申込審査の画面）。', updatedAt: '2026.8.11' },
     { id: 'mt-p9011-5', screenId: 'p90-11', pattern: 'abnormal', variantKey: 'confirm-missing-fields', from: 'liaison@koten-navi.com',
       name: '必須項目の未入力・記載不足', subject: '【個展なび】お申込み内容について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         '必須項目に未入力・記載不足の箇所があり、本人確認を進められない状態です。\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にて、不足箇所についてご回答いただけますと幸いです。\n\n{{commonFooter}}',
+        'お手数をおかけいたしますが、本メールへの返信にて、不足箇所についてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '必須項目の未入力・記載不足がある時に送る（申込審査の画面）。', updatedAt: '2026.8.11' },
     { id: 'mt-p9011-6', screenId: 'p90-11', pattern: 'abnormal', variantKey: 'confirm-other', from: 'liaison@koten-navi.com',
       name: 'その他', subject: '【個展なび】お申込み内容について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         '下記の点についてご確認をお願いしたく、ご連絡いたしました。\n\n' +
         '──────────────────────────────\n 確認事項：（ここに具体的な内容を記載してください）\n──────────────────────────────\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にてご回答いただけますと幸いです。\n\n{{commonFooter}}',
+        'お手数をおかけいたしますが、本メールへの返信にてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '上記に当てはまらない理由で確認する時に送る（申込審査の画面）。', updatedAt: '2026.8.11' },
     { id: 'mt-p9011-7', screenId: 'p90-11', pattern: 'abnormal', variantKey: 'cancel-document-unclear', from: 'liaison@koten-navi.com',
       name: '本人確認書類が不鮮明', subject: '【個展なび】LIAISON+機能のお申込みの取消について', body: CANCEL_BODY_STD,
@@ -12687,6 +12691,8 @@ function ktnAutoMails() {
     { id: 'A-M-05', category: 'apply', event: 'LIAISON+ 申込受付', aud: '申込者', source: 'p11-4 submit', timing: '送信直後（自動）', subject: "【個展なび】リエゾンプラス機能のお申込みを受け付けました", body: "{{userName}} 様\n\nこのたびは個展なびのリエゾンプラス（LIAISON+）機能に\nお申し込みいただき、ありがとうございます。\n以下の内容でお申込みを受け付けました。\n\n──────────────────────────────\n お申込み日：{{applyDate}}\n 申込ID：{{applyId}}\n お申込みのページ：{{pageName}}（{{roleName}}）\n──────────────────────────────\n\n個展なび事務局にて本人確認の審査を行います。\n審査のうえ、通常3〜5営業日以内に、続きのお手続き\n（振込先口座の登録・Stripe との連携）のご案内をメールでお送りします。\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
     { id: 'A-M-05J', category: 'apply', event: "LIAISON+ 機能 申込の受付通知（事務局あて）", aud: "事務局", source: "p11-4 submit", timing: "送信直後（自動）", subject: "【LIAISON+ 申込】{{roleName}}：{{pageName}}（{{applyId}}）", body: "LIAISON+ 機能の申込が届きました。\n\n──────────────────────────────\n 申込番号：{{applyId}}\n 申込日時：{{applyDate}}\n 申込者：{{userName}}（{{senderEmail}}／{{senderUid}}）\n ロール：{{roleName}}\n {{roleName}}名：{{pageName}}\n 　{{pageUrl}}\n──────────────────────────────\n\n■ 審査はこちら\n {{adminUrl}}\n\n■ 対応の目安\n・申込の内容と本人確認を確かめる（P90-11）\n・問題がなければ、続きのお手続き（振込先口座の登録）を案内する（S-M-08）\n・内容に不足・誤りがあれば確認を依頼する（S-M-09）。取り消すときは S-M-10", note: "docs/email-templates.md A-M-05J と同内容。", updatedAt: '2026.10.27' },
     { id: 'A-M-12J', category: 'apply', event: "クリエイター・ギャラリー機能の申込の取り下げ（事務局あて）", aud: "事務局", source: "申込者が P11-2／P11-3 の「申込を取り下げる」を押したとき", timing: "取り下げた直後（自動）", subject: "【申込の取り下げ】{{roleName}}機能：{{userName}}（{{applicationId}}）", body: "申込者が、機能の申込を取り下げました。\n\n──────────────────────────────\n 申込：{{applicationId}}（{{roleName}}機能）\n 申込者：{{userName}}（{{senderUid}}）\n 申込日時：{{appliedAt}}\n 取り下げた日時：{{withdrawnAt}}\n──────────────────────────────\n\n申込は「取消（本人の取り下げ）」になりました。審査を止めてください。\n※ 申込者にはメールを送っていません（画面に表示しています）。", note: "2026-11-23 ユーザー確認（register@）。", updatedAt: '2026.11.23' },
+    { id: 'A-M-14', category: 'apply', event: "申込の確認のお願いへの返信の期限が近い（7日前）", aud: "申込者", source: "S-M-06／S-M-09 を送ってから23日たっても、返信・出し直しがないとき", timing: "期限の7日前（自動・1回だけ）", subject: "【個展なび】{{roleName}}機能のお申込みについて（ご返信の期限が近づいています）", body: "{{userName}} 様\n\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n先日お送りした確認のお願いへのご返信を、まだいただいておりません。\n\n{{replyDeadline}}までにご返信（または出し直し）がない場合は、\nお申込みを取り下げとし、ご提出いただいた本人確認の情報を削除します。\n\nお手数をおかけいたしますが、先日のメールへの返信にてご回答ください。\n\n{{commonFooter}}", note: "2026-12-25 ユーザー確認（30日の期限・7日前に1回だけ）。お知らせ NT-41 と対。", updatedAt: '2026.12.25' },
+    { id: 'A-M-15', category: 'apply', event: "申込の確認のお願いへの返信の期限が過ぎ、申込を取り下げた", aud: "申込者", source: "S-M-06／S-M-09 を送ってから30日たっても、返信・出し直しがないとき", timing: "期限の日（自動）", subject: "【個展なび】{{roleName}}機能のお申込みを取り下げました", body: "{{userName}} 様\n\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n確認のお願いへのご返信の期限が過ぎたため、お申込みを取り下げました。\nご提出いただいた本人確認の情報（書類の画像・生年月日・性別など）は削除しました。\n\n改めてお申し込みいただく場合は、最初からお手続きください。\n　{{pageUrl}}\n\n{{commonFooter}}", note: "2026-12-25 ユーザー確認。お知らせ NT-42 と対。申込は「取消（返信の期限切れ）」。", updatedAt: '2026.12.25' },
     { id: 'A-M-13J', category: 'apply', event: "LIAISON+ 機能の申込の取り下げ（事務局あて）", aud: "事務局", source: "申込者が P11-4 の「申込を取り下げる」を押したとき（Step1 審査中・口座登録・Stripe の審査中）", timing: "取り下げた直後（自動）", subject: "【申込の取り下げ】LIAISON+：{{userName}}（{{applicationId}}）", body: "申込者が、LIAISON+ 機能の申込を取り下げました。\n\n──────────────────────────────\n 申込：{{applicationId}}\n 申込者：{{userName}}（{{senderUid}}）\n 取り下げたときの段階：{{applyStep}}\n 取り下げた日時：{{withdrawnAt}}\n──────────────────────────────\n\n申込は「取消（本人の取り下げ）」になりました。審査を止めてください（Stripe の口座の登録が始まっていたときは、Stripe 側の扱いも確かめてください）。\n※ 申込者にはメールを送っていません（画面に表示しています）。", note: "2026-11-23 ユーザー確認（liaison@）。", updatedAt: '2026.11.23' },
     { id: 'A-M-11', category: 'apply', event: "LIAISON+ ご利用開始（手続き完了）", aud: "申込者（クリエイター・ギャラリー）", source: "振込先口座の登録・Stripe との連携が完了したとき", timing: "完了直後（自動）", subject: "【個展なび】リエゾンプラスのご利用を開始いただけます", body: "{{userName}} 様\n\n振込先口座の登録と Stripe との連携が完了し、\nリエゾンプラス（LIAISON+）をご利用いただけるようになりました。\n\n■ はじめにすること\nLIAISON+ の展覧会で、販売する作品を出品してください。\n出品・販売の状況は、リエゾンプラスのコンソールで確認できます。\n　{{consoleUrl}}\n\n■ 料金について\n掲載・出品は無料です。作品が売れたとき（取引成立時）に、\n作品代金・送料・梱包費の合計に対してサービス利用料がかかります\n（料率は10%）。\n販売代金は、月末締め・翌月20日にお振込みします。\n\nくわしくは、販売ガイドをご覧ください。\n　{{guideUrl}}\n\n■ 取引の通知を受け取るには\n購入の確定・作品の発送など、あなたの対応が必要になったときは、\nメールでお知らせします（取引の連絡のメールは止められません）。\n会期中は、会場で作品が売れたときの「会場売約済」の操作など、\n早めの対応が必要な場面があります。スマホの画面ですぐに気づけるよう、\nプッシュ通知をオンにしておくことをおすすめします。\n　1. iPhone の場合は、個展なびをホーム画面に追加し、そこから開きます\n　2. myページの「通知設定」で「プッシュ通知（この端末）」をオンにします\n　通知設定：{{settingsUrl}}\n　くわしい手順：{{mobileGuideUrl}}\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: '2026-10-05 追加', updatedAt: '2026.10.9' },
     { id: 'A-T-01', category: 'txn', event: '購入申込を受け付けた', aud: '購入者', source: 'S0 申込済', timing: '申込直後', subject: "【個展なび】作品《{{artworkName}}》の購入申込を受け付けました", body: "{{userName}} 様\n\nリエゾンプラスでの購入申込を受け付けました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n 作品の価格：{{price}}（税込・送料・梱包費は別）\n──────────────────────────────\n\n■ この先の流れ\nこの時点では、まだ購入は確定しておらず、お支払いも発生しません。\n会期中は会場でのご購入が優先され、申込ID の順にご案内します。\n順番が来て出品者が購入を確定すると、お支払いのご案内をお送りします。\n\n申込の状況やキャンセルは、購入管理から確認できます。\n　{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
@@ -25853,7 +25859,7 @@ if (KTN.termsNewsStore) KTN.termsNewsStore().slice().reverse().forEach(function 
 KTN.mailPreview = (function () {
   var SAMPLE = {
     userName: '山田 花子', creatorName: '田中透', galleryName: 'Gallery SOIL', roleName: 'クリエイター', pageName: '田中透',
-    applyDate: '2026年7月23日', applyId: '#1024', pageUrl: 'https://koten-navi.com/p3', exhibitionName: '松田啓佑展',
+    applyDate: '2026年7月23日', applyId: '#1024', replyDeadlineNote: '※2026.08.22までにご返信（または出し直し）がない場合は、お申込みを取り下げとし、ご提出いただいた本人確認の情報を削除します。', replyDeadline: '2026.08.22', pageUrl: 'https://koten-navi.com/p3', exhibitionName: '松田啓佑展',
     artworkName: 'オノマトペの庭', venueName: 'YUGEN Gallery', price: '88,000円', deadline: '2026年8月10日',
     siteName: '個展なび', supportUrl: 'https://koten-navi.com/contact', changedAt: '2026年9月26日 14:32',
     maskedNewEmail: 'ha****@example.com', resetUrl: 'https://koten-navi.com/password/forgot',

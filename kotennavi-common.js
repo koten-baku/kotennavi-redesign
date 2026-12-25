@@ -2780,6 +2780,14 @@ KTN.shipReadyRange = function (exhEnd) {
 };
 /* 今日より後を選べない日付の欄（生年月日など）＝ data-max-today を付ける */
 document.addEventListener('DOMContentLoaded', function () { [].forEach.call(document.querySelectorAll('input[type=date][data-max-today]'), function (el) { el.max = KTN.today(); }); });
+/* 申込の確認のお願い（S-M-06・S-M-09）の返信の期限＝送った日から30日（2026-12-25 ユーザー判断）。期限の7日前にリマインダー（A-M-14・NT-41）、期限が来たら取り下げにして本人確認の情報を削除（A-M-15・NT-42）。
+   引数は 'YYYY.M.D' か 'YYYY-MM-DD'（時刻があってもよい）。返すのは 'YYYY.MM.DD' */
+KTN.APPLY_REPLY_DAYS = 30;
+KTN.applyReplyDeadline = function (sent) {
+  var m = String(sent || '').match(/(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/), t = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
+  t.setDate(t.getDate() + KTN.APPLY_REPLY_DAYS); var z = function (n) { return (n < 10 ? '0' : '') + n; };
+  return t.getFullYear() + '.' + z(t.getMonth() + 1) + '.' + z(t.getDate());
+};
 KTN.ciClamp = function (v, r) { return r.min && v < r.min ? r.min : v > r.max ? r.max : v; };
 function ktnExhState() {
   var e = KTN.exh || {};
@@ -3466,6 +3474,8 @@ KTN.NOTICE_DEFS = {
     { id: 'NT-31',  role: 'creator・gallery', when: '事務局から作品についての確認のお願いが届いた', text: '作品《{{artworkName}}》についてのご確認のお願いが届きました（{{subject}}）', dest: 'P2-12-1', mail: 'S-W-01〜S-W-03' },
     { id: 'NT-32',  role: 'user・creator・gallery', when: '事務局から取引の進め方についてのお願いが届いた（注意行為）', text: 'お取引の進め方についてのお願いが届きました', dest: 'P3-15／P4-15（出品者）・P5-14（購入者）', mail: 'S-K-01〜S-K-06' },
     { id: 'NT-38',  role: 'creator・gallery', when: '作品に購入の申込があった（自動のメール A-T-27 と対・2026-11-30）', text: '作品《{{artworkName}}》に購入の申込がありました（申込 {{queueCount}}件）', dest: 'P3-15-1／P4-15-1', mail: 'A-T-27' },
+    { id: 'NT-41',  role: 'user', when: '申込の確認のお願いの返信の期限の7日前（まだ返信・出し直しがない・自動のメール A-M-14 と対・2026-12-25）', text: '{{roleName}}機能のお申込みについて、確認のお願いへのご返信の期限が近づいています（{{replyDeadline}}まで）', dest: 'メール（S-M-06／S-M-09）を確かめる', mail: 'A-M-14' },
+    { id: 'NT-42',  role: 'user', when: '申込の確認のお願いの返信の期限が過ぎ、申込を取り下げ・本人確認の情報を削除した（自動のメール A-M-15 と対・2026-12-25）', text: '{{roleName}}機能のお申込みを取り下げ、ご提出いただいた情報を削除しました。改めてお申し込みいただけます', dest: 'P11-2／P11-3／P11-4', mail: 'A-M-15' },
     { id: 'NT-40',  role: 'user', when: '招待券プレゼントに当選した（事務局が当選のお知らせ S-G-01 を送ったとき・送付先の返信が必要・2026-12-04）', text: '招待券プレゼント「{{exhibitionName}}」に当選しました。送付先のご返信をお願いいたします（詳しくはメールをご確認ください）', dest: 'メール', mail: 'S-G-01' },
     { id: 'NT-39',  role: 'creator・gallery', when: '作品への購入の申込がキャンセルされた（申込済のうち・自動のメール A-T-28 と対・2026-11-30）', text: '作品《{{artworkName}}》への購入の申込が1件キャンセルされました（申込 {{queueCount}}件）', dest: 'P3-15-1／P4-15-1', mail: 'A-T-28' },
     { id: 'NT-37',  role: 'creator・gallery', when: '確認を依頼した展覧会を、事務局が削除した（P2-11・P90-5・自動のメール A-D-06 と対・2026-11-17）', text: '確認を依頼された展覧会「{{exhibitionName}}」を削除しました。詳しくはメールをご確認ください', dest: 'P3-18／P4-18', mail: 'A-D-06' },
