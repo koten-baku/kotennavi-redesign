@@ -2203,7 +2203,7 @@ function ktnOpsCm(el) {
   return { cfg: cfg, row: row || { title: el.dataset.name } };
 }
 function ktnOpsCanDelete(el) {
-  var cm = ktnOpsCm(el), need = el.dataset.delLevel || (cm && cm.cfg.deleteLevel) || 'E';
+  var cm = ktnOpsCm(el), need = el.dataset.delLevel || (cm && cm.cfg.deleteLevel) || 'A';   /* 削除は A だけが初めの値（2026-12-25 ユーザー判断） */
   if (!KTN.ADMIN_LEVELS || !KTN.adminLevel) return true;
   return KTN.ADMIN_LEVELS[KTN.adminLevel()].n >= KTN.ADMIN_LEVELS[need].n;
 }

@@ -29544,7 +29544,7 @@ function ktnAdminContentPage(cfg, root) {
     if (cfg.editUrl) a.push('<a class="ktn-action-btn" href="' + cfg.editUrl(r) + '">編集 →</a>');
     if (cfg.cloneUrl && lvN >= KTN.ADMIN_LEVELS[cfg.cloneLevel || 'E'].n) a.push('<a class="ktn-action-btn" href="' + cfg.cloneUrl(r) + '">クローン →</a>');
     a.push('<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-act="toggle" data-id="' + r.id + '">' + (r.status === 'hidden' ? '公開に戻す' : '非公開にする') + '</button>');
-    if (lvN >= KTN.ADMIN_LEVELS[cfg.deleteLevel || 'E'].n) a.push('<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-act="delete" data-id="' + r.id + '">削除</button>');
+    if (lvN >= KTN.ADMIN_LEVELS[cfg.deleteLevel || 'A'].n) a.push('<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-act="delete" data-id="' + r.id + '">削除</button>');
     return '<div class="p90cm-acts">' + a.join('') + '</div>';
   }
   /* 並び順とページ送り（2026-10-31 ユーザー決定＝案①）：日付（r.updated＝最後に更新した日／なければ r.date）の新しい順。
@@ -29827,7 +29827,9 @@ function ktnExhListActions() {
     box.querySelectorAll('a').forEach(function (a) { if (/^編集/.test(a.textContent.trim())) a.setAttribute('href', './kotennavi-p2-11.html'); });
     var unpublished = stateTd && /下書き|確認待ち|公開待ち/.test(stateTd.textContent);
     if (!unpublished) box.insertAdjacentHTML('beforeend', '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-act="toggle">非公開にする</button>');
-    box.insertAdjacentHTML('beforeend', '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-act="delete">削除</button>');
+    /* 削除は A だけ。例外＝下書き（まだ公開していない重複の登録など）は E・L も削除できる（2026-12-25 ユーザー判断） */
+    var draft = stateTd && /下書き/.test(stateTd.textContent);
+    if (draft || (KTN.adminLevel ? KTN.adminLevel() : 'A') === 'A') box.insertAdjacentHTML('beforeend', '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-act="delete">削除</button>');
     ktnActsCompact(box);   /* 「編集 →」（確認待ちは「確認する →」）＋「その他 ▾」（2026-11-01） */
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-act]');
@@ -30009,6 +30011,7 @@ KTN.pages['p90-5'] = function () {
   }
   function delreqHtml() {
     if (!DELREQ.length) return '<p class="p319-empty__msg">削除の依頼はありません。</p>';
+    var canDel = (KTN.adminLevel ? KTN.adminLevel() : 'A') === 'A';   /* 削除するか断るかは A だけ（2026-12-25 ユーザー判断＝削除は A に揃える） */
     return '<p class="p905-delreq__lead">確認済の展覧会のオーナーから届いた削除の依頼です。つながり（記事・作品・申込）を確かめて、削除するか断るかを決めます。どちらもオーナーにメールで知らせます。</p>' +
       '<div class="p315-archive-table-wrap"><table class="p315-archive-table p905-delreq__table"><thead><tr><th>展覧会名</th><th>オーナー</th><th>依頼日時</th><th>理由</th><th>操作</th></tr></thead><tbody>' +
       DELREQ.map(function (r) {
@@ -30017,7 +30020,7 @@ KTN.pages['p90-5'] = function () {
           '<td data-label="オーナー"><span class="cb cb-person cb-' + r.role + '">' + r.role + '</span><a class="p905-who p905-who--link" href="./kotennavi-' + (r.role === 'creator' ? 'p3' : 'p4') + '.html" target="_blank" rel="noopener">' + r.who + '</a><span class="p905-who__meta">' + r.uid + '</span></td>' +
           '<td data-label="依頼日時"><span class="p907-dt">' + r.at + '</span></td>' +
           '<td data-label="理由">' + r.reason + '</td>' +
-          '<td data-label="操作"><div class="p90cm-acts"><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-dr="del" data-id="' + r.id + '"' + (applyOf(r) ? ' disabled' : '') + '>削除する</button><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-dr="decline" data-id="' + r.id + '">依頼を断る</button></div>' + blockNote(r) + '</td></tr>' +
+          '<td data-label="操作">' + (canDel ? '' : '<span class="p90cm-sub">操作する権限がありません。</span>') + '<div class="p90cm-acts"' + (canDel ? '' : ' hidden') + '><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-dr="del" data-id="' + r.id + '"' + (applyOf(r) ? ' disabled' : '') + '>削除する</button><button type="button" class="ktn-op-btn ktn-op-btn--sm" data-dr="decline" data-id="' + r.id + '">依頼を断る</button></div>' + blockNote(r) + '</td></tr>' +
           ktnRowFold(5, mid, '詳細') +
           '<tr class="p905-delreq__more ktn-rowbody" id="' + mid + '"' + (open ? '' : ' hidden') + '><td colspan="5"><dl class="ktn-rowdl"><div class="ktn-rowdl__row"><dt>詳しい内容</dt><dd>' + r.detail + '</dd></div><div class="ktn-rowdl__row"><dt>つながり</dt><dd>' + KTN.exhLinksText(r.links) + '</dd></div></dl></td></tr>';
       }).join('') + '</tbody></table></div>';
@@ -31720,7 +31723,8 @@ KTN.CM_CFG.exh = function () {
       var a = [r.status === 'review' ? '<a class="ktn-action-btn ktn-action-btn--alert" href="kotennavi-p2-11.html#p211AdminBlock">確認する →</a>' : '<a class="ktn-action-btn" href="kotennavi-p2-11.html">編集 →</a>',
         '<a class="ktn-action-btn" href="kotennavi-p2-11.html?mode=clone">クローン →</a>'];
       if (r.status === 'live' || r.status === 'hidden') a.push('<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-act="vis" data-id="' + r.id + '">' + (r.status === 'hidden' ? '公開に戻す' : '非公開にする') + '</button>');
-      a.push('<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-act="delete" data-id="' + r.id + '">削除</button>');
+      /* 削除は A だけ。例外＝下書きは E・L も（P90-5 と同じ・2026-12-25 ユーザー判断） */
+      if (r.status === 'draft' || (KTN.adminLevel ? KTN.adminLevel() : 'A') === 'A') a.push('<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-act="delete" data-id="' + r.id + '">削除</button>');
       return a;
     },
     onAct: function (act, r, api) {
