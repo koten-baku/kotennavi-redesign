@@ -231,6 +231,15 @@
           </div>
         </div>
 
+        <!-- 購入者のクーポン（Admin だけ・2026-12-26 に P5-11 から移した＝「LIAISON+ での購入」の停止と同じアカウントの画面で、購入者としての管理をそろえる）。
+             中身は pages.js KTN.CAMPAIGN が描く（見るだけ＋「個別に渡す」「対象から外す」）。出品者の特典は P3-11・P4-11 のまま。管理者のアカウント・新規作成のときは出さない -->
+        <div class="p211-block" id="p901CampBlock">
+          <div class="p211-block__head"><div class="p211-block__title">購入者のクーポン <span class="p211-block__title-en">Coupons</span></div></div>
+          <div class="p211-block__body">
+            <div class="ktn-admin-note" data-admin-camp="buyer" hidden></div>
+          </div>
+        </div>
+
         <!-- 規約の同意（見るだけ・2026-11-15 ユーザー指示＝P90-15 の列から移した）。利用規約と、LIAISON+ を申し込んだ人は LIAISON+ 利用規約に同意した日と版。
              規約が変わったあと同意しない人はログインできない（common.js ktnTermsGate）ので、同意の状態は持たない。本番は同意の記録から -->
         <div class="p211-block" id="p901TermsBlock">
@@ -421,6 +430,7 @@
     document.getElementById('p901AdminNote').hidden = mode === 'new';   /* 管理者コメントは編集のときに出す（管理者のアカウントも・2026-11-18 ユーザー指示）。新規では出さない */
     document.getElementById('p901Pw').value = ''; document.getElementById('p901Pw2').value = '';
     ['p901RoleBlock', 'p901NotifyBlock'].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = adm; });
+    var cb = document.getElementById('p901CampBlock'); if (cb) cb.hidden = adm || mode === 'new';   /* 購入者のクーポン：管理者のアカウント・新規作成のときは出さない */
     document.getElementById('p901AdminRoleBlock').hidden = !adm;
     document.getElementById('p901Username').value = u && u.username || '';
     document.querySelectorAll('input[name="p901AdminRole"]').forEach(function (x) { x.checked = !!(u && u.admin === x.value); });

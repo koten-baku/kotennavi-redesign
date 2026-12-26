@@ -2164,7 +2164,7 @@ function syncAuthWall() {
    .ktn-admin-note を持つページなら自動で効くため、ページ側の結線は不要。 */
 function syncAdminNote() {
   /* 編集画面の管理者コメントなどは管理者ならだれでも（P90 系から開く編集画面で E・L も使う）。
-     キャンペーンの枠（data-admin-camp・P3-11/P4-11/P5-11）は admin だけ（L は P90-20 で見る・2026-10-29 案2） */
+     キャンペーンの枠（data-admin-camp・P3-11/P4-11＝出品者の特典・P90-1-1＝購入者のクーポン〔2026-12-26 に P5-11 から移した〕）は admin だけ（L は P90-20 で見る・2026-10-29 案2） */
   var isAdmin = window.ktnState.role === 'admin';
   var full = isAdmin && (!KTN.adminLevel || KTN.adminLevel() === 'A');
   document.querySelectorAll('.ktn-admin-note').forEach(function (el) {
