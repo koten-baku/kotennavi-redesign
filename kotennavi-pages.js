@@ -6500,10 +6500,7 @@ KTN.pages['p5-1'] = function () {
     // ── ロール別制御 ──────────────────────────────────────────────────────────
     function applyRole() {
         var role = window.curRole || 'guest';
-        var canWatch = (role === 'login' || role === 'user+');
-        document.querySelectorAll('.cc__hfoot .ktn-btn, .gc__hfoot .ktn-btn').forEach(function (el) {
-            el.style.display = canWatch ? '' : 'none';
-        });
+        /* ボタンの出し分けと状態は共通の ktnP5Viewer（2026-12-26：ゲスト・管理者にも押されていない状態で出す） */
     }
 
     // ── 軸①: タイプタブ ──────────────────────────────────────────────────────
@@ -6561,9 +6558,7 @@ KTN.pages['p5-2'] = function () {
         var isOwner  = (role === 'user+');
         var canFilter = (role === 'user+' || role === 'admin');
 
-        document.querySelectorAll('.p5-owner-only').forEach(function (el) {
-            el.style.display = isGuest ? 'none' : '';
-        });
+        /* 本人だけの帯は共通の ktnP5Viewer（本人のときだけ・2026-12-26） */
         var fb = document.getElementById('p52FilterBar');
         if (fb) fb.style.display = canFilter ? '' : 'none';
         document.querySelectorAll('.ktn-owner-menu-btn').forEach(function (el) {
@@ -6766,16 +6761,11 @@ KTN.pages['p5-3'] = function () {
         var isOwner   = (role === 'user+');
         var canFilter = (role === 'user+' || role === 'admin');
 
-        document.querySelectorAll('.p5-owner-only').forEach(function (el) {
-            el.style.display = isGuest ? 'none' : '';
-        });
+        /* 本人だけの帯とボタンの状態は共通の ktnP5Viewer（2026-12-26） */
         var typeTabs = document.getElementById('p53TypeTabs');
         if (typeTabs) typeTabs.style.display = canFilter ? '' : 'none';
         var exhBox = document.getElementById('p53ExhBox');
         if (exhBox && !canFilter) exhBox.style.display = 'none';
-        document.querySelectorAll('#p53ExhBox .ktn-icon-btn, #p53AwBox .ktn-icon-btn').forEach(function (el) {
-            el.style.display = isOwner ? '' : 'none';
-        });
     }
 
     // ── 展覧会パネル表示制御 ──────────────────────────────────────────────────
@@ -6932,11 +6922,7 @@ KTN.pages['p5-4'] = function () {
 
     function applyRole() {
         var role = window.curRole || 'guest';
-        var isOwner = (role === 'user+');
-        document.querySelectorAll('.p5-owner-only').forEach(function (el) {
-            el.style.display = isOwner ? '' : 'none';
-        });
-        document.body.classList.toggle('p5-other', !isOwner && role !== 'admin');
+        /* 本人だけの表示（並び替え・非公開の作品）は共通の ktnP5Viewer の body.p5-other（2026-12-26・管理者も他のユーザーと同じ見え方） */
     }
 
     var _prevRender = window.ktnRender;

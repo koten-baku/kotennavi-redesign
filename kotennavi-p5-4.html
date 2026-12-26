@@ -48,9 +48,6 @@
   <button class="dbtn" onclick="setR('login',this)">ログイン</button>
   <button class="dbtn on" onclick="setR('user+',this)">user+</button>
   <button class="dbtn" onclick="setR('admin',this)">管理者</button>
-  <span class="dbar-sep" style="margin-left:12px">表示：</span>
-  <button class="dbtn on" data-owner-btn onclick="setOwner('owner',this)">本人</button>
-  <button class="dbtn" data-owner-btn onclick="setOwner('other',this)">他のユーザー</button>
   <span class="dbar-sep" style="margin-left:12px">コレクション：</span>
   <button class="dbtn on" data-coll-btn onclick="setCollState('normal',this)">通常</button>
   <button class="dbtn" data-coll-btn onclick="setCollState('zero',this)">ゼロ</button>
@@ -538,11 +535,6 @@
 <script src="./kotennavi-common.js"></script>
 <script src="./kotennavi-pages.js"></script>
 <script>
-  function setOwner(v, btn) {
-    document.querySelectorAll('[data-owner-btn]').forEach(function(b){ b.classList.remove('on'); });
-    btn.classList.add('on');
-    document.body.classList.toggle('p5-other', v === 'other');
-  }
   /* ── 作品ページを表示できない作品（2026-09-27 仕様）──
      コレクションは購入した作品の記録なので、作者側の事情で作品ページが見られなくなってもカードは消さない。
      カードを押したときは作品ページへ遷移させず、見られない理由をトーストで知らせる。

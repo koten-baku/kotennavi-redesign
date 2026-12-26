@@ -47,9 +47,6 @@
   <button class="dbtn" onclick="setR('login',this)">ログイン</button>
   <button class="dbtn on" onclick="setR('user+',this)">user+</button>
   <button class="dbtn" onclick="setR('admin',this)">管理者</button>
-  <span class="dbar-sep" style="margin-left:12px">表示：</span>
-  <button class="dbtn on" data-owner-btn onclick="setOwner('owner',this)">本人</button>
-  <button class="dbtn" data-owner-btn onclick="setOwner('other',this)">他のユーザー</button>
   <span class="dbar-sep" style="margin-left:12px">右カラム：</span>
   <button class="dbtn on" data-side-btn onclick="setSideState('normal',this)">通常</button>
   <button class="dbtn" data-side-btn onclick="setSideState('zero',this)">ゼロ</button>
@@ -882,11 +879,6 @@
 <script src="./kotennavi-common.js"></script>
 <script src="./kotennavi-pages.js"></script>
 <script>
-  function setOwner(v, btn) {
-    document.querySelectorAll('[data-owner-btn]').forEach(function(b){ b.classList.remove('on'); });
-    btn.classList.add('on');
-    document.body.classList.toggle('p5-other', v === 'other');
-  }
   function setSideState(state, btn) {
     document.body.classList.toggle('p5-zero', state === 'zero');
     document.querySelectorAll('[data-side-btn]').forEach(function(b){ b.classList.remove('on'); });

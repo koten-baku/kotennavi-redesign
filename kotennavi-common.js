@@ -2112,6 +2112,7 @@ KTN.renderQA = function (target, opts) {
 ══════════════════════════════════ */
 function renderAll() {
   if (typeof window.ktnRender === 'function') window.ktnRender();
+  ktnP5Viewer();   /* P5 系：見ている人に合わせた帯とボタン（2026-12-26） */
   renderSidebar();
   renderBottomNav();
   renderFooter();
@@ -4323,6 +4324,29 @@ function getWidthVar() {
 }
 
 
+/* P5 系（ユーザーの公開のページ）：見ている人に合わせた表示（2026-12-26 後工程の指摘・ユーザー確認）。
+   ロールだけで決める：user+＝本人／login＝他のユーザー／guest／admin（他のユーザーと同じ見え方。管理者はユーザーの機能を使わないので、ボタンは押されていない状態）。
+   ①本人だけの帯（アクションした履歴＝.p5-owner-only）は本人のときだけ（body.p5-other で隠す）。
+   ②ウォッチ・興味あり！のボタンは見ている人の状態：本人＝本人の状態（HTML に書いた状態）／他のユーザー＝その人の状態（デモは3枚に1枚だけ押されている）／ゲスト・管理者＝すべて押されていない。
+   本番は、ページのデータ（本人の履歴）と、見ている人のウォッチ・興味あり！の状態を別々に返す */
+var KTN_P5_VIEW_PAGES = ['p5', 'p5-1', 'p5-2', 'p5-3', 'p5-4'];
+function ktnP5Viewer() {
+  var st = window.ktnState || {}; if (KTN_P5_VIEW_PAGES.indexOf(st.page) < 0) return;
+  var role = window.curRole || (window.KTN && KTN.role) || st.role || 'guest', owner = role === 'user+', none = role === 'guest' || role === 'admin';
+  /* 本人が押して変えた状態は、本人の状態として覚える（ロールを切り替えて戻ったときに元に戻らないように） */
+  if (!ktnP5Viewer._bound) { ktnP5Viewer._bound = true; document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-action="watch"],[data-action="interest"]'); if (!b || (window.curRole || (window.KTN && KTN.role)) !== 'user+') return; setTimeout(function () { b.dataset.ownerOn = b.classList.contains('on') ? '1' : '0'; }, 0); }); }
+  document.body.classList.toggle('p5-other', !owner);
+  document.querySelectorAll('.p5-owner-only').forEach(function (el) { el.style.display = ''; });
+  var LBL = { watch: ['ウォッチする', 'ウォッチを解除する'], interest: ['興味あり！に追加する', '興味あり！を解除する'] };
+  var btns = Array.prototype.filter.call(document.querySelectorAll('[data-action="watch"],[data-action="interest"]'), function (b) { return !b.closest('.ktn-header,.dbar,.ktn-sidebar,.ktn-bottom-nav'); });
+  btns.forEach(function (b, i) {
+    if (!b.dataset.ownerOn) b.dataset.ownerOn = b.classList.contains('on') ? '1' : '0';
+    var on = owner ? b.dataset.ownerOn === '1' : none ? false : (i % 3 === 0);
+    b.classList.toggle('on', on);
+    var a = b.dataset.action, tip = b.querySelector('.tip'); if (tip && LBL[a]) tip.textContent = on ? LBL[a][1] : LBL[a][0];
+    if (b.dataset.off && b.dataset.on) { var tn = Array.prototype.find.call(b.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); }); if (tn) tn.textContent = ' ' + (on ? b.dataset.on : b.dataset.off); }
+  });
+}
 /* ロール / ページ切替 */
 function setR(v, btn) {
   curRole = v;
