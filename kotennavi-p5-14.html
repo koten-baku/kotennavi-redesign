@@ -197,10 +197,10 @@
 
         <div class="p514-tabs" id="p514Tabs">
           <button class="p514-tab is-active" data-tab="p514PaneActive">
-            購入手続き中<span class="ktn-count ktn-count--pill is-idle p514-tab__count">7</span>
+            購入手続き中<span class="ktn-count ktn-count--pill is-idle p514-tab__count">8</span>
           </button>
           <button class="p514-tab" data-tab="p514PaneHistory">
-            購入履歴<span class="ktn-count ktn-count--pill is-idle p514-tab__count">7</span>
+            購入履歴<span class="ktn-count ktn-count--pill is-idle p514-tab__count">2</span>
           </button>
         </div>
 
@@ -426,6 +426,35 @@
               </div>
             </div>
           </div>
+        
+          <!-- 返金の手続き中（支払いのあとのキャンセル・返金が終わるまで「購入手続き中」に残す・終わったら一覧から消える＝A-T-30 で知らせる・2026-12-26 ユーザー判断） -->
+          <div class="p514-aw">
+            <div class="p514-aw__row">
+              <div class="p514-aw__thumb-wrap">
+                <div class="p514-aw__thumb" style="background:linear-gradient(135deg,#c0b8b0,#7a7068)"></div>
+              </div>
+              <div class="p514-aw__main">
+                <div class="p514-aw__badges">
+                  <span class="cb cb-content cb-artwork">artwork</span>
+                  <span class="ktn-aw-id">AW-C68-2251</span>
+                </div>
+                <span class="p514-aw__title-link">砂の階段</span>
+                <div class="p514-aw__creator">戸田 誠</div>
+                <div class="p514-aw__price">¥86,000</div>
+                <div class="p514-aw__exh">
+                  <span class="p514-aw__exh-label">展覧会</span>
+                  <a class="p514-aw__exh-name" href="kotennavi-p2.html">庭の記憶 — 戸田誠 個展</a>
+                </div>
+              </div>
+            </div>
+            <div class="p514-aw__strip p514-aw__strip--cancelled">
+              <span class="p514-aw__strip-label">キャンセル済 - 返金の手続き中</span>
+              <div class="p514-aw__strip-actions">
+                <a class="p514-aw__strip-link ktn-action-btn" href="kotennavi-p5-15.html?cancel=office">取引詳細 →</a>
+              </div>
+            </div>
+          </div>
+
         </div>
 
         <!-- C-5. タブペイン: 取引完了 -->
@@ -495,166 +524,7 @@
             </div>
           </div>
 
-          <!-- キャンセル済: 申込キャンセル（自分でキャンセル） -->
-          <div class="p514-aw">
-            <div class="p514-aw__row">
-              <a class="p514-aw__thumb-wrap" href="kotennavi-p6-2.html">
-                <div class="p514-aw__thumb" style="background:linear-gradient(135deg,#c8c0b0,#908070)"></div>
-              </a>
-              <div class="p514-aw__main">
-                <div class="p514-aw__badges">
-                  <span class="cb cb-content cb-artwork">artwork</span>
-                  <span class="ktn-aw-id">AW-C55-1940</span>
-                </div>
-                <a class="p514-aw__title-link" href="kotennavi-p6-2.html">朝霧の中で</a>
-                <div class="p514-aw__creator">佐藤 麻衣</div>
-                <div class="p514-aw__price">¥48,000</div>
-                <div class="p514-aw__exh">
-                  <span class="p514-aw__exh-label">展覧会</span>
-                  <a class="p514-aw__exh-name" href="kotennavi-p2.html">霧と光 — 佐藤麻衣 個展</a>
-                </div>
-              </div>
-            </div>
-            <div class="p514-aw__strip p514-aw__strip--cancelled">
-              <span class="p514-aw__strip-label">キャンセル済 - 申込キャンセル</span>
-            </div>
           </div>
-
-          <!-- キャンセル済: 事務局による取引の取消（支払いのあと・作品が非公開になり事務局が取引を止めた例・全額を返金・2026-11-13）。取引ワークスペースに入っていたので「取引詳細 →」 -->
-          <div class="p514-aw">
-            <div class="p514-aw__row">
-              <div class="p514-aw__thumb-wrap">
-                <div class="p514-aw__thumb" style="background:linear-gradient(135deg,#c0b8b0,#7a7068)"></div>
-              </div>
-              <div class="p514-aw__main">
-                <div class="p514-aw__badges">
-                  <span class="cb cb-content cb-artwork">artwork</span>
-                  <span class="ktn-aw-id">AW-C68-2251</span>
-                </div>
-                <span class="p514-aw__title-link">砂の階段</span>
-                <div class="p514-aw__creator">戸田 誠</div>
-                <div class="p514-aw__price">¥86,000</div>
-                <div class="p514-aw__exh">
-                  <span class="p514-aw__exh-label">展覧会</span>
-                  <a class="p514-aw__exh-name" href="kotennavi-p2.html">庭の記憶 — 戸田誠 個展</a>
-                </div>
-              </div>
-            </div>
-            <div class="p514-aw__strip p514-aw__strip--cancelled">
-              <span class="p514-aw__strip-label">キャンセル済 - 事務局による取引の取消</span>
-              <div class="p514-aw__strip-actions">
-                <a class="p514-aw__strip-link ktn-action-btn" href="kotennavi-p5-15.html?cancel=office">取引詳細 →</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- キャンセル済: 販売の取りやめ（作品が非公開になり、事務局が申込をすべてキャンセルした・A-T-18。理由は書かない・2026-11-12） -->
-          <div class="p514-aw">
-            <div class="p514-aw__row">
-              <div class="p514-aw__thumb-wrap">
-                <div class="p514-aw__thumb" style="background:linear-gradient(135deg,#c8d0c8,#88a090)"></div>
-              </div>
-              <div class="p514-aw__main">
-                <div class="p514-aw__badges">
-                  <span class="cb cb-content cb-artwork">artwork</span>
-                  <span class="ktn-aw-id">AW-C71-2044</span>
-                </div>
-                <span class="p514-aw__title-link">霧の庭</span>
-                <div class="p514-aw__creator">森 千尋</div>
-                <div class="p514-aw__price">¥52,000</div>
-                <div class="p514-aw__exh">
-                  <span class="p514-aw__exh-label">展覧会</span>
-                  <a class="p514-aw__exh-name" href="kotennavi-p2.html">庭のかたち — 森千尋 個展</a>
-                </div>
-              </div>
-            </div>
-            <div class="p514-aw__strip p514-aw__strip--cancelled">
-              <span class="p514-aw__strip-label">キャンセル済 - 販売の取りやめ</span>
-            </div>
-          </div>
-
-          <!-- キャンセル済: 出品取消 -->
-          <div class="p514-aw">
-            <div class="p514-aw__row">
-              <div class="p514-aw__thumb-wrap">
-                <div class="p514-aw__thumb" style="background:linear-gradient(135deg,#d0c8c0,#989090)"></div>
-              </div>
-              <div class="p514-aw__main">
-                <div class="p514-aw__badges">
-                  <span class="cb cb-content cb-artwork">artwork</span>
-                  <span class="ktn-aw-id">AW-C38-1622</span>
-                </div>
-                <span class="p514-aw__title-link">静止した時間</span>
-                <div class="p514-aw__creator">松田 慶子</div>
-                <div class="p514-aw__price">¥75,000</div>
-                <div class="p514-aw__exh">
-                  <span class="p514-aw__exh-label">展覧会</span>
-                  <a class="p514-aw__exh-name" href="kotennavi-p2.html">時の痕跡 — 松田慶子 個展</a>
-                </div>
-              </div>
-            </div>
-            <div class="p514-aw__strip p514-aw__strip--cancelled">
-              <span class="p514-aw__strip-label">キャンセル済 - 出品者による出品取消</span>
-              <div class="p514-aw__strip-actions">
-                <a class="p514-aw__strip-link ktn-action-btn" href="kotennavi-p5-15.html?cancel=withdraw">取引詳細 →</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- キャンセル済: 作品の売約（先の申込者との取引が完了し、残っていた申込がキャンセル・A-T-29・2026-12-25）。申込済のままだったので取引詳細は無い -->
-          <div class="p514-aw">
-            <div class="p514-aw__row">
-              <div class="p514-aw__thumb-wrap">
-                <div class="p514-aw__thumb" style="background:linear-gradient(135deg,#c8ccd0,#8a9098)"></div>
-              </div>
-              <div class="p514-aw__main">
-                <div class="p514-aw__badges">
-                  <span class="cb cb-content cb-artwork">artwork</span>
-                  <span class="ktn-aw-id">AW-C61-2207</span>
-                </div>
-                <span class="p514-aw__title-link">冬の窓辺</span>
-                <div class="p514-aw__creator">中村 圭</div>
-                <div class="p514-aw__price">¥58,000</div>
-                <div class="p514-aw__exh">
-                  <span class="p514-aw__exh-label">展覧会</span>
-                  <a class="p514-aw__exh-name" href="kotennavi-p2.html">晩夏の光</a>
-                </div>
-              </div>
-            </div>
-            <div class="p514-aw__strip p514-aw__strip--cancelled">
-              <span class="p514-aw__strip-label">キャンセル済 - 作品の売約</span>
-            </div>
-          </div>
-
-          <!-- キャンセル済: 会場売約済 -->
-          <div class="p514-aw">
-            <div class="p514-aw__row">
-              <div class="p514-aw__thumb-wrap">
-                <div class="p514-aw__thumb" style="background:linear-gradient(135deg,#d0d0c8,#989888)"></div>
-              </div>
-              <div class="p514-aw__main">
-                <div class="p514-aw__badges">
-                  <span class="cb cb-content cb-artwork">artwork</span>
-                  <span class="ktn-aw-id">AW-C44-1718</span>
-                </div>
-                <span class="p514-aw__title-link">波の上の朝</span>
-                <div class="p514-aw__creator">小野 友美</div>
-                <div class="p514-aw__price">¥32,000</div>
-                <div class="p514-aw__exh">
-                  <span class="p514-aw__exh-label">展覧会</span>
-                  <a class="p514-aw__exh-name" href="kotennavi-p2.html">晩夏の光</a>
-                </div>
-              </div>
-            </div>
-            <div class="p514-aw__strip p514-aw__strip--cancelled">
-              <span class="p514-aw__strip-label">キャンセル済 - 出品者による会場売約済</span>
-              <div class="p514-aw__strip-actions">
-                <a class="p514-aw__strip-link ktn-action-btn" href="kotennavi-p5-15.html?cancel=venue">取引詳細 →</a>
-              </div>
-            </div>
-          </div>
-
-        </div>
 
         <!-- 空状態（データなし時） -->
         <div class="p514-empty" id="p514Empty" hidden>

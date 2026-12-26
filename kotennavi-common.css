@@ -15151,3 +15151,8 @@ body.is-txn-paused .p515-comments__form{display:none}
 /* P2-11 の管理者の欄の「公開（事務局）」（2026-12-08） */
 .p211-admin-pubctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:2px 0 6px}
 .p211-admin-pubctl__st{font-size:.8rem}
+
+/* P5-15：キャンセル済の返金の欄（支払いのあとのキャンセル・2026-12-26） */
+.p515-refund{margin-top:16px;padding:14px 16px;border:1px solid var(--border);border-radius:4px;background:#fff;text-align:left}
+.p515-refund__title{margin:0 0 10px;font-size:.84rem;font-weight:700;color:var(--ink)}
+.p515-refund__note{margin:10px 0 0;font-size:.74rem;color:var(--muted)}

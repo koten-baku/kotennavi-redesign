@@ -787,6 +787,19 @@
             <div class="p515-cancelled">
               <p class="p515-cancelled__msg" data-cancel-msg>購入をキャンセルしました。</p>
               <p class="p515-cancelled__msg" data-cancel-msg2>販売期間中であれば再申込できます（申込順の最後になります）。</p>
+              <!-- 返金（支払いのあとのキャンセルのときだけ・2026-12-26）。状態＝返金の手続き中 → 返金済み（Stripe で返金が終わったとき・A-T-30 で知らせる）。本番は取引の返金の記録から -->
+              <div class="p515-refund" data-refund hidden>
+                <p class="p515-refund__title">返金</p>
+                <dl class="ktn-rowdl">
+                  <div class="ktn-rowdl__row"><dt>状態</dt><dd data-refund-state><span class="ktn-review-status ktn-review-status--pending">返金の手続き中</span></dd></div>
+                  <div class="ktn-rowdl__row"><dt>お支払い額</dt><dd>87,000円</dd></div>
+                  <div class="ktn-rowdl__row"><dt>差し引いた額</dt><dd>0円</dd></div>
+                  <div class="ktn-rowdl__row"><dt>返金額</dt><dd><strong>87,000円</strong></dd></div>
+                  <div class="ktn-rowdl__row"><dt>返金の手続きの日</dt><dd>2026.02.25</dd></div>
+                  <div class="ktn-rowdl__row" data-refund-done-row hidden><dt>返金が終わった日</dt><dd>2026.03.02</dd></div>
+                </dl>
+                <p class="p515-refund__note">カードの明細に反映される時期は、カード会社によって異なります。</p>
+              </div>
               <a class="p515-cancelled__back ktn-op-btn ktn-op-btn--primary" href="kotennavi-p6-2.html" data-cancel-back>
                 <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" width="8" height="8"><line x1="8" y1="5" x2="2" y2="5"/><polyline points="5 2 2 5 5 8"/></svg>
                 作品ページへ戻る
@@ -1384,7 +1397,18 @@ KTN.renderQA('#p515QaTxn', { category: 'liaison-txn', side: 'buyer', style: 'des
     }[k]; if (!M) return;
     setDemoState('cancelled');
     var a = document.querySelector('[data-cancel-msg]'), b = document.querySelector('[data-cancel-msg2]'), back = document.querySelector('[data-cancel-back]');
-    if (a) a.textContent = M[0]; if (b) { b.textContent = M[1]; b.hidden = !M[1]; } if (back) back.hidden = !M[2];   /* 作品のページへ戻るのは、自分でキャンセルしたときだけ（ほかは作品が非公開・販売が終わっている） */
+    if (a) a.textContent = M[0]; if (b) { b.textContent = M[1]; b.hidden = !M[1]; } if (back) back.hidden = !M[2];
+    /* 支払いのあとのキャンセル（返金）＝返金の欄を出す。デモバーで「返金の手続き中／返金済み」を切り替える（2026-12-26） */
+    if (k === 'office') {
+      var rf = document.querySelector('[data-refund]'); if (rf) rf.hidden = false;
+      if (b) b.textContent = 'カードへの返金の状態は、下の「返金」でご確認いただけます。';
+      var bar = document.getElementById('dbar');
+      if (bar) { bar.insertAdjacentHTML('beforeend', '<span class="dbar-sep">返金：</span><button class="dbtn on" data-refund-demo="0">手続き中</button><button class="dbtn" data-refund-demo="1">返金済み</button>');
+        bar.addEventListener('click', function (e) { var t = e.target.closest('[data-refund-demo]'); if (!t) return; var done = t.dataset.refundDemo === '1';
+          bar.querySelectorAll('[data-refund-demo]').forEach(function (x) { x.classList.toggle('on', x === t); });
+          document.querySelector('[data-refund-state]').innerHTML = done ? '<span class="ktn-review-status ktn-review-status--granted">返金済み</span>' : '<span class="ktn-review-status ktn-review-status--pending">返金の手続き中</span>';
+          document.querySelector('[data-refund-done-row]').hidden = !done; }); }
+    }   /* 作品のページへ戻るのは、自分でキャンセルしたときだけ（ほかは作品が非公開・販売が終わっている） */
   })();
 
   /* ── 管理ドロワー ── */
