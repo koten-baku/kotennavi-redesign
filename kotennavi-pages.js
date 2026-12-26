@@ -6762,10 +6762,7 @@ KTN.pages['p5-3'] = function () {
         var canFilter = (role === 'user+' || role === 'admin');
 
         /* 本人だけの帯とボタンの状態は共通の ktnP5Viewer（2026-12-26） */
-        var typeTabs = document.getElementById('p53TypeTabs');
-        if (typeTabs) typeTabs.style.display = canFilter ? '' : 'none';
-        var exhBox = document.getElementById('p53ExhBox');
-        if (exhBox && !canFilter) exhBox.style.display = 'none';
+        /* 種類のタブ（展覧会／作品）と一覧は、だれが見ても出す（2026-12-26：前はゲスト・他のユーザーに何も出なかった） */
     }
 
     // ── 展覧会パネル表示制御 ──────────────────────────────────────────────────
