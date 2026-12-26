@@ -233,7 +233,7 @@
 | ID | ページ名 | L/L+ | guest | login | user+ | creator | gallery | admin | max-width | html-file | 進捗 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | P60 | ご利用ガイド |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60.html | 調整中 |
-| P60-1 | 展覧会情報を探したい方 |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-1.html | 調整中 |
+| P60-1 | 展覧会情報を探したい方 |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-1.html | Fix済 |
 | P60-2 | 展覧会情報を掲載したい方 |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-2.html | 調整中 |
 | P60-3 | 広告を出したい方 |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-3.html | 調整中 |
 | P60-4 | よくある質問-一般 |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-4.html | 調整中 |
