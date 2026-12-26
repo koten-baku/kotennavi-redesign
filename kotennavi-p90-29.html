@@ -95,7 +95,7 @@
     </div>
     <h1 class="p70-head__title">管理者マニュアル</h1>
     <p class="p70-head__en">Admin Manual</p>
-    <p class="p70-head__lead">個展なびの管理者（E・L・A）が、業務ごとに決まった手順で対応するためのマニュアルです。業務の並びは管理者メニュー（P90）と同じです。利用者には公開しません。</p>
+    <p class="p70-head__lead">個展なびの管理者（モデレーター・LIAISON+管理者・Admin）が、業務ごとに決まった手順で対応するためのマニュアルです。業務の並びは管理者メニュー（P90）と同じです。利用者には公開しません。</p>
   </div>
 </div>
 
@@ -107,9 +107,9 @@
       <div class="p70-toc__title">目次 — Contents</div>
       <ol class="p70-toc__list">
         <li class="p70-toc__item"><span class="p70-toc__num">0</span><a class="p70-toc__link" href="#about">はじめに（管理者の種類と共通の決まり）</a></li>
-        <li class="p70-toc__item"><span class="p70-toc__num">E</span><a class="p70-toc__link" href="#editorial">編集・問合せの業務</a></li>
-        <li class="p70-toc__item" data-admin-lv="L"><span class="p70-toc__num">L</span><a class="p70-toc__link" href="#liaison">LIAISON+ 対応の業務</a></li>
-        <li class="p70-toc__item" data-admin-lv="A"><span class="p70-toc__num">A</span><a class="p70-toc__link" href="#admin">admin の業務</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">E</span><a class="p70-toc__link" href="#editorial">モデレーターの業務</a></li>
+        <li class="p70-toc__item" data-admin-lv="L"><span class="p70-toc__num">L</span><a class="p70-toc__link" href="#liaison">LIAISON+管理者の業務</a></li>
+        <li class="p70-toc__item" data-admin-lv="A"><span class="p70-toc__num">A</span><a class="p70-toc__link" href="#admin">Admin の業務</a></li>
       </ol>
     </nav>
 
@@ -120,41 +120,41 @@
         <h2 class="p70-section__title">はじめに</h2>
         <span class="p70-section__en">Basics</span>
       </div>
-      <p class="p70-lead">各業務の「担当」は、その業務をする一番下の種類です（A は L と E の業務も、L は E の業務もできます）。あなたの種類で扱う業務だけを表示しています。</p>
+      <p class="p70-lead">各業務の「担当」は、その業務をする一番下の種類です（Admin は LIAISON+管理者と モデレーターの業務も、LIAISON+管理者は モデレーターの業務もできます）。あなたの種類で扱う業務だけを表示しています。</p>
       <table class="p70-table">
         <thead><tr><th>種類</th><th>おもな業務</th></tr></thead>
         <tbody>
-          <tr><td>E（モデレーター）</td><td>お問合わせ・問題報告・修正依頼の対応、展覧会の確認、コンテンツの編集・非公開（削除は A だけ。例外＝展覧会の下書き）、クリエイター・ギャラリー機能の申込の審査</td></tr>
-          <tr data-admin-lv="L"><td>L（LIAISON+管理者）</td><td>LIAISON+ の問合せと取引、返金、出品者への請求、振込・精算、出品者の Stripe 連携の状態の確認（Stripe の管理画面にはログインしない）</td></tr>
-          <tr data-admin-lv="A"><td>A（Admin）</td><td>ユーザーのアカウント、LIAISON+ の審査、取引の強制キャンセル、Stripe の管理画面（支払いの異議への回答）、料率・キャンペーン、規約・お知らせ・メール・文言・特集などサイトの設定</td></tr>
+          <tr><td>モデレーター</td><td>お問合わせ・問題報告・修正依頼の対応、展覧会の確認、コンテンツの編集・非公開（削除は Admin だけ。例外＝展覧会の下書き）、クリエイター・ギャラリー機能の申込の審査</td></tr>
+          <tr data-admin-lv="L"><td>LIAISON+管理者</td><td>LIAISON+ の問合せと取引、返金、出品者への請求、振込・精算、出品者の Stripe 連携の状態の確認（Stripe の管理画面にはログインしない）</td></tr>
+          <tr data-admin-lv="A"><td>Admin</td><td>ユーザーのアカウント、LIAISON+ の審査、取引の強制キャンセル、Stripe の管理画面（支払いの異議への回答）、料率・キャンペーン、規約・お知らせ・メール・文言・特集などサイトの設定</td></tr>
         </tbody>
       </table>
       <h3 class="p70-subhead">共通の決まり</h3>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">管理者の操作はすべて操作の記録（P90-28）に残る。削除・非公開・強制退会など理由が必須の操作は、あとから「なぜ」を説明できるように具体的に書く（受付番号があれば添える）</li>
-        <li class="p70-step-list__item">削除は理由のモーダルを通す。削除すると、理由を書いたメールが管理者あてに届く。削除できるのは A だけ（例外＝展覧会の下書きは E・L も・2026-12-25）。E・L は非公開までにし、削除が要るときは「A に依頼する」で頼む</li>
+        <li class="p70-step-list__item">削除は理由のモーダルを通す。削除すると、理由を書いたメールが管理者あてに届く。削除できるのは Admin だけ（例外＝展覧会の下書きは モデレーター・LIAISON+管理者も・2026-12-25）。モデレーター・LIAISON+管理者は非公開までにし、削除が要るときは「Admin に依頼する」で頼む</li>
         <li class="p70-step-list__item">非公開は削除ではない。対応を取り消せるよう、非公開の理由を書く。公開に戻すときも、理由（選択＋詳しい内容）を書く。オーナー・投稿者へのお知らせ（S-FR-03）は任意で送れる（2026-12-25）。P90-3 は状態で「非公開」を選ぶと、非公開にしているものを全件見られる</li>
         <li class="p70-step-list__item">掲載者への照会・連絡では、報告者の個人情報を伝えない</li>
-        <li class="p70-step-list__item">利用者へのメールは、P90-9 のテンプレートから始める（白紙から書かない）。送る前に、ケースに合わせて加筆・修正・削除する。テンプレートを使うのは、文の調子や対応をそろえるため。合うテンプレートが無い連絡が続くときは、A にテンプレートの追加を頼む</li>
+        <li class="p70-step-list__item">利用者へのメールは、P90-9 のテンプレートから始める（白紙から書かない）。送る前に、ケースに合わせて加筆・修正・削除する。テンプレートを使うのは、文の調子や対応をそろえるため。合うテンプレートが無い連絡が続くときは、Admin にテンプレートの追加を頼む</li>
         <li class="p70-step-list__item">事務局が手で送るメール（番号が S- のもの）は、操作とは別のボタン・欄から送り、送るかどうかを自分で決める。たいていは本人に返答するが、特別な事情があるときは送らなくてよい。手で送るメールには、基本的にサイト内のお知らせは付かない（本人が何かをする必要がある連絡＝機能申込の確認のお願い・取引についての連絡・費用の請求・作品についての確認のお願い・取引の進め方のお願いだけ、送ったときにお知らせも出る）</li>
         <li class="p70-step-list__item">表の行の下の「詳細」などのボタンを押すと、その行の中身が開く（どの管理の表も同じ形。スマホでは1枚のカードにつながる）</li>
         <li class="p70-step-list__item">管理の画面の探す欄は、入力して欄から離れたとき（か Enter）に探す。1字ごとには探さない（✕で消すと一覧は元に戻る）</li>
         <li class="p70-step-list__item">操作に合わせて手でメールを送るときは、いつも「操作 → メール」の順。操作のボタンの下に「オーナーへのお知らせ（任意）」「本人へのメール（任意）」などの開閉のボタンがあり、操作の前は押せない（「〇〇したあとに開けます」）。操作（止める・断る・期限を延ばす・非公開にする・確認済みにする・取消を確定する など）を実行するとモーダルは閉じず、ボタンが押せるようになり、押すと下にメールの欄が開く＝操作の内容を見ながら書ける。送らないときは、開かずに閉じる。操作の前にメールだけを送ることはしない（文面は操作の結果を伝えるため）</li>
-        <li class="p70-step-list__item">手で送るメールは、候補のテンプレートから選ぶ（E・L は候補だけ）。A だけは「ほかのテンプレートを番号で選ぶ」で、P90-9 の手で送るメール（S-）を番号か名前で呼び出せる。合うものが無ければ「新しいテンプレートを作る（P90-9）→」で作る。そのとき「使う操作」（例：P90-13 の「事務局から連絡する」）を選ぶと、その操作のメールの選択肢に並び E・L も選べる。使う操作を決めなければ、A が番号で選んで使う。識別キーは自動で付く。宛先に合っているか（送信先・使う画面）を確かめてから送る。送信元はテンプレートのもので変えられない。{{…}} が残っていると送れないので、書き換えてから送る。操作の記録には「候補にないテンプレート」と残る</li>
+        <li class="p70-step-list__item">手で送るメールは、候補のテンプレートから選ぶ（モデレーター・LIAISON+管理者は候補だけ）。Admin だけは「ほかのテンプレートを番号で選ぶ」で、P90-9 の手で送るメール（S-）を番号か名前で呼び出せる。合うものが無ければ「新しいテンプレートを作る（P90-9）→」で作る。そのとき「使う操作」（例：P90-13 の「事務局から連絡する」）を選ぶと、その操作のメールの選択肢に並び モデレーター・LIAISON+管理者も選べる。使う操作を決めなければ、Admin が番号で選んで使う。識別キーは自動で付く。宛先に合っているか（送信先・使う画面）を確かめてから送る。送信元はテンプレートのもので変えられない。{{…}} が残っていると送れないので、書き換えてから送る。操作の記録には「候補にないテンプレート」と残る</li>
         <li class="p70-step-list__item">当事者の揉め事には入らない。判断は「掲載内容が事実か」「権利を侵していないか」「規約に反していないか」だけで行う（公開している方針は P60-16「掲載内容に関する対応方針」）</li>
       </ol>
     </section>
 
-    <!-- E. 編集・問合せの業務 -->
+    <!-- E. モデレーターの業務 -->
     <section class="p70-section" id="editorial">
       <div class="p70-section__head">
         <span class="p70-section__num">E</span>
-        <h2 class="p70-section__title">編集・問合せの業務</h2>
-        <span class="p70-section__en">Editorial</span>
+        <h2 class="p70-section__title">モデレーターの業務</h2>
+        <span class="p70-section__en">Moderation</span>
       </div>
       <!-- この群の業務の目次（2026-11-09） -->
-      <nav class="p70-toc p9029-index" aria-label="編集・問合せの業務の目次">
-        <div class="p70-toc__title">編集・問合せの業務 — Index</div>
+      <nav class="p70-toc p9029-index" aria-label="モデレーターの業務の目次">
+        <div class="p70-toc__title">モデレーターの業務 — Index</div>
         <ol class="p70-toc__list">
           <li class="p70-toc__item"><span class="p70-toc__num">E1</span><a class="p70-toc__link" href="#e-case">お問合わせ・報告に対応する（一般）</a></li>
           <li class="p70-toc__item"><span class="p70-toc__num">E2</span><a class="p70-toc__link" href="#e-report">問題報告に対応する</a></li>
@@ -171,34 +171,34 @@
 
       <h3 class="p70-subhead" id="e-case">E1 お問合わせ・報告に対応する（一般）</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">E</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">モデレーター</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-21 お問合わせ・報告（「対応中」「完了」のタブ）→ P90-21-1 お問合わせ・報告の詳細</dd></div>
-        <div class="p70-dl__item"><dt class="p70-dl__dt">対象</dt><dd class="p70-dl__dd">お問合わせ（P60-11）・ご要望（P60-12）・問題報告（P60-13）・修正依頼（P60-14）。LIAISON+ のお問合わせ・問題報告も並ぶ（種類の下に「LIAISON+」＝L が対応するもの。E も開ける）</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">対象</dt><dd class="p70-dl__dd">お問合わせ（P60-11）・ご要望（P60-12）・問題報告（P60-13）・修正依頼（P60-14）。LIAISON+ のお問合わせ・問題報告も並ぶ（種類の下に「LIAISON+」＝LIAISON+管理者が対応するもの。モデレーターも開ける）</dd></div>
       </div>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">一覧の見方：至急のものが一番上、そのあと受付の新しい順に、20件ずつ並ぶ。優先度は書き方ではなく理由で決まる（プライバシーに関わる報告は至急）。件名の下に送信元ページ（種類・名前・URL）が出る。ページを指定せずに送られたもの（フッターのお問合わせなど）は「（ページの指定なし）」</li>
-        <li class="p70-step-list__item">対応が終わっていないものは「対応中」のタブ、完了したものは「完了」のタブ。「担当」で一般（E）／LIAISON+（L）に絞れる（L で開くと LIAISON+ で絞った状態）（2026-12-07）。絞り込み：種類・状態（すべて・未対応・対応中・返信待ち・「対応中」のタブだけ）・対応した管理者</li>
+        <li class="p70-step-list__item">対応が終わっていないものは「対応中」のタブ、完了したものは「完了」のタブ。「担当」で一般（モデレーター）／LIAISON+（LIAISON+管理者）に絞れる（LIAISON+管理者で開くと LIAISON+ で絞った状態）（2026-12-07）。絞り込み：種類・状態（すべて・未対応・対応中・返信待ち・「対応中」のタブだけ）・対応した管理者</li>
         <li class="p70-step-list__item">だれがいつ何をしたかは、各行の下の「対応履歴」（管理者の操作の件数。まだ無ければ「なし」）を押して確かめる。開くと、上に「対応した管理者」（初めて操作した順）、その下に履歴（日時・管理者・したこと・受付の自動の行を含む）が新しい順に出る。対応は何回でも、何人の管理者でも続けられる</li>
         <li class="p70-step-list__item">まだ終わっていないものは「対応する →」、完了したものは「詳細を見る →」で P90-21-1 を開く（担当は選ばない。操作すると、操作した管理者の名前が自動で記録に残る）</li>
         <li class="p70-step-list__item">P90-21-1 は「対応の手順」の4つの段で進める（2026-12-18）。順番だけが決まっていて、各段で何をするかは自分で選ぶ。段はどれも「戻す」で「まだ」に戻せ、すべての操作が対応履歴に残る</li>
         <li class="p70-step-list__item"><strong>① 内容を見る</strong>：送信者・届いた内容。開いた時点で済みになる</li>
-        <li class="p70-step-list__item"><strong>② 該当ページで対応する</strong>：「送信元のページを開く →」「編集画面を開く →」などで開き、その画面で内容を確かめ、必要なら直す（編集・非公開・削除・掲載者へのお知らせ。非公開・削除は編集画面の下の管理者の欄「公開の状態と削除」）。お問合わせ・報告の詳細には、対象ごとの操作を置いていない。ページの指定が無いもの（フッターのお問合わせなど）や、違うページから送られたものは、本文に書かれた URL のページを開き、ヘッダーの「編集」から直す（E・L にも出る・作品は A だけ）。URL が無ければ P90-3・P90-5 などで探して開く。自分ではできない操作は「A に依頼する」。担当（一般／LIAISON+）が違うと思うものは、「A に依頼する」で「担当が違う（A が対応する）」を選んで A に回す（E と L のあいだで回さない。A は P90-25 から開き、そのまま完了まで対応する）。種類ごとの手順は E2〜E4</li>
+        <li class="p70-step-list__item"><strong>② 該当ページで対応する</strong>：「送信元のページを開く →」「編集画面を開く →」などで開き、その画面で内容を確かめ、必要なら直す（編集・非公開・削除・掲載者へのお知らせ。非公開・削除は編集画面の下の管理者の欄「公開の状態と削除」）。お問合わせ・報告の詳細には、対象ごとの操作を置いていない。ページの指定が無いもの（フッターのお問合わせなど）や、違うページから送られたものは、本文に書かれた URL のページを開き、ヘッダーの「編集」から直す（モデレーター・LIAISON+管理者にも出る・作品は Admin だけ）。URL が無ければ P90-3・P90-5 などで探して開く。自分ではできない操作は「Admin に依頼する」。担当（一般／LIAISON+）が違うと思うものは、「Admin に依頼する」で「担当が違う（Admin が対応する）」を選んで Admin に回す（モデレーターと LIAISON+管理者のあいだで回さない。Admin は P90-25 から開き、そのまま完了まで対応する）。種類ごとの手順は E2〜E4</li>
         <li class="p70-step-list__item"><strong>③ 操作の記録</strong>：②で開いた画面での操作（保存・非公開・削除・掲載者へのお知らせの送信。P90-13 の取引の操作も）は、ここに自動で残る。画面の外で行ったこと（電話で確認したなど）や、探して開いたページの NID は、「補足」に書いて「記録する」（何回でも足せる）。対応が要らないときは、理由を書いて「対応は要らない」</li>
-        <li class="p70-step-list__item"><strong>④ 送ってきた人に返信する</strong>：お問合わせ・報告を送ってきた人への返信。「テンプレートからメールを書く」で書いて送る（A は「白紙から書く」も使える）。返信しないときは理由を一言書いて「返信しない」。ご要望は原則として返信しない。確認のお願いのテンプレートで送ると状態は「返信待ち」になる。掲載者（オーナー・投稿者）へのお知らせは②で開いた画面から送る（送る相手が違う）</li>
+        <li class="p70-step-list__item"><strong>④ 送ってきた人に返信する</strong>：お問合わせ・報告を送ってきた人への返信。「テンプレートからメールを書く」で書いて送る（Admin は「白紙から書く」も使える）。返信しないときは理由を一言書いて「返信しない」。ご要望は原則として返信しない。確認のお願いのテンプレートで送ると状態は「返信待ち」になる。掲載者（オーナー・投稿者）へのお知らせは②で開いた画面から送る（送る相手が違う）</li>
         <li class="p70-step-list__item">最後に「完了にする」（ご要望は「確認済にする」）。済んでいない段があっても押せ、対応履歴に「済んでいない段」が残る。状態の欄は、間違えたときの訂正に使う</li>
       </ol>
 
       <h3 class="p70-subhead" id="e-report">E2 問題報告に対応する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">E</dd></div>
-        <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-21-1（受付）・「編集画面を開く →」で開く編集画面（P2-11・P3-11・P4-11・P6-11・P7-11・P8-11）の下の管理者の欄「公開の状態と削除」で非公開・削除（2026-12-18 に全種類の編集画面にそろえた。一覧の P90-3・P90-7・P90-8・P90-23 からもできる。クリエイター・ギャラリーのページと作品の削除は A だけ＝A に依頼する。LIAISON+ が申込なしか取消のときだけ削除できる（申込中・確認中・承認済・Stripe設定中・利用可能のときは、取引の状態を確かめ、進んでいる取引が終わってから LIAISON+ を取り消す＝審査の「取消にする」か「承認を取り消す」）。削除すると、そのクリエイター・ギャラリーが作ったコンテンツのうち展覧会以外（作品・記事など）も削除される（展覧会は残り、出展者・会場の表示から外れる））・P90-9 のテンプレート（掲載者への連絡）</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">モデレーター</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-21-1（受付）・「編集画面を開く →」で開く編集画面（P2-11・P3-11・P4-11・P6-11・P7-11・P8-11）の下の管理者の欄「公開の状態と削除」で非公開・削除（2026-12-18 に全種類の編集画面にそろえた。一覧の P90-3・P90-7・P90-8・P90-23 からもできる。クリエイター・ギャラリーのページと作品の削除は Admin だけ＝Admin に依頼する。LIAISON+ が申込なしか取消のときだけ削除できる（申込中・確認中・承認済・Stripe設定中・利用可能のときは、取引の状態を確かめ、進んでいる取引が終わってから LIAISON+ を取り消す＝審査の「取消にする」か「承認を取り消す」）。削除すると、そのクリエイター・ギャラリーが作ったコンテンツのうち展覧会以外（作品・記事など）も削除される（展覧会は残り、出展者・会場の表示から外れる））・P90-9 のテンプレート（掲載者への連絡）</dd></div>
       </div>
       <p class="p70-body">報告どおりに対応する（2026-12-19・docs/moderation-policy.md）。真偽は確かめない。初回は報告どおり非公開（または該当箇所を修正）にし、オーナー・投稿者に S-FR-02 で知らせる（非公開の操作のモーダルの中の欄・送るのが基本、送らないときは閉じる）。異議や食い違う依頼が来たら、非公開のまま止めて双方に確かめる。確認済みの展覧会は削除せず、事情によって判断する。</p>
       <table class="p70-table">
         <thead><tr><th>報告の理由</th><th>優先度</th><th>初回の対応</th></tr></thead>
         <tbody>
           <tr><td>プライバシーに関わる</td><td>至急</td><td>非公開（または該当箇所を修正）・オーナー／投稿者に知らせる</td></tr>
-          <tr><td>無断掲載・権利侵害</td><td>高</td><td>非公開・知らせる（法令に基づく正式な請求は A に回す）</td></tr>
+          <tr><td>無断掲載・権利侵害</td><td>高</td><td>非公開・知らせる（法令に基づく正式な請求は Admin に回す）</td></tr>
           <tr><td>なりすまし・虚偽</td><td>高</td><td>非公開・知らせる</td></tr>
           <tr><td>誹謗中傷・攻撃的な内容（レビュー）</td><td>高</td><td>非公開・投稿者に知らせる</td></tr>
           <tr><td>不適切な表現・画像</td><td>中</td><td>非公開（または該当箇所を修正）・知らせる</td></tr>
@@ -211,7 +211,7 @@
 
       <h3 class="p70-subhead" id="e-fix">E3 修正依頼に対応する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">E</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">モデレーター</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-21-1（受付）・P90-3／P90-7／P90-8 から開く編集画面（P2-11・P3-11・P4-11）</dd></div>
       </div>
       <ol class="p70-step-list">
@@ -219,24 +219,24 @@
         <li class="p70-step-list__item">オーナーがいるページは、直したことをオーナーに知らせる（S-FR-05。お問合わせ・報告の詳細の「編集画面を開く →」から開いて保存すると欄が出る・送るのが基本、「送らない」も選べる）。オーナーから異議があれば、記録をもとに戻して双方に確かめる</li>
         <li class="p70-step-list__item">確認済みの展覧会の削除の依頼には、削除しない旨を返す（S-FX-05）。中身の修正・非公開は事情によって判断する</li>
         <li class="p70-step-list__item">依頼者が掲載の当事者なら、ページの管理（機能の申込）を案内できる（E4）</li>
-        <li class="p70-step-list__item">なりすましなどで、クリエイター・ギャラリー機能そのものを取り消す（ロールを外す）必要があると分かったときは、自分では行わない。お問合わせ・報告（P90-21）の対応履歴に「A にロールの取消を依頼」と理由を書いて A に引き継ぎ、A が P90-1-1 で行う（ロールを外すとページの管理権がなくなり、元に戻しにくいため）</li>
+        <li class="p70-step-list__item">なりすましなどで、クリエイター・ギャラリー機能そのものを取り消す（ロールを外す）必要があると分かったときは、自分では行わない。お問合わせ・報告（P90-21）の対応履歴に「Admin にロールの取消を依頼」と理由を書いて Admin に引き継ぎ、Admin が P90-1-1 で行う（ロールを外すとページの管理権がなくなり、元に戻しにくいため）</li>
       </ol>
 
       <h3 class="p70-subhead" id="e-takedown">E4 掲載の対象者からの削除の依頼に対応する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">E</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">モデレーター</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-21-1・編集画面</dd></div>
       </div>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">依頼どおり非公開にする（2026-12-19）。クリエイター・ギャラリーのページは削除せずに非公開（管理者には「(Hidden)」付きで見え、展覧会につなげられる＝作り直しを防ぐ）。作品・記事・レビューも非公開にし、オーナー・投稿者に知らせる</li>
         <li class="p70-step-list__item">確認済みの展覧会は削除しない。中身の修正・非公開は事情によって判断する（S-FR-01 で回答）</li>
         <li class="p70-step-list__item">2回目以降（異議・食い違う依頼）は、非公開のまま止めて双方に確かめる。依頼者が当事者なら、機能の申込でページを管理できることも案内できる</li>
-        <li class="p70-step-list__item">脅しや強い言い方でも扱いを変えない。弁護士名の書面など正式な通知が届いたときだけ、A に回す</li>
+        <li class="p70-step-list__item">脅しや強い言い方でも扱いを変えない。弁護士名の書面など正式な通知が届いたときだけ、Admin に回す</li>
       </ol>
 
       <h3 class="p70-subhead" id="e-exh-check">E5 展覧会を確認する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">E</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">モデレーター</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-5 展覧会の確認・新規作成 → 「確認する」で P2-11 の管理者の欄</dd></div>
       </div>
       <ol class="p70-step-list">
@@ -252,7 +252,7 @@
 
       <h3 class="p70-subhead" id="e-exh-new">E6 展覧会を作る・削除の依頼に対応する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">E</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">モデレーター</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-5 の「新規展覧会を作成」・行の「クローン」・「削除の依頼」のタブ</dd></div>
       </div>
       <ol class="p70-step-list">
@@ -261,13 +261,13 @@
         <li class="p70-step-list__item">処理した依頼は、上の依頼の一覧から消え、その下の「管理者の処理結果（直近30日）」に移る。<strong>断ったかどうかは、この表の「処理」の列（削除した／断った）で見分ける</strong>。処理の理由・処理した管理者・処理した日時もここで確かめられる。削除の依頼が出ている展覧会を P2-11 の管理者の欄から削除しても、同じく依頼を処理したことになり「管理者の処理結果」に残る（オーナーへのお知らせ S-D-01 の欄も出る・2026-12-08）</li>
         <li class="p70-step-list__item">断った依頼は、オーナーの P2-11 と展覧会の一覧（P3-18／P4-18）に「削除の依頼は受け付けられませんでした（日付）」とだけ出て（理由は出さない＝S-D-02 のメールで伝える）、オーナーはもう一度依頼できる（表示は、もう一度依頼するか会期が終わるまで）。<strong>もう一度来た依頼は、上の一覧では1回目と同じように見える</strong>ので、同じ展覧会（展覧会名・NID）が「管理者の処理結果」に「断った」で載っていないかを確かめ、前の理由を見てから判断する</li>
         <li class="p70-step-list__item">依頼の「詳細」の「つながり」で、記事・チェックイン（うちレビュー）・LIAISON の作品・LIAISON+ の作品の数を確かめる。<strong>展覧会を削除すると、この展覧会に掲載された記事と、この展覧会へのチェックイン（レビューを含む）もあわせて削除される</strong>。出品した作品は作品ストックに残る（この展覧会への出品が外れる）</li>
-        <li class="p70-step-list__item"><strong>LIAISON+ の作品に申込がある展覧会は削除できない</strong>（「削除する」が押せず、申込の件数が出る）。先に申込をキャンセルしてから削除する。キャンセルは取引管理（P90-13）で行う＝E は LIAISON+ 対応の管理者に依頼する。断ることは、申込があってもできる。P2-11 の管理者の「公開の状態と削除」から削除するときも同じ</li>
+        <li class="p70-step-list__item"><strong>LIAISON+ の作品に申込がある展覧会は削除できない</strong>（「削除する」が押せず、申込の件数が出る）。先に申込をキャンセルしてから削除する。キャンセルは取引管理（P90-13）で行う＝モデレーターは LIAISON+ 対応の管理者に依頼する。断ることは、申込があってもできる。P2-11 の管理者の「公開の状態と削除」から削除するときも同じ</li>
         <li class="p70-step-list__item">重複などで削除するときは、理由のモーダルで理由を書く</li>
       </ol>
 
       <h3 class="p70-subhead" id="e-sns">E7 公式 SNS で展覧会を告知する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">E</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">モデレーター</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-4 本日開始・公開展覧会のSNS告知</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">いつ</dt><dd class="p70-dl__dd">毎日（その日に始まる・公開される展覧会）</dd></div>
       </div>
@@ -278,19 +278,19 @@
 
       <h3 class="p70-subhead" id="e-content">E8 コンテンツを探して編集・非公開・削除する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">E</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">モデレーター</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-3 コンテンツ管理（展覧会・記事・レビュー・コメントのタブ。NID・ID・URL で探せる）</dd></div>
       </div>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">報告・依頼の対象を NID や URL で探す</li>
         <li class="p70-step-list__item">編集・非公開・削除をする。非公開と削除は理由を書く（理由は報告の判断表に合わせる）</li>
-        <li class="p70-step-list__item">作品は P90-3 では扱わない（LIAISON+ の作品＝L の P90-12、すべての作品＝A の P90-23）</li>
-        <li class="p70-step-list__item">タグの整理は P90-3 の「タグ」のタブ（2026-12-21・A だけ＝2026-12-25）：表記ゆれ（油絵と油彩など）は「まとめる」で1つにそろえる（まとめ先のタグを選ぶ）。不適切なタグ（宣伝など）は「外す」で、付いているコンテンツから外す（理由は必須）。どちらも操作の記録に残る。まとめたタグは、まとめ先の行に「まとめたタグ：# …」と出る（「タグを探す」でまとめ元の言葉を入れても見つかる・2026-12-23）。タグは多いので、「タグを探す」「使われている所」で絞り、「並べ替え」（付いている数・名前）とページ送りで探す</li>
+        <li class="p70-step-list__item">作品は P90-3 では扱わない（LIAISON+ の作品＝LIAISON+管理者の P90-12、すべての作品＝Admin の P90-23）</li>
+        <li class="p70-step-list__item">タグの整理は P90-3 の「タグ」のタブ（2026-12-21・Admin だけ＝2026-12-25）：表記ゆれ（油絵と油彩など）は「まとめる」で1つにそろえる（まとめ先のタグを選ぶ）。不適切なタグ（宣伝など）は「外す」で、付いているコンテンツから外す（理由は必須）。どちらも操作の記録に残る。まとめたタグは、まとめ先の行に「まとめたタグ：# …」と出る（「タグを探す」でまとめ元の言葉を入れても見つかる・2026-12-23）。タグは多いので、「タグを探す」「使われている所」で絞り、「並べ替え」（付いている数・名前）とページ送りで探す</li>
       </ol>
 
       <h3 class="p70-subhead" id="e-pages">E9 クリエイター・ギャラリーのページを管理する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">E</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">モデレーター</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-7 クリエイター管理・P90-8 ギャラリー管理</dd></div>
       </div>
       <ol class="p70-step-list">
@@ -301,7 +301,7 @@
 
       <h3 class="p70-subhead" id="e-apply">E10 クリエイター・ギャラリー機能の申込を審査する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">E</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">モデレーター</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-2 クリエイター/ギャラリー機能申込管理 → P90-2-1 審査</dd></div>
       </div>
       <ol class="p70-step-list">
@@ -318,16 +318,16 @@
       </ol>
     </section>
 
-    <!-- L. LIAISON+ 対応の業務 -->
+    <!-- L. LIAISON+管理者の業務 -->
     <section class="p70-section" id="liaison" data-admin-lv="L">
       <div class="p70-section__head">
         <span class="p70-section__num">L</span>
-        <h2 class="p70-section__title">LIAISON+ 対応の業務</h2>
+        <h2 class="p70-section__title">LIAISON+管理者の業務</h2>
         <span class="p70-section__en">LIAISON+</span>
       </div>
       <!-- この群の業務の目次（2026-11-09） -->
-      <nav class="p70-toc p9029-index" aria-label="LIAISON+ 対応の業務の目次">
-        <div class="p70-toc__title">LIAISON+ 対応の業務 — Index</div>
+      <nav class="p70-toc p9029-index" aria-label="LIAISON+管理者の業務の目次">
+        <div class="p70-toc__title">LIAISON+管理者の業務 — Index</div>
         <ol class="p70-toc__list">
           <li class="p70-toc__item"><span class="p70-toc__num">L1</span><a class="p70-toc__link" href="#l-case">取引の相談・お問合わせに対応する（LIAISON+）</a></li>
           <li class="p70-toc__item"><span class="p70-toc__num">L2</span><a class="p70-toc__link" href="#refund">支払い後のキャンセルを受けて判断する</a></li>
@@ -348,21 +348,21 @@
 
       <h3 class="p70-subhead" id="l-case">L1 取引の相談・お問合わせに対応する（LIAISON+）</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">L・A（A は L のできることをすべてできる）</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">LIAISON+管理者・Admin（Admin は LIAISON+管理者のできることをすべてできる）</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">取引の相談・発送期限の超過・支払いの異議・止めている申込＝P90-13 取引管理の取引・申込の行の対応待ち → P90-13-1 対応待ちの詳細／LIAISON+ のお問合わせ・問題報告＝P90-21 お問合わせ・報告（種類の下に「LIAISON+」）→ P90-21-1。詳細の中身（対応の手順の4つの段・対応履歴）はどちらも E1 と同じ</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">対象</dt><dd class="p70-dl__dd">LIAISON+ のお問合わせ・問題報告・取引の相談・発送期限の超過（至急）・支払いの異議・止めている申込（キャンペーンの上限は対応待ちにしない＝A4）</dd></div>
       </div>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">P90-13 では取引・申込の行の対応待ちの印（例：「取引の相談 S-0439・対応中・担当 U-90002」）を押して P90-13-1 を開く。P90-21 ではお問合わせ・報告の「対応する →」。だれがいつ何をしたかは、対応履歴で確かめる（別の管理者が前に対応していても、続きから対応できる）</li>
-        <li class="p70-step-list__item">発送期限の超過は至急。出品者に発送を促す。購入者がキャンセルを申請したら、A に依頼する（支払いのあとのキャンセル＝L2〜L5 は A が扱う）</li>
-        <li class="p70-step-list__item"><strong>支払いの前（購入確定待ち・支払待ち）の取引をキャンセルしたいという相談</strong>は L が判断してキャンセルする（お金は動いていない）。相談するのは主に出品者（作品が壊れた・取引を続けられない、など。購入者は支払いの前なら自分でキャンセルできるので、そのことを案内する）。P90-13 の行の「取引の詳細と操作」→「相談を受けてキャンセルする」で理由と詳しい内容を書く。出品者の事由なら「出品者の注意行為に数える」にチェックが入る（P90-15「事務局に頼んだキャンセル」）。判断に迷うときはキャンセルせず「A に依頼する」</li>
+        <li class="p70-step-list__item">発送期限の超過は至急。出品者に発送を促す。購入者がキャンセルを申請したら、Admin に依頼する（支払いのあとのキャンセル＝L2〜L5 は Admin が扱う）</li>
+        <li class="p70-step-list__item"><strong>支払いの前（購入確定待ち・支払待ち）の取引をキャンセルしたいという相談</strong>は LIAISON+管理者が判断してキャンセルする（お金は動いていない）。相談するのは主に出品者（作品が壊れた・取引を続けられない、など。購入者は支払いの前なら自分でキャンセルできるので、そのことを案内する）。P90-13 の行の「取引の詳細と操作」→「相談を受けてキャンセルする」で理由と詳しい内容を書く。出品者の事由なら「出品者の注意行為に数える」にチェックが入る（P90-15「事務局に頼んだキャンセル」）。判断に迷うときはキャンセルせず「Admin に依頼する」</li>
         <li class="p70-step-list__item">取引の相談は、P90-13 取引管理の行の「取引の詳細と操作」から、問合せてきた人の画面（出品者の取引デスク／購入者の取引ワークスペース）を管理者として開き、取引の状態と取引メッセージを確かめてから答える（操作はできない）</li>
-        <li class="p70-step-list__item">キャンペーンの条件・期間・先着の残りは P90-20（見るだけ）で確かめる。個別の適用が要るときは、理由を書いて A に回す</li>
+        <li class="p70-step-list__item">キャンペーンの条件・期間・先着の残りは P90-20（見るだけ）で確かめる。個別の適用が要るときは、理由を書いて Admin に回す</li>
       </ol>
 
       <h3 class="p70-subhead" id="refund">L2 支払い後のキャンセルを受けて判断する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">A（支払いのあとのキャンセルは、最初から A が扱う。L は相談・申請を受け付けて A に依頼する＝A6・2026-11-27）</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">Admin（支払いのあとのキャンセルは、最初から Admin が扱う。LIAISON+管理者は相談・申請を受け付けて Admin に依頼する＝A6・2026-11-27）</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-21 お問合わせ・報告・P90-13 取引管理</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">期限</dt><dd class="p70-dl__dd">出品者の承諾の回答＝問合せから3日</dd></div>
       </div>
@@ -384,7 +384,7 @@
 
       <h3 class="p70-subhead" id="return">L3 作品の返送と確認</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">A（支払いのあとのキャンセルは、最初から A が扱う。L は相談・申請を受け付けて A に依頼する＝A6・2026-11-27）</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">Admin（支払いのあとのキャンセルは、最初から Admin が扱う。LIAISON+管理者は相談・申請を受け付けて Admin に依頼する＝A6・2026-11-27）</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">期限</dt><dd class="p70-dl__dd">返送＝案内から7日／到着と状態の連絡＝到着から3日</dd></div>
       </div>
       <ol class="p70-step-list">
@@ -395,21 +395,21 @@
 
       <h3 class="p70-subhead" id="pay-back">L4 返金の手続き</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">A（支払いのあとのキャンセルは、最初から A が扱う。L は相談・申請を受け付けて A に依頼する＝A6・2026-11-27）</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">Admin（支払いのあとのキャンセルは、最初から Admin が扱う。LIAISON+管理者は相談・申請を受け付けて Admin に依頼する＝A6・2026-11-27）</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-13 取引管理の「取引の詳細と操作」→「事務局の操作」の「返金の手続き」（Stripe の管理画面は使わない）</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">期限</dt><dd class="p70-dl__dd">確認の連絡から3営業日以内（規約の上限は、キャンセルの決定から30日）</dd></div>
       </div>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">L2 の表で返金額を計算する</li>
         <li class="p70-step-list__item">P90-13 の「取引の詳細と操作」を開き、内訳で金額を確かめてから「返金の手続き」を押す。理由・詳しい内容（受付番号など）・返金額を書いて「返金する」を押す。Stripe を通じて購入者に返金され、操作の記録（P90-28）に残る（Stripe の管理画面での操作は要らない）</li>
-        <li class="p70-step-list__item">理由を選ぶと、返金額と、出品者の振込の調整（購入者の事由で発送済み＝送料・梱包費を足す／出品者の事由・配送事故＝決済手数料4%＋返金のために生じた費用を引く）が L2 の表で計算される。「返金する」で振込の調整が1行でき、次の振込に入る（P90-14 の「振込の調整」）。理由が「その他」のときは返金額を手で入れ、振込の調整は作らない（要るときは A に頼む）</li>
+        <li class="p70-step-list__item">理由を選ぶと、返金額と、出品者の振込の調整（購入者の事由で発送済み＝送料・梱包費を足す／出品者の事由・配送事故＝決済手数料4%＋返金のために生じた費用を引く）が L2 の表で計算される。「返金する」で振込の調整が1行でき、次の振込に入る（P90-14 の「振込の調整」）。理由が「その他」のときは返金額を手で入れ、振込の調整は作らない（要るときは Admin に頼む）</li>
         <li class="p70-step-list__item">出品者の事由・配送事故のときは L6 へ</li>
         <li class="p70-step-list__item">双方にキャンセルと返金を知らせる。相談・申請からの手続きなので自動のメールは届かない＝「返金する」のあとに開けるメール（取引はキャンセル済＝S-T-22／完了後の返金＝S-T-23）を、ケースに合わせて直して送る。そのあと、お問合わせ・報告を完了にする。カードの明細に反映されるまでの日数はカード会社によって異なることを、聞かれたら伝える</li>
       </ol>
 
       <h3 class="p70-subhead" id="accident">L5 配送事故の対応</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">A（支払いのあとのキャンセルは、最初から A が扱う。L は相談・申請を受け付けて A に依頼する＝A6・2026-11-27）</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">Admin（支払いのあとのキャンセルは、最初から Admin が扱う。LIAISON+管理者は相談・申請を受け付けて Admin に依頼する＝A6・2026-11-27）</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">期限</dt><dd class="p70-dl__dd">出品者の申告の受付番号の連絡＝問合せから3日</dd></div>
       </div>
       <p class="p70-body">個展なびは配送会社と契約していません（発送するのも、配送会社と契約しているのも出品者です）。事務局は配送会社とやり取りせず、集めた記録で事故を確かめて返金します。配送事故は出品者の事由と同じに扱うので、事務局の判断は補償の結果で変わりません。</p>
@@ -423,34 +423,34 @@
 
       <h3 class="p70-subhead" id="claim">L6 出品者への費用の請求</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">L<span data-admin-lv="A">（LIAISON+ の承認の取消は A）</span></dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">LIAISON+管理者<span data-admin-lv="A">（LIAISON+ の承認の取消は Admin）</span></dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-14 販売代金管理（「振込の調整」と「出品者への費用の請求」の欄）<span data-admin-lv="A">・P90-11-1 リエゾンプラス機能申込の審査（承認の取消）</span></dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">期限</dt><dd class="p70-dl__dd">1回目の請求＝14日／2回目＝7日／最後の通知＝7日</dd></div>
       </div>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">請求する額：決済手数料（お支払い額の4%）＋返金のために生じた費用</li>
-        <li class="p70-step-list__item">L4 の返金でできた振込の調整で、次の振込から差し引く。次の振込で引ききれなかった分だけを請求する。金額を直す・取り消すときは A が P90-14 の「振込の調整」で行う（理由は必須）</li>
+        <li class="p70-step-list__item">L4 の返金でできた振込の調整で、次の振込から差し引く。次の振込で引ききれなかった分だけを請求する。金額を直す・取り消すときは Admin が P90-14 の「振込の調整」で行う（理由は必須）</li>
         <li class="p70-step-list__item">1回目の請求：金額・内訳・振込先・期限（14日）をメールで送る（S-P-01）</li>
         <li class="p70-step-list__item">2回目の請求：期限の翌日に。期限は7日（S-P-02）</li>
-        <li class="p70-step-list__item">最後の通知：払わなければ LIAISON+ の利用を取り消すことを伝える。期限は7日（S-P-03）。過ぎたら A に回す</li>
-        <li class="p70-step-list__item" data-admin-lv="A">最後の通知の期限を過ぎても払わないとき：A が P90-11-1 の「承認を取り消す」で LIAISON+ の承認を取り消す（理由・詳しい内容・再申込を受け付けないか。本人へのメール S-M-15 は操作のボタンの下から）。進んでいる取引があるあいだは取り消せないので、取引が終わってから。支払いの義務は残り、新しい売上が入れば、そこから差し引く。金額が大きいときは、支払督促や少額訴訟も考える（弁護士に相談）。L は「A に依頼する」で頼む。作品の出品停止は 2026-11-29 にやめた</li>
+        <li class="p70-step-list__item">最後の通知：払わなければ LIAISON+ の利用を取り消すことを伝える。期限は7日（S-P-03）。過ぎたら Admin に回す</li>
+        <li class="p70-step-list__item" data-admin-lv="A">最後の通知の期限を過ぎても払わないとき：Admin が P90-11-1 の「承認を取り消す」で LIAISON+ の承認を取り消す（理由・詳しい内容・再申込を受け付けないか。本人へのメール S-M-15 は操作のボタンの下から）。進んでいる取引があるあいだは取り消せないので、取引が終わってから。支払いの義務は残り、新しい売上が入れば、そこから差し引く。金額が大きいときは、支払督促や少額訴訟も考える（弁護士に相談）。LIAISON+管理者は「Admin に依頼する」で頼む。作品の出品停止は 2026-11-29 にやめた</li>
       </ol>
 
       <h3 class="p70-subhead" id="coupon">L7 使われたクーポンを戻すか決める</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">判断＝L／渡す＝A</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">判断＝LIAISON+管理者／渡す＝Admin</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-20（キャンペーンの条件・期間を見る）<span data-admin-lv="A">・購入者の P5-11（管理者の枠）の「個別に渡す」</span></dd></div>
       </div>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">キャンセルになった取引で使われたクーポンは、自動では戻さない（規約にも「戻りません」と書いている）</li>
-        <li class="p70-step-list__item">クーポンの種類や実施期間を見て、戻すべきと判断したら、理由を書いてお問合わせ・報告で A に回す</li>
+        <li class="p70-step-list__item">クーポンの種類や実施期間を見て、戻すべきと判断したら、理由を書いてお問合わせ・報告で Admin に回す</li>
         <li class="p70-step-list__item" data-admin-lv="A">A：購入者の P5-11 の「個別に渡す」で、同じ値引きのクーポンを渡す（理由は必須）</li>
       </ol>
 
       <h3 class="p70-subhead" id="l-txn">L8 取引の対応待ちを片付ける（毎日）</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">L<span data-admin-lv="A">（LIAISON+ を止めるのは A）</span></dd></div>
-        <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-13 取引管理（取引・申込の行の対応待ち）・P90-13-1・P90-15／P90-16（注意行為）<span data-admin-lv="A">・Stripe の管理画面（A だけ）</span></dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">LIAISON+管理者<span data-admin-lv="A">（LIAISON+ を止めるのは Admin）</span></dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-13 取引管理（取引・申込の行の対応待ち）・P90-13-1・P90-15／P90-16（注意行為）<span data-admin-lv="A">・Stripe の管理画面（Admin だけ）</span></dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">いつ</dt><dd class="p70-dl__dd">毎日（P90-13 の「対応待ちのある取引だけ」が空になるまで）</dd></div>
       </div>
       <p class="p70-body">事務局の対応が要る LIAISON+ のものは、操作する画面に出ます（2026-12-08）。取引ID のあるもの（取引の相談・発送期限の超過・支払いの異議）は P90-13 取引管理の、その取引の行（対応待ちのある取引は上に並び、「対応待ちのある取引だけ」で絞れる。P90 のメニューから開くと、この絞り込みで開く）。対応待ちを押すと P90-13-1 対応待ちの詳細（対応の手順の4つの段・対応履歴。P90-21-1 と同じ形）。止めている申込（申込NID あり）も P90-13 のその申込の行（2026-12-08）。P90-12 リエゾンプラスコンソールでは対応待ちを持たず、作品の行の「取引管理で操作 →」と展覧会の「取引管理 →」の赤い形で分かる。LIAISON+ のお問合わせ・問題報告は P90-21（種類の下に「LIAISON+」）、キャンペーンの上限は P90-20 のキャンペーンのタブの上の知らせ。</p>
@@ -460,8 +460,8 @@
           <tr><td>取引の相談（P90-13）</td><td>出品者・購入者の取引の画面の「事務局に相談する」</td><td>内容を確かめ、取引管理で操作する（L1・L11）</td></tr>
           <tr><td>発送期限の超過（P90-13）</td><td>自動（発送期限を過ぎても発送の操作がない）</td><td>購入者のキャンセルの申請を待って、取引管理で処理する（L11）</td></tr>
           <tr><td>止めている申込（P90-13）</td><td>自動（P90-12 で作品を非公開にし「取引管理で1件ずつ決める」を選んだ）</td><td>作品を公開に戻すか、申込の扱いを決める</td></tr>
-          <tr><td>支払いの異議（P90-13）</td><td>自動（Stripe から・回答の期限つき）</td><td>L が取引の記録をそろえ「異議の対応を記録する」→ A が Stripe の管理画面で回答し「Stripe で回答済みにする」（A10）。期限を過ぎると購入者の言い分が通る</td></tr>
-          <tr><td>キャンペーンの上限（対応待ちにしない）</td><td>自動（上限の80%・上限に達した）</td><td>P90-20 のキャンペーンのタブの上に知らせが出る。A が上限を変える（A-C-04J のメールも届く）</td></tr>
+          <tr><td>支払いの異議（P90-13）</td><td>自動（Stripe から・回答の期限つき）</td><td>LIAISON+管理者が取引の記録をそろえ「異議の対応を記録する」→ Admin が Stripe の管理画面で回答し「Stripe で回答済みにする」（A10）。期限を過ぎると購入者の言い分が通る</td></tr>
+          <tr><td>キャンペーンの上限（対応待ちにしない）</td><td>自動（上限の80%・上限に達した）</td><td>P90-20 のキャンペーンのタブの上に知らせが出る。Admin が上限を変える（A-C-04J のメールも届く）</td></tr>
         </tbody>
       </table>
       <ol class="p70-step-list">
@@ -473,23 +473,23 @@
 
       <h3 class="p70-subhead" id="l-listing">L9 出品・申込・在庫を確かめる</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">L</dd></div>
-        <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-12 リエゾンプラスコンソール（展覧会ごとの出品作品・すべての作品。作品の操作は作品の行の「操作 ▾」のメニューの中＝非公開にする／公開に戻す・販売状態を変える・出品者に連絡する・A に依頼する・作品管理 →）</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">LIAISON+管理者</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-12 リエゾンプラスコンソール（展覧会ごとの出品作品・すべての作品。作品の操作は作品の行の「操作 ▾」のメニューの中＝非公開にする／公開に戻す・販売状態を変える・出品者に連絡する・Admin に依頼する・作品管理 →）</dd></div>
       </div>
       <ol class="p70-step-list">
-        <li class="p70-step-list__item">LIAISON+ に出品された作品を非公開にするのは、確認が済むまで売買を止めたいとき（権利侵害の疑い・偽物や販売できない物の疑い・規約に反する出品・掲載の対象者からの依頼・個人情報や不適切な画像を急いで隠すとき）。展覧会の作品の欄から行い、理由を選んで詳しい内容を書く。<strong>進行中の取引があれば、モーダルに取引番号・状態・購入者が出て、その取引も一時停止する</strong>（期限は進まない・購入者には自動で知らせる）。確認が済んだら、問題がなければ「公開に戻す」で取引も再開し、問題があれば取引管理で強制キャンセル（A）する。画像・説明の誤りなど急がないものは、非公開にせず「出品者に連絡する」で直してもらう</li>
+        <li class="p70-step-list__item">LIAISON+ に出品された作品を非公開にするのは、確認が済むまで売買を止めたいとき（権利侵害の疑い・偽物や販売できない物の疑い・規約に反する出品・掲載の対象者からの依頼・個人情報や不適切な画像を急いで隠すとき）。展覧会の作品の欄から行い、理由を選んで詳しい内容を書く。<strong>進行中の取引があれば、モーダルに取引番号・状態・購入者が出て、その取引も一時停止する</strong>（期限は進まない・購入者には自動で知らせる）。確認が済んだら、問題がなければ「公開に戻す」で取引も再開し、問題があれば取引管理で強制キャンセル（Admin）する。画像・説明の誤りなど急がないものは、非公開にせず「出品者に連絡する」で直してもらう</li>
         <li class="p70-step-list__item">「非公開にする」のモーダルで、操作のあとに、操作のボタンの下の「出品者へのご連絡（任意）」（S-W-04 非公開のご連絡）を送る（送るのが基本・送らないときは閉じる・2026-12-20）。公開に戻したときは S-W-05 再公開のご連絡（任意）</li>
         <li class="p70-step-list__item">非公開にしているあいだ、出品者の作品管理・作品ストック・リエゾン+コンソールには、その作品に「公開停止」の印が出る（作品のページへのリンクは出ない・編集はできる・公開に戻せるのは事務局だけ）。取引の画面（出品者の取引デスク・購入者の取引ワークスペース）の上には「確認のため、このお取引を一時停止しています」と出て、取引の操作は押せなくなる（取引メッセージと事務局への相談は使える）</li>
         <li class="p70-step-list__item">非公開にした作品に申込や取引があれば、P90-13 で状態を確かめ、必要なら当事者に連絡する</li>
         <li class="p70-step-list__item">非公開にするほどではないこと（会場で売れたのに販売中のまま・説明や画像の誤りなど）は、作品の行の「操作 ▾」の「出品者に連絡する」で知らせる（メール S-W-01 販売状態の確認／S-W-02 掲載内容の確認／S-W-03 その他・返信の期限は3日）</li>
         <li class="p70-step-list__item">購入者から、順番を待っている自分の申込（申込済）について聞かれたら、P90-13 の申込NID で探す（一覧には出ないが、申込NID で探すと申込の順番といま処理している申込が出る）</li>
         <li class="p70-step-list__item">P90-12 の作品の行：申込の欄＝申込の数と「取引対象 #N」（いま購入確定待ちから先に進んでいる申込）、取引の欄＝いまの取引の状態と番号。要対応の作品は、その下に「要対応：種類」と「取引管理で操作 →」（P90-13 のその取引・申込を、詳細を開いた状態で開く）。要対応のある展覧会は一覧の上に並ぶ</li>
-        <li class="p70-step-list__item">出品内容・価格は出品者が作品管理（P2-12-1）で決める（管理者は変えない。変える必要があるときは「出品者に連絡する」で頼む）。作品の中身の修正は A が作品管理（P90-23）から</li>
+        <li class="p70-step-list__item">出品内容・価格は出品者が作品管理（P2-12-1）で決める（管理者は変えない。変える必要があるときは「出品者に連絡する」で頼む）。作品の中身の修正は Admin が作品管理（P90-23）から</li>
       </ol>
 
       <h3 class="p70-subhead" id="l-payout">L10 振込と精算</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">L</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">LIAISON+管理者</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-14 販売代金管理・P90-15 リエゾンプラス申込者一覧（「本人確認・Stripe」と「販売実績」の列）</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">いつ</dt><dd class="p70-dl__dd">月末締め・翌月20日払い（20日が金融機関の休業日なら翌営業日）</dd></div>
       </div>
@@ -501,7 +501,7 @@
       </ol>
       <h3 class="p70-subhead" id="l-ops">L11 止まった取引を動かす（事務局の操作）</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">L<span data-admin-lv="A">（状態の訂正は A＝A3）</span></dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">LIAISON+管理者<span data-admin-lv="A">（状態の訂正は Admin＝A3）</span></dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-13 取引管理の行の「取引の詳細と操作」→「事務局の操作」（操作したことは「事務局の対応の記録」と操作の記録 P90-28 に残る）</dd></div>
       </div>
       <table class="p70-table">
@@ -520,15 +520,15 @@
 
       <h3 class="p70-subhead" id="l-warn">L12 注意行為（キャンセルや期限切れが重なる人）を確かめる</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">L<span data-admin-lv="A">（目安の回数の変更〔P90-20「注意行為の目安」〕は A）</span></dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">LIAISON+管理者<span data-admin-lv="A">（目安の回数の変更〔P90-20「注意行為の目安」〕は Admin）</span></dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-15 リエゾンプラス申込者一覧（出品者）・P90-16 作品購入ユーザー一覧（購入者）。P90-13 の「今日の対応」の④から「注意行為ありのみ」で開く</dd></div>
       </div>
-      <p class="p70-body">人ごと・種類ごとに回数を数え、期間（初めは直近90日）の中で目安の回数に達したら「注意行為」を出します。出品者＝確定期限切れ・発送期限超過・会場で売約済・出品の取り下げ（どれも申込のキャンセルを伴う）・事務局に頼んだキャンセル（支払いの前に、出品者の事由で L がキャンセルしたもの・2026-11-27）、購入者＝支払前のキャンセル・支払期限切れ。取引完了の期限切れ（自動確定）は記録と回数を出しますが、注意行為にしません。目安の回数と期間は、P90-15・P90-16 の一覧の上の「注意行為の目安」に出ます（見るだけ。変えるのは A が P90-20「注意行為の目安」で）。</p>
+      <p class="p70-body">人ごと・種類ごとに回数を数え、期間（初めは直近90日）の中で目安の回数に達したら「注意行為」を出します。出品者＝確定期限切れ・発送期限超過・会場で売約済・出品の取り下げ（どれも申込のキャンセルを伴う）・事務局に頼んだキャンセル（支払いの前に、出品者の事由で LIAISON+管理者がキャンセルしたもの・2026-11-27）、購入者＝支払前のキャンセル・支払期限切れ。取引完了の期限切れ（自動確定）は記録と回数を出しますが、注意行為にしません。目安の回数と期間は、P90-15・P90-16 の一覧の上の「注意行為の目安」に出ます（見るだけ。変えるのは Admin が P90-20「注意行為の目安」で）。</p>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">行の下の「注意行為の記録と操作」（注意行為の対象になる種類の回数と注意行為の印）を押して開き、注意行為の状態と、いつ・どの取引で起きたかを確かめる。記録の種類の名前には、期間の中で何回目か（例：出品の取り下げ(2)）が付き、まだ確認していない注意行為の対象は赤い文字になる。管理者の「確認した」「確認・連絡した」「止めた」も同じ時系列に並ぶ（取引は P90-13 で開ける）</li>
         <li class="p70-step-list__item">開いた中の「確認・連絡」で、注意行為の内容を確かめて記録する。確認する注意行為の種類を選び、確認の結果（様子を見る・連絡した・事情を確かめた・その他）と詳しい内容を書いて「確認済みにする」。どうするかは確認した管理者が決める（必ず何かをする、ではない）。回数はリセットされない。選んだ種類の取引がこのあと増えたら、その種類はもう一度「注意行為」になる。選ばなかった種類・新しく目安に達した種類は、確認が必要なまま残る</li>
         <li class="p70-step-list__item">本人に知らせるときは、確認の結果・詳しい内容の下の「本人へのメール（任意）」を開いて、種類のテンプレートを選んで直して送り、そのあとにいちばん下の「確認済みにする」を押す（連絡したときは結果を「連絡した（返事を待つ）」に。送らないときは開かずに「確認済みにする」。テンプレート＝出品者＝S-K-01 確定期限切れ・S-K-02 発送期限超過・S-K-03 会場で売約済・S-K-04 出品の取り下げ／購入者＝S-K-05 支払前のキャンセル・S-K-06 支払期限切れ）。送ると注意行為の記録に並ぶ</li>
-        <li class="p70-step-list__item">連絡のあとも続くときは、購入者なら行の「その他 ▾」の「購入停止」（P90-16・L・A）で止める。モーダルで理由と詳しい内容を書いて止め、止めたあとに、ボタンの下の「本人へのメール（任意）」を開いて送る（送らないこともできる）。進んでいる取引は期限どおりに続く。戻すときは「購入再開」（理由は必須）。出品者には止める仕組みは無い（作品の出品停止は 2026-11-29 にやめた）＝作品の非公開（P90-12）・展覧会の非公開（P90-5）で手で対応し、費用の未払いが続くときは L6。A は「ユーザーの編集で見る →」から P90-1-1 でも購入停止ができる</li>
+        <li class="p70-step-list__item">連絡のあとも続くときは、購入者なら行の「その他 ▾」の「購入停止」（P90-16・LIAISON+管理者・Admin）で止める。モーダルで理由と詳しい内容を書いて止め、止めたあとに、ボタンの下の「本人へのメール（任意）」を開いて送る（送らないこともできる）。進んでいる取引は期限どおりに続く。戻すときは「購入再開」（理由は必須）。出品者には止める仕組みは無い（作品の出品停止は 2026-11-29 にやめた）＝作品の非公開（P90-12）・展覧会の非公開（P90-5）で手で対応し、費用の未払いが続くときは L6。Admin は「ユーザーの編集で見る →」から P90-1-1 でも購入停止ができる</li>
       </ol>
 
       <p class="p70-body"><strong>購入停止のときに起きること</strong>（2026-11-18・作品の出品停止は 2026-11-29 にやめた）</p>
@@ -545,7 +545,7 @@
 
       <h3 class="p70-subhead" id="l-sellers">L13 LIAISON+ の出品者の一覧を見る</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">L<span data-admin-lv="A">（Stripe の管理画面を開く・LIAISON+ を止めるのは A）</span></dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">LIAISON+管理者<span data-admin-lv="A">（Stripe の管理画面を開く・LIAISON+ を止めるのは Admin）</span></dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-15 リエゾンプラス申込者一覧</dd></div>
       </div>
       <p class="p70-body">LIAISON+ を申し込んだクリエイター・ギャラリーの一覧です。申込日の新しい順に、20件ずつ並びます。ロール・本人確認状態・注意行為ありのみで絞り込めます。</p>
@@ -556,7 +556,7 @@
           <tr><td>申込日・利用開始日</td><td>申込日と、利用を始めた日（まだのときは「—」）</td></tr>
           <tr><td>本人確認・Stripe</td><td>本人確認（確認済み・確認中）と、Stripe の連携（連携済み・手続き中・未着手）</td></tr>
           <tr><td>販売実績</td><td>販売した作品の数・売上・最終振込日・未精算の金額（L10）</td></tr>
-          <tr><td>操作</td><td>「展覧会を見る →」（P90-12 をその出品者で絞った状態）。「その他 ▾」に「販売代金を見る →」（P90-14 をその出品者で絞った状態）<span data-admin-lv="A">・「Stripe で見る →」・「LIAISON+ の利用を止める →」（A だけ）</span></td></tr>
+          <tr><td>操作</td><td>「展覧会を見る →」（P90-12 をその出品者で絞った状態）。「その他 ▾」に「販売代金を見る →」（P90-14 をその出品者で絞った状態）<span data-admin-lv="A">・「Stripe で見る →」・「LIAISON+ の利用を止める →」（Admin だけ）</span></td></tr>
         </tbody>
       </table>
       <ol class="p70-step-list">
@@ -567,23 +567,23 @@
 
     </section>
 
-    <!-- A. admin の業務 -->
+    <!-- A. Admin の業務 -->
     <section class="p70-section" id="admin" data-admin-lv="A">
       <div class="p70-section__head">
         <span class="p70-section__num">A</span>
-        <h2 class="p70-section__title">admin の業務</h2>
+        <h2 class="p70-section__title">Admin の業務</h2>
         <span class="p70-section__en">Admin</span>
       </div>
       <!-- この群の業務の目次（2026-11-09） -->
-      <nav class="p70-toc p9029-index" aria-label="admin の業務の目次">
-        <div class="p70-toc__title">admin の業務 — Index</div>
+      <nav class="p70-toc p9029-index" aria-label="Admin の業務の目次">
+        <div class="p70-toc__title">Admin の業務 — Index</div>
         <ol class="p70-toc__list">
           <li class="p70-toc__item"><span class="p70-toc__num">A1</span><a class="p70-toc__link" href="#a-lp-apply">LIAISON+ 機能の申込と本人確認を審査する</a></li>
           <li class="p70-toc__item"><span class="p70-toc__num">A2</span><a class="p70-toc__link" href="#a-user">ユーザーのアカウントを管理する</a></li>
           <li class="p70-toc__item"><span class="p70-toc__num">A3</span><a class="p70-toc__link" href="#a-cancel">取引の強制キャンセル・作品の管理</a></li>
           <li class="p70-toc__item"><span class="p70-toc__num">A4</span><a class="p70-toc__link" href="#a-campaign">料率・キャンペーンを設定する</a></li>
           <li class="p70-toc__item"><span class="p70-toc__num">A5</span><a class="p70-toc__link" href="#terms">規約を改定する</a></li>
-          <li class="p70-toc__item"><span class="p70-toc__num">A6</span><a class="p70-toc__link" href="#a-request">A への依頼に対応する</a></li>
+          <li class="p70-toc__item"><span class="p70-toc__num">A6</span><a class="p70-toc__link" href="#a-request">Admin への依頼に対応する</a></li>
           <li class="p70-toc__item"><span class="p70-toc__num">A7</span><a class="p70-toc__link" href="#a-texts">お知らせ・メール・文言・よくある質問を直す</a></li>
           <li class="p70-toc__item"><span class="p70-toc__num">A7-2</span><a class="p70-toc__link" href="#a-mail">メールのテンプレート（P90-9）</a></li>
           <li class="p70-toc__item"><span class="p70-toc__num">A8</span><a class="p70-toc__link" href="#a-site">検索・特集・トップページを直す</a></li>
@@ -605,9 +605,9 @@
         <li class="p70-step-list__item">確認のお願い（S-M-06・S-M-09）の返信の期限は、送った日から30日（審査の画面の「確認メール送信済み」に出る）。7日前に申込者へリマインダー（A-M-14）が自動で届き、期限が来たら申込は自動で取り下げになり、本人確認の情報（書類の画像・生年月日・性別・入力した本人の情報）を削除する（A-M-15）。審査が終わったら（承認・取消・取り下げ）、書類の画像・生年月日・性別は削除する（審査の画面には「審査のあと削除しました」と出る・2026-12-25）</li>
         <li class="p70-step-list__item">本人確認 OK・確認のお願い・取消・案内のメールは、操作の記録（P90-28）に「機能申込の審査」として残り、処理結果に「処理した管理者」が出る。一覧（P90-11）の各行の下の「対応履歴」でも確かめられる</li>
         <li class="p70-step-list__item">受理のあと、申込者は Stripe の本人確認と口座の登録に進む（そこから先は Stripe の審査で、この画面での操作はない）。Stripe の手続きが終わると、個展なびのシステムが Stripe からの通知（webhook）を受けて、自動で LIAISON+ の利用を開始し、本人にご利用開始のメール（A-M-11）を送る（管理者の操作は要らない）。一覧では「処理完了」に移り、対応履歴に「（自動）」の行が出る。本人が手続きを終えたのに「手続き中」などのまま止まっているとき（通知が届かなかったとき）は、P90-11-1 の「Stripe の状態を確かめ直す」を押す（Stripe に問い合わせ、完了していれば利用開始と A-M-11 の送信をする。状態を手で「完了」にはできない）</li>
-        <li class="p70-step-list__item">利用開始のあとに LIAISON+ を外す（費用の未払い・規約に反する利用など・L6）のは、この画面の「承認を取り消す」（A）。審査の画面の「取消にする」は、審査中の申込だけの操作（作品の出品停止は 2026-11-29 にやめた）</li>
+        <li class="p70-step-list__item">利用開始のあとに LIAISON+ を外す（費用の未払い・規約に反する利用など・L6）のは、この画面の「承認を取り消す」（Admin）。審査の画面の「取消にする」は、審査中の申込だけの操作（作品の出品停止は 2026-11-29 にやめた）</li>
         <li class="p70-step-list__item">申込の取り下げと再申込（2026-11-23）：申込者は審査中に P11-2／P11-3／P11-4 の「申込を取り下げる」で取り下げられる（状態は「取消（本人の取り下げ）」・事務局に A-M-13J〔liaison@〕が届く・Stripe の口座の登録が始まっていたら Stripe 側も確かめる）。取消のあとの再申込と「再申込を受け付けない」、申込者からの取り下げの依頼（S-M-10⑥）は E10 と同じ</li>
-        <li class="p70-step-list__item">承認の取消（A だけ・2026-11-23）：承認済みの申込（P90-2-1・P90-11-1）の「承認を取り消す」で、機能そのものを外す（元に戻せない）。理由（本人確認の内容の誤り・偽り／なりすまし・取引での不適切な行為が続く・違法な行為・その他）と詳しい内容、再申込を受け付けるかをその場で選ぶ。本人へのメール（S-M-14／S-M-15）は操作のボタンの下から。LIAISON+ は進んでいる取引があるあいだは取り消せない（取引が終わるか、強制キャンセルしてから）。本人確認の誤りのように直せば済むものは、先に確認のお願い（と必要なら作品の非公開）で様子を見る。L・E は「A に依頼する」で頼む</li>
+        <li class="p70-step-list__item">承認の取消（Admin だけ・2026-11-23）：承認済みの申込（P90-2-1・P90-11-1）の「承認を取り消す」で、機能そのものを外す（元に戻せない）。理由（本人確認の内容の誤り・偽り／なりすまし・取引での不適切な行為が続く・違法な行為・その他）と詳しい内容、再申込を受け付けるかをその場で選ぶ。本人へのメール（S-M-14／S-M-15）は操作のボタンの下から。LIAISON+ は進んでいる取引があるあいだは取り消せない（取引が終わるか、強制キャンセルしてから）。本人確認の誤りのように直せば済むものは、先に確認のお願い（と必要なら作品の非公開）で様子を見る。LIAISON+管理者・モデレーターは「Admin に依頼する」で頼む</li>
       </ol>
 
       <h3 class="p70-subhead" id="a-user">A2 ユーザーのアカウントを管理する</h3>
@@ -617,14 +617,14 @@
       <ol class="p70-step-list">
         <li class="p70-step-list__item">ロール（クリエイター・ギャラリー・LIAISON+）を直すのは、不具合や誤りの訂正のときだけ。理由は必須</li>
         <li class="p70-step-list__item">管理者（編集・問合せ〔E〕／LIAISON+ 対応〔L〕）のアカウントは、P90-1 の「管理者を新規作成 →」で作る（メールアドレス・ユーザー名・パスワード〔確認用も〕・ニックネーム・画像・管理者の種類）。メールは送らないので、ログイン ID（メールアドレスかユーザー名）とパスワードは本人に直接伝える。ユーザーのアカウントは本人が登録するので、ここでは作らない。クローンとなりすましログインは使わない</li>
-        <li class="p70-step-list__item">管理者のアカウントの編集は、管理者の項目だけ（メールアドレス・ユーザー名・パスワード〔変えるときだけ入力〕・ニックネーム・画像・管理者の種類）と管理者コメント。admin（A）の種類は変えられない</li>
+        <li class="p70-step-list__item">管理者のアカウントの編集は、管理者の項目だけ（メールアドレス・ユーザー名・パスワード〔変えるときだけ入力〕・ニックネーム・画像・管理者の種類）と管理者コメント。admin（Admin）の種類は変えられない</li>
         <li class="p70-step-list__item">一覧は「ロール」で絞れる（ユーザーだけ・クリエイター・ギャラリー・LIAISON+ 利用中・管理者）</li>
         <li class="p70-step-list__item">ロールの列は、承認済みのロールだけ。クリエイター・ギャラリー機能を申込中の人は「クリエイター 確認中」のように申込の状況が添えられ、押すと P90-2-1（その申込）に移る。LIAISON+ の申込も同じ形</li>
         <li class="p70-step-list__item">強制退会は理由を書いて行う。本人の意思による退会は、本人が退会の画面から行う</li>
-        <li class="p70-step-list__item">管理者（E・L）を外すとき（辞めた人など）は、P90-1 でその管理者のアカウントを強制退会（アカウントの削除）にする。種類を変えるときは、管理者のアカウントの編集の「管理者の種類」で（2026-12-21）</li>
-        <li class="p70-step-list__item">本人から個人情報の開示・訂正・削除を求められたときは、お問合わせ（P90-21）で受け、A が P90-1-1 で本人のアカウントを確かめて対応する（専用の画面は作らない＝めったにないため・2026-12-21）。本人であることは、登録のメールアドレスからの請求であることで確かめる。法令に基づく正式な請求は、専門家に相談する</li>
+        <li class="p70-step-list__item">管理者（モデレーター・LIAISON+管理者）を外すとき（辞めた人など）は、P90-1 でその管理者のアカウントを強制退会（アカウントの削除）にする。種類を変えるときは、管理者のアカウントの編集の「管理者の種類」で（2026-12-21）</li>
+        <li class="p70-step-list__item">本人から個人情報の開示・訂正・削除を求められたときは、お問合わせ（P90-21）で受け、Admin が P90-1-1 で本人のアカウントを確かめて対応する（専用の画面は作らない＝めったにないため・2026-12-21）。本人であることは、登録のメールアドレスからの請求であることで確かめる。法令に基づく正式な請求は、専門家に相談する</li>
         <li class="p70-step-list__item">LIAISON+ での購入の停止（購入者）は、「購入停止」のボタンで行う。モーダルで理由（必須）を書いて押したときに止まる（「保存する」は要らない）。本人へのメール（S-M-13・ブロックは S-U-02）は、止めたあとにボタンの下の「本人へのメール（任意）」を開いて送る（送らないこともできる）。アカウントのブロック（「アカウント」の行）も同じ形。戻すときは「購入再開」（理由は必須）。止めているあいだのことは、L13 の下の「購入停止のときに起きること」のとおり。ボタンの横に、いまの状態（利用中・購入停止中〔日付・理由〕など）が出る。出品者の LIAISON+ を外すのは P90-11-1 の「承認を取り消す」（作品の出品停止は 2026-11-29 にやめた）</li>
-        <li class="p70-step-list__item">クリエイター・ギャラリー機能の取消（ロールを外す）は、なりすましが分かったときなどのまれな操作で、A だけが P90-1-1 のロールの欄で行う。理由は必須で、外すとそのページはオーナーのいないページになる（保存の前に注意が出る）。L・E からの依頼は「A への依頼」（A6）で受ける</li>
+        <li class="p70-step-list__item">クリエイター・ギャラリー機能の取消（ロールを外す）は、なりすましが分かったときなどのまれな操作で、Admin だけが P90-1-1 のロールの欄で行う。理由は必須で、外すとそのページはオーナーのいないページになる（保存の前に注意が出る）。LIAISON+管理者・モデレーターからの依頼は「Admin への依頼」（A6）で受ける</li>
       </ol>
 
       <h3 class="p70-subhead" id="a-cancel">A3 取引の強制キャンセル・作品の管理</h3>
@@ -632,7 +632,7 @@
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-13 取引管理の「取引の詳細と操作」→「事務局の操作」の「強制キャンセル」・P90-23 作品管理</dd></div>
       </div>
       <ol class="p70-step-list">
-        <li class="p70-step-list__item">強制キャンセルは、当事者と連絡がつかない・規約に反する取引・決済の不正の疑いなどのときだけ。元に戻せない。支払い済みなら購入者に全額を返金し、双方にメール（A-T-08）が届く。完了確認待ち・取引完了の取引は強制キャンセルにできない（A6 の表のとおり、返金と振込の調整・費用の請求で対応する）。L・E からの依頼は A5</li>
+        <li class="p70-step-list__item">強制キャンセルは、当事者と連絡がつかない・規約に反する取引・決済の不正の疑いなどのときだけ。元に戻せない。支払い済みなら購入者に全額を返金し、双方にメール（A-T-08）が届く。完了確認待ち・取引完了の取引は強制キャンセルにできない（A6 の表のとおり、返金と振込の調整・費用の請求で対応する）。LIAISON+管理者・モデレーターからの依頼は A5</li>
         <li class="p70-step-list__item">強制キャンセルのあと、作品の販売状態は自動では変わらない。P90-12 の作品の行の「操作 ▾」の「販売状態を変える」（販売中・要問合せ・非売品・理由は必須）か「非公開にする」で、手で決める。販売中に戻すと、順番待ちの申込者がいれば次の人の番になる。キャンセルの理由ごとの目安は下の表（相談を受けたキャンセル・返金でキャンセル済にしたときも同じ）</li>
         <li class="p70-step-list__item">作品のクローン・削除・すべての作品の非公開は P90-23 で行う（理由は必須）</li>
         <li class="p70-step-list__item">状態の訂正：当事者の誤操作（届く前に受取確認を押した など）やシステムの不具合で進んでしまった取引は、P90-13 の「取引の詳細と操作」→「状態を訂正する」で前の状態に戻す（理由は必須・双方に知らせる・その状態の期限から数え直す）。戻せる先：支払待ち→購入確定待ち／受取確認待ち→発送待ち／完了確認待ち→受取確認待ち・発送待ち（選ぶ）／取引完了→完了確認待ち（振込の前だけ）。発送待ち（支払い済みなのに未払いになる）と購入確定待ち（順番が来ると自動で入る）は戻せない</li>
@@ -655,8 +655,8 @@
         <li class="p70-step-list__item">料率と最低価格は、適用の期間ごとに設定する。展覧会の会期の初日に当たる値が、その展覧会のすべての取引に使われる。最低価格を上げるときは、会期の初日が開始日以降の展覧会で安い作品がある出品者に、自動でお知らせとメール（FE-01）が届く</li>
         <li class="p70-step-list__item">キャンペーンは「下書き」で作り、「有効」にすると実施期間から自動で始まる。実施中に変えられるのは、実施期間の終わり（延ばすだけ）と上限（上げるだけ）だけ</li>
         <li class="p70-step-list__item">実施するキャンペーンには、必ずお知らせ（ニュース）をつなぐ（P61-11 で「つなぐキャンペーン」を選ぶ）</li>
-        <li class="p70-step-list__item">上限の 80% を超えた・上限に達して止まったキャンペーンは、P90-20 のキャンペーンのタブの上に「上限に近いキャンペーンがあります」と出る（タブにも「上限 N」・メール A-C-04J も届く）。上限に達すると自動で受付を止めるので、操作は要らない。続けるときだけ A が上限を上げる（2026-12-07＝お問合わせ・報告にはしない）</li>
-        <li class="p70-step-list__item">トラブルへの対応として1人にだけ特典やクーポンを適用するときは、そのアカウントの管理者の枠で行う（理由は必須・P90-20「個別の適用」の台帳に残る。台帳は A も L も見るだけ）</li>
+        <li class="p70-step-list__item">上限の 80% を超えた・上限に達して止まったキャンペーンは、P90-20 のキャンペーンのタブの上に「上限に近いキャンペーンがあります」と出る（タブにも「上限 N」・メール A-C-04J も届く）。上限に達すると自動で受付を止めるので、操作は要らない。続けるときだけ Admin が上限を上げる（2026-12-07＝お問合わせ・報告にはしない）</li>
+        <li class="p70-step-list__item">トラブルへの対応として1人にだけ特典やクーポンを適用するときは、そのアカウントの管理者の枠で行う（理由は必須・P90-20「個別の適用」の台帳に残る。台帳は Admin も LIAISON+管理者も見るだけ）</li>
       </ol>
 
       <h3 class="p70-subhead" id="terms">A5 規約を改定する</h3>
@@ -671,22 +671,22 @@
         <li class="p70-step-list__item">発生日に、規約の新しい版を公開する。ログインのとき、同意がまだの人に同意の画面が出る（「変更のお知らせを見る」は、このお知らせにつなぐ）</li>
       </ol>
 
-      <h3 class="p70-subhead" id="a-request">A6 A への依頼に対応する</h3>
+      <h3 class="p70-subhead" id="a-request">A6 Admin への依頼に対応する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">依頼する＝L・E／対応する＝A</dd></div>
-        <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">依頼する＝P90-12（作品）・P90-13（取引の「事務局の操作」）・P90-15／P90-16（行の「その他 ▾」）・P90-21-1（お問合わせ・報告の詳細）の「A に依頼する」／対応する＝P90-25 A への依頼（P90 のメニューの「A への依頼」から・未対応の件数が出る。2026-12-07 に P90-21 のタブから独立）。結果（対応済み・見送り）は依頼した L・E には返さない（A の判断には知らせたくないことも含まれるため。依頼の状態は A が P90-25 で管理する・依頼した人に見えるのは「A に依頼済み」の印だけ）</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">依頼する＝LIAISON+管理者・モデレーター／対応する＝Admin</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">依頼する＝P90-12（作品）・P90-13（取引の「事務局の操作」）・P90-15／P90-16（行の「その他 ▾」）・P90-21-1（お問合わせ・報告の詳細）の「Admin に依頼する」／対応する＝P90-25 Admin への依頼（P90 のメニューの「Admin への依頼」から・未対応の件数が出る。2026-12-07 に P90-21 のタブから独立）。結果（対応済み・見送り）は依頼した LIAISON+管理者・モデレーターには返さない（Admin の判断には知らせたくないことも含まれるため。依頼の状態は Admin が P90-25 で管理する・依頼した人に見えるのは「Admin に依頼済み」の印だけ）</dd></div>
       </div>
       <ol class="p70-step-list">
-        <li class="p70-step-list__item">L・E は、自分ではできない操作（支払いのあとのキャンセル〔相談・申請を受けて・返金を含む〕・取引の強制キャンセル・完了後の返金・出品者への費用の請求・作品の削除・クリエイター・ギャラリー機能の取消・アカウントのブロック）を、対象の画面の「A に依頼する」で頼む。依頼の種類・費用の負担（出品者の側の理由／個展なびの不具合・誤り／費用はかからない・まだ分からない）・理由とここまでの経緯を書く（すべて必須）</li>
-        <li class="p70-step-list__item">依頼すると admin@ にメール（A-O-07J）が届き、対象に「A に依頼済み」の印が付く。同じ対象に依頼中のあいだは、もう一度は依頼できない</li>
-        <li class="p70-step-list__item">A は、依頼を読んだら対象の画面（「対象を開く →」）で操作を行い、終わったら「対応済みにする」（行った内容）か「見送る」（理由）にする。どちらも理由は必須で、結果は依頼した管理者の画面（P90-21-1 の「A への依頼」）と操作の記録（P90-28「A への依頼の処理」）に残る</li>
-        <li class="p70-step-list__item">A 自身には「A に依頼する」は出ない（自分で操作する）。A は L・E のできることをすべてできる</li>
+        <li class="p70-step-list__item">LIAISON+管理者・モデレーターは、自分ではできない操作（支払いのあとのキャンセル〔相談・申請を受けて・返金を含む〕・取引の強制キャンセル・完了後の返金・出品者への費用の請求・作品の削除・クリエイター・ギャラリー機能の取消・アカウントのブロック）を、対象の画面の「Admin に依頼する」で頼む。依頼の種類・費用の負担（出品者の側の理由／個展なびの不具合・誤り／費用はかからない・まだ分からない）・理由とここまでの経緯を書く（すべて必須）</li>
+        <li class="p70-step-list__item">依頼すると admin@ にメール（A-O-07J）が届き、対象に「Admin に依頼済み」の印が付く。同じ対象に依頼中のあいだは、もう一度は依頼できない</li>
+        <li class="p70-step-list__item">Admin は、依頼を読んだら対象の画面（「対象を開く →」）で操作を行い、終わったら「対応済みにする」（行った内容）か「見送る」（理由）にする。どちらも理由は必須で、結果は依頼した管理者の画面（P90-21-1 の「Admin への依頼」）と操作の記録（P90-28「Admin への依頼の処理」）に残る</li>
+        <li class="p70-step-list__item">Admin 自身には「Admin に依頼する」は出ない（自分で操作する）。Admin は LIAISON+管理者・モデレーターのできることをすべてできる</li>
       </ol>
-      <p class="p70-body"><strong>問題があった取引を取り消すとき</strong>（作品の非公開のあと・2026-11-18）。L は見つける・非公開にする（取引も一時停止）・出品者に確かめる・A に依頼する、までを行い、残りは A がすべて行う（受け渡しを減らして、漏れを防ぐ）。</p>
+      <p class="p70-body"><strong>問題があった取引を取り消すとき</strong>（作品の非公開のあと・2026-11-18）。LIAISON+管理者は見つける・非公開にする（取引も一時停止）・出品者に確かめる・Admin に依頼する、までを行い、残りは Admin がすべて行う（受け渡しを減らして、漏れを防ぐ）。</p>
       <table class="p70-table">
-        <thead><tr><th>取引の状態</th><th>A がすること</th></tr></thead>
+        <thead><tr><th>取引の状態</th><th>Admin がすること</th></tr></thead>
         <tbody>
-          <tr><td>申込済（順番待ち）</td><td>依頼は要らない（L が非公開にするときに「すべてキャンセル」を選ぶ）</td></tr>
+          <tr><td>申込済（順番待ち）</td><td>依頼は要らない（LIAISON+管理者が非公開にするときに「すべてキャンセル」を選ぶ）</td></tr>
           <tr><td>購入確定待ち・支払待ち</td><td>強制キャンセルだけ（お金はまだ動いていない）</td></tr>
           <tr><td>発送待ち（支払い済み）</td><td>強制キャンセルと、購入者への全額の返金</td></tr>
           <tr><td>受取確認待ち（発送済み）</td><td>購入者に返送をお願いし、出品者に届いたことを確かめてから、強制キャンセルと返金</td></tr>
@@ -695,7 +695,7 @@
       </table>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">費用の負担は2つだけ：出品者の側の理由（出品者が負担＝振込の調整・費用の請求）／個展なびの不具合・誤り（個展なびが負担）</li>
-        <li class="p70-step-list__item">クーポンを戻すか、作品を削除するかも A が決める。問題がなかったときは、L が作品を公開に戻せば、一時停止も解けて取引が続く（依頼は要らない）</li>
+        <li class="p70-step-list__item">クーポンを戻すか、作品を削除するかも Admin が決める。問題がなかったときは、LIAISON+管理者が作品を公開に戻せば、一時停止も解けて取引が続く（依頼は要らない）</li>
       </ol>
 
       <h3 class="p70-subhead" id="a-texts">A7 お知らせ・メール・文言・よくある質問を直す</h3>
@@ -717,7 +717,7 @@
       </div>
       <ol class="p70-step-list">
         <li class="p70-step-list__item">メールは3つ：<strong>手動</strong>（事務局が管理の画面で選んで送る・番号は S-）／<strong>自動</strong>（システムの出来事で送る・番号は A-、事務局あては末尾に J）／<strong>公開時に自動</strong>（ニュースの公開など）。番号は「送り方-系統-番号」（例：A-T-08＝自動・取引・08）</li>
-        <li class="p70-step-list__item">手動のテンプレートは「使用画面」と「使う操作」で、どこで選べるかが決まる。使う操作を選ぶと、その操作のメールの選択肢に並び、E・L も選べる。決めないときは、A が「ほかのテンプレートを番号で選ぶ」で使う。機能申込の審査（P90-2-1・P90-11-1）は、理由の選択（確認のお願い・取消）がそのままテンプレートの選択になる</li>
+        <li class="p70-step-list__item">手動のテンプレートは「使用画面」と「使う操作」で、どこで選べるかが決まる。使う操作を選ぶと、その操作のメールの選択肢に並び、モデレーター・LIAISON+管理者も選べる。決めないときは、Admin が「ほかのテンプレートを番号で選ぶ」で使う。機能申込の審査（P90-2-1・P90-11-1）は、理由の選択（確認のお願い・取消）がそのままテンプレートの選択になる</li>
         <li class="p70-step-list__item">識別キーは自動で付き、あとから変えない（画面が、どのテンプレートかを見分けるため）</li>
         <li class="p70-step-list__item">分け方の決まり：本文の組み立ては同じで言葉が1つ変わるだけ（例：クリエイター機能／ギャラリー機能）なら、差し込み（{{roleName}} など）で1つにする。中身が変わる（例：新規作成とリンク付け、理由ごとの説明）なら、テンプレートを分ける</li>
         <li class="p70-step-list__item">差し込み（{{…}}）の名前は変えない。取引の状態の名前・期限の呼び方・ページの呼び方は画面と同じ言葉にする。末尾の共通のフッター（{{commonFooter}}）は自動で付くので書かない</li>
@@ -750,8 +750,8 @@
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">Stripe の管理画面（P90-10 の「Stripe の管理画面へ →」・P90-13 の「Stripe で開く ↗」・P90-15 の「Stripe で見る →」）</dd></div>
       </div>
       <ol class="p70-step-list">
-        <li class="p70-step-list__item">Stripe の管理画面にログインするのは A だけ。返金・出品者の連携の状態・決済の失敗は、L が個展なびの画面で扱える（Stripe の管理画面を開かない）</li>
-        <li class="p70-step-list__item">支払いの異議：L が P90-13 に残した材料を確かめ、Stripe の管理画面で回答（証拠の提出）する。回答したら、P90-13 で「Stripe で回答済みにする」を押す。結果が届くと対応待ちから外れる</li>
+        <li class="p70-step-list__item">Stripe の管理画面にログインするのは Admin だけ。返金・出品者の連携の状態・決済の失敗は、LIAISON+管理者が個展なびの画面で扱える（Stripe の管理画面を開かない）</li>
+        <li class="p70-step-list__item">支払いの異議：LIAISON+管理者が P90-13 に残した材料を確かめ、Stripe の管理画面で回答（証拠の提出）する。回答したら、P90-13 で「Stripe で回答済みにする」を押す。結果が届くと対応待ちから外れる</li>
         <li class="p70-step-list__item">返金・振込などを Stripe の管理画面で直接行わない（個展なびの記録と食い違い、だれが行ったかが操作の記録に残らないため）。個展なびの画面でできないことが起きたときは、Stripe の管理画面で行い、何をしたかをお問合わせ・報告と P90-13 の取引メッセージの記録に残す</li>
       </ol>
 
@@ -776,14 +776,14 @@
       <ol class="p70-step-list">
         <li class="p70-step-list__item">越えない決まり①：取引の状態を、お金の事実と食い違わせない（支払い済みの取引を未払いに戻さない）。お金の問題は、状態の書き換えではなく、返金と振込の調整で直す</li>
         <li class="p70-step-list__item">越えない決まり②：操作には理由を書き、操作の記録に残す（あとから書き換え・削除はできない）</li>
-        <li class="p70-step-list__item">越えない決まり③：操作はほかのものを自動では動かさない。メール・作品の扱い・振込の調整は、A が決めて1つずつ行う</li>
+        <li class="p70-step-list__item">越えない決まり③：操作はほかのものを自動では動かさない。メール・作品の扱い・振込の調整は、Admin が決めて1つずつ行う</li>
         <li class="p70-step-list__item">道具で足りないときの最後の手段は Stripe の管理画面（A10）。そこで行ったことは、必ずその取引の「メモを残す」で記録する（何を・なぜ・Stripe の ID）</li>
         <li class="p70-step-list__item">同じ手動の対応が繰り返されていたら（例：強制キャンセルのあと、いつも販売中に戻している）、操作の記録（P90-28）を添えて、自動にするかを相談する</li>
       </ol>
 
       <h3 class="p70-subhead" id="a-invite">A12 招待券プレゼントを運営する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">A（2026-12-06 から A だけ。P90-31・P90-31-1 と P2-11 の招待券の欄は、E・L には出ない）</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">Admin（2026-12-06 から Admin だけ。P90-31・P90-31-1 と P2-11 の招待券の欄は、モデレーター・LIAISON+管理者には出ない）</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-31 招待券プレゼント管理・P90-31-1 招待券プレゼント・P2-11（有無とリンクだけ）</dd></div>
       </div>
       <ol class="p70-step-list">
@@ -796,7 +796,7 @@
 
       <h3 class="p70-subhead" id="a-tokusho">A13 販売事業者の情報を開示する（特定商取引法）</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">A（出品者の登録情報を見られるのは A だけ）。請求は最初から A が対応するお問合わせとして P90-21 に届く（種類の下に「A」・A にだけ見える・「担当」で「A」に絞れる）。事務局あてのメール A-F-01J は admin@ に届く</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">Admin（出品者の登録情報を見られるのは Admin だけ）。請求は最初から Admin が対応するお問合わせとして P90-21 に届く（種類の下に「A」・Admin にだけ見える・「担当」で「A」に絞れる）。事務局あてのメール A-F-01J は admin@ に届く</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P90-21-1（受付）・P90-11 → P90-11-1（出品者の本人確認の内容）・メール S-FQ-07／S-FQ-08</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">期限</dt><dd class="p70-dl__dd">受付から5営業日以内を目安に（法令は「遅滞なく」）</dd></div>
       </div>
@@ -804,21 +804,21 @@
         <li class="p70-step-list__item">請求の入口は、作品のページ（P6-2）の「特定商取引法に基づく表記」から開いた P70-6 の「所在地・電話番号」の欄の「《作品名》の販売事業者の情報の開示を請求する →」だけ（ログインが必要）。作品と出品者が付いた状態で、お問合わせ（P60-11）の種類「販売事業者の情報の開示（特定商取引法）」として届く（種類の一覧には出さない＝だれのどの作品のことか分からない請求を受けない）。購入したあとの人も、取引ワークスペースから作品のページへたどれる</li>
         <li class="p70-step-list__item">②の「出品者の登録情報を見る」から P90-11 を開き、その出品者の申込（P90-11-1）で、氏名または屋号・住所・電話番号・メールアドレスを確かめる。LIAISON+ 利用規約 第5条で、出品者は開示に同意している</li>
         <li class="p70-step-list__item">④で S-FQ-07「販売事業者の情報のご案内」を、請求した人に送る（本文の（ここに〜）に写す）。続けて、出品者に S-FQ-08「開示したことのご連絡」を送る（送るのが基本・請求した人の情報は書かない）。S-FQ-08 は、出品者のメールアドレスに宛てて送る</li>
-        <li class="p70-step-list__item">請求が作品の購入と関係ないと分かるとき（取引のつもりがなく、個人の住所を知りたいだけと読めるなど）は、送る前に A どうしで相談する。判断と理由は③の補足に残す</li>
+        <li class="p70-step-list__item">請求が作品の購入と関係ないと分かるとき（取引のつもりがなく、個人の住所を知りたいだけと読めるなど）は、送る前に Admin どうしで相談する。判断と理由は③の補足に残す</li>
       </ol>
 
       <h3 class="p70-subhead" id="a-terms">A14 規約を改定する</h3>
       <div class="p70-dl p70-dl--ja">
-        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">A</dd></div>
+        <div class="p70-dl__item"><dt class="p70-dl__dt">担当</dt><dd class="p70-dl__dd">Admin</dd></div>
         <div class="p70-dl__item"><dt class="p70-dl__dt">使う画面</dt><dd class="p70-dl__dd">P60-21 ガイドの編集（次の版の本文）→ P90-32 規約の管理（版の発行）→ P61-11 お知らせの作成（告知のニュースとメール）</dd></div>
       </div>
       <ol class="p70-step-list">
-        <li class="p70-step-list__item">利用規約・LIAISON+ 利用規約・プライバシーポリシーの本文は、ガイドの編集（P60-21）で直す（P90-32 の「新しい版を作る →」から開ける＝前の版をもとに次の版を作る・A だけ。未発行の版があるあいだは、その版の続きを版の一覧の「本文を編集する →」から）。保存した本文は「次の版の本文」になり、公開のページはまだ変わらない。管理者の欄の「変更点」に、この版で変わった点を書く（発行した版の変更点も、ここの「これまでの版の変更点」で見られる）。版は通し番号（第1版・第2版…）。発行するまでは何度保存しても番号は増えず、発行したときに番号と本文が固定される。保存したときのモーダルで番号を確かめ、「規約の管理へ」で P90-32 に戻ると、「版の一覧」の先頭に「未発行」で出る。ガイドの編集で規約を開くと、上に「編集している版」（未発行の番号）・最初の編集日と最終更新日・「現行版」・発行済みの次の版（それぞれ施行日・最初の編集日・制定日／改定日）が出る。制定日（第1版）・改定日（第2版から）＝その版を発行した日。まだ発行していない版は最終更新日（最後に保存した日）。法的な文書なので、版を発行する前に専門家に見てもらう</li>
+        <li class="p70-step-list__item">利用規約・LIAISON+ 利用規約・プライバシーポリシーの本文は、ガイドの編集（P60-21）で直す（P90-32 の「新しい版を作る →」から開ける＝前の版をもとに次の版を作る・Admin だけ。未発行の版があるあいだは、その版の続きを版の一覧の「本文を編集する →」から）。保存した本文は「次の版の本文」になり、公開のページはまだ変わらない。管理者の欄の「変更点」に、この版で変わった点を書く（発行した版の変更点も、ここの「これまでの版の変更点」で見られる）。版は通し番号（第1版・第2版…）。発行するまでは何度保存しても番号は増えず、発行したときに番号と本文が固定される。保存したときのモーダルで番号を確かめ、「規約の管理へ」で P90-32 に戻ると、「版の一覧」の先頭に「未発行」で出る。ガイドの編集で規約を開くと、上に「編集している版」（未発行の番号）・最初の編集日と最終更新日・「現行版」・発行済みの次の版（それぞれ施行日・最初の編集日・制定日／改定日）が出る。制定日（第1版）・改定日（第2版から）＝その版を発行した日。まだ発行していない版は最終更新日（最後に保存した日）。法的な文書なので、版を発行する前に専門家に見てもらう</li>
         <li class="p70-step-list__item">直し終えたら、P90-32 でその規約のタブを開き、版の一覧のその版の行の「版を発行する」を押し、開いたモーダルで施行日を入れ、変更点（ガイドの編集の管理者の欄で入れた内容が入っている）を確かめて直す。利用規約と LIAISON+ 利用規約は、ログインのときに同意を求めるかを選ぶ（内容が変わる大事な変更＝求める／言葉の直しなど＝求めない）。プライバシーポリシーは同意の画面の対象ではない</li>
         <li class="p70-step-list__item">同意を求める版は、施行日から、対象の人（利用規約＝すべてのユーザー／LIAISON+ 利用規約＝承認されている人）がログインしたときに同意の画面が出る。同意しないとログインできない（退会には進めない）。進行中の取引は取引の期限に従う</li>
         <li class="p70-step-list__item"><strong>利用者に不利な変更は、施行日の1か月以上前に、お知らせ（ニュース）とメールで知らせる必要がある</strong>（利用規約 第11条）。告知の期限＝施行日の1か月前。同意を求める版は、施行日を今日から1か月以上あとにしないと発行できない（同意を求めない版は注意だけ）</li>
         <li class="p70-step-list__item">版を発行したら、モーダルの「告知のニュースを作る →」（または P90-32 の各版の「ニュースを作る →」）で P61-11 を開く。「つなぐ規約の版」にその版が選ばれ、カテゴリ＝ニュース（固定）・対象・タイトル・本文（変更点・施行日・同意のお願い・全文へのリンク）・表示期限（施行日の1か月後）が入る。直して保存し、公開したあと同じ画面で「メールを送信する」（夜 21:00〜翌朝 8:00 は送れない）。同意を求める版は、公開日が告知の期限より後だと保存できない。1つの版につなぐニュースは1つ。P90-32 の版の一覧で、現行版と施行前の版の「詳細」に告知のニュースの状態が出る（「告知済み」＋公開日／「告知のニュース未作成」＋告知の期限／期限を過ぎると「告知の期限を過ぎています」）</li>
-        <li class="p70-step-list__item">発行の内容（施行日・同意を求めるか・変更点）は、お知らせとメールで公開する内容なので、発行したあとは直さない（変えるときは新しい版を発行し、知らせ直す）。本文の誤字などは、発行したあとも版の一覧のその版の下の「この版の本文を直す →」（P60-21 の ?ver=版）で直せる（A だけ・版の番号は変わらない）。直したことは操作の記録（P90-28「規約の版の変更」）に残り、表に「本文を直した日」が出る。施行済みの版の本文を直すと、利用者が同意した内容と変わるおそれがあるので、誤字の直しなど内容が変わらない直しにとどめる。新しい版を作るときは、ガイドの編集で次の版の本文を保存して発行する。公開のページは施行日に新しい版に替わり、それまでは「○月○日から改定されます」の帯から新しい版を見られる</li>
+        <li class="p70-step-list__item">発行の内容（施行日・同意を求めるか・変更点）は、お知らせとメールで公開する内容なので、発行したあとは直さない（変えるときは新しい版を発行し、知らせ直す）。本文の誤字などは、発行したあとも版の一覧のその版の下の「この版の本文を直す →」（P60-21 の ?ver=版）で直せる（Admin だけ・版の番号は変わらない）。直したことは操作の記録（P90-28「規約の版の変更」）に残り、表に「本文を直した日」が出る。施行済みの版の本文を直すと、利用者が同意した内容と変わるおそれがあるので、誤字の直しなど内容が変わらない直しにとどめる。新しい版を作るときは、ガイドの編集で次の版の本文を保存して発行する。公開のページは施行日に新しい版に替わり、それまでは「○月○日から改定されます」の帯から新しい版を見られる</li>
         <li class="p70-step-list__item">版を発行したことは、操作の記録（P90-28「規約の改定」）に残る。これまでの版は P90-32 の「版の一覧」で見られ、各版の下の「この版の本文を見る →」でその版の本文を開ける</li>
       </ol>
     </section>

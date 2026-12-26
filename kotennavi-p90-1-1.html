@@ -448,7 +448,7 @@
         : !/^[A-Za-z0-9_.-]+$/.test(un) ? 'ユーザー名は半角の英数字で入力してください'
         : (P901_MODE === 'new' || pw || pw2) && (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/\d/.test(pw)) ? 'パスワードは8文字以上で、英字と数字をまぜてください'
         : (P901_MODE === 'new' || pw || pw2) && pw !== pw2 ? 'パスワードと確認用のパスワードが同じではありません'
-        : !rl && !(DEMO_USER && DEMO_USER.admin === 'A' && P901_MODE === 'edit') ? '管理者の種類（E／L）を選んでください' : '';
+        : !rl && !(DEMO_USER && DEMO_USER.admin === 'A' && P901_MODE === 'edit') ? '管理者の種類（モデレーター／LIAISON+管理者）を選んでください' : '';
       if (msg) { note.textContent = msg; return; }
       note.textContent = '';
       var lvl = rl ? rl.value : 'A', label = KTN.ADMIN_LEVELS[lvl].label;
