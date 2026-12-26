@@ -10062,7 +10062,7 @@ function P902Data() {
     a7: [{ at: '2026.6.4 10:05', who: 'U-90003', what: '承認した：新規ページを作成' }],
     a8: [{ at: '2026.7.14 15:40', who: 'U-90003', what: '取り消した（申込者からの取り下げの依頼）' }]
   };
-  APPS.forEach(function (a) { if (HIST[a.id]) { a.hist = HIST[a.id]; a.handledBy = a.handledBy || { 'U-90001': '山本（admin）', 'U-90002': '鈴木（LIAISON+ 対応）', 'U-90003': '佐藤（編集・問合せ）' }[HIST[a.id][HIST[a.id].length - 1].who]; } });
+  APPS.forEach(function (a) { if (HIST[a.id]) { a.hist = HIST[a.id]; a.handledBy = a.handledBy || { 'U-90001': '山本（Admin）', 'U-90002': '鈴木（LIAISON+管理者）', 'U-90003': '佐藤（モデレーター）' }[HIST[a.id][HIST[a.id].length - 1].who]; } });
 
   /* ── 別ページ遷移をまたいだ状態同期（審査ページで保存したオーバーライドをここでマージ） ── */
   var _overrides = p902LoadOverrides();
@@ -11243,7 +11243,7 @@ function P9011Data() {
     a9: [{ at: '2026.11.27 15:05', who: 'U-90002', what: '本人確認をOKにした' }],
     a8: [{ at: '2026.7.10 13:00', who: 'U-90001', what: '確認のお願いを送った（申込者へ・' + ktnAppMail('p90-11', '本人確認書類が不鮮明') + '）' }, { at: '2026.7.16 10:20', who: 'U-90001', what: '取り消した（本人確認書類が不鮮明）' }, { at: '2026.7.16 10:25', who: 'U-90001', what: '取消のご連絡を送った（申込者へ・' + ktnAppMail('p90-11', 'mt-p9011-7') + '）' }]
   };
-  APPS.forEach(function (a) { if (HIST[a.id]) { a.hist = HIST[a.id]; a.handledBy = a.handledBy || { 'U-90001': '山本（admin）', 'U-90002': '鈴木（LIAISON+ 対応）', 'U-90003': '佐藤（編集・問合せ）' }[HIST[a.id][HIST[a.id].length - 1].who]; } });
+  APPS.forEach(function (a) { if (HIST[a.id]) { a.hist = HIST[a.id]; a.handledBy = a.handledBy || { 'U-90001': '山本（Admin）', 'U-90002': '鈴木（LIAISON+管理者）', 'U-90003': '佐藤（モデレーター）' }[HIST[a.id][HIST[a.id].length - 1].who]; } });
   var overrides = loadOverrides();
   APPS.forEach(function (a) {
     if (overrides[a.id]) { for (var k in overrides[a.id]) a[k] = overrides[a.id][k]; }
@@ -12442,7 +12442,7 @@ function ktnAppRevoke(o) {
   var old = box.parentNode.querySelector('.p902-revoke'); if (old) old.remove();
   if (a.status !== 'granted' || KTN.ADMIN_LEVELS[KTN.adminLevel()].n < KTN.ADMIN_LEVELS.A.n) return;
   var tx = o.kind === 'lp' ? (a.activeTx || 0) : 0;
-  box.insertAdjacentHTML('afterend', '<div class="p902-review-section p902-revoke"><h4 class="p902-review-section__title">承認の取消（admin）</h4>' +
+  box.insertAdjacentHTML('afterend', '<div class="p902-review-section p902-revoke"><h4 class="p902-review-section__title">承認の取消（Admin）</h4>' +
     '<p class="p902-review-section__note">承認したあとに、' + (o.kind === 'lp' ? 'LIAISON+' : o.roleName + '機能') + 'を外します（元に戻せません。使うには、新しく申し込んで審査を受け直します）。' + (o.kind === 'lp' ? '順番待ちの申込はキャンセルし、作品は公開のページに出なくなります。' : 'ページはオーナーのいないページになります。') + '</p>' +
     (tx ? '<p class="p905-delreq__block">進んでいる取引（申込済を含む）が ' + tx + ' 件あります。取引が終わるか、強制キャンセルしてから取り消せます。<a class="ktn-guide-link" href="kotennavi-p90-13.html" target="_blank" rel="noopener">取引管理で見る →</a></p>' : '') +
     '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-revoke' + (tx ? ' disabled' : '') + '>承認を取り消す</button></div>');
@@ -31885,7 +31885,7 @@ KTN.pages['p90-3'] = function () {
     var cg = /(^|\/)(creator|p3)\b|kotennavi-p3|^cr-/i.test(v) ? ['p90-7', 'クリエイター管理'] : /(^|\/)(gallery|p4)\b|kotennavi-p4|^ga-/i.test(v) ? ['p90-8', 'ギャラリー管理'] : null;
     if (!t && cg) { msg.innerHTML = 'クリエイター・ギャラリーは「' + cg[1] + '」で扱います。<a class="ktn-guide-link" href="kotennavi-' + cg[0] + '.html?nid=' + encodeURIComponent(v) + '">' + cg[1] + 'で探す →</a>'; return; }
     /* 作品の URL は作品管理（P90-23・独立）へ案内する */
-    if (!t && /(^|\/)(artwork|work|p6)\b|kotennavi-p6/.test(v)) { msg.innerHTML = KTN.adminAccess('p90-23') ? '作品は「作品管理」で扱います。<a class="ktn-guide-link" href="kotennavi-p90-23.html?nid=' + encodeURIComponent(v) + '">作品管理で探す →</a>' : (KTN.adminAccess('p90-12') ? '作品は「作品管理」（admin）で扱います。LIAISON+ に出品した作品の非公開は<a class="ktn-guide-link" href="kotennavi-p90-12.html?work=' + encodeURIComponent(v) + '">リエゾンプラスコンソールで、この作品を出品した展覧会を探す →</a>でできます。' : '作品は「作品管理」（admin）で扱います（問題報告への対応なら、お問合わせ・報告の「一時非公開にする」から）。'); return; }
+    if (!t && /(^|\/)(artwork|work|p6)\b|kotennavi-p6/.test(v)) { msg.innerHTML = KTN.adminAccess('p90-23') ? '作品は「作品管理」で扱います。<a class="ktn-guide-link" href="kotennavi-p90-23.html?nid=' + encodeURIComponent(v) + '">作品管理で探す →</a>' : (KTN.adminAccess('p90-12') ? '作品は「作品管理」（Admin）で扱います。LIAISON+ に出品した作品の非公開は<a class="ktn-guide-link" href="kotennavi-p90-12.html?work=' + encodeURIComponent(v) + '">リエゾンプラスコンソールで、この作品を出品した展覧会を探す →</a>でできます。' : '作品は「作品管理」（Admin）で扱います（問題報告への対応なら、お問合わせ・報告の「一時非公開にする」から）。'); return; }
     if (!t) { msg.textContent = '見つかりませんでした。NID・URL を確かめてください。'; return; }
     show(t.key); setNid(t.key, v);
     msg.textContent = t.label + 'のタブで探しました。';

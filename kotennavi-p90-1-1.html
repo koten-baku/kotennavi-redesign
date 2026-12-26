@@ -189,12 +189,12 @@
           <div class="p211-block__body">
             <div class="p211-field">
               <span class="p211-label">ロール<span class="ktn-req">必須</span></span>
-              <p class="p9011-fixed" id="p901AdminRoleA" hidden>admin（A）。admin の種類は、この画面では変えられません。</p>
+              <p class="p9011-fixed" id="p901AdminRoleA" hidden>Admin。Admin の種類は、この画面では変えられません。</p>
               <div class="p901-adminrole" id="p901AdminRoleOpts">
-                <label><input type="radio" name="p901AdminRole" value="E"> 編集・問合せ（E）</label>
-                <label><input type="radio" name="p901AdminRole" value="L"> LIAISON+ 対応（L）</label>
+                <label><input type="radio" name="p901AdminRole" value="E"> モデレーター</label>
+                <label><input type="radio" name="p901AdminRole" value="L"> LIAISON+管理者</label>
               </div>
-              <p class="p211-help">管理者は、ユーザーの機能（ウォッチ・購入など）は使えません。admin（A）のアカウントは、ここでは作れません。</p>
+              <p class="p211-help">管理者は、ユーザーの機能（ウォッチ・購入など）は使えません。Admin のアカウントは、ここでは作れません。</p>
             </div>
           </div>
         </div>
@@ -319,7 +319,7 @@
 
   var MODE_TITLES = { new: '管理者を新規作成', edit: 'ユーザーを編集' };   /* 2026-11-18：新規は管理者だけ（ユーザーは本人が登録する）・クローンはやめた */
   var MODE_BANNER = {
-    new:   '管理者（編集・問合せ／LIAISON+ 対応）のアカウントを作成します。作成してもメールは送りません。ログイン ID（メールアドレスかユーザー名）とパスワードは、本人に直接伝えてください。',
+    new:   '管理者（モデレーター／LIAISON+管理者）のアカウントを作成します。作成してもメールは送りません。ログイン ID（メールアドレスかユーザー名）とパスワードは、本人に直接伝えてください。',
     clone: '',
     edit:  ''
   };

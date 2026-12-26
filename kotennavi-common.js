@@ -1125,7 +1125,7 @@ function ktnRoleDef(r) {
   if (r !== 'admin' || !window.KTN || !KTN.adminLevel) return rd;
   const lv = KTN.adminLevel();
   const mark = '<span class="ktn-role-lv">' + lv + '</span>';
-  return Object.assign({}, rd, { label: '管理者-' + lv, bg: KTN_ADMIN_LV_BG[lv] || rd.bg, icon: mark, iconSm: mark });
+  return Object.assign({}, rd, { label: (KTN.ADMIN_LEVELS[lv] || {}).label || '管理者', bg: KTN_ADMIN_LV_BG[lv] || rd.bg, icon: mark, iconSm: mark });
 }
 
 /* ─── ページ→対応navアイテムのマップ ─── */
@@ -2572,7 +2572,7 @@ const PAGES = {
   'p90-24': { n: '管理者-Q&A 管理', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['Q&A 管理', null]] },
   'p90-21': { n: '管理者-お問合わせ・報告', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['お問合わせ・報告', null]] },
   'p90-13-1': { n: '管理者-対応待ちの詳細', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['取引管理', 'kotennavi-p90-13.html'], ['対応待ちの詳細', null]] },   /* 2026-12-08 新設（中身は P90-21-1 と同じ） */
-  'p90-25': { n: '管理者-A への依頼', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['A への依頼', null]] },   /* 2026-12-07 に P90-21 のタブから独立（欠番の P90-25 を使う） */
+  'p90-25': { n: '管理者-Admin への依頼', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['Admin への依頼', null]] },   /* 2026-12-07 に P90-21 のタブから独立（欠番の P90-25 を使う） */
   'p90-21-1': { n: '管理者-お問合わせ・報告の詳細', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['お問合わせ・報告', 'kotennavi-p90-21.html'], ['お問合わせ・報告の詳細', null]] },
   'p90-22': { n: '管理者-更新の記録', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['更新の記録', null]] },
   'p90-29': { n: '管理者-管理者マニュアル', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['管理者マニュアル', null]] },
@@ -4401,7 +4401,7 @@ KTN.P10_PREF_SLUGS = {
    P90 系のページごとに「使える一番下の種類」を ADMIN_PAGE に持つ（単一ソース）。{ view, edit } は「view の種類は見るだけ・edit から操作できる」。
    プロトタイプ：種類はデモバーで切り替え、sessionStorage に残す（ページを移っても同じ種類のまま）。
    本番：Drupal のロール＋権限で持ち、API でも同じ判定で止める（画面で隠すだけにしない）。 */
-KTN.ADMIN_LEVELS = { E: { n: 1, label: '編集・問合せ' }, L: { n: 2, label: 'LIAISON+ 対応' }, A: { n: 3, label: 'admin' } };
+KTN.ADMIN_LEVELS = { E: { n: 1, label: 'モデレーター' }, L: { n: 2, label: 'LIAISON+管理者' }, A: { n: 3, label: 'Admin' } };   /* 画面に出す種類の名前（2026-12-26 ユーザー判断・デモバーのボタンは「管理者-A」などのまま） */
 KTN.ADMIN_PAGE = {
   'p90': 'E', 'p90-29': 'E', 'p90-2': 'E', 'p90-2-1': 'E', 'p90-4': 'E', 'p90-5': 'E', 'p90-7': 'E', 'p90-8': 'E', 'p90-21': 'E', 'p90-21-1': 'E',
   'p90-12': 'L', 'p90-13': 'L', 'p90-13-1': 'L', 'p90-14': 'L', 'p90-15': 'L', 'p90-16': 'L', 'p90-20': { view: 'L', edit: 'A' },
