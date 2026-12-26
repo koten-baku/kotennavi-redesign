@@ -11421,6 +11421,7 @@ body.p60-page,body.p11-page{--page-accent:#005da7;--page-accent-bg:rgba(0,93,167
 .p70-head__title{font-size:2.6rem;font-weight:600;line-height:1.22;letter-spacing:-.005em;margin:0 0 12px}
 .p70-head__en{font-size:.68rem;letter-spacing:.18em;color:var(--muted);margin:0 0 30px;text-transform:uppercase}
 .p70-head__lead{font-size:.88rem;line-height:2.0;color:var(--ink);opacity:.78}
+.p70-head__lead + .p70-head__lead{margin-top:.8em}   /* リード文を2段落にするとき（2026-12-26・P60-2） */
 
 /* ── TOC：罫線中心、Cinzel + Bodoni Moda ── */
 .p70-toc{background:transparent;border:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0;padding:30px 0 28px;margin-bottom:64px}
