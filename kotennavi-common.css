@@ -11461,6 +11461,7 @@ body.p60-page,body.p11-page{--page-accent:#005da7;--page-accent-bg:rgba(0,93,167
 .p70-dl__dd{font-size:.84rem;line-height:1.95}
 /* 和文の項目名（英語ミニラベルではなく日本語の見出し語）用：Cinzel/uppercase/.6rem を解除し読みやすく */
 .p70-dl--ja .p70-dl__dt{font-family:var(--fn);font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--muted);text-transform:none;line-height:1.6}
+.p70-dl--ja .p70-dl__item{grid-template-columns:160px 1fr}   /* 和文の項目名は12字（例：作品リスト・フライヤー／クリエイター・ギャラリー）まで1行に（2026-12-26） */
 
 /* ── ステップリスト：アウトライン数字 ── */
 .p70-step-list{counter-reset:step-counter;list-style:none;padding:0;display:flex;flex-direction:column;margin:18px 0 22px;gap:14px}
