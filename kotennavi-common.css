@@ -11519,6 +11519,12 @@ body.p60-page,body.p11-page{--page-accent:#005da7;--page-accent-bg:rgba(0,93,167
 .p70-flow-diagram__item--seller{background:transparent;border:1px solid #2a5f7a}
 .p70-flow-diagram__num{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.1em;margin-top:4px}
 .p70-flow-diagram__action{font-size:.8rem;margin-top:4px}
+/* 任意のアイコン（流れの図をイラストのように見せる・2026-12-26 P60-2）。色は読み手の番＝アクター色、待ちはグレー */
+.p70-flow-diagram__icon{display:flex;justify-content:center;margin-bottom:6px;color:var(--muted)}
+.p70-flow-diagram__icon svg{width:28px;height:28px}
+.p70-flow-diagram__item--mine.p70-flow-diagram__item--seller .p70-flow-diagram__icon{color:#2a5f7a}
+.p70-flow-diagram__item--mine.p70-flow-diagram__item--buyer .p70-flow-diagram__icon{color:var(--actor-buyer)}
+.p70-flow-diagram__item:has(.p70-flow-diagram__icon){min-width:96px;padding:12px 10px}
 .p70-flow-diagram__end{background:transparent;border:1px solid #b87c10;border-radius:0;padding:8px 14px}
 /* 要操作ステップ（このガイドの読者が操作するステップ）＝アクター色で塗り強調。待ちステップはグレーに退かせる */
 .p70-flow-diagram__item--mine.p70-flow-diagram__item--buyer{background:rgba(26,74,136,.12);border-width:1.5px}
