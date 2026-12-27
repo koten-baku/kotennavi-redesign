@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -291,7 +291,7 @@
           </div>
           <p class="p70-body"><a class="ktn-guide-link" href="./kotennavi-p70.html">LIAISON・LIAISON+ について詳しく →</a></p>
 
-          <!-- スマホでの取引の通知（2026-10-09・PWA）。LIAISON+ は会期中に早めの対応が要る場面があるため、利用申請の前に受け取り方を伝える。詳細は P60-17 -->
+          <!-- スマホでの取引の通知（2026.10.09・PWA）。LIAISON+ は会期中に早めの対応が要る場面があるため、利用申請の前に受け取り方を伝える。詳細は P60-17 -->
           <h3 class="p70-subhead">スマホで取引の通知を受け取るには</h3>
           <p class="p70-body">LIAISON+ では、購入の確定・作品の発送など、<strong>あなたの対応が必要になったとき</strong>にお知らせします。会期中は、会場で作品が売れたときの「会場売約済」の操作など、早めの対応が必要な場面があります。</p>
           <div class="p70-dl p70-dl--ja">
@@ -488,7 +488,7 @@
                 <div class="p114-identity-readout__row"><dt id="p114IdLabel2">住所</dt><dd id="p114IdVal2">—</dd></div>
                 <div class="p114-identity-readout__row"><dt id="p114IdLabel3">電話番号</dt><dd id="p114IdVal3">—</dd></div>
               </dl>
-              <!-- 番地・建物名（2026-11-16 ユーザー指示）：クリエイター機能の申込では郵便番号だけを入れてもらっている（住所は都道府県〜町名まで）。
+              <!-- 番地・建物名（2026.11.16 ユーザー指示）：クリエイター機能の申込では郵便番号だけを入れてもらっている（住所は都道府県〜町名まで）。
                    作品の販売では特定商取引法の表示と本人確認のために番地・建物名までの住所が要るので、ここでお願いする。入れた内容はクリエイター基本情報にも保存する -->
               <div class="p211-field" style="margin-top:14px">
                 <label class="p211-label" for="p114IdAddrRest">番地・建物名<span class="ktn-req">必須</span></label>
@@ -790,7 +790,7 @@ var p114CurrentMode = 'form';
 /* 申込者ストリップ（ktn-mgmt-context・p3-11型）のロール別表示データ */
 var P114_CTX = {
   creator: { media: 'ktn-mgmt-context__media--creator', bg: 'linear-gradient(135deg,#7ab4cc,#4a8099)', char: 'T', badgeCls: 'cb-creator', badgeLabel: 'CREATOR', name: '田中 透',          meta: '絵画・現代美術 · 東京', href: 'kotennavi-p3.html', view: 'クリエイターページへ →',
-    id: [['本名','田中 透(タナカ トオル)'],['住所','〒150-0001 東京都渋谷区神宮前'],['電話番号','090-1234-5678']],   /* 生年月日は保存しないので、ここには出さない（利用申請のたびに入力・2026-12-25） */
+    id: [['本名','田中 透(タナカ トオル)'],['住所','〒150-0001 東京都渋谷区神宮前'],['電話番号','090-1234-5678']],   /* 生年月日は保存しないので、ここには出さない（利用申請のたびに入力・2026.12.25） */
     editHref: 'kotennavi-p3-11.html', term: 'クリエイター基本情報' },
   gallery: { media: 'ktn-mgmt-context__media--gallery', bg: 'linear-gradient(135deg,#d8bfa4,#a8794f)', char: 'G', badgeCls: 'cb-gallery', badgeLabel: 'GALLERY', name: 'Gallery SOIL 渋谷', meta: '現代美術 · 渋谷',      href: 'kotennavi-p4.html', view: 'ギャラリーページへ →' }
   /* gallery は責任者情報を読み取り専用で引き継がず、申込のたびに .p114-gallery-section 内のフォームへ都度入力する（ご担当者と責任者が別人の場合があるため。2026-07-26確定） */
@@ -879,7 +879,7 @@ var P114_STEP_CFG = {
   form:          ['seller', 'future', 'future', 'future'],
   pending:       ['done',   'seller', 'future', 'future'],
   step2:         ['done',   'done',   'seller', 'future'],
-  stripePending: ['done',   'done',   'seller', 'future'],   /* Stripe の審査中は「口座・Stripe」が今の段（2026-12-01 ユーザー指摘＝前は口座・Stripe に✓が付いていた） */
+  stripePending: ['done',   'done',   'seller', 'future'],   /* Stripe の審査中は「口座・Stripe」が今の段（2026.12.01 ユーザー指摘＝前は口座・Stripe に✓が付いていた） */
   approved:      ['done',   'done',   'done',   'done'],
   cancelled:     ['done',   'future', 'future', 'future']
 };
@@ -949,7 +949,7 @@ function setDemoMode(mode) {
     document.getElementById(id).classList.remove('on');
   });
   document.getElementById('dbar' + mode.charAt(0).toUpperCase() + mode.slice(1)).classList.add('on');
-  if (window.p114Flow) p114Flow.render();   /* 取消の中身（本人の取り下げ・再申請）（2026-11-23） */
+  if (window.p114Flow) p114Flow.render();   /* 取消の中身（本人の取り下げ・再申請）（2026.11.23） */
 }
 
 function p114UpdateSubmit() {

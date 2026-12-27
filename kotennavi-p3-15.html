@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -120,7 +120,7 @@
   <span class="dbar-sep" style="margin-left:12px">通信：</span>
   <button class="dbtn on" data-offline-demo-btn="on" onclick="ktnDemoOffline(false)">オンライン</button>
   <button class="dbtn" data-offline-demo-btn="off" onclick="ktnDemoOffline(true)">オフライン</button>
-  <!-- 展覧会ごとの特典の行を確かめる（2026-10-21）：はじめて割の適用中／なし × 記念の割引のなし／実施中 -->
+  <!-- 展覧会ごとの特典の行を確かめる（2026.10.21）：はじめて割の適用中／なし × 記念の割引のなし／実施中 -->
   <span class="dbar-sep" style="margin-left:12px">はじめて割：</span>
   <button class="dbtn on" data-terms-demo="seller" onclick="ktnTermsDemo('seller','active',this)">適用中(対象の展覧会が決定)</button>
   <button class="dbtn" data-terms-demo="seller" onclick="ktnTermsDemo('seller','waiting',this)">対象になる予定(会期の前)</button>
@@ -265,7 +265,7 @@
         <!-- ══ Tab 1: 取引中 ══ -->
         <div class="p315-tab-panel" id="p315-panel-active" role="tabpanel">
 
-          <!-- 要対応の説明（一覧では件数の帯・絞り込みを置かない＝展覧会ごとの「要対応」の数を見てコンソールを開く・2026-11-05） -->
+          <!-- 要対応の説明（一覧では件数の帯・絞り込みを置かない＝展覧会ごとの「要対応」の数を見てコンソールを開く・2026.11.05） -->
           <div class="p315-urgent-note">
             <p class="p315-urgent-note__text"><span class="p315-ws-badge p315-ws-badge--alert">要対応</span>は、あなたが操作する番になった取引です(購入の確定・発送・取引完了の確認)。それぞれ期限があるので、展覧会の「コンソールを開く →」から早めに対応してください。</p>
             <div class="ktn-pwa-line" data-pwa-card>

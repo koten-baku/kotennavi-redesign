@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -125,8 +125,8 @@
     <!-- メインコンテンツ -->
     <div class="ktn-content">
 
-      <!-- 親エンティティ文脈ストリップ（identity strip・試作 2026-07-09） -->
-      <!-- 新規・クローン（管理者が P90-7 から ?mode=new｜clone で開く・2026-11-02） -->
+      <!-- 親エンティティ文脈ストリップ（identity strip・試作 2026.07.09） -->
+      <!-- 新規・クローン（管理者が P90-7 から ?mode=new｜clone で開く・2026.11.02） -->
       <div class="p211-mode-banner" id="ktnPageModeBanner" hidden><span class="p211-mode-banner__icon">ℹ️</span><div class="p211-mode-banner__text" id="ktnPageModeText"></div></div>
 
       <div class="ktn-mgmt-context">
@@ -366,7 +366,7 @@
             </div>
 
 
-            <!-- 住所（2026-11-16 ユーザー指示）：郵便番号から都道府県・市区町村・町名が自動で入る。番地・建物名は任意（LIAISON+ を使うときは必須＝P11-4 でお願いする） -->
+            <!-- 住所（2026.11.16 ユーザー指示）：郵便番号から都道府県・市区町村・町名が自動で入る。番地・建物名は任意（LIAISON+ を使うときは必須＝P11-4 でお願いする） -->
             <div class="p211-field ktn-zip">
               <label class="p211-label" for="p311Zip">郵便番号<span class="ktn-req">必須</span></label>
               <input class="p211-input" id="p311Zip" type="text" value="150-0001" inputmode="numeric" maxlength="8" style="max-width:180px">
@@ -408,7 +408,7 @@
               <a class="ktn-guide-link" href="./kotennavi-p11-4.html">LIAISON+ の利用を申請する →</a>
             </div>
 
-            <!-- LIAISON+ 取消（事務局の取消・デモ：dbarLpCancelled・2026-12-02）。改めて申し込める＝P11-4 の取消の帯の「改めて申し込む」へ。
+            <!-- LIAISON+ 取消（事務局の取消・デモ：dbarLpCancelled・2026.12.02）。改めて申し込める＝P11-4 の取消の帯の「改めて申し込む」へ。
                  事務局が「再申込を受け付けない」を選んだとき（P11-4 のデモバー「再申込：受け付けない」）は、お問合わせの案内だけ。本人の取り下げは未申請と同じ（最初から申し込む） -->
             <div id="p311LpCancelled" hidden>
               <div class="p114-privacy-note">
@@ -434,7 +434,7 @@
                 <span>LIAISON+（作品販売）の本人確認は承認済みです。上記「本人確認情報」がそのまま責任者情報として使用されます。内容に変更があった場合は、上記を直接更新してください（再申請の必要はありません）。</span>
               </div>
               <dl class="p114-identity-readout">
-                <div class="p114-identity-readout__row"><dt>最終承認日</dt><dd>2026-05-12</dd></div>
+                <div class="p114-identity-readout__row"><dt>最終承認日</dt><dd>2026.05.12</dd></div>
               </dl>
 
               <div class="p211-field" style="margin-top:16px">
@@ -464,7 +464,7 @@
           </div>
         </div>
 
-        <!-- キャンペーンの適用状況（管理者のみ・.ktn-admin-note なので syncAdminNote が切替。中身は pages.js KTN.CAMPAIGN が描く・2026-10-11） -->
+        <!-- キャンペーンの適用状況（管理者のみ・.ktn-admin-note なので syncAdminNote が切替。中身は pages.js KTN.CAMPAIGN が描く・2026.10.11） -->
         <!-- 新規・クローンのときだけ（オーナー・複製元・ページの公開） -->
         <div class="p211-block" data-new-only hidden>
           <div class="p211-block__head"><h3 class="p211-block__title">オーナー <span class="p211-block__title-en">OWNER</span></h3></div>
@@ -504,10 +504,10 @@
             <span class="ktn-admin-note__title">管理者コメント</span>
           </div>
           <p class="ktn-admin-note__desc">管理上の対応履歴・申し送りを記録します。管理者のみが閲覧できます。</p>
-          <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p311AdminComment" placeholder="例：2026-07-20 本人確認書類を確認・承認。"></textarea>
+          <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p311AdminComment" placeholder="例：2026.07.20 本人確認書類を確認・承認。"></textarea>
         </div>
 
-        <!-- 公開の状態と削除（管理者・編集のときだけ。common.js ktnAdminOps が描く。削除の決まりは P90-7・P90-8 の一覧と同じ KTN.CM_CFG から＝A だけ・LIAISON+ の状態の確かめ・2026-12-18） -->
+        <!-- 公開の状態と削除（管理者・編集のときだけ。common.js ktnAdminOps が描く。削除の決まりは P90-7・P90-8 の一覧と同じ KTN.CM_CFG から＝A だけ・LIAISON+ の状態の確かめ・2026.12.18） -->
         <div class="ktn-admin-note ktn-admin-ops" data-admin-ops="クリエイター" data-kind="クリエイターのページ" data-audit-type="creator" data-name="田中 透" data-nid="CR-1042" data-status="public" data-cm="creator" data-cm-row="cr1" data-back="kotennavi-p90-7.html" hidden></div>
 
         <!-- 送信バー -->
@@ -532,7 +532,7 @@
 <script src="kotennavi-common.js"></script>
 <script src="kotennavi-pages.js"></script>
 <script>KTN.init({ page: 'p3-11', role: 'creator' });
-KTN.bindZip(document.getElementById('p311Zip'), document.getElementById('p311Pref'), document.getElementById('p311City'), document.getElementById('p311ZipNote'));   /* 郵便番号から都道府県・市区町村・町名（2026-11-16） */</script>
+KTN.bindZip(document.getElementById('p311Zip'), document.getElementById('p311Pref'), document.getElementById('p311City'), document.getElementById('p311ZipNote'));   /* 郵便番号から都道府県・市区町村・町名（2026.11.16） */</script>
 <script>
 /* ── リエゾンプラス本人確認状況ブロック：未申請／審査中／承認済デモ切替 ── */
 function setLpMode(mode) {
@@ -543,7 +543,7 @@ function setLpMode(mode) {
   document.getElementById('p311LpCancelled').hidden = !isCan;
   document.getElementById('dbarLpCancelled').classList.toggle('on', mode === 'cancelled');
   document.getElementById('dbarLpCancelledNo').classList.toggle('on', mode === 'cancelledNo');
-  if (isCan) {   /* 事務局の取消は2つ：再申込できる／再申込を受け付けない（デモバーで切り替え・2026-12-02）。受け付けないときは申込のフォームへのリンクを出さない */
+  if (isCan) {   /* 事務局の取消は2つ：再申込できる／再申込を受け付けない（デモバーで切り替え・2026.12.02）。受け付けないときは申込のフォームへのリンクを出さない */
     var no = mode === 'cancelledNo';
     try { sessionStorage.setItem('ktnApplyCancel:p11-4', JSON.stringify({ by: 'office', no: no })); } catch (e) {}   /* P11-4 を開いたときも同じ取消になる */
     var box = document.getElementById('p311LpCancelled');

@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -119,11 +119,11 @@
           <a class="ktn-action-btn ktn-mgmt-new__btn" href="./kotennavi-p2-11.html?mode=new">新規展覧会を作成 →</a>
         </div>
 
-        <!-- タブ：確認待ち（旧「未確認」）／削除の依頼／未公開（確認済み・公開待ち）／下書き（2026-10-29 ユーザー指示・旧「状態」の絞り込みの代わり。2026-11-17 に旧「未公開」を下書きと未公開に分けた。行の切り替えは pages.js KTN.pages['p90-5']） -->
+        <!-- タブ：確認待ち（旧「未確認」）／削除の依頼／未公開（確認済み・公開待ち）／下書き（2026.10.29 ユーザー指示・旧「状態」の絞り込みの代わり。2026.11.17 に旧「未公開」を下書きと未公開に分けた。行の切り替えは pages.js KTN.pages['p90-5']） -->
         <div class="p902-tab-nav" role="tablist">
-          <!-- 並び（2026-11-17 ユーザー指示）：確認待ち（旧「未確認」）→ 削除の依頼 → 未公開 → 下書き -->
+          <!-- 並び（2026.11.17 ユーザー指示）：確認待ち（旧「未確認」）→ 削除の依頼 → 未公開 → 下書き -->
           <button type="button" class="p902-tab-btn is-active" role="tab" data-tab="review" aria-selected="true">確認待ち <span class="ktn-count ktn-count--pill is-idle"></span></button>
-          <!-- 削除の依頼（確認済の展覧会のオーナーが P2-11 から送ったもの・2026-11-04） -->
+          <!-- 削除の依頼（確認済の展覧会のオーナーが P2-11 から送ったもの・2026.11.04） -->
           <button type="button" class="p902-tab-btn" role="tab" data-tab="delreq" aria-selected="false">削除の依頼 <span class="ktn-count ktn-count--pill is-idle"></span></button>
           <button type="button" class="p902-tab-btn" role="tab" data-tab="unpub" aria-selected="false">未公開 <span class="ktn-count ktn-count--pill is-idle"></span></button>
           <button type="button" class="p902-tab-btn" role="tab" data-tab="draft" aria-selected="false">下書き <span class="ktn-count ktn-count--pill is-idle"></span></button>
@@ -150,7 +150,7 @@
               </tr>
             </thead>
             <tbody>
-              <!-- 列（2026-10-29 ユーザー指示）：展覧会名（展覧会のページへのリンク）・投稿者（名前・ロール・UID）・日付（未確認＝確認依頼の日／未公開＝最後に保存した日。公開日の指定があれば2段目に）。投稿者がクリエイター・ギャラリーなら名前をそのページへのリンクに。
+              <!-- 列（2026.10.29 ユーザー指示）：展覧会名（展覧会のページへのリンク）・投稿者（名前・ロール・UID）・日付（未確認＝確認依頼の日／未公開＝最後に保存した日。公開日の指定があれば2段目に）。投稿者がクリエイター・ギャラリーなら名前をそのページへのリンクに。
                    旧「クリエイター・ギャラリー名」「会場」の列はやめた。データはデモの値 -->
               <tr data-nid="198660">
                 <td data-label="展覧会名"><a class="p90cm-title" href="./kotennavi-p2.html" target="_blank" rel="noopener">田中透 個展「新作連作」</a></td>
@@ -217,7 +217,7 @@
                   </div>
                 </td>
               </tr>
-              <!-- 確認済み・公開日の前（公開待ち）：会期は決まっていて、事務局の確認も済んでいるが、公開日の指定がまだ来ていない（2026-10-30 ユーザー指示の見本）。未公開のタブに出る -->
+              <!-- 確認済み・公開日の前（公開待ち）：会期は決まっていて、事務局の確認も済んでいるが、公開日の指定がまだ来ていない（2026.10.30 ユーザー指示の見本）。未公開のタブに出る -->
               <tr data-nid="198663">
                 <td data-label="展覧会名"><a class="p90cm-title" href="./kotennavi-p2.html" target="_blank" rel="noopener">色彩の対話 — 現代絵画グループ展</a></td>
                 <td data-label="会期">2026.11.20 〜 2026.12.10</td>
@@ -238,10 +238,10 @@
         <!-- 削除の依頼（タブ「削除の依頼」・中身は pages.js KTN.pages['p90-5']） -->
         <div class="p905-delreq" id="p905DelReq" hidden></div>
 
-        <!-- 管理者の処理結果（2026-12-08 に「処理した依頼」から改名・削除の依頼のタブの下・直近30日・2026-11-17・中身は pages.js KTN.pages['p90-5']） -->
+        <!-- 管理者の処理結果（2026.12.08 に「処理した依頼」から改名・削除の依頼のタブの下・直近30日・2026.11.17・中身は pages.js KTN.pages['p90-5']） -->
         <div class="p905-ownerdel" id="p905DelDone" hidden></div>
 
-        <!-- オーナーが確認前に削除した展覧会（削除の依頼のタブの下〔同じ日に確認待ちのタブから移した〕・直近30日・2026-11-17・中身は pages.js KTN.pages['p90-5']） -->
+        <!-- オーナーが確認前に削除した展覧会（削除の依頼のタブの下〔同じ日に確認待ちのタブから移した〕・直近30日・2026.11.17・中身は pages.js KTN.pages['p90-5']） -->
         <div class="p905-ownerdel" id="p905OwnerDel" hidden></div>
 
         <!-- ゼロ状態 -->

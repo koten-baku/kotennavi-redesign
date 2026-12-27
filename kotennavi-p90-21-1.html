@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -119,7 +119,7 @@
           <p class="p902-review-head__meta" id="p9021Meta"></p>
         </div>
 
-        <!-- 対応の手順（2026-12-18・ユーザー指示＝順番だけを決め、中身は人が選ぶ。足りないものは自分で足す・すべて履歴に残り、あとで戻せる）
+        <!-- 対応の手順（2026.12.18・ユーザー指示＝順番だけを決め、中身は人が選ぶ。足りないものは自分で足す・すべて履歴に残り、あとで戻せる）
              ① 内容を見る → ② 該当ページを開いて確かめる → ③ 対応する（必要なときだけ）→ ④ 依頼主に知らせる。段の済み／戻すは pages.js KTN.pages['p90-21-1'] -->
         <p class="p902-review-section__note">対応した管理者：<span id="p9021Handlers"></span>(操作した管理者を自動で記録します)</p>
 
@@ -129,13 +129,13 @@
           <div class="p9021-step__body"><div id="p9021Body"></div></div>
         </section>
 
-        <!-- ② 該当ページで対応する（開いた画面で、確かめ・直す＝この画面に対象ごとの操作を置かない。開いた画面での操作は ③ に自動で残る・2026-12-21 に ②「開いて確かめる」と ③「対応する」をまとめた） -->
+        <!-- ② 該当ページで対応する（開いた画面で、確かめ・直す＝この画面に対象ごとの操作を置かない。開いた画面での操作は ③ に自動で残る・2026.12.21 に ②「開いて確かめる」と ③「対応する」をまとめた） -->
         <section class="p9021-step" id="p9021Step2" data-step="2">
           <div class="p9021-step__head"><span class="p9021-step__num">2</span><h4 class="p9021-step__title">該当ページで対応する</h4></div>
           <div class="p9021-step__body">
             <div class="p9021-target" id="p9021Target"></div>
             <p class="p902-review-section__note">開いた画面での操作は、③に自動で記録されます。<span id="p9021AreqHint">自分ではできない操作や、担当が違うと思うものは、「Admin に依頼する」から Admin に依頼してください。</span></p>
-            <!-- A への依頼（L・E が、自分ではできない操作を A に頼む・A には出さない・2026-11-18） -->
+            <!-- A への依頼（L・E が、自分ではできない操作を A に頼む・A には出さない・2026.11.18） -->
             <div class="p9021-areq" id="p9021AreqBlock" hidden>
               <p class="p902-review-section__note">取引の強制キャンセル・完了後の返金・作品の削除・ロールの取消など(admin@ にメールが届きます)。</p>
               <div id="p9021AreqState"></div>
@@ -144,7 +144,7 @@
           </div>
         </section>
 
-        <!-- ③ 操作の記録（②で開いた画面での操作が自動で残る＋補足を書く／対応が要らないときは理由・2026-12-21） -->
+        <!-- ③ 操作の記録（②で開いた画面での操作が自動で残る＋補足を書く／対応が要らないときは理由・2026.12.21） -->
         <section class="p9021-step" id="p9021Step3" data-step="3">
           <div class="p9021-step__head"><span class="p9021-step__num">3</span><h4 class="p9021-step__title">操作の記録</h4><span class="p9021-step__state" data-step-state></span></div>
           <div class="p9021-step__body">
@@ -156,7 +156,7 @@
           </div>
         </section>
 
-        <!-- ④ 送ってきた人に返信する（P90-9 のテンプレートから。白紙から書けるのは A だけ。掲載者へのお知らせは ② で開いた画面から＝送る相手が違う・2026-12-21） -->
+        <!-- ④ 送ってきた人に返信する（P90-9 のテンプレートから。白紙から書けるのは A だけ。掲載者へのお知らせは ② で開いた画面から＝送る相手が違う・2026.12.21） -->
         <section class="p9021-step" id="p9021Step4" data-step="4">
           <div class="p9021-step__head"><span class="p9021-step__num">4</span><h4 class="p9021-step__title">送ってきた人に返信する</h4><span class="p9021-step__state" data-step-state></span></div>
           <div class="p9021-step__body">

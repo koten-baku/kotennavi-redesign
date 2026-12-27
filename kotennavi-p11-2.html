@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -332,7 +332,7 @@
               </div>
             </div>
 
-            <!-- 住所は郵便番号だけ（2026-11-16 ユーザー指示）。都道府県・市区町村・町名は郵便番号から自動で入る（読み取り専用）。番地・建物名は LIAISON+ の利用申請（P11-4）でお願いする。
+            <!-- 住所は郵便番号だけ（2026.11.16 ユーザー指示）。都道府県・市区町村・町名は郵便番号から自動で入る（読み取り専用）。番地・建物名は LIAISON+ の利用申請（P11-4）でお願いする。
                  3つの欄を1つの必須の項目にまとめる＝郵便番号から住所が見つからないと送れない -->
             <div class="p211-field ktn-zip" style="margin-top:12px">
               <label class="p211-label" for="p112Zip">郵便番号<span class="ktn-req">必須</span></label>
@@ -582,7 +582,7 @@ function setDemoMode(mode) {
     document.getElementById(id).classList.remove('on');
   });
   document.getElementById('dbar' + mode.charAt(0).toUpperCase() + mode.slice(1)).classList.add('on');
-  if (window.p112Flow) p112Flow.render();   /* 取消の中身（本人の取り下げ・再申込）（2026-11-23） */
+  if (window.p112Flow) p112Flow.render();   /* 取消の中身（本人の取り下げ・再申込）（2026.11.23） */
 }
 
 function p112ToggleAgent() {

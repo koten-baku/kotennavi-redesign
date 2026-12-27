@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -90,7 +90,7 @@
   <main class="ktn-main" id="ktnMain">
     <div class="ktn-content">
 
-      <!-- ガイドの編集（2026-11-01 新設・handoff 追174-378）。P60 系・P70 系のガイドを ?page=p70-2 のように選んで直す。
+      <!-- ガイドの編集（2026.11.01 新設・handoff 追174-378）。P60 系・P70 系のガイドを ?page=p70-2 のように選んで直す。
            前工程ではこの画面（個展なびの見た目のブロック編集）で作り、Drupal の標準の管理画面にするかは後工程が決める。中身は pages.js KTN.pages['p60-21'] -->
       <div class="ktn-mgmt-context" id="p6021Context">
         <div class="ktn-mgmt-context__media ktn-mgmt-context__media--content" aria-hidden="true"></div>
@@ -106,7 +106,7 @@
         <div class="ktn-mgmt-head">
           <h2 class="ktn-mgmt-head__title">ガイドの編集</h2>
           <p class="ktn-mgmt-head__en">GUIDE EDIT</p>
-          <!-- 書き方（2026-12-22 ユーザー指示＝Markdown と同じかが分からない） -->
+          <!-- 書き方（2026.12.22 ユーザー指示＝Markdown と同じかが分からない） -->
           <p class="ktn-mgmt-head__desc">本文はブロック(見出し・本文・注意の囲み・表・手順の図・よくある質問・画像)を並べて作ります。Markdown ではないので、<code>**太字**</code>・<code>[リンク](URL)</code>・<code>- 箇条書き</code> などの記号は、そのまま文字として出ます。</p>
           <ul class="p6021-howto">
             <li><strong>本文</strong>：改行は、そのまま改行として出ます。</li>
@@ -117,7 +117,7 @@
           </ul>
         </div>
 
-        <!-- 規約のページを開いたときの版（編集している版・現行版・発行済みの次の版・2026-12-21） -->
+        <!-- 規約のページを開いたときの版（編集している版・現行版・発行済みの次の版・2026.12.21） -->
         <div class="ktn-admin-note" id="p6021Ver" hidden></div>
 
         <div class="p211-block">
@@ -157,7 +157,7 @@
           </div>
         </div>
 
-        <!-- 規約のページの管理者の欄：変更点（次の版）と、これまでの版の変更点（2026-12-22） -->
+        <!-- 規約のページの管理者の欄：変更点（次の版）と、これまでの版の変更点（2026.12.22） -->
         <div class="ktn-admin-note" id="p6021Change" hidden>
           <div class="ktn-admin-note__head"><span class="ktn-admin-note__badge">Admin</span><span class="ktn-admin-note__title">変更点</span></div>
           <p class="ktn-admin-note__desc">この版で変わった点を書きます。版を発行するときに、規約の管理の「変更点」に入ります(そこで直せます)。お知らせの下書きにも使います。</p>
@@ -169,7 +169,7 @@
         <div class="ktn-admin-note" id="p6021AdminNote" hidden>
           <div class="ktn-admin-note__head"><span class="ktn-admin-note__badge">Admin</span><span class="ktn-admin-note__title">管理者コメント</span></div>
           <p class="ktn-admin-note__desc">変更の理由・申し送りを記録します。管理者のみが閲覧できます。</p>
-          <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p6021AdminComment" placeholder="例：2026-11-01 料率の説明を最新の決まりに合わせて直した。"></textarea>
+          <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p6021AdminComment" placeholder="例：2026.11.01 料率の説明を最新の決まりに合わせて直した。"></textarea>
         </div>
         <div class="ktn-admin-note" id="p6021Log" data-kind="ガイド" hidden></div>
 

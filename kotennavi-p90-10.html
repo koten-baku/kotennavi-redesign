@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -158,7 +158,7 @@
           </div>
         </section>
 
-        <!-- 段階ごとの集計（作品数＋申込数 → 利用 → 購入 → 2回目以降の循環を、段階ごとに見る・2026-10-12）。デモの数字。本番は集計値 -->
+        <!-- 段階ごとの集計（作品数＋申込数 → 利用 → 購入 → 2回目以降の循環を、段階ごとに見る・2026.10.12）。デモの数字。本番は集計値 -->
         <section class="ktn-section p9010-stages">
           <div class="ktn-section__head">
             <h3 class="ktn-section__title">段階ごとの集計<span class="ktn-sec-en">Stages</span></h3>
@@ -197,7 +197,7 @@
             </div>
           </div>
           <p class="p9010-stages__amount">今月の購入金額(取引完了・税込)　<strong>¥4,862,000</strong>　<span>先月 ¥3,940,000</span></p>
-          <!-- 月ごとの数字（時系列・2026-10-12）。キャンペーンの前後を機械で比べるのではなく、月の並びを管理者が見て判断する（ユーザー判断）。デモの数字 -->
+          <!-- 月ごとの数字（時系列・2026.10.12）。キャンペーンの前後を機械で比べるのではなく、月の並びを管理者が見て判断する（ユーザー判断）。デモの数字 -->
           <h4 class="p9010-monthly__title">月ごとの数字<span class="ktn-sec-en">Monthly</span></h4>
           <p class="p211-help" style="margin:0 0 10px">左の3つは月末の時点の数、右の4つはその月の合計です。</p>
           <div class="p315-archive-table-wrap p9010-monthly-wrap">
@@ -217,7 +217,7 @@
           </div>
         </section>
 
-        <!-- キャンペーン：実施中・開始待ちの件数と、終了したキャンペーンの集計（一覧と1件ごとの数字は P90-20 の1か所・2026-10-20）。中身は pages.js KTN.CAMPAIGN.summary -->
+        <!-- キャンペーン：実施中・開始待ちの件数と、終了したキャンペーンの集計（一覧と1件ごとの数字は P90-20 の1か所・2026.10.20）。中身は pages.js KTN.CAMPAIGN.summary -->
         <section class="ktn-section">
           <div class="ktn-section__head">
             <h3 class="ktn-section__title">キャンペーン<span class="ktn-sec-en">Campaigns</span></h3>
@@ -252,7 +252,7 @@
               <p class="p315-related-link__desc">最近の LIAISON+ 利用申請を確認・審査する。</p>
               <a class="ktn-action-btn" href="kotennavi-p90-11.html">LIAISON+ 利用申請管理へ →</a>
             </div>
-            <!-- Stripe の管理画面（2026-10-29・docs/admin-roles.md #45）。2026-11-15 に A だけにした（ユーザー指示＝Stripe にログインできる人を A に限る。
+            <!-- Stripe の管理画面（2026.10.29・docs/admin-roles.md #45）。2026.11.15 に A だけにした（ユーザー指示＝Stripe にログインできる人を A に限る。
                  L の仕事は Stripe にログインしなくてもできる形にした＝返金は P90-13 から Stripe の API で・連携の状態は P90-15 の列で） -->
             <div class="p315-related-link" data-admin-lv="A">
               <p class="p315-related-link__desc">決済・返金・振込・支払いの異議を、Stripe の管理画面で確認する(管理者ごとの Stripe のアカウントでログイン)。</p>

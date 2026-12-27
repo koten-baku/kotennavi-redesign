@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -134,8 +134,8 @@
           
         </div>
 
-        <!-- ニックネーム・プロフィール画像は P5-11、通知設定は P5-13 と同じ部品・同じデータ（後工程は同じコンポーネントを使う・2026-11-02 追174-388） -->
-        <!-- ユーザーのデータ（今のサイトと同じ項目・2026-11-01 ユーザー指示）：メールアドレス・ニックネーム・プロフィール画像・ロール・通知設定。
+        <!-- ニックネーム・プロフィール画像は P5-11、通知設定は P5-13 と同じ部品・同じデータ（後工程は同じコンポーネントを使う・2026.11.02 追174-388） -->
+        <!-- ユーザーのデータ（今のサイトと同じ項目・2026.11.01 ユーザー指示）：メールアドレス・ニックネーム・プロフィール画像・ロール・通知設定。
              管理の項目：アカウントステータス・管理者コメント。氏名・フリガナは持たない（LIAISON+ の本人確認の情報は P5-12 の本人情報で、この画面では扱わない） -->
         <div class="p211-block">
           <div class="p211-block__head"><div class="p211-block__title">基本情報 <span class="p211-block__title-en">Basic Info</span></div></div>
@@ -145,7 +145,7 @@
               <input class="p211-input" type="email" id="p901Email" placeholder="例：hanako.yamada@example.com" autocomplete="off">
               <p class="p211-help">ログインと通知の送り先に使います。</p>
             </div>
-            <!-- 管理者の新規作成（2026-11-18 ユーザー指示）：ユーザー名・パスワード（確認用）。メールアドレスとユーザー名は、どちらもログイン ID になる -->
+            <!-- 管理者の新規作成（2026.11.18 ユーザー指示）：ユーザー名・パスワード（確認用）。メールアドレスとユーザー名は、どちらもログイン ID になる -->
             <div class="p211-field" data-admin-only hidden>
               <label class="p211-label" for="p901Username">ユーザー名<span class="ktn-req">必須</span></label>
               <input class="p211-input" type="text" id="p901Username" maxlength="30" placeholder="例：suzuki" autocomplete="off" inputmode="latin">
@@ -183,7 +183,7 @@
           </div>
         </div>
 
-        <!-- 管理者の種類（管理者の新規・編集のとき・2026-11-18）。ここで作れるのは 編集・問合せ（E）と LIAISON+ 対応（L）。admin（A）はここでは作らない -->
+        <!-- 管理者の種類（管理者の新規・編集のとき・2026.11.18）。ここで作れるのは 編集・問合せ（E）と LIAISON+ 対応（L）。admin（A）はここでは作らない -->
         <div class="p211-block" id="p901AdminRoleBlock" hidden>
           <div class="p211-block__head"><div class="p211-block__title">管理者の種類 <span class="p211-block__title-en">Admin Role</span></div></div>
           <div class="p211-block__body">
@@ -199,19 +199,19 @@
           </div>
         </div>
 
-        <!-- ロール（不具合・誤りの訂正のために、ここでも変えられる・2026-11-01 ユーザー指示。ふだんは本人の申込と P90-2・P90-11 の審査で付く）。
+        <!-- ロール（不具合・誤りの訂正のために、ここでも変えられる・2026.11.01 ユーザー指示。ふだんは本人の申込と P90-2・P90-11 の審査で付く）。
              止めずに注意を出す：クリエイター・ギャラリーはページと結びつく／LIAISON+ は本人確認と口座が要る。変えたら保存のときに理由が必須で、操作の記録に残る -->
         <div class="p211-block" id="p901RoleBlock">
           <div class="p211-block__head"><div class="p211-block__title">ロール <span class="p211-block__title-en">Role</span></div></div>
           <div class="p211-block__body">
-            <!-- ロール（2026-11-15 ユーザー指示で直した）：ユーザー・クリエイター・ギャラリーを ON／OFF で、複数付けられる（例：ユーザー＋クリエイター）。
+            <!-- ロール（2026.11.15 ユーザー指示で直した）：ユーザー・クリエイター・ギャラリーを ON／OFF で、複数付けられる（例：ユーザー＋クリエイター）。
                  クリエイターとギャラリーはどちらか1つ（片方を ON にすると、もう片方は OFF）。アカウントの状態（有効／ブロック中）は1行目。
                  LIAISON+ での購入（ユーザーの機能）を先に、区切りの線のあとに LIAISON+（出品・販売）。止める・戻すはボタン＋モーダルで、その場で変える -->
             <div class="p9011-sws">
               <div class="p9011-sw" id="acct"><span class="p9011-sw__label">アカウント <span id="p901AcctState"></span></span><span class="p9011-sw__ops" data-p901-ops="acct"></span></div>
               <div class="p9011-sw p9011-radio"><span class="p9011-sw__label">ロール</span><span class="p9011-radio__opts" aria-label="ロール"><label><input type="checkbox" id="p901RoleUser" checked> ユーザー</label><label><input type="checkbox" name="p901cg" value="creator"> クリエイター</label><label><input type="checkbox" name="p901cg" value="gallery"> ギャラリー</label></span></div>
             </div>
-            <!-- オーナーのページ（見るだけ・2026-11-15 ユーザー指示）：ページとアカウントの結びつけは、ページの側（P3-11／P4-11）でオーナーの UID を設定する。ここでは結びついているページを出すだけ -->
+            <!-- オーナーのページ（見るだけ・2026.11.15 ユーザー指示）：ページとアカウントの結びつけは、ページの側（P3-11／P4-11）でオーナーの UID を設定する。ここでは結びついているページを出すだけ -->
             <div class="p211-field p9011-page" id="p901PageField" hidden>
               <span class="p211-label">オーナーのページ</span>
               <p class="p9011-fixed" id="p901PageView"></p>
@@ -231,7 +231,7 @@
           </div>
         </div>
 
-        <!-- 購入者のクーポン（Admin だけ・2026-12-26 に P5-11 から移した＝「LIAISON+ での購入」の停止と同じアカウントの画面で、購入者としての管理をそろえる）。
+        <!-- 購入者のクーポン（Admin だけ・2026.12.26 に P5-11 から移した＝「LIAISON+ での購入」の停止と同じアカウントの画面で、購入者としての管理をそろえる）。
              中身は pages.js KTN.CAMPAIGN が描く（見るだけ＋「個別に渡す」「対象から外す」）。出品者の特典は P3-11・P4-11 のまま。管理者のアカウント・新規作成のときは出さない -->
         <div class="p211-block" id="p901CampBlock">
           <div class="p211-block__head"><div class="p211-block__title">購入者のクーポン <span class="p211-block__title-en">Coupons</span></div></div>
@@ -240,7 +240,7 @@
           </div>
         </div>
 
-        <!-- 規約の同意（見るだけ・2026-11-15 ユーザー指示＝P90-15 の列から移した）。利用規約と、LIAISON+ の利用を申請した人は LIAISON+ 利用規約に同意した日と版。
+        <!-- 規約の同意（見るだけ・2026.11.15 ユーザー指示＝P90-15 の列から移した）。利用規約と、LIAISON+ の利用を申請した人は LIAISON+ 利用規約に同意した日と版。
              規約が変わったあと同意しない人はログインできない（common.js ktnTermsGate）ので、同意の状態は持たない。本番は同意の記録から -->
         <div class="p211-block" id="p901TermsBlock">
           <div class="p211-block__head"><div class="p211-block__title">規約の同意 <span class="p211-block__title-en">Terms</span></div></div>
@@ -268,12 +268,12 @@
           </div>
         </div>
 
-        <!-- 管理の項目（管理者コメント。アカウントの状態は 2026-11-15 にロールの「ユーザー」の行へ移した） -->
+        <!-- 管理の項目（管理者コメント。アカウントの状態は 2026.11.15 にロールの「ユーザー」の行へ移した） -->
         <div class="ktn-admin-note" id="p901AdminNote">
           <div class="ktn-admin-note__head"><span class="ktn-admin-note__badge">Admin</span><span class="ktn-admin-note__title">管理の項目</span></div>
           <div class="p211-field">
             <label class="p211-label" for="p901AdminComment">管理者コメント</label>
-            <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p901AdminComment" placeholder="例：2026-11-01 本人からの依頼で、おすすめのメールを止めた。"></textarea>
+            <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p901AdminComment" placeholder="例：2026.11.01 本人からの依頼で、おすすめのメールを止めた。"></textarea>
             <p class="p211-help">管理上の対応履歴・申し送りを記録します。管理者のみが閲覧できます。</p>
           </div>
         </div>
@@ -313,11 +313,11 @@
     'U-10003': { email: 'toru.t@example.com', nick: '田中 透', role: 'creator', page: 'CR-1042', lp: 'on', lpApp: 'granted', idOk: true, terms: { site: ['2026.04.01', '2026.04.03'], lp: ['2026.04.01', '2026.05.20'] }, status: 'active', notify: { reminder: true, watch: false, news: false, audience: true, insight: true } },
     'U-10120': { email: 'info@yugen.example.com', nick: 'YUGEN Gallery', role: 'gallery', page: 'GA-0412', lp: 'on', lpApp: 'granted', idOk: true, terms: { site: ['2026.04.01', '2026.04.02'], lp: ['2026.04.01', '2026.04.15'] }, status: 'active', notify: { reminder: false, watch: false, news: true, audience: true, insight: false } },
     'U-10530': { email: 'hayasaka.mio@example.com', nick: '早坂 美緒', role: 'creator', page: 'CR-2210', lp: '', lpApp: 'granted', idOk: false, terms: { site: ['2026.04.01', '2026.04.11'], lp: ['2026.04.01', '2026.06.02'] }, status: 'active', notify: { reminder: true, watch: true, news: false, audience: true, insight: true } },
-    'U-10640': { email: 'ishikawa.haruka@example.com', nick: '石川 遥', role: 'creator', page: 'CR-2477', lp: '', lpApp: 'cancelled', idOk: false, terms: { site: ['2026.04.01', '2026.06.20'], lp: ['2026.04.01', '2026.07.01'] }, status: 'active', notify: { reminder: true, watch: true, news: true } },   /* LIAISON+ の利用申請を取消（2026-11-29） */
+    'U-10640': { email: 'ishikawa.haruka@example.com', nick: '石川 遥', role: 'creator', page: 'CR-2477', lp: '', lpApp: 'cancelled', idOk: false, terms: { site: ['2026.04.01', '2026.06.20'], lp: ['2026.04.01', '2026.07.01'] }, status: 'active', notify: { reminder: true, watch: true, news: true } },   /* LIAISON+ の利用申請を取消（2026.11.29） */
     'U-20131': { email: 'kobayashi.kenta@example.com', nick: '小林 健太', role: '', lp: '', buyStop: { date: '2026.11.02', reason: '支払期限切れが重なる' }, idOk: false, terms: { site: ['2026.04.01', '2026.05.09'] }, status: 'active', notify: { reminder: true, watch: true, news: false } },
     'U-90001': { email: 'yamamoto@koten-navi.com', username: 'yamamoto', nick: '山本', admin: 'A' },
     'U-90002': { email: 'suzuki@koten-navi.com', username: 'suzuki', nick: '鈴木', admin: 'L' },
-    'U-90003': { email: 'sato@koten-navi.com', username: 'sato', nick: '佐藤', admin: 'E' },   /* 管理者（2026-11-18） */
+    'U-90003': { email: 'sato@koten-navi.com', username: 'sato', nick: '佐藤', admin: 'E' },   /* 管理者（2026.11.18） */
     'U-10712': { email: 'xx77@example.net', nick: 'spam_account_77', role: '', lp: '', idOk: false, terms: { site: ['2026.04.01', '2026.10.27'] }, status: 'suspended', notify: { reminder: false, watch: false, news: false } }
   };
   var QUID = (location.search.match(/[?&]uid=([\w-]+)/) || [])[1];
@@ -412,7 +412,7 @@
   function setDemoMode(mode) {
     ['New', 'Clone', 'Edit'].forEach(function (key) { var btn = document.getElementById('dbar' + key); if (btn) btn.classList.toggle('on', key.toLowerCase() === mode); });
     document.getElementById('p901PageTitle').textContent = MODE_TITLES[mode];
-    if (KTN.setBcLast) KTN.setBcLast(MODE_TITLES[mode] || MODE_TITLES.new);   /* パンくずも形に合わせる（2026-12-25） */
+    if (KTN.setBcLast) KTN.setBcLast(MODE_TITLES[mode] || MODE_TITLES.new);   /* パンくずも形に合わせる（2026.12.25） */
     document.title = MODE_TITLES[mode] + ' — 管理者 | 個展なび';
     var banner = document.getElementById('p901ModeBanner'), bannerText = document.getElementById('p901ModeBannerText');
     if (mode === 'clone') MODE_BANNER.clone = '既存のユーザー「<strong>' + DEMO_USER.nick + '</strong>」の設定(通知設定)を元に新しいアカウントを作成します。メールアドレスとニックネームは新しいものを入れてください。';
@@ -427,7 +427,7 @@
     document.querySelectorAll('[data-pw-req]').forEach(function (x) { x.hidden = mode !== 'new'; });
     document.getElementById('p901PwHelp').textContent = mode === 'new' ? '8文字以上。英字と数字をまぜてください。' : '変えるときだけ入力します(8文字以上・英字と数字をまぜる)。空のままなら今のパスワードのままです。';
     document.getElementById('p901NickHelp').textContent = adm ? '操作の記録や対応履歴に、操作した管理者として表示されます。' : 'ユーザーカードやユーザーページに表示されます。';
-    document.getElementById('p901AdminNote').hidden = mode === 'new';   /* 管理者コメントは編集のときに出す（管理者のアカウントも・2026-11-18 ユーザー指示）。新規では出さない */
+    document.getElementById('p901AdminNote').hidden = mode === 'new';   /* 管理者コメントは編集のときに出す（管理者のアカウントも・2026.11.18 ユーザー指示）。新規では出さない */
     document.getElementById('p901Pw').value = ''; document.getElementById('p901Pw2').value = '';
     ['p901RoleBlock', 'p901NotifyBlock'].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = adm; });
     var cb = document.getElementById('p901CampBlock'); if (cb) cb.hidden = adm || mode === 'new';   /* 購入者のクーポン：管理者のアカウント・新規作成のときは出さない */

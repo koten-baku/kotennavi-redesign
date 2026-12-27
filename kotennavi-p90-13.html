@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -119,8 +119,8 @@
 
         <div class="p319-toolbar">
           <div class="p319-toolbar__filters p9013-filters">
-            <!-- 検索の欄の並び（2026-11-12 ユーザー指示）：1段目＝取引番号・申込NID・取引状態／2段目＝作品の NID・URL・展覧会の NID・URL／3段目＝出品者の NID・購入者の UID・名前。
-               （2026-12-07 に要対応・一覧のタブをやめ、一覧は1つ）展覧会は P90-12 の「取引管理 →」から ?ex=、作品は ?work= でも開ける -->
+            <!-- 検索の欄の並び（2026.11.12 ユーザー指示）：1段目＝取引番号・申込NID・取引状態／2段目＝作品の NID・URL・展覧会の NID・URL／3段目＝出品者の NID・購入者の UID・名前。
+               （2026.12.07 に要対応・一覧のタブをやめ、一覧は1つ）展覧会は P90-12 の「取引管理 →」から ?ex=、作品は ?work= でも開ける -->
             <div class="p9013-row p9013-row--1">
               <label class="p319-filter p9013-q">
                 <span class="p319-filter__label">取引番号</span>
@@ -251,7 +251,7 @@
                 <td data-label="取引状態"><span class="p315-txn-row__status p315-apply-status--pay">支払待ち</span></td>
                 <td data-label="期限"><span class="ktn-days-chip">あと4日</span></td>
               </tr>
-              <!-- 非公開にした作品の申込（取引管理で1件ずつ決める＝止めている・要対応。期限は設けない・2026-11-04） -->
+              <!-- 非公開にした作品の申込（取引管理で1件ずつ決める＝止めている・要対応。期限は設けない・2026.11.04） -->
               <tr>
                 <td data-label="申込NID" class="is-id">N-77093</td>
                 <td data-label="作品名">ささやきの庭</td>
@@ -260,7 +260,7 @@
                 <td data-label="取引状態"><span class="p315-txn-row__status p315-apply-status--wait">申込済</span></td>
                 <td data-label="期限"><span class="ktn-days-chip ktn-days-chip--urgent">非公開の作品の申込</span></td>
               </tr>
-              <!-- 終了した展覧会（あなたが知らないオノマトペ・185220＝P90-12 の「終了」のタブ）の取引。取引完了・キャンセル済（2026-11-03） -->
+              <!-- 終了した展覧会（あなたが知らないオノマトペ・185220＝P90-12 の「終了」のタブ）の取引。取引完了・キャンセル済（2026.11.03） -->
               <tr>
                 <td data-label="申込NID" class="is-id">N-75102</td>
                 <td data-label="作品名">ざわざわ No.1</td>
@@ -293,7 +293,7 @@
                 <td data-label="取引状態"><span class="p315-txn-row__status">キャンセル済</span></td>
                 <td data-label="期限">—</td>
               </tr>
-              <!-- 作品が削除された取引（キャンセル済）：作品名は記録から文字で出し「削除済み」を付ける。申込が一度でもあった作品は本当には消さない（2026-11-03） -->
+              <!-- 作品が削除された取引（キャンセル済）：作品名は記録から文字で出し「削除済み」を付ける。申込が一度でもあった作品は本当には消さない（2026.11.03） -->
               <tr>
                 <td data-label="申込NID" class="is-id">N-76988</td>
                 <td data-label="作品名">水面のことば <span class="ktn-review-status ktn-review-status--cancelled p9012-del">削除済み</span></td>

@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -274,7 +274,7 @@
 
         </div>
 
-        <!-- プッシュ通知（この端末・2026-10-09・PWA）。送る範囲は LIAISON+ の取引で自分の番が来たときだけ（docs/notifications.md 3.5）。
+        <!-- プッシュ通知（この端末・2026.10.09・PWA）。送る範囲は LIAISON+ の取引で自分の番が来たときだけ（docs/notifications.md 3.5）。
              端末（ブラウザ）ごとの設定。既定はオフ＝オンにしたときにだけ、ブラウザの通知の許可を求める（本番）。
              端末の状態で4通りに出し分ける（data-p513-push）：①受け取れる＝スイッチ ②iPhone の Safari のまま＝スイッチの代わりにホーム画面への追加の案内
              ③通知を「許可しない」にした＝スイッチを押せなくして許可の手順 ④非対応の端末・ブラウザ＝スイッチの代わりに「メールでお届けします」。
@@ -299,7 +299,7 @@
             </button>
           </div>
 
-          <!-- 通知を受け取っている端末（2026-10-11）。この利用者の購読の一覧（docs/PWA設計ガイド.md 7-3）。
+          <!-- 通知を受け取っている端末（2026.10.11）。この利用者の購読の一覧（docs/PWA設計ガイド.md 7-3）。
                「この端末」は上のスイッチと連動（オンなら一覧に出る）。ほかの端末は「外す」でその端末への通知を止める（その端末で再びオンにすれば戻る）。
                端末の名前は登録したときの User-Agent から作る。以下はデモデータ。 -->
           <div class="p513-devices" id="p513Devices">

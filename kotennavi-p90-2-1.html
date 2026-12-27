@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -207,7 +207,7 @@
           <div class="p902-flow-panel__row">
             <input type="text" class="p902-flow-panel__input" id="p902InquiryFrom" readonly>
           </div>
-          <!-- ほかのテンプレートを番号で（2026-11-20・KTN.tplAlt） -->
+          <!-- ほかのテンプレートを番号で（2026.11.20・KTN.tplAlt） -->
           <div data-tplalt-slot data-screen="p90-2" data-sel="p902InquiryReasonSel" data-subject="p902InquirySubject" data-body="p902InquiryBody" data-send="p902InquirySendBtn"></div>
           <label class="p902-flow-panel__label" for="p902InquirySubject">件名</label>
           <div class="p902-flow-panel__row">
@@ -233,14 +233,14 @@
               <option value="__new__" data-admin-lv="A">＋ 新しいテンプレートとして追加</option>
             </select>
           </div>
-          <!-- 再申込を受け付けない（なりすましの疑いなど・2026-11-23）。選ぶと、取消のご連絡の「改めてお申込み…」の文が「お問い合わせください」に替わり、申込者の画面に「改めて申し込む」を出さない -->
+          <!-- 再申込を受け付けない（なりすましの疑いなど・2026.11.23）。選ぶと、取消のご連絡の「改めてお申込み…」の文が「お問い合わせください」に替わり、申込者の画面に「改めて申し込む」を出さない -->
           <label class="p211-check p902-noreapply"><input type="checkbox" id="p902CancelNoReapply"> 再申込を受け付けない(なりすましの疑いなど。申込者の画面に「改めて申し込む」を出さず、お問い合わせを案内します)</label>
           <p class="p902-flow-panel__hint">「取消を確定する」は取消だけを行います。取消のご連絡メールは下の欄から、取消を確定したあとに送れます(送らないこともできます)。</p>
           <div class="p902-flow-panel__actions">
             <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p902CancelBackBtn">戻る</button>
             <button type="button" class="ktn-op-btn ktn-op-btn--danger" id="p902CancelConfirmBtn">取消を確定する</button>
           </div>
-          <!-- 取消のご連絡メール：取消を確定したあとに出す（操作 → メールの順・2026-11-23） -->
+          <!-- 取消のご連絡メール：取消を確定したあとに出す（操作 → メールの順・2026.11.23） -->
           <div id="p902CancelMailFields" hidden>
             <div class="p902-flow-panel__row p902-flow-panel__new-row" id="p902CancelNewNameRow" hidden>
               <input maxlength="40" data-count type="text" class="p902-flow-panel__input" id="p902CancelNewName" placeholder="新しいテンプレート名" autocomplete="off">
@@ -250,7 +250,7 @@
             <div class="p902-flow-panel__row">
               <input type="text" class="p902-flow-panel__input" id="p902CancelFrom" readonly>
             </div>
-            <!-- ほかのテンプレートを番号で（2026-11-20・KTN.tplAlt） -->
+            <!-- ほかのテンプレートを番号で（2026.11.20・KTN.tplAlt） -->
             <div data-tplalt-slot data-screen="p90-2" data-sel="p902CancelReasonSel" data-subject="p902CancelSubject" data-body="p902CancelBody" data-send="p902CancelMailSendBtn"></div>
             <label class="p902-flow-panel__label" for="p902CancelSubject">件名</label>
             <div class="p902-flow-panel__row">
@@ -271,7 +271,7 @@
           <div class="p902-flow-panel__row">
             <input type="text" class="p902-flow-panel__input" id="p902GrantFrom" readonly>
           </div>
-          <!-- ほかのテンプレートを番号で（2026-11-20・KTN.tplAlt） -->
+          <!-- ほかのテンプレートを番号で（2026.11.20・KTN.tplAlt） -->
           <div data-tplalt-slot data-screen="p90-2" data-sel="p902GrantTemplateSel" data-subject="p902GrantMailSubject" data-body="p902GrantMailBody" data-send="p902GrantMailSendBtn"></div>
           <label class="p902-flow-panel__label" for="p902GrantMailSubject">件名</label>
           <div class="p902-flow-panel__row">

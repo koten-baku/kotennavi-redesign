@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@
   <span class="dbar-sep">ロール：</span>
   <button class="dbtn on" onclick="setR('admin',this)">管理者</button>
   <span class="dbar-sep">デモ：</span>
-  <!-- 発行・保存したデモの記録（このタブの sessionStorage）を消して、未発行の第3版がある最初の状態に戻す（2026-12-22） -->
+  <!-- 発行・保存したデモの記録（このタブの sessionStorage）を消して、未発行の第3版がある最初の状態に戻す（2026.12.22） -->
   <button class="dbtn" onclick="['ktn-p9032-hist','ktn-p9032-next','ktn-p9032-edit','ktn-terms-news'].forEach(function(k){try{sessionStorage.removeItem(k);}catch(e){}});location.href=location.pathname;">規約の版を見本に戻す</button>
 </div>
 
@@ -107,8 +107,8 @@
   <main class="ktn-main" id="ktnMain">
     <div class="ktn-content">
 
-      <!-- 管理ボックス：規約の管理（2026-12-21 新設・A だけ）。規約ごとに現行版の要約と「新しい版を作る →」、版の一覧（各版の行の下にその版の操作＝未発行は「本文を編集する」「版を発行する」〔版・施行日・ログインのときに同意を求めるか・変更点）。
-           手順は「ガイドの編集 → 版の発行」（2026-12-21）：P60-21 で直した本文が次の版の本文になり、ここで発行するとその版の本文として固定される（下書は持たない）。お知らせは P61-11 で作る。中身は pages.js KTN.pages['p90-32'] -->
+      <!-- 管理ボックス：規約の管理（2026.12.21 新設・A だけ）。規約ごとに現行版の要約と「新しい版を作る →」、版の一覧（各版の行の下にその版の操作＝未発行は「本文を編集する」「版を発行する」〔版・施行日・ログインのときに同意を求めるか・変更点）。
+           手順は「ガイドの編集 → 版の発行」（2026.12.21）：P60-21 で直した本文が次の版の本文になり、ここで発行するとその版の本文として固定される（下書は持たない）。お知らせは P61-11 で作る。中身は pages.js KTN.pages['p90-32'] -->
       <div class="p9032-wrap ktn-mgmt-wrap ktn-mgmt-stack">
 
         <div class="ktn-mgmt-head">

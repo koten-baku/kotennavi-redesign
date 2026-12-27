@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -104,7 +104,7 @@
   <main class="ktn-main" id="ktnMain">
     <div class="ktn-content">
 
-      <!-- 料率・キャンペーン管理（2026-10-11・データは KTN.CAMPAIGN＝出品者・購入者の「サービス利用料と特典」「クーポンと特典」と共有） -->
+      <!-- 料率・キャンペーン管理（2026.10.11・データは KTN.CAMPAIGN＝出品者・購入者の「サービス利用料と特典」「クーポンと特典」と共有） -->
       <div class="p9020-wrap ktn-mgmt-wrap ktn-mgmt-stack">
         <div class="ktn-mgmt-head">
           <h2 class="ktn-mgmt-head__title">LIAISON+ の設定</h2>
@@ -123,7 +123,7 @@
 
         <!-- サービス利用料 -->
         <div class="p9020-panel" id="p9020Panel-fee" role="tabpanel">
-          <!-- 料率はスケジュールで管理する（2026-10-31 ユーザー指示）：適用の期間（開始日〜終了日）ごとに、料率・作品の最低価格・価格の区切りを持つ。LIAISON+ の展覧会の会期の初日に当たる期間の設定を、その展覧会に使う（2026-11-09） -->
+          <!-- 料率はスケジュールで管理する（2026.10.31 ユーザー指示）：適用の期間（開始日〜終了日）ごとに、料率・作品の最低価格・価格の区切りを持つ。LIAISON+ の展覧会の会期の初日に当たる期間の設定を、その展覧会に使う（2026.11.09） -->
           <p class="p909-auto-intro">料率は、作品代金・送料・梱包費の合計(税込)にかけます。決済にかかる費用はこの中に含みます。料率は期間(適用開始日〜適用終了日)ごとに決め、LIAISON+ の展覧会の会期の初日に当たる期間の料率・価格の区切り・作品の最低価格を、その展覧会のすべての取引に使います(はじめて割の「最初に会期が始まった展覧会」と同じ基準)。</p>
           <p class="p9019-today-line" id="p9020FeeNow"></p>
           <h3 class="p9019-sub">料率のスケジュール<span class="ktn-sec-en">Schedule</span></h3>
@@ -139,7 +139,7 @@
 
         <!-- キャンペーン -->
         <div class="p9020-panel" id="p9020Panel-campaign" role="tabpanel" hidden>
-          <!-- キャンペーンの種類の早見表（2026-10-19 ユーザー指示「わかりやすく」）。3つの分類＝出品者の特典（利用料の割引）／購入者のクーポン（どの作品にも）／購入者のクーポン（その展覧会の作品に） -->
+          <!-- キャンペーンの種類の早見表（2026.10.19 ユーザー指示「わかりやすく」）。3つの分類＝出品者の特典（利用料の割引）／購入者のクーポン（どの作品にも）／購入者のクーポン（その展覧会の作品に） -->
           <p class="p909-auto-intro">キャンペーンは次の5種類です。条件の形は決まっていて、変えられるのは名前と数字(実施期間・割引率・値引きの金額・上限)だけです。<strong>値引き・割引の分は、どれも個展なびの負担</strong>です(出品者の受取金額は、クーポンで減りません)。</p>
           <div class="p315-archive-table-wrap">
             <table class="p315-archive-table p9020-kinds">
@@ -154,7 +154,7 @@
             </table>
           </div>
           <p class="p909-auto-intro">1つの取引に効くのは、出品者の特典が1つ(2つ当てはまるときは割引の大きい方)と、購入者のクーポンが1枚です。一覧の各行の下の段に、いまの人数と個展なびの負担を、上限に対する割合で出しています(80% を超えると赤くなります)。</p>
-          <!-- キャンペーンを作る（種別を選ぶ）と、作ったキャンペーンの一覧（実施期間の新しい順）・2026-10-19 -->
+          <!-- キャンペーンを作る（種別を選ぶ）と、作ったキャンペーンの一覧（実施期間の新しい順）・2026.10.19 -->
           <div class="p9020-new"><span class="p9020-new__label">キャンペーンを作る</span><select class="p211-select" id="p9020NewKind" aria-label="種別"></select><button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--primary" id="p9020NewBtn">＋ 作る</button></div>
           <h4 class="p9020-sub">集計<span class="ktn-sec-en">Overview</span></h4>
           <p class="p211-help">実施中と終了したキャンペーンの合計です(使われた取引と、個展なびの負担の実績)。保存した設定で数えます。</p>
@@ -166,7 +166,7 @@
             <button type="button" class="p909-tab-btn" role="tab" data-list="over" aria-selected="false">終了<span class="ktn-count ktn-count--pill is-idle">0</span></button>
           </div>
           <div id="p9020List"></div>
-          <!-- 次のバージョンの案（2026-10-15 ユーザー判断：今回は作らない・handoff 追174-326） -->
+          <!-- 次のバージョンの案（2026.10.15 ユーザー判断：今回は作らない・handoff 追174-326） -->
           <div class="p9020-future">
             <div class="p9020-future__title"><span class="ktn-review-status ktn-review-status--new">次のバージョン</span>出品者が負担するクーポン</div>
             <ul class="p9020-future__list">
@@ -179,13 +179,13 @@
           </div>
         </div>
 
-        <!-- 取引の期限（2026-11-13 ユーザー指示＝確定・支払・発送・受取確認・完了確認の期限の日数を、ここでまとめて確かめて変える）。中身は pages.js ktnTxnDeadlines -->
+        <!-- 取引の期限（2026.11.13 ユーザー指示＝確定・支払・発送・受取確認・完了確認の期限の日数を、ここでまとめて確かめて変える）。中身は pages.js ktnTxnDeadlines -->
         <div class="p9020-panel" id="p9020Panel-deadline" role="tabpanel" hidden>
           <p class="p909-auto-intro">LIAISON+ の取引の、状態ごとの期限の日数です。確定期限と支払期限を過ぎると自動でキャンセル、受取確認と完了確認の期限を過ぎると自動で確定します。発送期限は過ぎても自動では進みません(取引管理の要対応)。変えた日数は、保存したあとにその状態になった取引から使います(進んでいる取引の期限は変わりません)。ガイドやよくある質問の日数も、この設定から出ます。</p>
           <div id="p9020Deadline"></div>
         </div>
 
-        <!-- 注意行為の目安（2026-11-15 ユーザー指示＝P90-15・P90-16 から移した。変えられるのは admin だけ）。中身は pages.js ktnWarnSettings -->
+        <!-- 注意行為の目安（2026.11.15 ユーザー指示＝P90-15・P90-16 から移した。変えられるのは admin だけ）。中身は pages.js ktnWarnSettings -->
         <div class="p9020-panel" id="p9020Panel-warn" role="tabpanel" hidden>
           <p class="p909-auto-intro">出品者・購入者のキャンセルや期限切れを、種類ごとに数える目安です。数える期間の中で、種類ごとにこの回数に達した人に「注意行為」の印が付きます(出品者＝<a class="ktn-guide-link" href="./kotennavi-p90-15.html?warn=1">P90-15</a>・購入者＝<a class="ktn-guide-link" href="./kotennavi-p90-16.html?warn=1">P90-16</a>)。取引完了の期限切れ(自動確定)は数えるだけで、注意の対象にしません。</p>
           <div id="p9020Warn"></div>
@@ -197,7 +197,7 @@
           <div id="p9020Notify"></div>
         </div>
 
-        <!-- 個別の適用（P3-11／P4-11／P5-11 の管理者の枠で、トラブルの対応として個別に適用した・渡したもの・2026-10-26） -->
+        <!-- 個別の適用（P3-11／P4-11／P5-11 の管理者の枠で、トラブルの対応として個別に適用した・渡したもの・2026.10.26） -->
         <div class="p9020-panel" id="p9020Panel-grant" role="tabpanel" hidden>
           <p class="p909-auto-intro">トラブルの対応として、管理者が1人のアカウントにだけ個別に適用した特典・渡したクーポンと、対象から外したアカウントの台帳です(新しい順)。<strong>このタブは Admin も LIAISON+管理者も見るだけです</strong>(個別に適用する・対象から外す・対象に戻すは、Admin がそのアカウントの編集の画面〔P3-11・P4-11・P5-11〕の管理者の枠で行います。LIAISON+管理者は問い合わせのときに、そのアカウントの今の例外を確かめるために見ます)。状態は、有効・使用済み・期限切れ・対象から外した。対象に戻すと、この一覧から消えます(操作の履歴は操作の記録に残ります)。操作は、それぞれのアカウントの編集ページ(クリエイター・ギャラリー・ユーザー)の管理者の枠で行います。先着・受付の人数には数えません。</p>
           <div id="p9020Grants"></div>

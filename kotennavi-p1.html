@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -53,7 +53,7 @@
   <button class="dbtn" data-opday onclick="KTN.opDay('dated',this)">日付指定</button>
   <button class="dbtn" onclick="KTN.opReopen()">開き直す</button>
   <!-- エリアから探す（C3）＝軸ページの入口。固定枠＋日替わりローテなので日付を送って確認する -->
-  <!-- PICK UP（P90-19 の固定枠＋自動・日替わり・2026-12-07）。Fix時に削除 -->
+  <!-- PICK UP（P90-19 の固定枠＋自動・日替わり・2026.12.07）。Fix時に削除 -->
   <span class="dbar-sep">PICK UP：</span>
   <button class="dbtn on" data-pick-case onclick="p1PickCase('today',this)">今日</button>
   <button class="dbtn" data-pick-case onclick="p1PickCase('d1',this)">明日</button>
@@ -139,17 +139,17 @@
 
   <header class="ktn-header" id="ktnHeader">
     <div class="ktn-header__inner">
-      <!-- パンくずは置かない：トップは階層の起点で、示す上位が無い（2026-09-22）。
+      <!-- パンくずは置かない：トップは階層の起点で、示す上位が無い（2026.09.22）。
            #ktnBc が無ければ renderBc の結果は捨てられる（common.js 側は null-safe）。 -->
       <div class="ktn-hdr-actions" id="ktnActs"></div>
     </div>
   </header>
   <!-- タグバーも置かない：トップは本文（ヒーロー・棚・特集）そのものが入口の集合で、
-       上部にもう一列入口を並べると同じ行き先が二重になる（2026-09-22）。 -->
+       上部にもう一列入口を並べると同じ行き先が二重になる（2026.09.22）。 -->
 
   <main class="ktn-main" id="ktnMain">
 
-    <!-- H1＝サイト自身（固定・画面には出さず読み上げと検索向け）。ピックアップの展覧会名は切り替わるので H2（2026-09-30） -->
+    <!-- H1＝サイト自身（固定・画面には出さず読み上げと検索向け）。ピックアップの展覧会名は切り替わるので H2（2026.09.30） -->
     <h1 class="ktn-vh">個展なび — 全国の個展・グループ展の展覧会情報</h1>
 
     <!-- A. ヒーロー（ピックアップ） -->
@@ -345,7 +345,7 @@
           <button class="p1-genre" type="button" data-genre="建築">建築</button>
           <button class="p1-genre" type="button" data-genre="その他">その他</button>
         </div>
-        <!-- 8件まで。続きと条件での絞り込みは、見出し右の「もっと見る →」で行く展覧会検索（P10）に任せる（2026-10-07・旧「さらに読み込む」「条件をしぼって探す →」は廃止） -->
+        <!-- 8件まで。続きと条件での絞り込みは、見出し右の「もっと見る →」で行く展覧会検索（P10）に任せる（2026.10.07・旧「さらに読み込む」「条件をしぼって探す →」は廃止） -->
         <div class="p1-feed-grid" id="p1FeedGrid"></div>
       </section>
     </div>

@@ -7,7 +7,7 @@
   <meta name="description" content="個展なびのギャラリー向けよくある質問。個展なびバッジの設置方法、展覧会の登録・編集の必須項目、管理者確認・公開までの流れ、会場や出展クリエイターの指定、LIAISON設定、記事の投稿・編集などをわかりやすく説明します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -25,7 +25,7 @@
 
 <!-- デモバー -->
 <div class="dbar" id="dbar">
-  <!-- ガイドの「管理者メニュー」→「編集」（P60-21・A だけ）を確かめる。「管理者」は共通の処理で 管理者-A／L／E に分かれる（2026-12-08） -->
+  <!-- ガイドの「管理者メニュー」→「編集」（P60-21・A だけ）を確かめる。「管理者」は共通の処理で 管理者-A／L／E に分かれる（2026.12.08） -->
   <span class="dbar-sep">ロール：</span><button class="dbtn on" onclick="setR('guest',this)">ゲスト</button><button class="dbtn" onclick="setR('login',this)">ユーザー</button><button class="dbtn" onclick="setR('creator',this)">クリエイター</button><button class="dbtn" onclick="setR('gallery',this)">ギャラリー</button><button class="dbtn" onclick="setR('admin',this)">管理者</button>
   <span class="dbar-sep">FAQページ</span>
 </div>
@@ -115,7 +115,7 @@
 </div>
 
 <main>
-  <!-- ロールで出し分け（2026-12-24 ユーザー指示・共通の data-roles）：本文は対象のロールと管理者だけ。ほかのロールには案内を出す -->
+  <!-- ロールで出し分け（2026.12.24 ユーザー指示・共通の data-roles）：本文は対象のロールと管理者だけ。ほかのロールには案内を出す -->
   <div class="ktn-statepanel ktn-statepanel--page" data-roles="guest">
     <p class="ktn-statepanel__en">Login Required</p>
     <p class="ktn-statepanel__ttl">ギャラリー編のよくある質問は、ログインするとご覧いただけます</p>
@@ -222,7 +222,7 @@
       <div id="p607QaInventory"></div>
     </section>
 
-    <!-- 7. 作品へのお問合わせ（KTN.QA から描画・2026-09-28） -->
+    <!-- 7. 作品へのお問合わせ（KTN.QA から描画・2026.09.28） -->
     <section class="p70-section" id="inquiry">
       <div class="p70-section__head">
         <span class="p70-section__num">7</span>
@@ -232,7 +232,7 @@
       <div id="p607QaInquiry"></div>
     </section>
 
-    <!-- 8. 会場に置く印刷物（KTN.QA cat:'venue-print' から描画・P2-6/P2-7 のガイドの行き先・2026-10-22） -->
+    <!-- 8. 会場に置く印刷物（KTN.QA cat:'venue-print' から描画・P2-6/P2-7 のガイドの行き先・2026.10.22） -->
     <section class="p70-section" id="venue-print">
       <div class="p70-section__head">
         <span class="p70-section__num">8</span>

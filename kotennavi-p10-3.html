@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -192,7 +192,7 @@
             <div class="p10-adv__opts">
               <button class="p10-chip" data-f="near:1" type="button">現在地の近く</button>
               <span class="p10-quick-row__sep"></span>
-              <!-- 「の近く」（P10と同じ実装・2026-09-25・handoff 追174-184・ユーザー指示
+              <!-- 「の近く」（P10と同じ実装・2026.09.25・handoff 追174-184・ユーザー指示
                    「p10-3にp10の～の近くを同じように実装して下さい」）。入力欄の外に固定テキストとして
                    「の近く」を置く（追174-146）。サイトに登録されているギャラリー・美術館名が前提なので
                    自由入力の部分一致にせず、候補から選んで確定する（追174-147）。エリアチップとは排他。
@@ -212,7 +212,7 @@
               <button class="p10-chip" data-f="area:大阪" type="button">大阪</button>
               <button class="p10-chip" data-f="area:福岡" type="button">福岡</button>
               <button class="p10-chip" type="button" data-toggle="prefs" aria-expanded="false">すべての都道府県<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button>
-              <!-- 東京のエリアで絞る（P10と同じ_p10PanelHtml('tokyo')を共有・2026-09-25・handoff 追174-183・
+              <!-- 東京のエリアで絞る（P10と同じ_p10PanelHtml('tokyo')を共有・2026.09.25・handoff 追174-183・
                    ユーザー指示「p10-7系とp10-3のエリアはp10と同様に47都道府県+6東京エリアにしてください」）。
                    GALLERIESは都道府県単位でしかareaを持たないため、tarea:チップはmatches()側で
                    親県（東京）へ寄せて判定する（KTN.axis.searchArea()と同じ考え方）。 -->

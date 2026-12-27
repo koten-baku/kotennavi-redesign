@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -196,10 +196,10 @@
             <span class="ktn-admin-note__title">管理者コメント</span>
           </div>
           <p class="ktn-admin-note__desc">管理上の対応履歴・申し送りを記録します。管理者のみが閲覧できます。</p>
-          <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p811AdminComment" placeholder="例：2026-07-20 通報を受け内容を確認。問題なしと判断。"></textarea>
+          <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p811AdminComment" placeholder="例：2026.07.20 通報を受け内容を確認。問題なしと判断。"></textarea>
         </div>
 
-        <!-- 公開の状態と削除（管理者のときだけ。common.js ktnAdminOps が描く・2026-11-01） -->
+        <!-- 公開の状態と削除（管理者のときだけ。common.js ktnAdminOps が描く・2026.11.01） -->
         <div class="ktn-admin-note ktn-admin-ops" data-admin-ops="レビュー" data-audit-type="review" data-name="静かな熱量" data-nid="52310" data-status="hidden" data-back="kotennavi-p90-3.html?tab=review" hidden></div>
 
         <div class="ktn-form-error" id="p811SaveError" role="alert" hidden>
@@ -247,7 +247,7 @@ KTN.init({ page: 'p8-11', role: 'user+' });
     var body  = (document.getElementById('p811Body')  || {}).value || '';
     var stars = document.querySelectorAll('#p811Stars .ktn-modal__star.on').length;
     var di = document.getElementById('p811Date'), errs = [];
-    var dm = KTN.ciDateErr(di.value, { min: di.min, max: KTN.ciRange(di.min, di.max).max }); if (dm) errs.push(dm);   /* チェックイン日＝会期の初日〜今日（2026-12-24） */
+    var dm = KTN.ciDateErr(di.value, { min: di.min, max: KTN.ciRange(di.min, di.max).max }); if (dm) errs.push(dm);   /* チェックイン日＝会期の初日〜今日（2026.12.24） */
     if (stars < 1) errs.push('評価を選んでください。');
     if (!body.trim()) errs.push('レビューの本文を入れてください。');
     var box = document.getElementById('p811SaveError');

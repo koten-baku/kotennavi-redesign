@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -161,7 +161,7 @@
             <option>その他</option>
           </select>
           <!-- 掲載情報の項目は、実際の声を反映して追加してきたもの（子連れで行けるか・販売作品の価格など）。
-               個展なび独自の機能（ウォッチ・チェックイン・興味あり！）とあわせて、意見を集めたい分野を選択肢に出す（2026-09-27） -->
+               個展なび独自の機能（ウォッチ・チェックイン・興味あり！）とあわせて、意見を集めたい分野を選択肢に出す（2026.09.27） -->
           <p class="p211-help">「掲載情報」は、展覧会や作品について載せてほしい項目のご意見です(例：お子さま連れで行けるか、販売作品の価格の表示など)。</p>
         </div>
 
@@ -228,7 +228,7 @@ function p6012SetRole(role) {
   var email = document.getElementById('p6012Email');
   var uid = document.getElementById('p6012Uid');
   if (login) {
-    name.value = '';   /* お名前は自動で入れない：アカウントの名前はサイト内のニックネームのため。お問合わせ等は本名で送ってもらう（2026-09-27） */
+    name.value = '';   /* お名前は自動で入れない：アカウントの名前はサイト内のニックネームのため。お問合わせ等は本名で送ってもらう（2026.09.27） */
     email.value = P6012_DEMO.email;
     uid.value = P6012_DEMO.uid;      /* ← 本番はセッションの実UID */
   } else {

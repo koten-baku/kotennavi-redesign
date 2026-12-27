@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -248,7 +248,7 @@
           <div class="p10-adv__group">
             <div class="p10-adv__label">こだわり条件</div>
             <!-- このグループは「展覧会・会場が満たす事実」の掛け合わせ＝キーが全部別なのでAND検索になる
-                 （駐車場あり×バリアフリーのように複数を同時に満たしてほしい条件のため・2026-09-24再整理）。
+                 （駐車場あり×バリアフリーのように複数を同時に満たしてほしい条件のため・2026.09.24再整理）。
                  LIAISON/LIAISON+は性質が異なる（コンテンツの種別を表すフラグ）ため外し、2026-09-26に専用グループ「LIAISON」へ置いた（追174-200）。
                  新着も2026-09-24に外したが、その後クイック行からも外れて選べなくなったため、2026-10-08に P10-1〜3 と同じく
                  先頭へ戻した（キーが別なので AND で掛け合わさる。クイック行には戻さない＝棚・Picks との重複を避けた判断は維持・追174-289）。 -->
@@ -364,7 +364,7 @@
             <p class="p10-shelf__desc">会場の展覧会と連動して、オンラインで作品を鑑賞・購入できる LIAISON・LIAISON+ 対応の展覧会。 <a class="ktn-guide-link" href="kotennavi-p70.html">LIAISONとは →</a></p>
             <div class="p10-shelf-grid" id="p10LiaisonGrid"></div>
             <!-- 作品単位のディスカバリーは作品検索（P10-1）に委ねる。ここは展覧会検索なので棚は展覧会だけで揃え、
-                 「買える作品」への入口は送りリンク1本で渡す（旧「今オンラインで買える作品」棚＝#p10BuyGrid は撤去・2026-09-03） -->
+                 「買える作品」への入口は送りリンク1本で渡す（旧「今オンラインで買える作品」棚＝#p10BuyGrid は撤去・2026.09.03） -->
             <a href="./kotennavi-p10-1.html" class="ktn-more-link">オンラインで買える作品を見る →</a>
           </section>
 
@@ -387,7 +387,7 @@
               <h2 class="ktn-section__title">エリアから探す<span class="ktn-sec-en">Browse by Area</span></h2>
               <!-- 飛び先（P10-4）は47都道府県だけの索引ではなく軸インデックス全体（エリア／ジャンル／
                    行きやすさ／年鑑）なので、旧「47都道府県の索引 →」はリンク名が飛び先より狭かった。
-                   P1 の同セクションと同文言に統一（2026-09-09）。見出しの繰り返しになるが、
+                   P1 の同セクションと同文言に統一（2026.09.09）。見出しの繰り返しになるが、
                    同じ棚が2ページに出るときは文言の一致を優先する＝別名だと別の行き先に見える。 -->
               <a href="./kotennavi-p10-4.html" class="ktn-section__more">エリアから探す →</a>
             </div>
@@ -452,7 +452,7 @@
       </section>
       <div class="p10-shelf-grid p10-shelf-grid--ordered" id="p10ResultGrid"></div>
       <!-- ページング（共通部品 KTN.pagination が描画）。「さらに読み込む」から替えた＝
-           結果は端から端まで見たい面で、何ページあるか・いまどこかが読めるほうがよい（2026-09-20）。 -->
+           結果は端から端まで見たい面で、何ページあるか・いまどこかが読めるほうがよい（2026.09.20）。 -->
       <div class="ktn-pagination" id="p10Pager" hidden></div>
       <!-- 今日のピックアップ＝検索したが意中のものが無かったときの受け皿。人気軸のカードを足すのでなく
            「別の軸の検索」を差し出す（適用中のものは除外・日替わりで入れ替わる） -->
@@ -476,7 +476,7 @@
         </div>
 
         <!-- 0件だった人への受け皿。**結果画面の「今日のピックアップ」と同じ仕組み**にそろえた
-             （2026-09-20・追174-92）。旧「こちらもおすすめ」は注目度スコアの上位4件を出していたが、
+             （2026.09.20・追174-92）。旧「こちらもおすすめ」は注目度スコアの上位4件を出していたが、
              意中のものが無かった人に人気順のカードを足しても「同じ土俵の別カード」にしかならない
              ＝これは結果画面でこの帯を作ったときに否定した形そのものだった（追174-34）。
              上にあった固定5件の条件チップも、同じものを2通りの見た目で出していたので畳んだ。 -->

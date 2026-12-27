@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -182,14 +182,14 @@
               <p class="p211-help" id="p6111DateHelp">今日以降の日付を選びます(今日なら、保存した時点で公開されます)。</p>
             </div>
 
-            <!-- つなぐキャンペーン（P90-20 のキャンペーン。つなぐと、ニュースにキャンペーンの内容の箱が自動で出る・2026-10-12） -->
+            <!-- つなぐキャンペーン（P90-20 のキャンペーン。つなぐと、ニュースにキャンペーンの内容の箱が自動で出る・2026.10.12） -->
             <div class="p211-field">
               <label class="p211-label" for="p6111Campaign">つなぐキャンペーン・料率設定</label>
               <select class="p211-select" id="p6111Campaign" data-camp-select></select>
               <p class="p211-help">料率設定(サービス利用料・作品の最低価格の変更)を知らせるニュースは、その料率設定を選びます。公開日は P90-20 の「知らせる日」にしてください。キャンペーンの案内のニュースを作るときは、そのキャンペーンを選びます。つなぐと、本文の上に、キャンペーンの対象・条件・特典・実施期間が自動で出ます(数字は <a class="ktn-guide-link" href="./kotennavi-p90-20.html#campaign">LIAISON+ の設定</a>から出るので、本文に打ち直さないでください)。対象と表示期限は、キャンペーンの対象と実施期間に合わせてください。</p>
             </div>
 
-            <!-- つなぐ規約の版（P90-32 で発行した版。規約の改定のお知らせは、ここでつないで作る・メールも同じ画面で送る・2026-12-22） -->
+            <!-- つなぐ規約の版（P90-32 で発行した版。規約の改定のお知らせは、ここでつないで作る・メールも同じ画面で送る・2026.12.22） -->
             <div class="p211-field">
               <label class="p211-label" for="p6111Terms">つなぐ規約の版</label>
               <select class="p211-select" id="p6111Terms"></select>
@@ -217,7 +217,7 @@
               <p class="p211-help">トップページのすぐ上の帯に、公開日から表示期限の日まで出ます。帯は3件までで、【重要】のニュース、ほかのニュース、おすすめの順に入ります(おすすめは、ニュースが3件未満のときに空いた枠に出ます)。</p>
             </div>
 
-            <!-- あなた宛にも出す（対象が全員のときだけ。対象を指定したニュースは、もとから対象の人の「あなた宛」に入る・2026-10-19） -->
+            <!-- あなた宛にも出す（対象が全員のときだけ。対象を指定したニュースは、もとから対象の人の「あなた宛」に入る・2026.10.19） -->
             <div class="p211-field" id="p6111MineField">
               <label class="p211-check"><input type="checkbox" id="p6111Mine"> 「あなた宛」にもお知らせを出す</label>
               <p class="p211-help">ニュースは、見に来た人のお知らせ一覧の「ニュース」のタブに出ます。特に知らせたい人には、「あなた宛」のタブにも短い文で出し、サイドバーのお知らせに点を付けられます(押すとこのニュースが開きます)。</p>
@@ -245,7 +245,7 @@
               <span class="p211-label">登録ユーザーへのメール(任意)</span>
               <p class="p211-help" id="p6111MailHelp"></p>
               <p class="p6111-mail-status" id="p6111MailStatus"></p>
-              <!-- 送るメール（2026-11-15 ユーザー指示で作り直し）：保存（作成・更新）とメールの送信は別。メールは公開したあとに「メールを送信する」で送る（いつでも・あとからでも）。
+              <!-- 送るメール（2026.11.15 ユーザー指示で作り直し）：保存（作成・更新）とメールの送信は別。メールは公開したあとに「メールを送信する」で送る（いつでも・あとからでも）。
                    夜間（21:00〜翌 8:00）は送れない。文面（件名・本文）はこのお知らせを保存すると一緒に保存される。テンプレート＝A-N-04／A-N-02（KTN.NOTICE_MAIL） -->
               <div class="p902-flow-panel" id="p6111MailPanel">
                 <p class="p902-flow-panel__title" id="p6111MailTplName"></p>
@@ -253,7 +253,7 @@
                 <div class="p902-flow-panel__row">
                   <input type="text" class="p902-flow-panel__input" id="p6111MailFrom" readonly>
                 </div>
-                <!-- お問合わせ先（差出人の noreply@ は返信を受けないので、本文の {{contactGuide}} に入れる・2026-11-14） -->
+                <!-- お問合わせ先（差出人の noreply@ は返信を受けないので、本文の {{contactGuide}} に入れる・2026.11.14） -->
                 <label class="p902-flow-panel__label" for="p6111MailContact">問合せ先</label>
                 <div class="p902-flow-panel__row">
                   <select class="p211-select" id="p6111MailContact">
@@ -309,7 +309,7 @@
 
       </div><!-- /.ktn-mgmt-wrap -->
 
-      <!-- お知らせの削除（編集のときだけ・admin・2026-11-23 ユーザー指示）。理由を書いて削除する（KTN.adminDelete・操作の記録に残る）。削除したらニュース管理（P90-30）へ -->
+      <!-- お知らせの削除（編集のときだけ・admin・2026.11.23 ユーザー指示）。理由を書いて削除する（KTN.adminDelete・操作の記録に残る）。削除したらニュース管理（P90-30）へ -->
       <div class="p211-delete" id="p6111DeleteArea" hidden>
         <p class="p211-delete__title">このお知らせを削除する</p>
         <p class="p211-delete__desc">お知らせ一覧・トップページ・あなた宛から消えます。元に戻せません。送ったメールは取り消せません。表示を止めるだけなら、表示期限を今日にして保存してください。</p>
@@ -350,9 +350,9 @@
 
   /* P90-20 の「ニュースを編集 →」から（?mode=edit&n=ニュースの id・2026-11-02）：編集で開き、そのニュースを選んでタイトルを入れる */
   document.addEventListener('DOMContentLoaded', function () {
-    p6111DateSync();   /* 新規：公開日は今日以降（2026-12-24） */
+    p6111DateSync();   /* 新規：公開日は今日以降（2026.12.24） */
     var qm = (location.search.match(/[?&]mode=(\w+)/) || [])[1], qn = (location.search.match(/[?&]n=([\w-]+)/) || [])[1];
-    if (qm !== 'edit' && qm !== 'clone') return;   /* P90-30 の「クローン」からも（?mode=clone&n=・2026-11-23） */
+    if (qm !== 'edit' && qm !== 'clone') return;   /* P90-30 の「クローン」からも（?mode=clone&n=・2026.11.23） */
     setDemoMode(qm);
     var it = qn && (KTN.NOTICES && KTN.NOTICES.news || []).filter(function (x) { return x.id === qn; })[0];
     if (!it) return;
@@ -407,7 +407,7 @@
   });
 
   function setDemoMode(mode) {
-    if (KTN.setBcLast) KTN.setBcLast({ new: 'ニュースを作成', edit: 'ニュースを編集', clone: 'ニュースをクローンで作成' }[mode]);   /* パンくずも形に合わせる（2026-12-25） */
+    if (KTN.setBcLast) KTN.setBcLast({ new: 'ニュースを作成', edit: 'ニュースを編集', clone: 'ニュースをクローンで作成' }[mode]);   /* パンくずも形に合わせる（2026.12.25） */
     ['New', 'Edit', 'Clone'].forEach(function (m) {
       var btn = document.getElementById('dbar' + m);
       if (btn) btn.classList.toggle('on', m.toLowerCase() === mode);
@@ -556,7 +556,7 @@
   /* ── キャンペーン・料率設定につないだお知らせは「おすすめ」に固定（メールが受け取る設定に従って届くように・2026-11-02 ユーザー指示） ── */
   function p6111SyncCampCat() {
     var lock = !!document.getElementById('p6111Campaign').value, cat = document.getElementById('p6111Cat');
-    var tl = document.getElementById('p6111Terms'); if (tl && tl.value) { cat.disabled = true; return; }   /* 規約の版につないだお知らせはニュースに固定（p6111TermsFill・2026-12-22） */
+    var tl = document.getElementById('p6111Terms'); if (tl && tl.value) { cat.disabled = true; return; }   /* 規約の版につないだお知らせはニュースに固定（p6111TermsFill・2026.12.22） */
     document.getElementById('p6111CatLock').hidden = !lock;
     if (lock && cat.value !== 'recommend') { cat.value = 'recommend'; cat.dispatchEvent(new Event('change')); }
     cat.disabled = lock;
@@ -639,7 +639,7 @@
         var g = function (id) { return document.getElementById(id).value; };
         KTN.termsNewsStore({ id: P6111_EDIT_ID || ('nt-' + tk.k + '-' + tk.v), target: g('p6111Target'), tag: 'ニュース', cls: 'at-a', title: g('p6111Title').trim(), body: g('p6111Body'), date: pd.replace(/-/g, '.'), until: tu.replace(/-/g, '.'), terms: tk.k + ':' + tk.v, href: 'kotennavi-p61-1.html' });
       }
-      KTN.submitDone({ title: 'お知らせを保存しました', message: 'メールで知らせるときは、公開したあとに編集の画面の「メールを送信する」で送ります。', action: { label: 'ニュース管理へ', href: './kotennavi-p90-30.html' } });   /* 保存したらニュース管理（P90-30）へ戻る（2026-11-23） */
+      KTN.submitDone({ title: 'お知らせを保存しました', message: 'メールで知らせるときは、公開したあとに編集の画面の「メールを送信する」で送ります。', action: { label: 'ニュース管理へ', href: './kotennavi-p90-30.html' } });   /* 保存したらニュース管理（P90-30）へ戻る（2026.11.23） */
     });
   }
 </script>

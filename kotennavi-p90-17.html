@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>検索・特集管理 — 管理者 | 個展なび</title>
-  <!-- TODO（このページの画面設計を確定するとき必ず一緒に片付ける・2026-09-18 / handoff 追174-80 追記1・追174-81）：
+  <!-- TODO（このページの画面設計を確定するとき必ず一緒に片付ける・2026.09.18 / handoff 追174-80 追記1・追174-81）：
        P10-5/6/7（分類索引）と P10-5-1/6-1/7-1（年間ランキング）にも
        軸ページと同じ導入文（.ktn-axis-head__lead の2段落）がある。この6ページの admin 操作を
        P10-4-1〜5 と同じ「導入文を編集 → P90-17」に揃え、ここにその受け口（タブ or アンカー）を作る。
@@ -15,7 +15,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -129,7 +129,7 @@
 
         <!-- ページタブ（外側）。内側の「軸ページ一覧」が下線タブを持つので、
              ここはセグメント型にして2階層を見分けられるようにする（追174-90）。 -->
-        <!-- 上の切り替え＝共通のタブ（2026-12-23・前は灰色の地に白いボタンの独自の切り替え） -->
+        <!-- 上の切り替え＝共通のタブ（2026.12.23・前は灰色の地に白いボタンの独自の切り替え） -->
         <div class="p902-tab-nav" role="tablist" id="p9017MainTab">
           <button type="button" class="p902-tab-btn is-active" role="tab" aria-selected="true" data-pane="search">検索の設定</button>
           <button type="button" class="p902-tab-btn" role="tab" aria-selected="false" data-pane="axis">特集(軸)の設定</button>
@@ -139,12 +139,12 @@
 
         <!-- 種別。検索は4種類（展覧会／作品／クリエイター／ギャラリー）あるので横断で持つ。
              実体があるのは展覧会だけで、他3種は検索・特集ページ自体が未調整（追174-90 ③a）。 -->
-        <!-- 種別タブは両方のメインタブ（検索の設定／特集（軸）の設定）で常に表示する（2026-09-25・
+        <!-- 種別タブは両方のメインタブ（検索の設定／特集（軸）の設定）で常に表示する（2026.09.25・
              handoff 追174-194）。以前は data-pane="search" で特集タブ表示中は種別タブごと消えており、
              ギャラリーの特集設定（追174-182）へ切り替える見える手段が無かった（URLパラメータでしか
              届かなかった）。作品／クリエイターは特集（軸）の設定を持たないため、特集タブ表示中は
              syncPane() がこの2つのボタンをdisabledにする（展覧会／ギャラリーは常に選べる）。 -->
-        <!-- 種類＝共通の絞り込みの帯の選択欄（2026-12-23・前は2段目のタブ＝2段とも下線のタブだと階層が分からないため） -->
+        <!-- 種類＝共通の絞り込みの帯の選択欄（2026.12.23・前は2段目のタブ＝2段とも下線のタブだと階層が分からないため） -->
         <div class="p319-toolbar">
           <div class="p319-toolbar__filters">
             <label class="p319-filter">
@@ -154,7 +154,7 @@
           </div>
         </div>
 
-        <!-- サイト共通のルール：新着と NEW の印（2026-10-07・運用で管理者が参照する場所。どの種別でも出す＝data-kind なし）。
+        <!-- サイト共通のルール：新着と NEW の印（2026.10.07・運用で管理者が参照する場所。どの種別でも出す＝data-kind なし）。
              基準の単一ソースは common.js の KTN.NEW_DAYS／KTN.isNewItem（CLAUDE.md「新着と NEW の印」）。 -->
         <div class="p211-block p9017-rule" data-pane="search">
           <div class="p211-block__head">
@@ -508,7 +508,7 @@
         </div>
 
 
-        <!-- ══════ ギャラリーの軸ページ設定（2026-09-25・handoff 追174-182）══════
+        <!-- ══════ ギャラリーの軸ページ設定（2026.09.25・handoff 追174-182）══════
              ギャラリーはエリアだけを軸に持つ（ジャンル・行きやすさ・年間ランキング・アーカイブに
              相当する軸ページは無い）ため、展覧会のような5軸タブ構造は複製せず、常にエリア1本の
              テーブルを出す。導入文編集は展覧会と同じ共有モーダル（#p9017LeadModal）を使う。 -->
@@ -605,7 +605,7 @@
           </div>
         </div>
 
-        <!-- 作品／クリエイターの空状態（2026-09-25・handoff 追174-196・ユーザー指示「p90-17検索設定で
+        <!-- 作品／クリエイターの空状態（2026.09.25・handoff 追174-196・ユーザー指示「p90-17検索設定で
              作品・クリエイターのとき、特集(軸)の設定タブを表示(選べるように)してください」）。
              この2種別はタブ自体は選べるが、軸ページを持たない（年間ランキング1枚ずつのみ・
              追174-81/85/86）ため中身は「まだ無い」ことを示すだけの空状態にする（追174-90の当初設計

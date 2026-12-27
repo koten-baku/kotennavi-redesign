@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -47,7 +47,7 @@
   <button class="dbtn dbtn-exh" data-exh-key="liaison" onclick="ktnSetExh('liaison','liaison',this)">LIAISON</button>
   <button class="dbtn dbtn-exh on" data-exh-key="liaison" onclick="ktnSetExh('liaison','plus',this)">LIAISON+</button>
   <span class="dbar-sep">販売期間：</span>
-  <!-- 販売期間（LIAISON+）：開始前／販売期間中／終了済。始まると会期を変えられない（2026-11-04） -->
+  <!-- 販売期間（LIAISON+）：開始前／販売期間中／終了済。始まると会期を変えられない（2026.11.04） -->
   <button class="dbtn" data-sale-st onclick="p211SaleState('before',this)">開始前</button>
   <button class="dbtn on" data-sale-st onclick="p211SaleState('during',this)">販売期間中</button>
   <button class="dbtn" data-sale-st onclick="p211SaleState('over',this)">終了済</button>
@@ -59,11 +59,11 @@
   <button class="dbtn on" data-perk-shift onclick="ktnPerkShiftDemo(false,this)">そのまま</button>
   <button class="dbtn" data-perk-shift onclick="ktnPerkShiftDemo(true,this)">保存で変わる</button>
   <span class="dbar-sep">LIAISON+ の利用申請：</span>
-  <!-- 管理者の「公開の状態と削除」：申込があると削除できない（2026-11-17） -->
+  <!-- 管理者の「公開の状態と削除」：申込があると削除できない（2026.11.17） -->
   <button class="dbtn on" data-lpapply onclick="p211LpApplyDemo(0,this)">なし</button>
   <button class="dbtn" data-lpapply onclick="p211LpApplyDemo(1,this)">あり</button>
   <span class="dbar-sep">削除の依頼：</span>
-  <!-- 確認済の展覧会の削除の依頼の状態（オーナー・編集のとき・ページのいちばん下の「展覧会の削除」で見る・2026-11-17） -->
+  <!-- 確認済の展覧会の削除の依頼の状態（オーナー・編集のとき・ページのいちばん下の「展覧会の削除」で見る・2026.11.17） -->
   <button class="dbtn on" data-delreq-st="none" onclick="p211DelReqDemo('none',this)">なし</button>
   <button class="dbtn" data-delreq-st="requested" onclick="p211DelReqDemo('requested',this)">依頼中</button>
   <button class="dbtn" data-delreq-st="declined" onclick="p211DelReqDemo('declined',this)">断られた</button>
@@ -438,9 +438,9 @@
               <span class="p211-datetime-pair__sep">〜</span>
               <input type="date" id="p211DateTo" value="2026-07-20">
             </div>
-            <!-- LIAISON+ の販売期間との関係（pages.js p211SyncTerm・2026-11-04） -->
+            <!-- LIAISON+ の販売期間との関係（pages.js p211SyncTerm・2026.11.04） -->
             <p class="p211-help p211-term-note" id="p211TermNote" hidden></p>
-            <!-- 確認のあとは、オーナーは開催期間を変えられない（会場・出展クリエイターと同じ・2026-12-20 ユーザー判断）。管理者は変えられる（延長などの依頼に限る） -->
+            <!-- 確認のあとは、オーナーは開催期間を変えられない（会場・出展クリエイターと同じ・2026.12.20 ユーザー判断）。管理者は変えられる（延長などの依頼に限る） -->
             <p class="p211-confirmed-note" id="p211DateConfNote" hidden>✓ 管理者確認済 — 確認が済んだ展覧会のため、開催期間は変えられません。<span id="p211DateConfContact"><br>開催期間の変更が必要な場合は、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">問合せ</a> からご連絡ください。</span><span id="p211DateConfAdmin" hidden><br>管理者は変えられます(延長などの依頼に限る)。LIAISON+ の作品があるときは、ほかの展覧会との同時出品の重なりを確かめてから変えてください。</span></p>
           </div>
 
@@ -666,7 +666,7 @@
               <span class="p211-sub-link__benefit">住所・アクセス・地図が、開催場所のページに出ます。</span>
             </a>
             <div class="p211-acc-panel" id="p211AccVenue" hidden>
-              <!-- 管理者：開催場所ページの設定（admin ロールのみ表示・2026-07-19 仕様）
+              <!-- 管理者：開催場所ページの設定（admin ロールのみ表示・2026.07.19 仕様）
                    サイト内のギャラリーページを検索して開催場所として設定（設定できるのは1ページのみ）。
                    該当ページが無い場合は「新規作成」で p4-11（ギャラリー編集）を別ページで開く -->
               <div class="p211-admin-link-panel" id="p211VenueAdminPanel" hidden>
@@ -890,7 +890,7 @@
               <span class="p211-sub-link__benefit">出展クリエイターのページへのリンクが付きます。</span>
             </a>
             <div class="p211-acc-panel" id="p211AccArtist" hidden>
-              <!-- 管理者：出展クリエイターページの設定（admin ロールのみ表示・2026-07-19 仕様）
+              <!-- 管理者：出展クリエイターページの設定（admin ロールのみ表示・2026.07.19 仕様）
                    サイト内のクリエイターページを検索して出展クリエイターとして設定（複数登録可）。
                    該当ページが無い場合は「新規作成」で p3-11（クリエイター編集）を別ページで開く -->
               <div class="p211-admin-link-panel" id="p211ArtistAdminPanel" hidden>
@@ -965,18 +965,18 @@
             <p class="p211-presave__title">保存する前にご確認をお願いします</p>
             <ul class="p211-presave__list">
               <li>入力内容をご確認のうえ保存してください。保存後も、展覧会ページのオーナーメニューからいつでも編集できます。</li>
-              <!-- 確認前の展覧会（新規・クローン・確認待ち）だけ出す。確認済みの展覧会の編集はすぐに反映されるため出さない（syncReviewOnly）。文は 2026-12-20 ユーザー指示 -->
+              <!-- 確認前の展覧会（新規・クローン・確認待ち）だけ出す。確認済みの展覧会の編集はすぐに反映されるため出さない（syncReviewOnly）。文は 2026.12.20 ユーザー指示 -->
               <li data-review-only>投稿後、サイト管理者による投稿内容の確認作業のあと、サイトに掲載されます。確認作業に日数を要することがあります。</li>
-              <!-- この投稿にともなって起きること（2026-12-19 ユーザー指示＝関係者の了解の対象として明記する。下の了解のチェックはこの一覧ごと了解する形・2026-12-20 にチェックの文との重なりを解いた） -->
+              <!-- この投稿にともなって起きること（2026.12.19 ユーザー指示＝関係者の了解の対象として明記する。下の了解のチェックはこの一覧ごと了解する形・2026.12.20 にチェックの文との重なりを解いた） -->
               <li>確認作業では、サイト管理者が、入力いただいた出展者・会場の情報をもとに、個展なびのクリエイターページ・ギャラリーページを作成・編集し、この展覧会とリンクします。確認が済むと、この展覧会の情報はこれらのページとともに個展なびに公開され、個展なびの公式SNSでも告知されます。会期の終了後も、展覧会の記録として公開され続けます。</li>
-              <!-- 確認のあとに変えられない項目（2026-12-20 ユーザー判断＝告知した内容や同時出品の確認と食い違わないように） -->
+              <!-- 確認のあとに変えられない項目（2026.12.20 ユーザー判断＝告知した内容や同時出品の確認と食い違わないように） -->
               <li>確認が済んだあとは、開催期間・開催場所・出展クリエイターを変えられません。変更が必要な場合は、お問い合わせからご連絡ください。</li>
               <li>入力内容に不備・誤り・重複がある場合や、当サイトの趣旨に反するとサイト管理者が判断した場合は、事前のお知らせなく内容を修正・削除することがあります。また、関係者の方などからご依頼・ご報告があった場合は、ご依頼の内容に沿って修正・非公開にすることがあります。あらかじめご了承ください。</li>
               <li id="p211DraftNote">入力の途中で保存しておきたいときは、下の「下書きとして保存する」にチェックを入れてください。下書きはサイトに公開されず、管理者への確認依頼も送られません。続きを入力してから、あらためて確認依頼できます。</li>
             </ul>
           </div>
 
-          <!-- LIAISON・LIAISON+ の案内（ほかの確認事項から分けた・2026-11-06） -->
+          <!-- LIAISON・LIAISON+ の案内（ほかの確認事項から分けた・2026.11.06） -->
           <div class="p211-presave__box p211-presave__liaison">
             <p class="p211-presave__title">LIAISON・LIAISON+(オンラインの作品展示)について</p>
             <ul class="p211-presave__list">
@@ -1061,11 +1061,11 @@
             </div>
           </div>
 
-          <!-- ── グループ2：招待券プレゼント（A だけ・2026-12-07 に「オススメ設定」を消した＝リデザインでは読む場所が無い） ── -->
+          <!-- ── グループ2：招待券プレゼント（A だけ・2026.12.07 に「オススメ設定」を消した＝リデザインでは読む場所が無い） ── -->
           <div class="p211-admin-group" data-admin-lv="A">
             <div class="p211-admin-group__label">招待券プレゼント</div>
 
-            <!-- 招待券プレゼント有無（A だけ・2026-12-06。担当は A だけ＝E・L には出さない） -->
+            <!-- 招待券プレゼント有無（A だけ・2026.12.06。担当は A だけ＝E・L には出さない） -->
             <div data-admin-lv="A">
             <div class="p211-field">
               <label class="p211-label">招待券プレゼント有無</label>
@@ -1075,7 +1075,7 @@
               </select>
             </div>
 
-            <!-- 招待券プレゼントの設定は P90-31-1 で（応募期間・当選数・応募資格・フォーム・応募の一覧）。ここは有無とリンクだけ（2026-12-04 ユーザー指示・旧＝申込 URL〔Google フォーム〕と応募期間） -->
+            <!-- 招待券プレゼントの設定は P90-31-1 で（応募期間・当選数・応募資格・フォーム・応募の一覧）。ここは有無とリンクだけ（2026.12.04 ユーザー指示・旧＝申込 URL〔Google フォーム〕と応募期間） -->
             <div class="p211-field" id="p211InviteLink">
               <a class="ktn-guide-link" href="./kotennavi-p90-31-1.html?ex=198650" target="_blank" rel="noopener">招待券プレゼントを設定する(応募期間・当選数・応募資格) →</a>
               <p class="p211-help">「あり」にした展覧会は、トップの PICK UP の候補にもなります。</p>
@@ -1098,9 +1098,9 @@
               <label class="p211-label">確認済</label>
               <p class="p211-help" style="margin-bottom:6px">審査が済んだらチェックしてください。確認済にすると、投稿者が選んだ公開の仕方(すぐに公開／公開日を指定)で公開されます。公開をやめるときは、下の「公開の状態と削除」で非公開にします。</p>
               <label class="p211-check"><input type="checkbox" id="p211AdminConfirmChk"> Admin確認済</label>
-              <!-- 確認した管理者（UID）と日時（2026-10-29 ユーザー指示）。確認済にして保存した管理者を記録する。本番は保存の時点で記録 -->
+              <!-- 確認した管理者（UID）と日時（2026.10.29 ユーザー指示）。確認済にして保存した管理者を記録する。本番は保存の時点で記録 -->
               <p class="p211-help p211-confirm-by" id="p211ConfirmBy"></p>
-              <!-- 新着の告知文（2026-10-30 ユーザー指示）：確認したあと、個展なびの公式 SNS で新着として告知する文（X・Facebook・Threads 用＝Instagram 以外）。
+              <!-- 新着の告知文（2026.10.30 ユーザー指示）：確認したあと、個展なびの公式 SNS で新着として告知する文（X・Facebook・Threads 用＝Instagram 以外）。
                    文の形は P90-4 と同じ（common.js KTN.snsText の 'new'）。確認済みにチェックしているときだけ押せる -->
               <div class="p211-sns">
                 <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p211SnsBtn" disabled>新着の告知文を作る</button>
@@ -1113,7 +1113,7 @@
               </div>
             </div>
 
-            <!-- 公開（2026-12-08 ユーザー指示で、管理者が操作する公開を戻した）。上の「公開設定」（すぐに公開／公開日）はオーナーが見て操作するもの。ここは事務局の公開＝非公開にするとオーナーも見られなくなる。操作はページの下の「公開の状態と削除」と同じ処理（同じ確認・同じ記録）を呼ぶ。下の注記は、確認済にしたときにオーナーの公開の仕方でいつ公開されるか -->
+            <!-- 公開（2026.12.08 ユーザー指示で、管理者が操作する公開を戻した）。上の「公開設定」（すぐに公開／公開日）はオーナーが見て操作するもの。ここは事務局の公開＝非公開にするとオーナーも見られなくなる。操作はページの下の「公開の状態と削除」と同じ処理（同じ確認・同じ記録）を呼ぶ。下の注記は、確認済にしたときにオーナーの公開の仕方でいつ公開されるか -->
             <div class="p211-field">
               <span class="p211-label">公開(事務局)</span>
               <div class="p211-admin-pubctl" id="p211AdminPubCtl"></div>
@@ -1147,10 +1147,10 @@
           <span class="ktn-admin-note__title">管理者コメント</span>
         </div>
         <p class="ktn-admin-note__desc">管理上の対応履歴・申し送りを記録します。管理者のみが閲覧できます。</p>
-        <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p211AdminComment" placeholder="例：2026-07-20 会期の表記に誤りがあるため確認依頼。"></textarea>
+        <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p211AdminComment" placeholder="例：2026.07.20 会期の表記に誤りがあるため確認依頼。"></textarea>
       </div>
 
-      <!-- 公開の状態と削除（管理者・編集のときだけ。common.js ktnAdminOps が描く・2026-11-01） -->
+      <!-- 公開の状態と削除（管理者・編集のときだけ。common.js ktnAdminOps が描く・2026.11.01） -->
       <div class="ktn-admin-note ktn-admin-ops" data-admin-ops="展覧会" data-audit-type="exh" data-mode-var="demoMode" data-name="松田啓佑展［仮称］" data-nid="198650" data-status="public" data-status-confirm data-back="kotennavi-p90-3.html?tab=exh" hidden></div>
 
       <!-- 送信バー（sticky） -->
@@ -1165,7 +1165,7 @@
 
       </div><!-- /.ktn-mgmt-wrap -->
 
-      <!-- 展覧会の削除（オーナー・編集のときだけ・2026-11-04）。確認前＝確かめのモーダルのあとすぐ削除（A-D-02J）／確認済＝理由を書いて事務局に削除を依頼（A-D-03J・本人へ A-D-03） -->
+      <!-- 展覧会の削除（オーナー・編集のときだけ・2026.11.04）。確認前＝確かめのモーダルのあとすぐ削除（A-D-02J）／確認済＝理由を書いて事務局に削除を依頼（A-D-03J・本人へ A-D-03） -->
       <div class="p211-delete" id="p211DeleteArea" hidden>
         <p class="p211-delete__title">この展覧会を削除する</p>
         <p class="p211-delete__desc" id="p211DeleteDesc"></p>
@@ -1228,7 +1228,7 @@ function isConfirmedEdit() { return demoMode === 'edit' && demoConfirmed; }
 /* 管理者が保存するときは、確認を依頼しない＝ボタンは「保存する」（2026-11-14 ユーザー指示）。確認するかは「Admin確認済み」のチェックで決める */
 function isAdminSave() { return !!(window.ktnState && window.ktnState.role === 'admin'); }
 function submitLabel() { return isConfirmedEdit() || isAdminSave() ? '保存する' : MODE_SUBMIT[demoMode]; }
-function syncReviewOnly() { document.querySelectorAll('[data-review-only]').forEach(function (el) { el.hidden = isConfirmedEdit() || isAdminSave(); }); document.querySelectorAll('[data-confirmed-only]').forEach(function (el) { el.hidden = !isConfirmedEdit(); }); }   /* data-confirmed-only＝確認済の編集のときだけ出す（LIAISON の説明の言い替え・2026-11-04） */
+function syncReviewOnly() { document.querySelectorAll('[data-review-only]').forEach(function (el) { el.hidden = isConfirmedEdit() || isAdminSave(); }); document.querySelectorAll('[data-confirmed-only]').forEach(function (el) { el.hidden = !isConfirmedEdit(); }); }   /* data-confirmed-only＝確認済の編集のときだけ出す（LIAISON の説明の言い替え・2026.11.04） */
 /* 確認済＝管理者が内容を確認し、開催場所・出展クリエイターのリンクを設定済の状態。編集＝確認済／新規・クローン＝確認前 を初期値にする */
 var MODE_CONFIRMED = { new: false, edit: true, clone: false };
 /* クローンのデモ内容＝過去の展覧会「松田啓佑展 vol.1」（2025年開催）を複製した直後の状態 */
@@ -1355,7 +1355,7 @@ function setConfirmed(on) {
     if (el) el.hidden = !demoConfirmed;
   });
   /* 確認済＝開催場所・出展クリエイターの直接変更をロック（変更は問い合わせ経由）。
-     管理者はロック対象外（2026-07-19 仕様＝確認済でも開催場所・出展クリエイターを編集できる） */
+     管理者はロック対象外（2026.07.19 仕様＝確認済でも開催場所・出展クリエイターを編集できる） */
   var lock = demoConfirmed && !isAdminRole();
   var venue = document.getElementById('p211Venue');
   if (venue) venue.disabled = lock;
@@ -1374,7 +1374,7 @@ function setConfirmed(on) {
     });
   }
   checkVenueNew(false);   /* 確認済トグルで新規会場ノートの表示条件（!demoConfirmed）を更新 */
-  if (typeof p211SyncTerm === 'function') p211SyncTerm();   /* 開催期間の欄の使える・使えない（確認済み・販売期間）をまとめて決める（2026-12-20） */
+  if (typeof p211SyncTerm === 'function') p211SyncTerm();   /* 開催期間の欄の使える・使えない（確認済み・販売期間）をまとめて決める（2026.12.20） */
 }
 
 /* ── サブリンクのアコーディオン開閉 ── */
@@ -1934,7 +1934,7 @@ function applyConsentLock(mode) {
   if (mode !== 'edit' && typeof consentAdded !== 'undefined') consentAdded = [];
   var lockText = '一度確認依頼済みの展覧会のため、了解済みとして扱われます(編集のたびに再確認は不要です)。';
   /* 下書き＝確認依頼をまだしていない展覧会だけ（新規・クローン）。編集＝確認依頼済みなので、下書きのチェックと説明を出さない
-     （確認依頼済みの展覧会を下書きに戻す操作は無い・2026-10-26 ユーザー指摘「デモバーの編集と下書きが食い違う」） */
+     （確認依頼済みの展覧会を下書きに戻す操作は無い・2026.10.26 ユーザー指摘「デモバーの編集と下書きが食い違う」） */
   var dWrap = document.getElementById('p211DraftWrap');
   var dNote = document.getElementById('p211DraftNote');
   var dChk  = document.getElementById('p211DraftChk');
@@ -2253,7 +2253,7 @@ function confirmSave() {
   var confirmedEdit = isConfirmedEdit();
   /* 問い合わせを受けたあとに、オーナーが直して確認を依頼し直した（P90-5・管理者の枠に「再依頼」と出る・2026-11-14） */
   if (!confirmedEdit && demoMode === 'edit' && KTN.exhAsk) KTN.exhAsk.reRequest('198650');
-  var msg = confirmedEdit ? 'この内容で展覧会のページに反映しました。' : '<strong>この展覧会は、まだ公開されていません。</strong>個展なび事務局が内容を確認したあと、公開設定(今すぐ公開する／公開日を指定する)に従って公開されます。確認が済むと、メールでお知らせします。';   /* 結論から書く（「今すぐ公開する」を選んだのに公開されていない、という問合せが多い・2026-12-20 ユーザー指示） */
+  var msg = confirmedEdit ? 'この内容で展覧会のページに反映しました。' : '<strong>この展覧会は、まだ公開されていません。</strong>個展なび事務局が内容を確認したあと、公開設定(今すぐ公開する／公開日を指定する)に従って公開されます。確認が済むと、メールでお知らせします。';   /* 結論から書く（「今すぐ公開する」を選んだのに公開されていない、という問合せが多い・2026.12.20 ユーザー指示） */
   /* LIAISON利用案内＝新規・クローン投稿（未確認の展覧会エンティティ作成）時のみ表示。
      編集モードは既に確認済でLIAISON状態も既知のため対象外。 */
   if (demoMode === 'new' || demoMode === 'clone') {

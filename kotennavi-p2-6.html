@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -115,7 +115,7 @@
   <main class="ktn-main" id="ktnMain">
     <div class="ktn-content p26-content">
 
-      <!-- ページの題（印刷では出さない・2026-10-21 ユーザー指示＝何を印刷するページか分かるように） -->
+      <!-- ページの題（印刷では出さない・2026.10.21 ユーザー指示＝何を印刷するページか分かるように） -->
       <div class="p26-pagehead">
         <h2 class="p26-pagehead__title">作品リスト<span class="ktn-sec-en">Artwork List</span></h2>
         <p class="p26-pagehead__lead">この展覧会の作品の一覧です。会場での配布・QR の掲示に使えます。</p>
@@ -133,14 +133,14 @@
         </button>
       </div>
 
-      <!-- チェックインクーポン（来場者の表示のときだけ・印刷しない・2026-10-22）：上は小さな1行（作品リストの邪魔をしない）、券は作品リストのあと。中身は pages.js KTN.CAMPAIGN -->
+      <!-- チェックインクーポン（来場者の表示のときだけ・印刷しない・2026.10.22）：上は小さな1行（作品リストの邪魔をしない）、券は作品リストのあと。中身は pages.js KTN.CAMPAIGN -->
       <div class="p26-coupon-line" data-qr-banner="line" hidden></div>
 
       <!-- 印刷される本体シート -->
       <article class="p26-sheet">
 
         <header class="p26-sheet__head">
-          <!-- 作成者＝展覧会の投稿者（会場フライヤー P2-7 と同じ形・2026-10-22）。本番はアバター画像 -->
+          <!-- 作成者＝展覧会の投稿者（会場フライヤー P2-7 と同じ形・2026.10.22）。本番はアバター画像 -->
           <div class="ktn-vflyer__poster p26-sheet__poster">
             <span class="ktn-vflyer__poster-av ktn-vflyer__poster-av--gallery" style="background:linear-gradient(135deg,#c4a882,#9a7c54)">G</span>
             <span class="ktn-vflyer__poster-name">Gallery SOIL 渋谷</span>
@@ -225,7 +225,7 @@
 <script src="./kotennavi-common.js"></script>
 <script src="./kotennavi-pages.js"></script>
 <script>
-  KTN.init({ page: 'p2-6', role: 'user+creator' });   /* デモバーの最初の選択（出品者〔オーナー〕）とそろえる（2026-10-22） */
+  KTN.init({ page: 'p2-6', role: 'user+creator' });   /* デモバーの最初の選択（出品者〔オーナー〕）とそろえる（2026.10.22） */
 
   /* デモ：閲覧者切替（2026-07-19 仕様）。上部の印刷案内ツールバーは出品者（展覧会オーナー）にのみ表示し、
      QRコードからアクセスした来場者には出さない。本番＝ログイン中ユーザーが展覧会オーナー（または管理者）の場合のみ表示 */
@@ -233,7 +233,7 @@
      ヘッダーの表示もそろえる（共通の curRole・renderAll） */
   function p26SetViewer(kind, btn) {
     var tb = document.querySelector('.p26-toolbar');
-    var staff = kind === 'owner' || kind === 'admin';   /* 管理者もオーナーと同じ帯（印刷・設定）を見る（2026-10-22） */
+    var staff = kind === 'owner' || kind === 'admin';   /* 管理者もオーナーと同じ帯（印刷・設定）を見る（2026.10.22） */
     if (tb) tb.style.display = staff ? '' : 'none';
     if (typeof curRole !== 'undefined' && typeof renderAll === 'function') { curRole = kind === 'owner' ? 'user+creator' : kind === 'admin' ? 'admin' : kind === 'login' ? 'login' : 'guest'; renderAll(); }
     if (window.KTN && KTN.CAMPAIGN) { KTN.CAMPAIGN.DEMO.qrGuest = kind === 'guest'; }

@@ -7,7 +7,7 @@
   <meta name="description" content="個展なびへのお問い合わせフォーム。アカウント・機能・LIAISON(作品展示・販売)・取引・不具合のご報告やご要望を、事務局へお送りいただけます。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -123,7 +123,7 @@
       よくあるご質問は <a class="ktn-guide-link" href="./kotennavi-p60-6.html">よくある質問 — クリエイター編</a> ／ <a class="ktn-guide-link" href="./kotennavi-p60-7.html">ギャラリー編</a> にまとまっています。お問い合わせの前にあわせてご確認ください。
     </div>
 
-    <!-- 窓口の使い分け（返信するのはお問合わせだけ＝要望・掲載内容への苦情や削除要求がここへ集まらないように・2026-09-27） -->
+    <!-- 窓口の使い分け（返信するのはお問合わせだけ＝要望・掲載内容への苦情や削除要求がここへ集まらないように・2026.09.27） -->
     <div class="ktn-form-faqhint">
       サービスへのご要望は <a class="ktn-guide-link" href="./kotennavi-p60-12.html">サービス機能改善要望</a>、掲載内容の誤りや問題は、各ページの「…」メニューの「修正を依頼する」「問題を報告する」からお知らせください(<a class="ktn-guide-link" href="./kotennavi-p60-16.html#window">ご連絡方法について</a>)。
     </div>
@@ -171,7 +171,7 @@
             <option>クリエイター・ギャラリー機能について</option>
             <option>LIAISON(作品展示・販売)について</option>
             <option>取引について</option>
-            <option hidden>販売事業者の情報の開示(特定商取引法)</option>   <!-- 特定商取引法に基づく開示の請求：一覧には出さず、作品のページ（P6-2）の「販売事業者の情報の開示を請求する」から開いたときだけ（作品・出品者が付く・ログインが必要）。だれのどの作品のことか分からない請求を受けないため（2026-12-21 ユーザー判断） -->
+            <option hidden>販売事業者の情報の開示(特定商取引法)</option>   <!-- 特定商取引法に基づく開示の請求：一覧には出さず、作品のページ（P6-2）の「販売事業者の情報の開示を請求する」から開いたときだけ（作品・出品者が付く・ログインが必要）。だれのどの作品のことか分からない請求を受けないため（2026.12.21 ユーザー判断） -->
             <option>不具合の報告</option>
             <option>その他</option>
           </select>
@@ -206,7 +206,7 @@
         <input type="hidden" id="p6011Uid" name="uid" value="">
         <input type="hidden" id="p6011FromPage" name="from_page" value="">
         <input type="hidden" id="p6011FromQa" name="from_qa" value="">
-        <!-- 特定商取引法に基づく開示の請求の対象（P6-2 → P70-6 から渡す・事務局あてのメール A-F-01J に載る・2026-12-21） -->
+        <!-- 特定商取引法に基づく開示の請求の対象（P6-2 → P70-6 から渡す・事務局あてのメール A-F-01J に載る・2026.12.21） -->
         <input type="hidden" id="p6011Work" name="artwork_name" value=""><input type="hidden" id="p6011Awid" name="artwork_id" value="">
         <input type="hidden" id="p6011Seller" name="seller_name" value=""><input type="hidden" id="p6011SellerRole" name="seller_role" value=""><input type="hidden" id="p6011Exh" name="exhibition_name" value="">
 
@@ -245,7 +245,7 @@ function p6011SetRole(role) {
   var email = document.getElementById('p6011Email');
   var uid = document.getElementById('p6011Uid');
   if (login) {
-    name.value = '';   /* お名前は自動で入れない：アカウントの名前はサイト内のニックネームのため。お問合わせ等は本名で送ってもらう（2026-09-27） */
+    name.value = '';   /* お名前は自動で入れない：アカウントの名前はサイト内のニックネームのため。お問合わせ等は本名で送ってもらう（2026.09.27） */
     email.value = P6011_DEMO.email;
     uid.value = P6011_DEMO.uid;      /* ← 本番はセッションの実UID */
   } else {

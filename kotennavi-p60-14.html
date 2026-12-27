@@ -8,7 +8,7 @@
   <meta name="description" content="展覧会「あなたが知らないオノマトペ」の掲載情報に誤りがある場合、修正依頼を送信できます。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -108,7 +108,7 @@
     <div class="ktn-content-lead" id="p6014Lead"></div>
 
     <!-- このページのご本人の方へ（クリエイター・ギャラリーのときだけ・オーナーの有無に関係なく同じように出す）＝ページの管理（オーナー）申込へ案内。
-         自分から修正依頼・報告に来た人にしか見えないので、閲覧者にページの出どころの印象を与えない（2026-09-27） -->
+         自分から修正依頼・報告に来た人にしか見えないので、閲覧者にページの出どころの印象を与えない（2026.09.27） -->
     <div class="ktn-refbox" id="p6014ClaimBox" hidden>
       <span class="ktn-refbox__label" id="p6014ClaimTo">このページのご本人の方へ</span>
       <p class="ktn-refbox__note"><span id="p6014ClaimRole">クリエイター</span>機能をお申込みいただくと、このページをご自身で管理できます。紹介文や写真を直せるほか、展覧会情報もご自身で掲載できるようになります。 <a class="ktn-guide-link" id="p6014ClaimLink" data-claim-link href="#">管理を申し込む →</a></p>
@@ -239,7 +239,7 @@ function p6014ApplyContext(from, type) {
   var sel = document.getElementById('p6014Reason');
   sel.innerHTML = '<option value="">選択してください</option>' + P6014_FIELDS[type].map(function (f) { return '<option>' + f + '</option>'; }).join('');
   /* ただし書き（無断掲載・プライバシー→問題報告）はクリエイター・ギャラリーのときだけ。
-     展覧会はこれまでこの例外を案内していなかったため出さない（2026-09-27 ユーザー判断） */
+     展覧会はこれまでこの例外を案内していなかったため出さない（2026.09.27 ユーザー判断） */
   document.getElementById('p6014DelException').hidden = (type === 'exhibition');
   /* このページのご本人の方へ（クリエイター・ギャラリーのとき）＝管理の申込へ ?claim で元のページを渡す */
   var claimable = (type === 'creator' || type === 'gallery');
@@ -272,7 +272,7 @@ function p6014SetRole(role) {
   var email = document.getElementById('p6014Email');
   var uid = document.getElementById('p6014Uid');
   if (login) {
-    name.value = '';   /* お名前は自動で入れない：アカウントの名前はサイト内のニックネームのため。お問合わせ等は本名で送ってもらう（2026-09-27） */
+    name.value = '';   /* お名前は自動で入れない：アカウントの名前はサイト内のニックネームのため。お問合わせ等は本名で送ってもらう（2026.09.27） */
     email.value = P6014_DEMO.email;
     uid.value = P6014_DEMO.uid;
   } else {

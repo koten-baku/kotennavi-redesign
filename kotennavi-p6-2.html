@@ -7,7 +7,7 @@
   <meta name="description" content="田中透の作品「オノマトペの庭」。個展「あなたが知らないオノマトペ」に連動したLIAISON+オンライン展示・販売。Gallery SOIL 渋谷にて2026年2月18日〜3月5日開催。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -258,7 +258,7 @@
               <span class="p6-liaison__price-num" id="p62PriceNum">¥580,000</span>
               <span class="p6-liaison__price-tax">税込</span>
             </div>
-            <!-- クーポンの1行（持っている人＝使えるクーポンと値引き後の金額／持っていない人＝受け取り方）。中身は pages.js KTN.CAMPAIGN（2026-10-12） -->
+            <!-- クーポンの1行（持っている人＝使えるクーポンと値引き後の金額／持っていない人＝受け取り方）。中身は pages.js KTN.CAMPAIGN（2026.10.12） -->
             <div class="ktn-coupon-hint" data-coupon-hint data-price="580000" data-price-from="#p62PriceNum" data-venue="on" hidden></div>
             <div class="p6-liaison__period">
               <span class="p6-liaison__period-lbl">オンライン販売期間</span>
@@ -282,7 +282,7 @@
                 <span class="p6-liaison__ship-lbl">梱包費(参考)</span>
                 <span class="p6-liaison__ship-val">¥1,000 <span class="p6-liaison__price-tax">税込</span></span>
               </div>
-              <!-- 送料・梱包費の一文と、発送の説明へのリンク（価格の下から移した・2026-10-25 ユーザー） -->
+              <!-- 送料・梱包費の一文と、発送の説明へのリンク（価格の下から移した・2026.10.25 ユーザー） -->
               <div class="p6-liaison__ship-note">送料・梱包費は購入確定時に別途ご案内します<a class="p6-liaison__ship-link" href="kotennavi-p70-4.html">発送・送料について →</a></div>
 
             </div>
@@ -296,7 +296,7 @@
                   <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                 </svg>購入までの流れ
               </a>
-              <!-- 作品と出品者を渡す＝P70-6 の「所在地・電話番号」に、この作品の開示の請求のリンクが出る（2026-12-21 ユーザー指示） -->
+              <!-- 作品と出品者を渡す＝P70-6 の「所在地・電話番号」に、この作品の開示の請求のリンクが出る（2026.12.21 ユーザー指示） -->
               <a href="kotennavi-p70-6.html?from=p6-2&amp;work=%E3%82%AA%E3%83%8E%E3%83%9E%E3%83%88%E3%83%9A%E3%81%AE%E5%BA%AD&amp;awid=AW-C42-1847&amp;seller=%E7%94%B0%E4%B8%AD%E9%80%8F&amp;srole=creator&amp;exh=%E3%81%82%E3%81%AA%E3%81%9F%E3%81%8C%E7%9F%A5%E3%82%89%E3%81%AA%E3%81%84%E3%82%AA%E3%83%8E%E3%83%9E%E3%83%88%E3%83%9A" class="p6-liaison__link-btn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="10" height="10">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -306,7 +306,7 @@
               </a>
             </div>
             <div class="p6-liaison__apply-queue" id="p62ApplyQueue">3人が申込中</div>
-            <!-- LIAISON+ での購入を止めているアカウント（P90-1-1・2026-11-12）。ログインしている本人にだけ出し、申込のボタンを押せなくする。本番はアカウントの印から -->
+            <!-- LIAISON+ での購入を止めているアカウント（P90-1-1・2026.11.12）。ログインしている本人にだけ出し、申込のボタンを押せなくする。本番はアカウントの印から -->
             <div class="p62-buy-stop" id="p62BuyStop" role="note" hidden>このアカウントでは、現在 LIAISON+ での購入のお申込みをお受けしておりません。詳しくは、事務局からのメールをご確認ください。</div>
             <button class="p6-liaison__btn-apply" id="p62ApplyBtn" data-txn-op onclick="openApplyModal()">
               <span class="p6-liaison__btn-apply-inner">
@@ -642,7 +642,7 @@
           <label class="am-lbl">申込理由・コメント <em>(任意)</em></label>
           <textarea class="am-textarea" placeholder="この作品に興味を持った理由など(任意)"></textarea>
         </div>
-        <!-- 使えるクーポンと値引きのあとの作品代金（持っていて、金額の条件に合うときだけ出る・2026-10-12）。中身は pages.js KTN.CAMPAIGN が描く -->
+        <!-- 使えるクーポンと値引きのあとの作品代金（持っていて、金額の条件に合うときだけ出る・2026.10.12）。中身は pages.js KTN.CAMPAIGN が描く -->
         <div class="ktn-apply-coupon" data-apply-coupon data-price="580000" data-price-from="#p62PriceNum" data-venue="on" hidden></div>
         <label class="am-agree">
           <input type="checkbox" id="amAgreeCheck">
@@ -655,7 +655,7 @@
             ・お支払い後のキャンセルは事務局が判断し、ご都合によるときは決済手数料(4%)と、発送済みの場合は送料・梱包費を差し引いて返金されること
           </div>
         </label>
-        <!-- 入力のもれ（お名前・郵便番号・同意）。そろうまで申込を確定できない。ほかの作成・編集ページと同じ保存エラーパネル（2026-10-12） -->
+        <!-- 入力のもれ（お名前・郵便番号・同意）。そろうまで申込を確定できない。ほかの作成・編集ページと同じ保存エラーパネル（2026.10.12） -->
         <div class="ktn-form-error" id="amErr" role="alert" hidden>
           <div class="ktn-form-error__head">
             <svg class="ktn-form-error__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>

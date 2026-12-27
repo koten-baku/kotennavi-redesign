@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -120,7 +120,7 @@
   <span class="dbar-sep" style="margin-left:12px">通信：</span>
   <button class="dbtn on" data-offline-demo-btn="on" onclick="ktnDemoOffline(false)">オンライン</button>
   <button class="dbtn" data-offline-demo-btn="off" onclick="ktnDemoOffline(true)">オフライン</button>
-  <!-- 展覧会ごとの特典の行を確かめる（2026-10-21）：はじめて割の適用中／なし × 記念の割引のなし／実施中 -->
+  <!-- 展覧会ごとの特典の行を確かめる（2026.10.21）：はじめて割の適用中／なし × 記念の割引のなし／実施中 -->
   <span class="dbar-sep" style="margin-left:12px">はじめて割：</span>
   <button class="dbtn on" data-terms-demo="seller" onclick="ktnTermsDemo('seller','active',this)">適用中(対象の展覧会が決定)</button>
   <button class="dbtn" data-terms-demo="seller" onclick="ktnTermsDemo('seller','waiting',this)">対象になる予定(会期の前)</button>
@@ -227,7 +227,7 @@
         <!-- ページヘッダー -->
         <div class="p315-card-head ktn-mgmt-head kc-head">
           <div class="p315-card-head__left">
-            <!-- 見出し＝この展覧会の名前（pages.js ktnConsoleRender が入れる）。上に「リエゾン+コンソール」の行（何の画面かを示す）＝一覧〔見出し「リエゾン+コンソール」〕とは見出しで区別する（2026-11-09） -->
+            <!-- 見出し＝この展覧会の名前（pages.js ktnConsoleRender が入れる）。上に「リエゾン+コンソール」の行（何の画面かを示す）＝一覧〔見出し「リエゾン+コンソール」〕とは見出しで区別する（2026.11.09） -->
             <p class="kc-head__kicker">LIAISON+ コンソール<span class="kc-head__kicker-en">LIAISON+ CONSOLE</span></p>
             <div class="ktn-mgmt-head__badge-row">
               <span class="cb cb-content cb-exhibition">exhibition</span>
@@ -235,7 +235,7 @@
             </div>
             <h2 class="ktn-mgmt-head__title kc-head__name" id="ktnConName">LIAISON+ コンソール</h2>
           </div>
-          <!-- この展覧会（タイトルと導入文のあいだ・pages.js ktnConsoleRender・2026-11-05） -->
+          <!-- この展覧会（タイトルと導入文のあいだ・pages.js ktnConsoleRender・2026.11.05） -->
           <div class="kc-exh" id="ktnConCtx"></div>
           <div class="p315-card-head__right">
             <p class="ktn-mgmt-head__desc">この展覧会の申込と取引に、ここで対応します。購入の確定から先の手続きは、それぞれの「取引デスク」で進めます。販売価格や出品する作品を変えるときは、<a class="ktn-guide-link" href="kotennavi-p2-12-1.html">LIAISON+ 展示設定・作品管理 →</a> を使います。</p>
@@ -248,7 +248,7 @@
         </div>
 
 
-        <!-- ダッシュボード（2026-11-05 作り替え）：出品している作品（見出し・数字のまとめ・タブ・一覧）。要対応があれば最初から「要対応」のタブ。中身は pages.js ktnConsoleRender（KTN.CONSOLE のデモの値） -->
+        <!-- ダッシュボード（2026.11.05 作り替え）：出品している作品（見出し・数字のまとめ・タブ・一覧）。要対応があれば最初から「要対応」のタブ。中身は pages.js ktnConsoleRender（KTN.CONSOLE のデモの値） -->
         <section class="kc-sec" id="ktnConWorksSec">
           <div class="kc-sec__head">
             <h3 class="kc-sec__title">出品している作品 <span class="ktn-sec-en">Works</span></h3>

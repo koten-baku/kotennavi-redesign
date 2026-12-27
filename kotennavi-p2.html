@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Bodoni+Moda:wght@400;600&display=swap"
     rel="stylesheet">
-  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#231815">
   <meta name="mobile-web-app-capable" content="yes">
@@ -667,7 +667,7 @@
                   <span class="p2-visitor__count" id="p2RvCount">4件</span>
                 </div>
                 <div id="p2ReviewList"></div>
-                <!-- チェックインクーポンの案内（実施中・LIAISON+ の展覧会だけ。中身は pages.js KTN.CAMPAIGN・2026-10-19） -->
+                <!-- チェックインクーポンの案内（実施中・LIAISON+ の展覧会だけ。中身は pages.js KTN.CAMPAIGN・2026.10.19） -->
                 <div class="p2-visitor__camp" data-checkin-camp hidden></div>
                 <div class="p2-visitor__action">
                   <button class="ktn-btn ktn-btn--primary ktn-btn--lg p2-visitor__checkin-btn" id="p2RvBtn"
@@ -738,7 +738,7 @@
                 </button>
               </div>
 
-              <!-- 招待券プレゼント（応募期間中・2026-12-04）。中身は pages.js ktnInviteP2（データは KTN.INVITE＝P90-31 で設定） -->
+              <!-- 招待券プレゼント（応募期間中・2026.12.04）。中身は pages.js ktnInviteP2（データは KTN.INVITE＝P90-31 で設定） -->
               <div class="p2-side-card p2-invite" id="p2InviteBox" hidden></div>
 
               <!-- 掲載・お問合わせ -->
@@ -1200,7 +1200,7 @@
       exh: 3, watch: 11, watchId: 'p2FollowBtn', watchOn: false, status: 'live', panel: true
     };
 
-    setLiaison('plus', document.querySelector('.dbtn-liaison[onclick*="plus"]')); /* dbar デフォルト（LIAISON+）に合わせて初期化（ボタンの選択の印も付ける・2026-11-22） */
+    setLiaison('plus', document.querySelector('.dbtn-liaison[onclick*="plus"]')); /* dbar デフォルト（LIAISON+）に合わせて初期化（ボタンの選択の印も付ける・2026.11.22） */
     KTN.init({ page: 'p2', role: 'guest' });
     _p2ApplyStatus(); /* ヒーローの状態バッジ・本日休み・距離を初期反映 */
 
@@ -1464,7 +1464,7 @@
         var html = items.slice(0, RV_LIMIT).join('');
         if (extra.length) {
           html += '<div class="p2-rv-more" id="p2RvMore">' + extra.join('') + '</div>';
-          html += '<button class="p2-rv-toggle" id="p2RvToggle" type="button" aria-expanded="false"><span>残りのレビュー(' + extra.length + '件)</span>' + KTN_FOLD_ARR + '</button>';   /* 見出しは変えず、矢印の向きで開閉を示す（P6 系の「過去のコメント」と同じ形・2026-12-23） */
+          html += '<button class="p2-rv-toggle" id="p2RvToggle" type="button" aria-expanded="false"><span>残りのレビュー(' + extra.length + '件)</span>' + KTN_FOLD_ARR + '</button>';   /* 見出しは変えず、矢印の向きで開閉を示す（P6 系の「過去のコメント」と同じ形・2026.12.23） */
         }
         list.innerHTML = html;
         if (extra.length) {
