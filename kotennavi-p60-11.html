@@ -183,12 +183,12 @@
 
         <div class="p211-field" style="margin-top:12px">
           <label class="p211-label">件名(任意)</label>
-          <input maxlength="60" data-count class="p211-input" type="text" id="p6011Subject" placeholder="例：ログインができない">
+          <input maxlength="60" data-count class="p211-input" type="text" id="p6011Subject" placeholder="例：お問い合わせの件名">
         </div>
 
         <div class="p211-field" style="margin-top:12px">
           <label class="p211-label">問合せ内容<span class="ktn-req">必須</span></label>
-          <textarea maxlength="2000" data-count class="p211-textarea" id="p6011Body" rows="6" placeholder="お問い合わせの内容をできるだけ具体的にご記入ください。不具合のご報告の場合は、発生した操作・画面・日時などもあわせてお知らせいただけると、確認がスムーズです。"></textarea>
+          <textarea maxlength="2000" data-count class="p211-textarea" id="p6011Body" rows="6" placeholder="お問い合わせの内容をできるだけ具体的にご記入ください。"></textarea>
         </div>
 
         <label class="p114-terms-agree" id="p6011AgreeLabel" style="margin-top:16px">
@@ -315,7 +315,26 @@ function p6011ReadContext() {
   p6011SyncCat();
 }
 /* 種類が「販売事業者の情報の開示」のときだけ、書いてほしいことの説明を出す */
-function p6011SyncCat() { var h = document.getElementById('p6011TokushoHelp'); if (h) h.hidden = document.getElementById('p6011Cat').value !== '販売事業者の情報の開示(特定商取引法)'; }
+/* 件名と内容の例（placeholder）は種類に合わせる（2026-12-27 ユーザー指摘＝広告の相談で「ログインができない」「不具合のご報告」の例はふさわしくない）。
+   開示の請求は、作品のページから来たときに専用の例を入れるので、ここでは変えない */
+var P6011_PH = {
+  '':                                     ['例：お問い合わせの件名', 'お問い合わせの内容をできるだけ具体的にご記入ください。'],
+  'アカウント・ログインについて':          ['例：ログインができない', 'お問い合わせの内容をできるだけ具体的にご記入ください。'],
+  'ユーザー機能について(ウォッチ・チェックインなど)': ['例：ウォッチの通知が届かない', 'お問い合わせの内容をできるだけ具体的にご記入ください。'],
+  'クリエイター・ギャラリー機能について':  ['例：展覧会の掲載について', 'お問い合わせの内容をできるだけ具体的にご記入ください。'],
+  'LIAISON(作品展示・販売)について':       ['例：作品の出品について', 'お問い合わせの内容をできるだけ具体的にご記入ください。'],
+  '取引について':                          ['例：発送の期限について', 'お問い合わせの内容をできるだけ具体的にご記入ください。取引の申込IDがわかる場合は、あわせてご記入ください。'],
+  '広告・タイアップのご相談':              ['例：展覧会の PICK UP 掲載について', '掲載の目的・ご希望の掲載場所・時期などをご記入ください。'],
+  '不具合の報告':                          ['例：画面が表示されない', '発生した操作・画面・日時などを、できるだけ具体的にご記入ください。'],
+  'その他':                                ['例：お問い合わせの件名', 'お問い合わせの内容をできるだけ具体的にご記入ください。'],
+};
+function p6011SyncCat() {
+  var v = document.getElementById('p6011Cat').value, h = document.getElementById('p6011TokushoHelp');
+  if (h) h.hidden = v !== '販売事業者の情報の開示(特定商取引法)';
+  var ph = P6011_PH[v]; if (!ph) return;
+  document.getElementById('p6011Subject').placeholder = ph[0];
+  document.getElementById('p6011Body').placeholder = ph[1];
+}
 document.addEventListener('change', function (e) { if (e.target && e.target.id === 'p6011Cat') p6011SyncCat(); });
 
 /* デモ：問い合わせ元の切替（dbar）。URL 無しでも .p6011-ref の表示挙動を確認できる */
