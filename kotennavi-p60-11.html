@@ -172,6 +172,7 @@
             <option>LIAISON(作品展示・販売)について</option>
             <option>取引について</option>
             <option hidden>販売事業者の情報の開示(特定商取引法)</option>   <!-- 特定商取引法に基づく開示の請求：一覧には出さず、作品のページ（P6-2）の「販売事業者の情報の開示を請求する」から開いたときだけ（作品・出品者が付く・ログインが必要）。だれのどの作品のことか分からない請求を受けないため（2026.12.21 ユーザー判断） -->
+            <option>広告・タイアップのご相談</option>
             <option>不具合の報告</option>
             <option>その他</option>
           </select>
@@ -283,6 +284,8 @@ function p6011ReadContext() {
   /* 特定商取引法に基づく開示の請求（P70-6 の「開示を請求する →」・2026-12-21）：種類を選んだ状態にし、件名を入れる */
   /* 作品のページ（P6-2 → P70-6）から来たときだけ、この種類にして変えられなくする（2026-12-21）。
      「開示を請求する作品」に、作品（題名＝作品のページへのリンク・作品の ID）・出品者（ページへのリンク）・出品先の展覧会を出し、隠しの欄に入れる */
+  /* 広告を出したい方（P60-3）から来たとき：種類を「広告・タイアップのご相談」にしておく（変えられる・2026-12-27） */
+  if (q.get('about') === 'ad') document.getElementById('p6011Cat').value = '広告・タイアップのご相談';
   if (q.get('about') === 'tokusho' && q.get('from') === 'p6-2' && q.get('work')) {
     var cat = document.getElementById('p6011Cat'); cat.value = '販売事業者の情報の開示(特定商取引法)'; cat.disabled = true;
     var sj = document.getElementById('p6011Subject'); if (sj && !sj.value) sj.value = '販売事業者の情報の開示の請求';
