@@ -3988,14 +3988,14 @@ KTN.pages['p2-121'] = function() {
       if (w.locked) {
         lockBadge = '<span class="p2-121-lock-badge">販売中</span>';
         lockNote  = '<span class="p2-121-lock-note"><strong class="p2-121-lock-note__num">'+w.applyCount+'</strong>件申込中</span>';
-        hintText  = '申込対応中のため、詳細はリエゾン+コンソールで確認してください。';
-        ctaLabel  = 'リエゾン+コンソール';
+        hintText  = '申込対応中のため、詳細は LIAISON+ コンソールで確認してください。';
+        ctaLabel  = 'LIAISON+ コンソール';
         ctaHref   = 'kotennavi-p3-15.html';
       } else {
         lockBadge = '<span class="p2-121-lock-badge p2-121-lock-badge--sold">売約済</span>';
         lockNote  = '<span class="p2-121-lock-note">取引完了</span>';
-        hintText  = '取引が成立した作品のため、詳細はリエゾン+コンソールで確認してください。';
-        ctaLabel  = 'リエゾン+コンソール';
+        hintText  = '取引が成立した作品のため、詳細は LIAISON+ コンソールで確認してください。';
+        ctaLabel  = 'LIAISON+ コンソール';
         ctaHref   = 'kotennavi-p3-15.html';
       }
       settingsHtml =
@@ -8624,7 +8624,7 @@ function ktnConsoleRender() {
     '<a class="ktn-guide-link kc-exh__view" href="kotennavi-p2.html">展覧会ページを見る →</a>';
   var cur = document.querySelector('.ktn-bc__current'); if (cur) cur.textContent = E.name;
   var hn = document.getElementById('ktnConName'); if (hn) hn.textContent = E.name;   /* 見出し＝展覧会名（2026-11-09） */
-  document.title = E.name + ' — リエゾン+コンソール | 個展なび';
+  document.title = E.name + ' — LIAISON+ コンソール | 個展なび';
   /* ② 数字のまとめ（押すと下の作品を絞る） */
   var tiles = E.live ? [['mine', '要対応', cnt('mine'), 'あなたの番'], ['buyer', '購入者の番', cnt('buyer'), '購入者の操作待ち'], ['none', '申込なし', cnt('none'), ''], ['done', '取引完了', done.length + '件', yen(sales)]]
     : [['done', '取引完了', done.length + '件', yen(sales)], ['unsold', '売れなかった', cnt('unsold'), '販売期間は終わりました']];
@@ -11010,56 +11010,56 @@ function P9011Data() {
 
   /* screenId='p90-11'のP90-9デモ配列と同内容（idはページ間で不一致でよい＝variantKeyのみが送信画面との対応キー） */
   var MAIL_TEMPLATES = [
-    { id: 'mt-p9011-1', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'normal', variantKey: 'invite', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-1', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'normal', variantKey: 'invite', from: 'liaison@koten-navi.com',
       name: 'LIAISON+ 審査通過・続きのお手続きのご案内', subject: MAIL_INVITE_SUBJECT, body: MAIL_INVITE_BODY,
       status: 'active', usageNote: '本人確認OKにした後、処理結果エリアのボタンから任意タイミングで送る。', updatedAt: '2026.8.10' },
-    { id: 'mt-p9011-2', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'confirm-document-unclear', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-2', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'confirm-document-unclear', from: 'liaison@koten-navi.com',
       name: '本人確認書類が不鮮明', subject: '【個展なび】本人確認書類について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         'ご提出いただいた本人確認書類の内容を確認したところ、画像が不鮮明なため氏名・住所・生年月日を確認できませんでした。\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、鮮明な画像を再度ご提出いただけますと幸いです。\nご提出いただき次第、あらためて内容を確認いたします。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '本人確認書類の画像が不鮮明で内容を確認できない時に送る。', updatedAt: '2026.8.10' },
-    { id: 'mt-p9011-3', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'confirm-info-mismatch', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-3', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'confirm-info-mismatch', from: 'liaison@koten-navi.com',
       name: '登録情報と書類の不一致', subject: '【個展なび】ご登録情報と本人確認書類について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         'ご登録いただいた情報と、ご提出いただいた本人確認書類に記載の内容が一致しない箇所がございました。\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、現在の情報が確認できる書類とあわせてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '登録情報と本人確認書類の記載内容が一致しない時に送る。', updatedAt: '2026.8.10' },
-    { id: 'mt-p9011-4', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'confirm-resp-info', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-4', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'confirm-resp-info', from: 'liaison@koten-navi.com',
       name: '責任者情報の不備（ギャラリーのみ）', subject: '【個展なび】責任者情報について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         'ご登録いただいた責任者情報の内容に不備があり、本人確認を進められない状態です。\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、責任者情報の不足箇所についてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: 'ギャラリーの責任者情報に不備がある時に送る。', updatedAt: '2026.8.10' },
-    { id: 'mt-p9011-5', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'confirm-missing-fields', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-5', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'confirm-missing-fields', from: 'liaison@koten-navi.com',
       name: '必須項目の未入力・記載不足', subject: '【個展なび】お申込み内容について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         '必須項目に未入力・記載不足の箇所があり、本人確認を進められない状態です。\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、不足箇所についてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '必須項目の未入力・記載不足がある時に送る。', updatedAt: '2026.8.10' },
-    { id: 'mt-p9011-6', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'confirm-other', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-6', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'confirm-other', from: 'liaison@koten-navi.com',
       name: 'その他', subject: '【個展なび】お申込み内容について確認のお願い（LIAISON+機能お申込み）',
       body: '{{userName}} 様\n\n個展なび事務局です。\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n' +
         '下記の点についてご確認をお願いしたく、ご連絡いたしました。\n\n' +
         '──────────────────────────────\n 確認事項：（ここに具体的な内容を記載してください）\n──────────────────────────────\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '上記に当てはまらない理由で確認する時に送る。', updatedAt: '2026.8.10' },
-    { id: 'mt-p9011-7', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'cancel-document-unclear', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-7', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'cancel-document-unclear', from: 'liaison@koten-navi.com',
       name: '本人確認書類が不鮮明', subject: '【個展なび】LIAISON+機能のお申込みの取消について', body: MAIL_CANCEL_BODY_STD,
       status: 'active', usageNote: '本人確認書類の再提出依頼への返信・未返信を理由に取消を確定した時に送る（送信は任意）。', updatedAt: '2026.8.11' },
-    { id: 'mt-p9011-8', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'cancel-info-mismatch', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-8', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'cancel-info-mismatch', from: 'liaison@koten-navi.com',
       name: '登録情報と書類の不一致', subject: '【個展なび】LIAISON+機能のお申込みの取消について', body: MAIL_CANCEL_BODY_STD,
       status: 'active', usageNote: '登録情報と本人確認書類の不一致を理由に取消を確定した時に送る（送信は任意）。', updatedAt: '2026.8.11' },
-    { id: 'mt-p9011-9', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'cancel-resp-info', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-9', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'cancel-resp-info', from: 'liaison@koten-navi.com',
       name: '責任者情報の不備（ギャラリーのみ）', subject: '【個展なび】LIAISON+機能のお申込みの取消について', body: MAIL_CANCEL_BODY_STD,
       status: 'active', usageNote: 'ギャラリーの責任者情報の不備を理由に取消を確定した時に送る（送信は任意）。', updatedAt: '2026.8.11' },
-    { id: 'mt-p9011-10', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'cancel-missing-fields', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-10', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'cancel-missing-fields', from: 'liaison@koten-navi.com',
       name: '必須項目の未入力・記載不足', subject: '【個展なび】LIAISON+機能のお申込みの取消について', body: MAIL_CANCEL_BODY_STD,
       status: 'active', usageNote: '必須項目の未入力・記載不足を理由に取消を確定した時に送る（送信は任意）。', updatedAt: '2026.8.11' },
-    { id: 'mt-p9011-11', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'cancel-other', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-11', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'cancel-other', from: 'liaison@koten-navi.com',
       name: 'その他', subject: '【個展なび】LIAISON+機能のお申込みの取消について', body: MAIL_CANCEL_BODY_STD,
       status: 'active', usageNote: '上記に当てはまらない理由で取消を確定した時に送る（送信は任意）。', updatedAt: '2026.8.11' },
-    { id: 'mt-p9011-12', screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理', pattern: 'abnormal', variantKey: 'cancel-withdraw', from: 'liaison@koten-navi.com',
+    { id: 'mt-p9011-12', screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理', pattern: 'abnormal', variantKey: 'cancel-withdraw', from: 'liaison@koten-navi.com',
       name: '申込者からの取り下げの依頼', subject: '【個展なび】LIAISON+機能のお申込みの取り下げについて', body: '{{userName}} 様\n\nLIAISON+ 機能のお申込みについて、取り下げのご連絡をいただき、ありがとうございます。\nご依頼のとおり、お申込みを取り下げました。\n\n改めてお申込みをご希望の場合は、お手数ですが再度お申込みフォームよりお手続きください。\n\n{{commonFooter}}',
       status: 'active', usageNote: '申込者から取り下げの依頼を受けて、取消（本人の取り下げ）にしたとき（S-M-10⑥・送信は任意・再申込はできる・2026-11-23）。', updatedAt: '2026.11.23' },
   ];
@@ -11108,7 +11108,7 @@ function P9011Data() {
   /* 送信パネルでその場に追加するカスタムテンプレート（P90-9とは非同期のローカル配列に追加するのみ・デモ） */
   function addCustomTemplate(pattern, prefix, name, subject, body) {
     var t = {
-      id: 'mt-p9011-custom-' + Date.now(), screenId: 'p90-11', screenLabel: 'リエゾンプラス機能申込管理',
+      id: 'mt-p9011-custom-' + Date.now(), screenId: 'p90-11', screenLabel: 'LIAISON+ 機能申込管理',
       pattern: pattern, variantKey: prefix + '-' + Date.now(), name: name, subject: subject, body: body,
       status: 'active', usageNote: '管理者が申込審査の送信パネルからその場で追加', updatedAt: todayLabel(),
     };
@@ -12201,13 +12201,13 @@ function ktnMailTemplates() {
       status: 'active', usageNote: "上記に当てはまらない理由で LIAISON+ での購入を止めたときに送る。（　）の中は送る前に書き換える。（S-M-13・ユーザーの編集 P90-1-1 の「購入停止」のモーダルから送る・Admin だけ）", updatedAt: '2026.11.12' },
     { id: 'mt-p9012-1', screenId: 'p90-12', pattern: 'abnormal', variantKey: 'work-status', from: 'liaison@koten-navi.com',
       name: "販売状態のご確認のお願い", subject: "【個展なび】作品《{{artworkName}}》の販売状態のご確認のお願い", body: "{{userName}} 様\n\n展覧会「{{exhibitionName}}」に出品いただいている作品《{{artworkName}}》について、\n販売状態のご確認をお願いいたします。\n\n（確認をお願いしたい内容：例　会場で売約済みになっているとのご連絡がありましたが、オンラインでは「販売中」のままになっています）\n\n会場で売れた作品が「販売中」のままですと、オンラインでも購入の申込が入り、二重の販売になるおそれがあります。\n{{deadline}} までに、作品の管理から販売状態を直していただくか、本メールにご返信ください。\n\n■ 作品の管理\n　{{manageUrl}}\n\nご不明な点がありましたら、本メールにご返信ください。\n\n{{commonFooter}}",
-      status: 'active', usageNote: "会場で売れたのに販売中のままなど、販売状態が実際と合っていないおそれがあるとき。（S-W-01・リエゾンプラスコンソール（P90-12）の作品の行の「出品者に連絡する」から送る）", updatedAt: '2026.11.11' },
+      status: 'active', usageNote: "会場で売れたのに販売中のままなど、販売状態が実際と合っていないおそれがあるとき。（S-W-01・LIAISON+ コンソール（P90-12）の作品の行の「出品者に連絡する」から送る）", updatedAt: '2026.11.11' },
     { id: 'mt-p9012-2', screenId: 'p90-12', pattern: 'abnormal', variantKey: 'work-content', from: 'liaison@koten-navi.com',
       name: "掲載内容のご確認のお願い", subject: "【個展なび】作品《{{artworkName}}》の掲載内容のご確認のお願い", body: "{{userName}} 様\n\n展覧会「{{exhibitionName}}」に出品いただいている作品《{{artworkName}}》について、\n掲載内容のご確認をお願いいたします。\n\n（確認をお願いしたい内容：例　作品の説明のサイズと、画像の作品が異なるように見えます）\n\n{{deadline}} までに、作品の管理から内容を直していただくか、本メールにご返信ください。\nなお、購入の申込が入っている作品の価格・販売状態は変えられません。その場合は本メールにご返信ください。\n\n■ 作品の管理\n　{{manageUrl}}\n\nご不明な点がありましたら、本メールにご返信ください。\n\n{{commonFooter}}",
-      status: 'active', usageNote: "説明・画像・サイズなど、掲載内容に誤りのおそれがあるとき（非公開にするほどではないもの）。（S-W-02・リエゾンプラスコンソール（P90-12）の作品の行の「出品者に連絡する」から送る）", updatedAt: '2026.11.11' },
+      status: 'active', usageNote: "説明・画像・サイズなど、掲載内容に誤りのおそれがあるとき（非公開にするほどではないもの）。（S-W-02・LIAISON+ コンソール（P90-12）の作品の行の「出品者に連絡する」から送る）", updatedAt: '2026.11.11' },
     { id: 'mt-p9012-3', screenId: 'p90-12', pattern: 'abnormal', variantKey: 'work-other', from: 'liaison@koten-navi.com',
       name: "その他のご連絡", subject: "【個展なび】作品《{{artworkName}}》についてのご連絡", body: "{{userName}} 様\n\n展覧会「{{exhibitionName}}」に出品いただいている作品《{{artworkName}}》について、ご連絡いたします。\n\n（ご連絡の内容）\n\n■ 作品の管理\n　{{manageUrl}}\n\nご不明な点がありましたら、本メールにご返信ください。\n\n{{commonFooter}}",
-      status: 'active', usageNote: "上記に当てはまらない、作品についての連絡。（　）の中は送る前に書き換える。（S-W-03・リエゾンプラスコンソール（P90-12）の作品の行の「出品者に連絡する」から送る）", updatedAt: '2026.11.11' },
+      status: 'active', usageNote: "上記に当てはまらない、作品についての連絡。（　）の中は送る前に書き換える。（S-W-03・LIAISON+ コンソール（P90-12）の作品の行の「出品者に連絡する」から送る）", updatedAt: '2026.11.11' },
     /* 作品の非公開・再公開のご連絡（出品者あて・2026-11-17 に自動の A-T-19・A-T-23 から手で送る形へ＝送るかどうかを管理者が決める。P90-12 で非公開・公開に戻したあとに送る欄が開く） */
     { id: 'mt-p9012-4', screenId: 'p90-12', pattern: 'abnormal', variantKey: 'work-hidden', from: 'liaison@koten-navi.com',
       name: "作品の非公開のご連絡", subject: "【個展なび】作品《{{artworkName}}》を非公開にしました", body: "{{userName}} 様\n\n作品《{{artworkName}}》を、事務局で非公開にしました。\n作品のページと展覧会の作品の一覧に出なくなり、新しい購入のお申込みはお受けしておりません。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 非公開にした理由：{{hideReason}}\n 順番待ちのお申込み：{{applyHandling}}\n──────────────────────────────\n\n進んでいる取引がある場合、その取引は確認が済むまで一時停止しています（期限は進みません）。取引デスクに表示されます。\nご不明な点は、お問合わせください。\n\n　LIAISON+ コンソール：{{consoleUrl}}\n　お問合わせ：{{contactUrl}}\n\n{{commonFooter}}",
@@ -12216,7 +12216,7 @@ function ktnMailTemplates() {
       name: "作品の再公開のご連絡", subject: "【個展なび】作品《{{artworkName}}》を再び公開しました", body: "{{userName}} 様\n\n事務局で非公開にしていた作品《{{artworkName}}》を、再び公開しました。\n作品のページと展覧会の作品の一覧に表示され、購入のお申込みを再びお受けします。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 止めていたお申込み：{{resumeHandling}}\n──────────────────────────────\n\nご不明な点は、お問合わせください。\n\n　LIAISON+ コンソール：{{consoleUrl}}\n　お問合わせ：{{contactUrl}}\n\n{{commonFooter}}",
       status: 'active', usageNote: "P90-12 で非公開の作品を公開に戻したあと、出品者に送る（S-W-05・旧 A-T-23）。送らないこともできる。", updatedAt: '2026.11.17' },
     { id: 'mt-p9015-1', screenId: 'p90-15', pattern: 'abnormal', variantKey: 'warn-kakutei', from: 'liaison@koten-navi.com',
-      name: "購入の確定についてのお願い（確定期限切れ・出品者へ）", subject: "【個展なび】LIAISON+ の購入の確定についてのお願い", body: "{{userName}} 様\n\nいつも個展なびをご利用いただき、ありがとうございます。\n\n{{period}}のあいだに、購入の確定の期限を過ぎ、出品が取り消されたお取引が{{count}}件ございました。\n　{{txnList}}\n\n確定の期限を過ぎますと出品が取り消され、申込はすべてキャンセルになるため、申込をされた方にご迷惑がかかります。\n申込が届きましたら、期限までに購入の確定をお願いいたします。期限につきましては、リエゾン+コンソールでご確認ください。\n\nご事情がある場合は、本メールにご返信ください。\nこのような状況が続く場合、LIAISON+ のご利用を停止することがあります（LIAISON+ 利用規約）。\n\n{{commonFooter}}",
+      name: "購入の確定についてのお願い（確定期限切れ・出品者へ）", subject: "【個展なび】LIAISON+ の購入の確定についてのお願い", body: "{{userName}} 様\n\nいつも個展なびをご利用いただき、ありがとうございます。\n\n{{period}}のあいだに、購入の確定の期限を過ぎ、出品が取り消されたお取引が{{count}}件ございました。\n　{{txnList}}\n\n確定の期限を過ぎますと出品が取り消され、申込はすべてキャンセルになるため、申込をされた方にご迷惑がかかります。\n申込が届きましたら、期限までに購入の確定をお願いいたします。期限につきましては、LIAISON+ コンソールでご確認ください。\n\nご事情がある場合は、本メールにご返信ください。\nこのような状況が続く場合、LIAISON+ のご利用を停止することがあります（LIAISON+ 利用規約）。\n\n{{commonFooter}}",
       status: 'active', usageNote: "P90-15 の注意行為の「連絡する」で、注意行為の種類に「確定期限切れ」を選んだときに入る（S-K-01）。差し込み＝{{period}}・{{count}}（その種類の回数）・{{txnList}}（その種類の取引）。", updatedAt: '2026.11.15' },
     { id: 'mt-p9015-2', screenId: 'p90-15', pattern: 'abnormal', variantKey: 'warn-ship', from: 'liaison@koten-navi.com',
       name: "発送についてのお願い（発送期限超過・出品者へ）", subject: "【個展なび】LIAISON+ の作品の発送についてのお願い", body: "{{userName}} 様\n\nいつも個展なびをご利用いただき、ありがとうございます。\n\n{{period}}のあいだに、発送の期限を過ぎたお取引が{{count}}件ございました。\n　{{txnList}}\n\nお支払いを済まされた購入者の方が、作品の到着をお待ちです。期限までの発送をお願いいたします。\n発送が遅れる場合は、取引メッセージで購入者の方にお知らせください。\n\nご事情がある場合は、本メールにご返信ください。\nこのような状況が続く場合、LIAISON+ のご利用を停止することがあります（LIAISON+ 利用規約）。\n\n{{commonFooter}}",
@@ -12681,44 +12681,44 @@ function ktnAutoMails() {
     { id: 'A-M-03J', category: 'apply', event: "ギャラリー機能 申込の受付通知（事務局あて・既存の掲載ページのURL付き）", aud: "事務局", source: "p11-3 submit", timing: "送信直後（自動）", subject: "【機能申込】{{roleName}}機能：{{userName}}（{{applyId}}）", body: "{{roleName}}機能の申込が届きました。\n\n──────────────────────────────\n 申込番号：{{applyId}}\n 申込日時：{{applyDate}}\n 申込者：{{userName}}（{{senderEmail}}／{{senderUid}}）\n {{roleName}}名：{{pageName}}\n──────────────────────────────\n\n■ 既存の掲載ページ（申込者の申告）\n {{claimPageName}}\n 　{{claimPageUrl}}\n 申込の入口：{{claimVia}}\n\n■ 対応の目安\n・既存のページの申告がある場合：そのページとの名寄せを確認し、オーナーの有無を確かめる。\n　オーナーがいない → 確認のうえ、申込者をオーナーに差し替える（S-M-02／S-M-04 の「既存ページのリンク付け」）\n　オーナーがいる → なりすまし、または本人の二重登録の可能性。申込者にはオーナーの有無を伝えずに確認する（S-M-06）\n・申告がない場合も、同名のページが無いか確認する（オーナー未設定ページの引き継ぎ）", note: "A-M-01J と本文を {{roleName}} で共有。", updatedAt: '2026.9.27' },
     { id: 'A-M-03', category: 'apply', event: 'ギャラリー機能 申込受付', aud: '申込者', source: 'p11-3 submit', timing: '送信直後（自動）',
       subject: "【個展なび】ギャラリー機能のお申込みを受け付けました", body: "{{userName}} 様\n\nこのたびは個展なびのギャラリー機能にお申し込みいただき、\nありがとうございます。\n以下の内容でお申込みを受け付けました。\n\n──────────────────────────────\n お申込み日：{{applyDate}}\n ギャラリー名：{{galleryName}}\n──────────────────────────────\n\n内容は個展なび事務局にて確認いたします。\n確認・設定が完了しましたら、あらためて\n「設定完了（ご利用開始）」のメールでお知らせします。\n（通常、数営業日以内にご連絡します）\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: 'A-M-01と同文面を{{roleName}}差替で共有予定。', updatedAt: '2026.10.5' },
-    { id: 'A-M-05', category: 'apply', event: 'LIAISON+ 申込受付', aud: '申込者', source: 'p11-4 submit', timing: '送信直後（自動）', subject: "【個展なび】リエゾンプラス機能のお申込みを受け付けました", body: "{{userName}} 様\n\nこのたびは個展なびのリエゾンプラス（LIAISON+）機能に\nお申し込みいただき、ありがとうございます。\n以下の内容でお申込みを受け付けました。\n\n──────────────────────────────\n お申込み日：{{applyDate}}\n 申込ID：{{applyId}}\n お申込みのページ：{{pageName}}（{{roleName}}）\n──────────────────────────────\n\n個展なび事務局にて本人確認の審査を行います。\n審査のうえ、通常3〜5営業日以内に、続きのお手続き\n（振込先口座の登録・Stripe との連携）のご案内をメールでお送りします。\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
+    { id: 'A-M-05', category: 'apply', event: 'LIAISON+ 申込受付', aud: '申込者', source: 'p11-4 submit', timing: '送信直後（自動）', subject: "【個展なび】LIAISON+ 機能のお申込みを受け付けました", body: "{{userName}} 様\n\nこのたびは個展なびのLIAISON+機能に\nお申し込みいただき、ありがとうございます。\n以下の内容でお申込みを受け付けました。\n\n──────────────────────────────\n お申込み日：{{applyDate}}\n 申込ID：{{applyId}}\n お申込みのページ：{{pageName}}（{{roleName}}）\n──────────────────────────────\n\n個展なび事務局にて本人確認の審査を行います。\n審査のうえ、通常3〜5営業日以内に、続きのお手続き\n（振込先口座の登録・Stripe との連携）のご案内をメールでお送りします。\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
     { id: 'A-M-05J', category: 'apply', event: "LIAISON+ 機能 申込の受付通知（事務局あて）", aud: "事務局", source: "p11-4 submit", timing: "送信直後（自動）", subject: "【LIAISON+ 申込】{{roleName}}：{{pageName}}（{{applyId}}）", body: "LIAISON+ 機能の申込が届きました。\n\n──────────────────────────────\n 申込番号：{{applyId}}\n 申込日時：{{applyDate}}\n 申込者：{{userName}}（{{senderEmail}}／{{senderUid}}）\n ロール：{{roleName}}\n {{roleName}}名：{{pageName}}\n 　{{pageUrl}}\n──────────────────────────────\n\n■ 審査はこちら\n {{adminUrl}}\n\n■ 対応の目安\n・申込の内容と本人確認を確かめる（P90-11）\n・問題がなければ、続きのお手続き（振込先口座の登録）を案内する（S-M-08）\n・内容に不足・誤りがあれば確認を依頼する（S-M-09）。取り消すときは S-M-10", note: "docs/email-templates.md A-M-05J と同内容。", updatedAt: '2026.10.27' },
     { id: 'A-M-12J', category: 'apply', event: "クリエイター・ギャラリー機能の申込の取り下げ（事務局あて）", aud: "事務局", source: "申込者が P11-2／P11-3 の「申込を取り下げる」を押したとき", timing: "取り下げた直後（自動）", subject: "【申込の取り下げ】{{roleName}}機能：{{userName}}（{{applicationId}}）", body: "申込者が、機能の申込を取り下げました。\n\n──────────────────────────────\n 申込：{{applicationId}}（{{roleName}}機能）\n 申込者：{{userName}}（{{senderUid}}）\n 申込日時：{{appliedAt}}\n 取り下げた日時：{{withdrawnAt}}\n──────────────────────────────\n\n申込は「取消（本人の取り下げ）」になりました。審査を止めてください。\n※ 申込者にはメールを送っていません（画面に表示しています）。", note: "2026-11-23 ユーザー確認（register@）。", updatedAt: '2026.11.23' },
     { id: 'A-M-14', category: 'apply', event: "申込の確認のお願いへの返信の期限が近い（7日前）", aud: "申込者", source: "S-M-06／S-M-09 を送ってから23日たっても、返信・出し直しがないとき", timing: "期限の7日前（自動・1回だけ）", subject: "【個展なび】{{roleName}}機能のお申込みについて（ご返信の期限が近づいています）", body: "{{userName}} 様\n\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n先日お送りした確認のお願いへのご返信を、まだいただいておりません。\n\n{{replyDeadline}}までにご返信（または出し直し）がない場合は、\nお申込みを取り下げとし、ご提出いただいた本人確認の情報を削除します。\n\nお手数をおかけいたしますが、先日のメールへの返信にてご回答ください。\n\n{{commonFooter}}", note: "2026-12-25 ユーザー確認（30日の期限・7日前に1回だけ）。お知らせ NT-41 と対。", updatedAt: '2026.12.25' },
     { id: 'A-M-15', category: 'apply', event: "申込の確認のお願いへの返信の期限が過ぎ、申込を取り下げた", aud: "申込者", source: "S-M-06／S-M-09 を送ってから30日たっても、返信・出し直しがないとき", timing: "期限の日（自動）", subject: "【個展なび】{{roleName}}機能のお申込みを取り下げました", body: "{{userName}} 様\n\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n確認のお願いへのご返信の期限が過ぎたため、お申込みを取り下げました。\nご提出いただいた本人確認の情報（書類の画像・生年月日・性別など）は削除しました。\n\n改めてお申し込みいただく場合は、最初からお手続きください。\n　{{pageUrl}}\n\n{{commonFooter}}", note: "2026-12-25 ユーザー確認。お知らせ NT-42 と対。申込は「取消（返信の期限切れ）」。", updatedAt: '2026.12.25' },
     { id: 'A-M-13J', category: 'apply', event: "LIAISON+ 機能の申込の取り下げ（事務局あて）", aud: "事務局", source: "申込者が P11-4 の「申込を取り下げる」を押したとき（Step1 審査中・口座登録・Stripe の審査中）", timing: "取り下げた直後（自動）", subject: "【申込の取り下げ】LIAISON+：{{userName}}（{{applicationId}}）", body: "申込者が、LIAISON+ 機能の申込を取り下げました。\n\n──────────────────────────────\n 申込：{{applicationId}}\n 申込者：{{userName}}（{{senderUid}}）\n 取り下げたときの段階：{{applyStep}}\n 取り下げた日時：{{withdrawnAt}}\n──────────────────────────────\n\n申込は「取消（本人の取り下げ）」になりました。審査を止めてください（Stripe の口座の登録が始まっていたときは、Stripe 側の扱いも確かめてください）。\n※ 申込者にはメールを送っていません（画面に表示しています）。", note: "2026-11-23 ユーザー確認（liaison@）。", updatedAt: '2026.11.23' },
-    { id: 'A-M-11', category: 'apply', event: "LIAISON+ ご利用開始（手続き完了）", aud: "申込者（クリエイター・ギャラリー）", source: "振込先口座の登録・Stripe との連携が完了したとき", timing: "完了直後（自動）", subject: "【個展なび】リエゾンプラスのご利用を開始いただけます", body: "{{userName}} 様\n\n振込先口座の登録と Stripe との連携が完了し、\nリエゾンプラス（LIAISON+）をご利用いただけるようになりました。\n\n■ はじめにすること\nLIAISON+ の展覧会で、販売する作品を出品してください。\n出品・販売の状況は、リエゾンプラスのコンソールで確認できます。\n　{{consoleUrl}}\n\n■ 料金について\n掲載・出品は無料です。作品が売れたとき（取引成立時）に、\n作品代金・送料・梱包費の合計に対してサービス利用料がかかります\n（料率は10%）。\n販売代金は、月末締め・翌月20日にお振込みします。\n\nくわしくは、販売ガイドをご覧ください。\n　{{guideUrl}}\n\n■ 取引の通知を受け取るには\n購入の確定・作品の発送など、あなたの対応が必要になったときは、\nメールでお知らせします（取引の連絡のメールは止められません）。\n会期中は、会場で作品が売れたときの「会場売約済」の操作など、\n早めの対応が必要な場面があります。スマホの画面ですぐに気づけるよう、\nプッシュ通知をオンにしておくことをおすすめします。\n　1. iPhone の場合は、個展なびをホーム画面に追加し、そこから開きます\n　2. myページの「通知設定」で「プッシュ通知（この端末）」をオンにします\n　通知設定：{{settingsUrl}}\n　くわしい手順：{{mobileGuideUrl}}\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: '2026-10-05 追加', updatedAt: '2026.10.9' },
-    { id: 'A-T-01', category: 'txn', event: '購入申込を受け付けた', aud: '購入者', source: 'S0 申込済', timing: '申込直後', subject: "【個展なび】作品《{{artworkName}}》の購入申込を受け付けました", body: "{{userName}} 様\n\nリエゾンプラスでの購入申込を受け付けました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n 作品の価格：{{price}}（税込・送料・梱包費は別）\n──────────────────────────────\n\n■ この先の流れ\nこの時点では、まだ購入は確定しておらず、お支払いも発生しません。\n会期中は会場でのご購入が優先され、申込ID の順にご案内します。\n順番が来て出品者が購入を確定すると、お支払いのご案内をお送りします。\n\n申込の状況やキャンセルは、購入管理から確認できます。\n　{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
-    { id: 'A-T-02', category: 'txn', event: '申込ID順が到来・購入確定をお願い', aud: '出品者', source: 'S1 購入確定待ち', timing: '繰り上げ時', subject: "【個展なび】作品《{{artworkName}}》の購入を確定してください（確定期限 {{deadline}}）", body: "{{userName}} 様\n\nリエゾンプラスで出品中の作品に、購入のお申込みが届いています。\n会場の在庫を確認のうえ、取引デスクで購入を確定してください。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n 確定期限：{{deadline}}\n──────────────────────────────\n\n購入を確定するときに、送料・梱包費を入力してください。\n確定すると、購入者にお支払いのご案内が届きます。\n\n　取引デスク：{{deskUrl}}\n\n■ 確定期限を過ぎた場合\n作品は自動で出品取消しとなり、この作品の申込者全員のお申込みが\nキャンセルになります（次の申込者へは繰り上がりません）。\n会場ですでに売れた場合は、コンソールの「会場売約済」をお使いください。\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
+    { id: 'A-M-11', category: 'apply', event: "LIAISON+ ご利用開始（手続き完了）", aud: "申込者（クリエイター・ギャラリー）", source: "振込先口座の登録・Stripe との連携が完了したとき", timing: "完了直後（自動）", subject: "【個展なび】LIAISON+ のご利用を開始いただけます", body: "{{userName}} 様\n\n振込先口座の登録と Stripe との連携が完了し、\nLIAISON+をご利用いただけるようになりました。\n\n■ はじめにすること\nLIAISON+ の展覧会で、販売する作品を出品してください。\n出品・販売の状況は、LIAISON+ のコンソールで確認できます。\n　{{consoleUrl}}\n\n■ 料金について\n掲載・出品は無料です。作品が売れたとき（取引成立時）に、\n作品代金・送料・梱包費の合計に対してサービス利用料がかかります\n（料率は10%）。\n販売代金は、月末締め・翌月20日にお振込みします。\n\nくわしくは、販売ガイドをご覧ください。\n　{{guideUrl}}\n\n■ 取引の通知を受け取るには\n購入の確定・作品の発送など、あなたの対応が必要になったときは、\nメールでお知らせします（取引の連絡のメールは止められません）。\n会期中は、会場で作品が売れたときの「会場売約済」の操作など、\n早めの対応が必要な場面があります。スマホの画面ですぐに気づけるよう、\nプッシュ通知をオンにしておくことをおすすめします。\n　1. iPhone の場合は、個展なびをホーム画面に追加し、そこから開きます\n　2. myページの「通知設定」で「プッシュ通知（この端末）」をオンにします\n　通知設定：{{settingsUrl}}\n　くわしい手順：{{mobileGuideUrl}}\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: '2026-10-05 追加', updatedAt: '2026.10.9' },
+    { id: 'A-T-01', category: 'txn', event: '購入申込を受け付けた', aud: '購入者', source: 'S0 申込済', timing: '申込直後', subject: "【個展なび】作品《{{artworkName}}》の購入申込を受け付けました", body: "{{userName}} 様\n\nLIAISON+ での購入申込を受け付けました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n 作品の価格：{{price}}（税込・送料・梱包費は別）\n──────────────────────────────\n\n■ この先の流れ\nこの時点では、まだ購入は確定しておらず、お支払いも発生しません。\n会期中は会場でのご購入が優先され、申込ID の順にご案内します。\n順番が来て出品者が購入を確定すると、お支払いのご案内をお送りします。\n\n申込の状況やキャンセルは、購入管理から確認できます。\n　{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
+    { id: 'A-T-02', category: 'txn', event: '申込ID順が到来・購入確定をお願い', aud: '出品者', source: 'S1 購入確定待ち', timing: '繰り上げ時', subject: "【個展なび】作品《{{artworkName}}》の購入を確定してください（確定期限 {{deadline}}）", body: "{{userName}} 様\n\nLIAISON+ で出品中の作品に、購入のお申込みが届いています。\n会場の在庫を確認のうえ、取引デスクで購入を確定してください。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n 確定期限：{{deadline}}\n──────────────────────────────\n\n購入を確定するときに、送料・梱包費を入力してください。\n確定すると、購入者にお支払いのご案内が届きます。\n\n　取引デスク：{{deskUrl}}\n\n■ 確定期限を過ぎた場合\n作品は自動で出品取消しとなり、この作品の申込者全員のお申込みが\nキャンセルになります（次の申込者へは繰り上がりません）。\n会場ですでに売れた場合は、コンソールの「会場売約済」をお使いください。\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
     { id: 'A-T-03', category: 'txn', event: '購入が確定・お支払いのお願い', aud: '購入者', source: 'S2 支払待ち', timing: '出品者の確定後', subject: "【個展なび】作品《{{artworkName}}》のお支払いにお進みください（支払期限 {{deadline}}）", body: "{{userName}} 様\n\nお申し込みいただいた作品の購入が確定しました。\n取引ワークスペースから、お支払いにお進みください。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n 作品の価格：{{price}}\n 送料：{{shippingFee}}\n 梱包費：{{packingFee}}\n お支払い金額（税込）：{{totalAmount}}\n 支払期限：{{deadline}}\n──────────────────────────────\n\n　取引ワークスペース：{{workspaceUrl}}\n\n※支払期限を過ぎると、お申込みは自動でキャンセルになります。\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
     { id: 'A-T-04', category: 'txn', event: '支払完了・発送のお願い', aud: '出品者', source: 'S3 発送待ち', timing: '購入者の支払後', subject: "【個展なび】作品《{{artworkName}}》を発送してください（発送期限 {{deadline}}）", body: "{{userName}} 様\n\n購入者のお支払いが完了しました。\n作品の発送をお願いします。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n 発送期限：{{deadline}}\n──────────────────────────────\n\n配送先は、取引デスクでご確認ください（このメールには記載していません）。\n発送したら、取引デスクで配送業者と追跡番号を入力してください。\n\n　取引デスク：{{deskUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
     { id: 'A-T-05', category: 'txn', event: '発送完了・受取確認のお願い', aud: '購入者', source: 'S4 受取確認待ち', timing: '出品者の発送後', subject: "【個展なび】作品《{{artworkName}}》が発送されました", body: "{{userName}} 様\n\nご購入の作品が発送されました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n 配送業者：{{carrier}}\n 追跡番号：{{trackingNo}}\n 確認期限：{{deadline}}\n──────────────────────────────\n\n作品が届いたら、取引ワークスペースで受取を確認してください。\n（作品に問題があった場合も、取引ワークスペースからご連絡ください）\n\n　取引ワークスペース：{{workspaceUrl}}\n\n※確認期限を過ぎると、自動で受取確認となります。\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
     { id: 'A-T-06', category: 'txn', event: '受取確認・完了確認のお願い', aud: '出品者', source: 'S5 完了確認待ち', timing: '購入者の受取後', subject: "【個展なび】作品《{{artworkName}}》の取引完了を確認してください", body: "{{userName}} 様\n\n購入者が作品の受取を確認しました。\n取引デスクで、取引完了を確認してください。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n 確認期限：{{deadline}}\n──────────────────────────────\n\n　取引デスク：{{deskUrl}}\n\n※確認期限を過ぎると、自動で取引完了となります。\n※販売代金は、月末締め・翌月20日にお振込みします。\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
-    { id: 'A-T-07', category: 'txn', event: '取引完了', aud: '双方', source: 'F1 取引完了', timing: '完了確定時', subject: "【個展なび】作品《{{artworkName}}》の取引が完了しました", body: "{{userName}} 様\n\n作品《{{artworkName}}》の取引が完了しました。\nリエゾンプラスをご利用いただき、ありがとうございました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n 取引完了日：{{changedAt}}\n──────────────────────────────\n\n取引の記録は、下記からいつでもご覧いただけます。\n　{{txnUrl}}\n\n（出品者のみ）販売代金は、月末締め・翌月20日にお振込みします。\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
+    { id: 'A-T-07', category: 'txn', event: '取引完了', aud: '双方', source: 'F1 取引完了', timing: '完了確定時', subject: "【個展なび】作品《{{artworkName}}》の取引が完了しました", body: "{{userName}} 様\n\n作品《{{artworkName}}》の取引が完了しました。\nLIAISON+ をご利用いただき、ありがとうございました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n 取引完了日：{{changedAt}}\n──────────────────────────────\n\n取引の記録は、下記からいつでもご覧いただけます。\n　{{txnUrl}}\n\n（出品者のみ）販売代金は、月末締め・翌月20日にお振込みします。\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
     { id: 'A-T-08', category: 'txn', event: '取引キャンセル', aud: '双方', source: 'F2 キャンセル済', timing: '中断時', subject: "【個展なび】作品《{{artworkName}}》の取引がキャンセルになりました", body: "{{userName}} 様\n\n作品《{{artworkName}}》の取引がキャンセルになりました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n 理由：{{cancelReason}}\n──────────────────────────────\n\nお支払い済みの場合は、決済の取消し（返金）を行います。\n返金の時期は、ご利用のカード会社によって異なります。\n\n取引の記録は、下記からご覧いただけます。\n　{{txnUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
     { id: 'A-T-09', category: 'txn', event: '期限間近のお知らせ', aud: '自分の番の人（S1・S3・S5＝出品者／S2・S4＝購入者）', source: 'S1〜S5', timing: '期限接近時', subject: "【個展なび】{{deadlineLabel}}が近づいています：作品《{{artworkName}}》", body: "{{userName}} 様\n\n作品《{{artworkName}}》の取引で、{{deadlineLabel}}が近づいています。\n{{actionText}}。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n {{deadlineLabel}}：{{deadline}}\n──────────────────────────────\n\n　{{txnUrl}}\n\n※{{afterDeadline}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
     { id: 'A-T-10', category: 'txn', event: '確定期限超過・出品自動取消', aud: '申込者全員', source: 'S1 超過', timing: '確定期限超過時', subject: "【個展なび】作品《{{artworkName}}》のお申込みがキャンセルになりました", body: "{{userName}} 様\n\nお申し込みいただいた作品《{{artworkName}}》について、\n出品者による購入の確定が期限までに行われなかったため、\n作品の出品が取り消され、お申込みはキャンセルになりました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n──────────────────────────────\n\nご期待に沿えず、申し訳ございません。\n\n　購入管理：{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
-    { id: 'A-T-11', category: 'txn', event: "会場で売約済・お申込みのキャンセル", aud: "申込者全員", source: "出品者が P3-15-1／P4-15-1（リエゾン+コンソール）で「会場売約済にする」", timing: "操作時", subject: "【個展なび】作品《{{artworkName}}》は会場で売約となりました", body: "{{userName}} 様\n\nお申し込みいただいた作品《{{artworkName}}》は、\n展覧会の会場でご購入が決まりました。\n会期中は会場でのご購入が優先されるため、\nお申込みはキャンセルとさせていただきました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n──────────────────────────────\n\nご期待に沿えず、申し訳ございません。\n\n　購入管理：{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "", updatedAt: '2026.10.5' },
+    { id: 'A-T-11', category: 'txn', event: "会場で売約済・お申込みのキャンセル", aud: "申込者全員", source: "出品者が P3-15-1／P4-15-1（LIAISON+ コンソール）で「会場売約済にする」", timing: "操作時", subject: "【個展なび】作品《{{artworkName}}》は会場で売約となりました", body: "{{userName}} 様\n\nお申し込みいただいた作品《{{artworkName}}》は、\n展覧会の会場でご購入が決まりました。\n会期中は会場でのご購入が優先されるため、\nお申込みはキャンセルとさせていただきました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n──────────────────────────────\n\nご期待に沿えず、申し訳ございません。\n\n　購入管理：{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "", updatedAt: '2026.10.5' },
     { id: 'A-T-18', category: 'txn', event: "作品の販売の取りやめ・お申込みのキャンセル", aud: "申込者全員（購入者あて）", source: "管理者が P90-12 で作品を非公開にし「申込をすべてキャンセルする」を選んだ", timing: "非公開にした直後（自動）", subject: "【個展なび】作品《{{artworkName}}》のお申込みはキャンセルとなりました", body: "{{userName}} 様\n\nお申し込みいただいた作品《{{artworkName}}》は、\n販売を取りやめることになりました。\nお申込みはキャンセルとさせていただきました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n──────────────────────────────\n\nご期待に沿えず、申し訳ございません。\n\n　購入管理：{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "docs/email-templates.md A-T-18 と同内容（購入者あて）。購入者あてには非公開の理由を書かない。出品者へは S-W-04（作品の非公開のご連絡・手で送る・2026-11-17 に A-T-19 から変更）（2026-11-13 に A-T-18 の出品者あてを A-T-19 に広げた）。", updatedAt: '2026.11.13' },
     { id: 'A-T-20', category: 'txn', event: "お申込みの作品についての確認のご連絡", aud: "止めている申込の申込者", source: "管理者が P90-12 で作品を非公開にし「取引管理で1件ずつ決める」を選んだ", timing: "非公開にした直後（自動）", subject: "【個展なび】作品《{{artworkName}}》のお申込みについて", body: "{{userName}} 様\n\nお申し込みいただいた作品《{{artworkName}}》について、\n現在、事務局で確認しております。\n確認が終わるまで、お申込みの順番は進みません。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 取引番号：{{txnId}}\n──────────────────────────────\n\n扱いが決まりましたら、事務局からご連絡いたします。\nお申込みを取りやめる場合は、購入管理からキャンセルできます。\n\n　購入管理：{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "非公開の理由は書かない。扱いが決まったら、キャンセルは A-T-08、進めるときはふだんの取引の連絡。あなた宛のお知らせ NT-18。", updatedAt: '2026.11.13' },
     { id: 'A-T-21', category: 'txn', event: "取引中の作品の非公開と、取引の一時停止のお知らせ", aud: "取引中（購入確定待ち〜完了確認待ち）の購入者", source: "管理者が P90-12 で作品を非公開にした", timing: "非公開にした直後（自動）", subject: "【個展なび】お取引中の作品《{{artworkName}}》のお取引を一時停止しています", body: "{{userName}} 様\n\nお取引中の作品《{{artworkName}}》は、作品のページを非公開にし、確認のため、お取引を一時停止しています。\n確認が済みましたら、あらためてお知らせいたします。停止しているあいだは、お手続きの期限は進みません。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 取引番号：{{txnId}}\n 取引の状態：{{txnState}}\n──────────────────────────────\n\nご不明な点は、取引ワークスペースの「取引について事務局に相談する」からお問い合わせください。\n\n　取引ワークスペース：{{txnUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "非公開の理由は書かない。取引はそのまま進む。あなた宛のお知らせ NT-19。", updatedAt: '2026.11.13' },
-    { id: 'A-T-22', category: 'txn', event: "出品者による出品の取消・お申込みのキャンセル", aud: "申込者全員（申込済・購入確定待ち）", source: "出品者が P3-15-1／P4-15-1（リエゾン+コンソール）で「出品取消」を実行した", timing: "直後（自動）", subject: "【個展なび】作品《{{artworkName}}》のお申込みはキャンセルとなりました", body: "{{userName}} 様\n\nお申し込みいただいた作品《{{artworkName}}》は、\n出品者の都合により出品が取り消されました。\nお申込みはキャンセルとさせていただきました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 取引番号：{{txnId}}\n──────────────────────────────\n\nご期待に沿えず、申し訳ございません。\n\n　購入管理：{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "出品取消の理由は書かない（出品者の申告のため）。あなた宛の結果 TD-R6。", updatedAt: '2026.11.13' },
+    { id: 'A-T-22', category: 'txn', event: "出品者による出品の取消・お申込みのキャンセル", aud: "申込者全員（申込済・購入確定待ち）", source: "出品者が P3-15-1／P4-15-1（LIAISON+ コンソール）で「出品取消」を実行した", timing: "直後（自動）", subject: "【個展なび】作品《{{artworkName}}》のお申込みはキャンセルとなりました", body: "{{userName}} 様\n\nお申し込みいただいた作品《{{artworkName}}》は、\n出品者の都合により出品が取り消されました。\nお申込みはキャンセルとさせていただきました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 取引番号：{{txnId}}\n──────────────────────────────\n\nご期待に沿えず、申し訳ございません。\n\n　購入管理：{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "出品取消の理由は書かない（出品者の申告のため）。あなた宛の結果 TD-R6。", updatedAt: '2026.11.13' },
     { id: 'A-T-24', category: 'txn', event: "お申込みの確認が終わりました（順番の再開）", aud: "止めていた申込の申込者", source: "管理者が P90-12 で非公開の作品を公開に戻した（「1件ずつ決める」で止めていた申込が残っているとき）", timing: "直後（自動）", subject: "【個展なび】作品《{{artworkName}}》のお申込みについて（確認が終わりました）", body: "{{userName}} 様\n\nお申し込みいただいた作品《{{artworkName}}》の確認が終わりました。\nお申込みの順番は、元の順のまま再開しました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 取引番号：{{txnId}}\n──────────────────────────────\n\n順番が来ましたら、あらためてご連絡いたします。\n\n　購入管理：{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "理由は書かない。あなた宛のお知らせ NT-21。", updatedAt: '2026.11.13' },
     { id: 'A-T-25', category: 'txn', event: "取引中の作品の再公開と、取引の再開のお知らせ", aud: "取引中（購入確定待ち〜完了確認待ち）の購入者", source: "管理者が P90-12 で非公開の作品を公開に戻した（取引がある作品だけ）", timing: "直後（自動）", subject: "【個展なび】お取引中の作品《{{artworkName}}》のページについて", body: "{{userName}} 様\n\nお取引中の作品《{{artworkName}}》のページを、再び公開しました。\n一時停止していたお取引を再開しました。止めていた日数の分、お手続きの期限を延ばしています。取引ワークスペースでお手続きをお願いいたします。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 取引番号：{{txnId}}\n 取引の状態：{{txnState}}\n──────────────────────────────\n\n　取引ワークスペース：{{txnUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "あなた宛のお知らせ NT-22。", updatedAt: '2026.11.13' },
-    { id: 'A-T-12', category: 'txn', event: "販売代金のお振込みのお知らせ", aud: "出品者", source: "月末締め・翌月20日払い（P90-14）", timing: "振込実行時", subject: "【個展なび】販売代金のお振込みのお知らせ（{{payoutPeriod}}分）", body: "{{userName}} 様\n\nリエゾンプラスの販売代金をお振込みしました。\n\n──────────────────────────────\n 対象期間：{{payoutPeriod}}\n お振込み日：{{payoutDate}}\n お振込み額：{{payoutAmount}}\n──────────────────────────────\n\n■ 内訳\n{{payoutItems}}\n\n 販売代金の合計：{{salesTotal}}\n サービス利用料：−{{feeTotal}}\n 振込手数料：−{{transferFee}}\n\n※サービス利用料は、作品が売れたとき（取引成立時）に、\n　作品代金・送料・梱包費の合計に対して計算しています。\n\n明細は、リエゾンプラスのコンソールでご確認いただけます。\n　{{consoleUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "振込額と内訳（対象取引・サービス利用料・振込手数料）", updatedAt: '2026.10.5' },
+    { id: 'A-T-12', category: 'txn', event: "販売代金のお振込みのお知らせ", aud: "出品者", source: "月末締め・翌月20日払い（P90-14）", timing: "振込実行時", subject: "【個展なび】販売代金のお振込みのお知らせ（{{payoutPeriod}}分）", body: "{{userName}} 様\n\nLIAISON+ の販売代金をお振込みしました。\n\n──────────────────────────────\n 対象期間：{{payoutPeriod}}\n お振込み日：{{payoutDate}}\n お振込み額：{{payoutAmount}}\n──────────────────────────────\n\n■ 内訳\n{{payoutItems}}\n\n 販売代金の合計：{{salesTotal}}\n サービス利用料：−{{feeTotal}}\n 振込手数料：−{{transferFee}}\n\n※サービス利用料は、作品が売れたとき（取引成立時）に、\n　作品代金・送料・梱包費の合計に対して計算しています。\n\n明細は、LIAISON+ のコンソールでご確認いただけます。\n　{{consoleUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: "振込額と内訳（対象取引・サービス利用料・振込手数料）", updatedAt: '2026.10.5' },
     { id: 'A-T-13', category: 'txn', event: "お支払い完了（購入者の控え）", aud: "購入者", source: "S2→S3（支払い完了）", timing: "支払い完了直後（自動）", subject: "【個展なび】作品《{{artworkName}}》のお支払いが完了しました", body: "{{userName}} 様\n\nお支払いが完了しました。ありがとうございます。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n 作品の価格：{{price}}\n 送料：{{shippingFee}}\n 梱包費：{{packingFee}}\n お支払い金額（税込）：{{totalAmount}}\n お支払い日時：{{changedAt}}\n──────────────────────────────\n\n■ この先の流れ\n出品者が作品を発送すると、配送業者と追跡番号をお知らせします。\n作品が届いたら、取引ワークスペースで受取を確認してください。\n領収書も、取引ワークスペースから発行できます。\n\n　取引ワークスペース：{{workspaceUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-10-05 追加', updatedAt: '2026.10.5' },
     { id: 'A-T-14', category: 'txn', event: "取引メッセージが届きました", aud: "取引の相手（出品者または購入者）", source: "取引デスク（P3-16／P4-16）・取引ワークスペース（P5-15）の取引メッセージ", timing: "随時（短時間に続いたメッセージは1通にまとめる）", subject: "【個展なび】作品《{{artworkName}}》の取引メッセージが届きました", body: "{{userName}} 様\n\n作品《{{artworkName}}》の取引で、{{senderRole}}からメッセージが届きました。\n\n──────────────────────────────\n{{messageBody}}\n──────────────────────────────\n\n返信は、下記の取引のページからお願いします。\n（このメールに返信しても、相手には届きません）\n　{{txnUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-10-05 追加', updatedAt: '2026.10.5' },
     { id: 'A-T-15J', category: 'txn', event: "発送期限の超過（事務局あて）", aud: "事務局", source: "S3 の発送期限を過ぎたとき", timing: "期限を過ぎた直後（自動）", subject: "【至急】【発送期限の超過】《{{artworkName}}》（申込ID{{applyId}}）", body: "発送期限を過ぎた取引があります。\n\n──────────────────────────────\n 作品：《{{artworkName}}》（申込ID{{applyId}}）\n 出品者：{{sellerName}}\n 購入者：{{buyerName}}\n 発送期限：{{deadline}}\n 取引デスク（事務局）：{{adminTxnUrl}}\n──────────────────────────────\n\n出品者には発送のお願い（A-T-17）、購入者にはキャンセルの申請ができること（A-T-16）を、\n自動でお知らせしました。出品者に連絡がつかない場合は、事務局から確認してください。", note: '2026-10-05 追加', updatedAt: '2026.10.5' },
     { id: 'A-T-16', category: 'txn', event: "発送期限を過ぎました・キャンセルを申請できます（購入者あて）", aud: "購入者", source: "S3 の発送期限を過ぎたとき", timing: "期限を過ぎた直後（自動）", subject: "【個展なび】作品《{{artworkName}}》の発送が遅れています", body: "{{userName}} 様\n\nご購入の作品《{{artworkName}}》は、発送期限を過ぎても\nまだ発送されていません。出品者には、発送をお願いするご連絡をしています。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n 発送期限：{{deadline}}\n──────────────────────────────\n\nこのまま発送をお待ちいただくか、取引ワークスペースから\nキャンセルを申請することができます。\nキャンセルが成立した場合は、お支払いを返金します。\n\n　取引ワークスペース：{{workspaceUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-10-05 追加', updatedAt: '2026.10.5' },
     { id: 'A-T-17', category: 'txn', event: "発送期限を過ぎています（出品者あて）", aud: "出品者", source: "S3 の発送期限を過ぎたとき", timing: "期限を過ぎた直後（自動）", subject: "【個展なび】作品《{{artworkName}}》の発送期限を過ぎています", body: "{{userName}} 様\n\n作品《{{artworkName}}》の発送期限を過ぎています。\n至急、作品を発送し、取引デスクで配送業者と追跡番号を入力してください。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 申込ID{{applyId}}\n 発送期限：{{deadline}}\n──────────────────────────────\n\n発送期限を過ぎたため、購入者はキャンセルを申請できるようになりました。\n発送できない事情がある場合は、取引メッセージで購入者にお知らせいただくか、\n取引デスクの「事務局に相談する」からご連絡ください。\n\n　取引デスク：{{deskUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-10-05 追加', updatedAt: '2026.10.5' },
-    { id: 'A-T-11J', category: 'txn', event: "会場売約済の通知（事務局あて）", aud: "事務局", source: "出品者が P3-15-1／P4-15-1（リエゾン+コンソール）で「会場売約済にする」", timing: "操作の直後（自動）", subject: "【会場売約済】《{{artworkName}}》{{exhibitionName}}", body: "出品者が、作品を会場売約済にしました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 出品者：{{sellerName}}\n キャンセルになった申込：{{cancelCount}}件\n 日時：{{changedAt}}\n──────────────────────────────\n\n※ 対応は不要です。知らせるためのメールです。", note: "2026-11-14 ユーザー指示（liaison-info@）。申込者あて（A-T-11）は申込があるときだけ送るが、こちらは申込の有無にかかわらず送る。", updatedAt: '2026.11.14' },
-    { id: 'A-T-22J', category: 'txn', event: "出品の取消の通知（事務局あて）", aud: "事務局", source: "出品者が P3-15-1／P4-15-1（リエゾン+コンソール）で「出品取消」を実行した", timing: "操作の直後（自動）", subject: "【出品取消】《{{artworkName}}》{{exhibitionName}}", body: "出品者が、作品の出品を取り消しました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 出品者：{{sellerName}}\n キャンセルになった申込：{{cancelCount}}件\n 日時：{{changedAt}}\n──────────────────────────────\n\n※ 対応は不要です。知らせるためのメールです。", note: "2026-11-14 ユーザー指示（liaison-info@）。申込者あて（A-T-22）は申込があるときだけ送るが、こちらは申込の有無にかかわらず送る。", updatedAt: '2026.11.14' },
+    { id: 'A-T-11J', category: 'txn', event: "会場売約済の通知（事務局あて）", aud: "事務局", source: "出品者が P3-15-1／P4-15-1（LIAISON+ コンソール）で「会場売約済にする」", timing: "操作の直後（自動）", subject: "【会場売約済】《{{artworkName}}》{{exhibitionName}}", body: "出品者が、作品を会場売約済にしました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 出品者：{{sellerName}}\n キャンセルになった申込：{{cancelCount}}件\n 日時：{{changedAt}}\n──────────────────────────────\n\n※ 対応は不要です。知らせるためのメールです。", note: "2026-11-14 ユーザー指示（liaison-info@）。申込者あて（A-T-11）は申込があるときだけ送るが、こちらは申込の有無にかかわらず送る。", updatedAt: '2026.11.14' },
+    { id: 'A-T-22J', category: 'txn', event: "出品の取消の通知（事務局あて）", aud: "事務局", source: "出品者が P3-15-1／P4-15-1（LIAISON+ コンソール）で「出品取消」を実行した", timing: "操作の直後（自動）", subject: "【出品取消】《{{artworkName}}》{{exhibitionName}}", body: "出品者が、作品の出品を取り消しました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 出品者：{{sellerName}}\n キャンセルになった申込：{{cancelCount}}件\n 日時：{{changedAt}}\n──────────────────────────────\n\n※ 対応は不要です。知らせるためのメールです。", note: "2026-11-14 ユーザー指示（liaison-info@）。申込者あて（A-T-22）は申込があるときだけ送るが、こちらは申込の有無にかかわらず送る。", updatedAt: '2026.11.14' },
     { id: 'A-T-26J', category: 'txn', event: "精算下限額の変更の通知（事務局あて）", aud: "事務局", source: "出品者が P3-17／P4-17（販売代金の明細）で精算下限額を変更した", timing: "変更の直後（自動）", subject: "【精算下限額の変更】{{sellerName}}", body: "出品者が、精算下限額を変更しました。\n\n──────────────────────────────\n 出品者：{{sellerName}}（{{senderUid}}）\n 変更前：{{beforeAmount}}\n 変更後：{{afterAmount}}\n 日時：{{changedAt}}\n──────────────────────────────\n\n※ 対応は不要です。知らせるためのメールです。", note: "2026-11-14 ユーザー指示（liaison-info@）。精算下限額＝¥1,000〜¥100,000 で出品者が決める（06_リエゾン_サービス仕様書 第16章）。", updatedAt: '2026.11.14' },
     { id: 'A-G-01', category: 'activity', event: '招待券プレゼントに応募した', aud: '応募したユーザー', source: '展覧会のページ（P2）の「応募する」', timing: '応募の直後', subject: '【個展なび】招待券プレゼントへのご応募を受け付けました（{{exhibitionName}}）', body: "{{userName}} 様\n\n個展なびの招待券プレゼントへのご応募を受け付けました。\n\n──────────────────────────────\n 展覧会：{{exhibitionName}}\n 会場：{{venueName}}\n 会期：{{exhibitionTerm}}\n 応募期間：{{applyTerm}}\n 当選数：{{winCount}}\n 応募のお名前：{{applicantName}}\n──────────────────────────────\n\n当選者の発表は、当選された方へのメールをもってかえさせていただきます（落選された方へのご連絡はいたしません）。\n当選のメールに送付先をご返信いただいた方に、招待券をお送りします。期限までにご返信がない場合は、当選を取り消させていただくことがあります。\n\n当選のメールは、このメールと同じアドレス（info@koten-navi.com）からお送りします。迷惑メールのフォルダに入らないよう、受信の設定をご確認ください。\n\nご入力いただいたお名前は、招待券プレゼントの抽選と発送にのみ使用いたします。詳しくは、プライバシーポリシーをご確認ください。\n　{{privacyUrl}}\n\n{{commonFooter}}", note: '2026-12-04 ユーザー確認（応募の受付を本人が確かめられるように・当選のメールと同じアドレスから送り迷惑メールに入りにくくする・当選の決まりを伝える）。止められない（応募の確認のため）', updatedAt: '2026.12.4' },
-    { id: 'A-T-27', category: 'txn', event: '購入の申込があった（出品者あて）', aud: '出品者', source: 'S0 申込済', timing: '申込直後', subject: "【個展なび】作品《{{artworkName}}》に購入の申込がありました", body: "{{userName}} 様\n\nリエゾンプラスで、作品に購入の申込がありました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n この作品の申込：{{queueCount}}件（申込ID の順にご案内します）\n──────────────────────────────\n\nこの時点では、まだ購入は確定していません。\n会期中は会場でのご購入が優先されます。申込者の順番が来たときに、購入確定のお願いを別にお送りします。\n\n申込の状況は、リエゾン+コンソールで確認できます。\n　{{consoleUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-11-30 ユーザー指示（申込は購入者と同時に出品者にも送る）', updatedAt: '2026.11.30' },
+    { id: 'A-T-27', category: 'txn', event: '購入の申込があった（出品者あて）', aud: '出品者', source: 'S0 申込済', timing: '申込直後', subject: "【個展なび】作品《{{artworkName}}》に購入の申込がありました", body: "{{userName}} 様\n\nLIAISON+ で、作品に購入の申込がありました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n この作品の申込：{{queueCount}}件（申込ID の順にご案内します）\n──────────────────────────────\n\nこの時点では、まだ購入は確定していません。\n会期中は会場でのご購入が優先されます。申込者の順番が来たときに、購入確定のお願いを別にお送りします。\n\n申込の状況は、LIAISON+ コンソールで確認できます。\n　{{consoleUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-11-30 ユーザー指示（申込は購入者と同時に出品者にも送る）', updatedAt: '2026.11.30' },
     { id: 'A-T-30', category: 'txn', event: '返金の完了（購入者あて）', aud: '購入者', source: '支払いのあとのキャンセルで、Stripe の返金が完了したとき', timing: '返金が完了した直後（自動）', subject: "【個展なび】返金の手続きが完了しました（《{{artworkName}}》）", body: "{{userName}} 様\n\nキャンセルとなったお取引の代金について、返金の手続きが完了しました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 取引番号：{{transactionId}}\n 返金額：{{refundAmount}}\n 返金が完了した日：{{refundedAt}}\n──────────────────────────────\n\nカードの明細に反映される時期は、カード会社によって異なります。\n\n返金の内訳は、取引の詳細でご確認いただけます。\n　{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-12-26 ユーザー判断（返金が終わったらメールで知らせる・それまでは P5-14 の「購入手続き中」に「返金の手続き中」で残す）。お知らせ NT-43 と対', updatedAt: '2026.12.26' },
     { id: 'A-T-29', category: 'txn', event: '作品が売約済になり、お申込みをキャンセル（取引完了のあと）', aud: '申込済の申込者全員', source: '同じ作品のほかの取引が取引完了（F1）になったとき', timing: '取引完了の直後（自動）', subject: "【個展なび】作品《{{artworkName}}》は売約済となりました", body: "{{userName}} 様\n\nお申し込みいただいた作品《{{artworkName}}》は、\n先にお申し込みの方とのお取引が完了し、売約済となりました。\nこのため、お申込みはキャンセルとさせていただきました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n──────────────────────────────\n\nご期待に沿えず、申し訳ございません。\n\n　購入管理：{{purchasesUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-12-25 ユーザー判断（取引完了のあとに残っている申込済はキャンセルし、売約済になったことを知らせる）。やること TD-R7 と対。会場で売約済は A-T-11', updatedAt: '2026.12.25' },
-    { id: 'A-T-28', category: 'txn', event: '購入の申込のキャンセル（出品者あて）', aud: '出品者', source: 'S0 申込済 → キャンセル', timing: '購入者が申込済のうちにキャンセルした直後', subject: "【個展なび】作品《{{artworkName}}》への購入の申込がキャンセルされました", body: "{{userName}} 様\n\nリエゾンプラスで、作品への購入の申込がキャンセルされました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n 理由：申込者がお申込みをキャンセルしました\n この作品の申込：{{queueCount}}件\n──────────────────────────────\n\nあなたが対応することはありません。ほかの申込は、申込ID の順のまま進みます。\n\n申込の状況は、リエゾン+コンソールで確認できます。\n　{{consoleUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-11-30 ユーザー指示（申込と同じく、キャンセルも出品者に送る）。S1・S2 のキャンセルは A-T-08（双方）', updatedAt: '2026.11.30' },
+    { id: 'A-T-28', category: 'txn', event: '購入の申込のキャンセル（出品者あて）', aud: '出品者', source: 'S0 申込済 → キャンセル', timing: '購入者が申込済のうちにキャンセルした直後', subject: "【個展なび】作品《{{artworkName}}》への購入の申込がキャンセルされました", body: "{{userName}} 様\n\nLIAISON+ で、作品への購入の申込がキャンセルされました。\n\n──────────────────────────────\n 作品：《{{artworkName}}》\n 展覧会：{{exhibitionName}}\n 申込ID{{applyId}}\n 理由：申込者がお申込みをキャンセルしました\n この作品の申込：{{queueCount}}件\n──────────────────────────────\n\nあなたが対応することはありません。ほかの申込は、申込ID の順のまま進みます。\n\n申込の状況は、LIAISON+ コンソールで確認できます。\n　{{consoleUrl}}\n\n※取引の連絡は、取引を確実に進めるため、通知設定にかかわらずお送りしています。\n\n{{commonFooter}}", note: '2026-11-30 ユーザー指示（申込と同じく、キャンセルも出品者に送る）。S1・S2 のキャンセルは A-T-08（双方）', updatedAt: '2026.11.30' },
     { id: 'A-N-01', category: 'activity', event: "② ウォッチ新着（ウォッチ中のクリエイター・ギャラリーが展覧会・記事を公開）", aud: "全ユーザー（P5-13 で停止可）", source: "展覧会・記事の公開", timing: "随時（短時間の連続公開は1通にまとめる）", subject: "【個展なび】{{personName}}が新しい{{contentKind}}を公開しました", body: "{{userName}} 様\n\nウォッチ中の{{personName}}が、新しい{{contentKind}}を公開しました。\n\n{{newItems}}\n\n※このメールは、通知設定で「ウォッチ新着」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "作品は対象外。記事は会期に関係なく通知、会期後に登録した展覧会自体は通知しない。docs/email-templates.md「ユーザーが選べるメール」", updatedAt: '2026.10.5' },
     { id: 'A-R-01', category: 'activity', event: "① リマインダー（今日から開催／もうすぐ終了／もうすぐ開催＋興味あり！の作品の出品・販売期間の終わり・受け取った興味あり！のクーポン）", aud: "全ユーザー（P5-13 で停止可）", source: "ウォッチ・興味あり！の展覧会と作品", timing: "1日1回・朝（該当が無い日は送らない）", subject: "【個展なび】今日のリマインダー（{{date}}）", body: "{{userName}} 様\n\nウォッチ中のクリエイター・ギャラリーの展覧会と、\n「興味あり！」を付けた展覧会・作品のお知らせです。\n\n{{reminderItems}}\n\n※このメールは、通知設定で「リマインダー」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "旧 daily mail＋旧 興味あり！を統合。同じ展覧会が複数日届いてよい。移行＝旧どちらかがオンならオン", updatedAt: '2026.10.5' },
     { id: 'A-N-02', category: 'activity', event: "③ 個展なびからのおすすめ", aud: "対象＝全員・ユーザー全員→登録ユーザー全員／クリエイター・ギャラリー・クリエイター・ギャラリー→その機能の利用者（P5-13 で停止可・既定オフ）", source: "P61-11 でカテゴリ「おすすめ」・「メールでも送る」をチェックして公開", timing: "お知らせを公開したあと、管理者が P61-11 の「メールを送信する」で（夜間 21:00〜翌 8:00 は送れない）", subject: '', body: '', note: "文面は手動送信タブ「お知らせ-新規/編集」のテンプレート「おすすめ」（P61-11 で読み込み、お知らせごとに編集）。送るかは事務局が1件ずつ選ぶ。広告にあたるため既定オフ・P11-1 の任意チェックで同意", updatedAt: '2026.9.27' },
@@ -12732,9 +12732,9 @@ function ktnAutoMails() {
     { id: 'A-I-01J', category: 'activity', event: "インサイトの月次レポートの送信件数の報告（事務局あて）", aud: "事務局", source: "月次のバッチが終わったとき", timing: "月1回のバッチの終了後（自動）", subject: "【送信件数】インサイトの月次レポート（{{batchEnd}}）送った {{sentCount}}件／送れなかった {{failedCount}}件", body: "{{batchName}}のメールの送信が終わりました。\n\n──────────────────────────────\n 種類：{{batchName}}（{{mailId}}）\n 対象：{{batchTarget}}\n 送信の開始：{{batchStart}}\n 送信の終了：{{batchEnd}}\n 送る予定：{{plannedCount}}件\n 送った：{{sentCount}}件\n 送れなかった：{{failedCount}}件\n──────────────────────────────\n\n※ 送れなかった件数が多いとき、またはこのメールが届かないときは、バッチが正常に動いているかを確かめてください。", note: "2026-11-14 ユーザー指示（大量に送るメールは1通ずつコピーせず、種類ごとに送った件数を watchnotice@ に知らせる。バッチが正常に動いたかの確認）。A-I-01 と同じ契機。", updatedAt: '2026.11.14' },
     { id: 'A-N-04J', category: 'activity', event: "ニュースのメールの送信件数の報告（事務局あて）", aud: "事務局", source: "お知らせ（ニュース）の公開で送るメールの送信が終わったとき", timing: "送信の終了後（自動）", subject: "【送信件数】ニュースのメール（{{batchEnd}}）送った {{sentCount}}件／送れなかった {{failedCount}}件", body: "{{batchName}}のメールの送信が終わりました。\n\n──────────────────────────────\n 種類：{{batchName}}（{{mailId}}）\n 対象：{{batchTarget}}\n 送信の開始：{{batchStart}}\n 送信の終了：{{batchEnd}}\n 送る予定：{{plannedCount}}件\n 送った：{{sentCount}}件\n 送れなかった：{{failedCount}}件\n──────────────────────────────\n\n※ 送れなかった件数が多いとき、またはこのメールが届かないときは、バッチが正常に動いているかを確かめてください。", note: "2026-11-14 ユーザー指示（大量に送るメールは1通ずつコピーせず、種類ごとに送った件数を watchnotice@ に知らせる。バッチが正常に動いたかの確認）。A-N-04 と同じ契機。", updatedAt: '2026.11.14' },
     { id: 'A-N-02J', category: 'activity', event: "おすすめのメールの送信件数の報告（事務局あて）", aud: "事務局", source: "お知らせ（おすすめ）の公開で送るメールの送信が終わったとき", timing: "送信の終了後（自動）", subject: "【送信件数】おすすめのメール（{{batchEnd}}）送った {{sentCount}}件／送れなかった {{failedCount}}件", body: "{{batchName}}のメールの送信が終わりました。\n\n──────────────────────────────\n 種類：{{batchName}}（{{mailId}}）\n 対象：{{batchTarget}}\n 送信の開始：{{batchStart}}\n 送信の終了：{{batchEnd}}\n 送る予定：{{plannedCount}}件\n 送った：{{sentCount}}件\n 送れなかった：{{failedCount}}件\n──────────────────────────────\n\n※ 送れなかった件数が多いとき、またはこのメールが届かないときは、バッチが正常に動いているかを確かめてください。", note: "2026-11-14 ユーザー指示（大量に送るメールは1通ずつコピーせず、種類ごとに送った件数を watchnotice@ に知らせる。バッチが正常に動いたかの確認）。A-N-02 と同じ契機。", updatedAt: '2026.11.14' },
-    { id: "A-C-01", category: 'campaign', event: "特典が適用されました（出品者あて）", aud: "クリエイター・ギャラリー（はじめて割の対象になった人・P5-13 の①リマインダーで停止可）", source: "実施期間の中で、LIAISON+ の申込・審査の承認と振込の口座の登録・作品ストックへの作品の登録（下書きを除く1点以上）の3つがそろい、はじめて割が適用されたとき（先着の中）", timing: "そろった直後（自動）", subject: "【個展なび】特典「{{campaignName}}」が適用されました", body: "{{userName}} 様\n\nリエゾンプラスの特典「{{campaignName}}」が適用されました。\n\n──────────────────────────────\n 特典の内容：{{benefitText}}\n 有効期間：{{benefitUntil}} まで\n──────────────────────────────\n\n■ 特典の使われ方\nお手続きは要りません。有効期間の中で、LIAISON+ を使って最初に会期が始まる展覧会が対象になり、\nその展覧会の購入の申込があった取引に、自動で適用されます（販売期間の終わりまで・上限なし）。\n取引ごとの金額（通常のサービス利用料と、特典の割引）は、\n取引デスクと、振込の明細でご確認いただけます。\n\n■ キャンペーンのページ\n　{{campaignUrl}}\n\n■ 特典の内容と対象の展覧会を確認する\n　{{termsUrl}}\n\n※このメールは、通知設定で「リマインダー」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "{{benefitText}}＝KTN.CAMPAIGN.benefitText の文（例：作品代金の最初の 50,000円分まで、サービス利用料を 50% 割引）。{{termsUrl}}＝P3-21／P4-21。メールは①リマインダーの設定に従う（止められる）。サイト内のお知らせ NT-12 は設定にかかわらず出す", updatedAt: '2026.10.12' },
-    { id: "A-C-07", category: 'campaign', event: "はじめて割：あと少しで対象になります（出品者あて）", aud: "実施期間に LIAISON+ を申し込んだのに、3つの条件がまだそろっていないクリエイター・ギャラリー（P5-13 の①リマインダーで停止可）", source: "はじめて割の実施期間の終わりの7日前", timing: "1回（自動）", subject: "【個展なび】{{campaignEnd}} までに、はじめて割の条件をそろえましょう", body: "{{userName}} 様\n\nリエゾンプラスの特典「{{campaignName}}」は、{{campaignEnd}} までに\n次がそろうと対象になります（そろった順に先着）。\n\n──────────────────────────────\n{{missingList}}\n──────────────────────────────\n\n■ 作品を登録する（作品ストック）\n　{{stockUrl}}\n\n■ キャンペーン・特典\n　{{termsUrl}}\n\n{{commonFooter}}", note: "docs/email-templates.md A-C-07 と同内容。{{missingList}}＝足りないもの（審査の承認と振込の口座の登録／作品ストックへの作品の登録）を1行ずつ。{{stockUrl}}＝P3-14／P4-14。サイト内のお知らせ NT-16 は設定にかかわらず出す", updatedAt: '2026.11.2' },
-    { id: "A-C-02", category: 'campaign', event: "チェックインクーポンのご案内（会期が終わった日・購入者あて）", aud: "ユーザー（その展覧会のチェックインクーポンを持っていて、まだ使っていない人・P5-13 の①リマインダーで停止可）", source: "クーポンを受け取った展覧会の会期が終わった日", timing: "会期が終わった日の夕方に1通（販売期間が会期と同じ日に終わる展覧会には送らない）", subject: "【個展なび】「{{exhibitionName}}」の作品は、{{saleEndDate}} までオンラインでご購入いただけます", body: "{{userName}} 様\n\n「{{exhibitionName}}」にお越しいただき、ありがとうございました。\n会期は終わりましたが、作品は {{saleEndDate}} まで、\nリエゾンプラスでオンラインからご購入いただけます。\n\n会場でチェックインしたときに受け取ったクーポンを、\nこの展覧会の作品にお使いいただけます。\n\n──────────────────────────────\n クーポン：{{campaignName}}\n 値引き：{{benefitText}}\n 使える作品：「{{exhibitionName}}」の作品\n 使用期限：{{saleEndDate}}（販売期間の終わり）まで\n──────────────────────────────\n\n■ 作品を見る\n　{{worksUrl}}\n\n■ 持っているクーポンを確認する\n　{{couponUrl}}\n\n※売約済みになった作品は、ご購入いただけません。\n※このメールは、通知設定で「リマインダー」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "受け取ったときの知らせは、その場の表示（チェックインの完了の画面）とサイト内のお知らせ NT-13。メールは会期が終わった日に送る＝会場にいるあいだは画面で伝わり、会期のあとに「まだ買えます」と伝える方が購入につながる。興味あり！のクーポンは、このメールではなく翌朝のリマインダー A-R-01 の項目で知らせる。{{worksUrl}}＝その展覧会の LIAISON+ の作品（P2-5-1）、{{couponUrl}}＝P5-17", updatedAt: '2026.10.12' },
+    { id: "A-C-01", category: 'campaign', event: "特典が適用されました（出品者あて）", aud: "クリエイター・ギャラリー（はじめて割の対象になった人・P5-13 の①リマインダーで停止可）", source: "実施期間の中で、LIAISON+ の申込・審査の承認と振込の口座の登録・作品ストックへの作品の登録（下書きを除く1点以上）の3つがそろい、はじめて割が適用されたとき（先着の中）", timing: "そろった直後（自動）", subject: "【個展なび】特典「{{campaignName}}」が適用されました", body: "{{userName}} 様\n\nLIAISON+ の特典「{{campaignName}}」が適用されました。\n\n──────────────────────────────\n 特典の内容：{{benefitText}}\n 有効期間：{{benefitUntil}} まで\n──────────────────────────────\n\n■ 特典の使われ方\nお手続きは要りません。有効期間の中で、LIAISON+ を使って最初に会期が始まる展覧会が対象になり、\nその展覧会の購入の申込があった取引に、自動で適用されます（販売期間の終わりまで・上限なし）。\n取引ごとの金額（通常のサービス利用料と、特典の割引）は、\n取引デスクと、振込の明細でご確認いただけます。\n\n■ キャンペーンのページ\n　{{campaignUrl}}\n\n■ 特典の内容と対象の展覧会を確認する\n　{{termsUrl}}\n\n※このメールは、通知設定で「リマインダー」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "{{benefitText}}＝KTN.CAMPAIGN.benefitText の文（例：作品代金の最初の 50,000円分まで、サービス利用料を 50% 割引）。{{termsUrl}}＝P3-21／P4-21。メールは①リマインダーの設定に従う（止められる）。サイト内のお知らせ NT-12 は設定にかかわらず出す", updatedAt: '2026.10.12' },
+    { id: "A-C-07", category: 'campaign', event: "はじめて割：あと少しで対象になります（出品者あて）", aud: "実施期間に LIAISON+ を申し込んだのに、3つの条件がまだそろっていないクリエイター・ギャラリー（P5-13 の①リマインダーで停止可）", source: "はじめて割の実施期間の終わりの7日前", timing: "1回（自動）", subject: "【個展なび】{{campaignEnd}} までに、はじめて割の条件をそろえましょう", body: "{{userName}} 様\n\nLIAISON+ の特典「{{campaignName}}」は、{{campaignEnd}} までに\n次がそろうと対象になります（そろった順に先着）。\n\n──────────────────────────────\n{{missingList}}\n──────────────────────────────\n\n■ 作品を登録する（作品ストック）\n　{{stockUrl}}\n\n■ キャンペーン・特典\n　{{termsUrl}}\n\n{{commonFooter}}", note: "docs/email-templates.md A-C-07 と同内容。{{missingList}}＝足りないもの（審査の承認と振込の口座の登録／作品ストックへの作品の登録）を1行ずつ。{{stockUrl}}＝P3-14／P4-14。サイト内のお知らせ NT-16 は設定にかかわらず出す", updatedAt: '2026.11.2' },
+    { id: "A-C-02", category: 'campaign', event: "チェックインクーポンのご案内（会期が終わった日・購入者あて）", aud: "ユーザー（その展覧会のチェックインクーポンを持っていて、まだ使っていない人・P5-13 の①リマインダーで停止可）", source: "クーポンを受け取った展覧会の会期が終わった日", timing: "会期が終わった日の夕方に1通（販売期間が会期と同じ日に終わる展覧会には送らない）", subject: "【個展なび】「{{exhibitionName}}」の作品は、{{saleEndDate}} までオンラインでご購入いただけます", body: "{{userName}} 様\n\n「{{exhibitionName}}」にお越しいただき、ありがとうございました。\n会期は終わりましたが、作品は {{saleEndDate}} まで、\nLIAISON+ でオンラインからご購入いただけます。\n\n会場でチェックインしたときに受け取ったクーポンを、\nこの展覧会の作品にお使いいただけます。\n\n──────────────────────────────\n クーポン：{{campaignName}}\n 値引き：{{benefitText}}\n 使える作品：「{{exhibitionName}}」の作品\n 使用期限：{{saleEndDate}}（販売期間の終わり）まで\n──────────────────────────────\n\n■ 作品を見る\n　{{worksUrl}}\n\n■ 持っているクーポンを確認する\n　{{couponUrl}}\n\n※売約済みになった作品は、ご購入いただけません。\n※このメールは、通知設定で「リマインダー」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "受け取ったときの知らせは、その場の表示（チェックインの完了の画面）とサイト内のお知らせ NT-13。メールは会期が終わった日に送る＝会場にいるあいだは画面で伝わり、会期のあとに「まだ買えます」と伝える方が購入につながる。興味あり！のクーポンは、このメールではなく翌朝のリマインダー A-R-01 の項目で知らせる。{{worksUrl}}＝その展覧会の LIAISON+ の作品（P2-5-1）、{{couponUrl}}＝P5-17", updatedAt: '2026.10.12' },
     { id: "A-C-05", category: 'campaign', event: "クーポンが届きました（ウォッチ中のクリエイター・ギャラリーから・購入者あて）", aud: "ユーザー（送った人をウォッチしている人・P5-13 の①リマインダーで停止可）", source: "イベントのクーポン（C-05）を、出品者が LIAISON+ の作品管理（P2-12-1）から送ったとき", timing: "送った直後（自動）", subject: "【個展なび】{{senderName}}から「{{campaignName}}」が届きました", body: "{{userName}} 様\n\nウォッチしている{{senderName}}から、クーポン「{{campaignName}}」が届きました。\n\n──────────────────────────────\n クーポン：{{benefitText}}\n 使える作品：展覧会「{{exhibitionName}}」の作品\n 使用期限：{{couponUntil}}（または販売期間の終わりの早い方）\n──────────────────────────────\n\n■ 展覧会の作品を見る\n　{{exhibitionUrl}}\n\n■ 持っているクーポンを確認する\n　{{couponUrl}}\n\n{{campaignBlock}}※1回の購入に使えるクーポンは1枚です。\n※このメールは、通知設定で「リマインダー」を受け取る設定にしている方にお送りしています。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "docs/email-templates.md A-C-05 と同内容。{{campaignBlock}}＝キャンペーンのお知らせ（P90-20 でつないだニュース）があるときだけ「■ キャンペーンのお知らせ」とその URL の2行と空行、無いときは空。サイト内のお知らせ NT-14 は設定にかかわらず出す。", updatedAt: '2026.10.15' },
     { id: "A-C-06", category: 'campaign', event: "ウォッチャーにクーポンを送りました（送信の記録・出品者あて）", aud: "クーポンを送ったクリエイター・ギャラリー（取引に関わる記録のため停止できない）", source: "イベントのクーポン（C-05）を、LIAISON+ の作品管理（P2-12-1）から送ったとき", timing: "送った直後（自動）", subject: "【個展なび】ウォッチャーにクーポンを送りました（{{exhibitionName}}）", body: "{{userName}} 様\n\n「{{exhibitionName}}」のウォッチャーに、クーポンを送りました。\n\n──────────────────────────────\n 送った日時：{{sentAt}}\n 送った人数：{{watcherCount}}人（メールを受け取らない設定の人には、サイト内のお知らせだけが届きます）\n クーポン：{{campaignName}}（{{benefitText}}）\n 使える作品：「{{exhibitionName}}」の作品・1人1枚\n 使用期限：{{couponUntil}}（または販売期間の終わりの早い方）\n──────────────────────────────\n\n■ 値引きについて\n値引き分は個展なびが負担します。受取金額とサービス利用料は、\n値引きの前の金額で計算します。\n\n■ 使われた件数を確認する（LIAISON+ の作品管理）\n　{{listingUrl}}\n\n■ キャンペーン・特典\n　{{termsUrl}}\n\n{{commonFooter}}", note: "docs/email-templates.md A-C-06 と同内容。送れるのは展覧会ごとに1回なので、この記録も1回。", updatedAt: '2026.10.15' },
     { id: "A-C-04J", category: 'campaign', event: "キャンペーンの上限のお知らせ（事務局あて）", aud: "事務局", source: "対象になった人数・個展なびの負担のどちらかが、上限の 80% を超えたとき／上限に達して自動で止まったとき", timing: "超えた直後（自動・それぞれ1回）", subject: "【個展なび・事務局】キャンペーン「{{campaignName}}」が{{limitState}}", body: "キャンペーン「{{campaignName}}」（{{campaignId}}）が{{limitState}}。\n\n──────────────────────────────\n 対象になった人：{{peopleNow}} / {{peopleLimit}}\n 使われた取引：{{usedCount}}\n 個展なびの負担：{{costNow}} / {{costLimit}}\n 実施期間：{{campaignTerm}}\n──────────────────────────────\n\n上限に達すると、新しく特典を渡すのを自動で止めます。すでに渡した特典は有効です。\n続けるときは、上限を上げてください。\n\n■ LIAISON+ の設定\n　{{adminUrl}}", note: "{{limitState}}＝「上限の 80% を超えました」／「上限に達したため、自動で止まりました」。{{adminUrl}}＝P90-20", updatedAt: '2026.10.12' },
@@ -12762,7 +12762,7 @@ function ktnAutoMails() {
 }
 KTN.pages['p90-9'] = function () {
 
-  var SCREEN_LABEL = { 'p90-31': '招待券プレゼント', 'p2-11': '展覧会の編集（管理者の欄）', 'p90-21-1': 'お問合わせ・報告の詳細', 'p90-2': 'クリエイター/ギャラリー機能申込管理', 'p90-11': 'リエゾンプラス機能申込管理', 'p2-sns': '展覧会掲載依頼', 'p60-11': 'お問合わせ', 'p60-12': 'ご要望', 'p60-13': '問題報告', 'p60-14': '修正依頼', 'p61-11': 'お知らせ-新規/編集', 'p90-13': '取引管理（事務局）', 'p90-14': '販売代金管理（事務局）', 'p90-1': 'ユーザー管理', 'p90-12': 'リエゾンプラスコンソール', 'p90-15': 'リエゾンプラス申込者一覧', 'p90-16': '作品購入ユーザー一覧', 'p90-5': '展覧会の確認' };
+  var SCREEN_LABEL = { 'p90-31': '招待券プレゼント', 'p2-11': '展覧会の編集（管理者の欄）', 'p90-21-1': 'お問合わせ・報告の詳細', 'p90-2': 'クリエイター/ギャラリー機能申込管理', 'p90-11': 'LIAISON+ 機能申込管理', 'p2-sns': '展覧会掲載依頼', 'p60-11': 'お問合わせ', 'p60-12': 'ご要望', 'p60-13': '問題報告', 'p60-14': '修正依頼', 'p61-11': 'お知らせ-新規/編集', 'p90-13': '取引管理（事務局）', 'p90-14': '販売代金管理（事務局）', 'p90-1': 'ユーザー管理', 'p90-12': 'LIAISON+ コンソール', 'p90-15': 'LIAISON+ 申込者一覧', 'p90-16': '作品購入ユーザー一覧', 'p90-5': '展覧会の確認' };
   var PATTERN_LABEL = { normal: '正常系', abnormal: '非正常系' };
   var PATTERN_CLS   = { normal: 'cb-normal', abnormal: 'cb-abnormal' };
 
@@ -12923,21 +12923,21 @@ KTN.pages['p90-9'] = function () {
      ページの操作によらないもの（取引の状態の変化・定期送信）はまとめる。新しく追加した発火点はページ未設定＝「その他」 */
   var AUTO_PAGE_GROUPS = [
     ['p11-1', '新規登録（P11-1）'], ['p11-23', '新規登録の完了（P11-23）'], ['p11-11', 'パスワード再設定（P11-11）'], ['p11-12', 'パスワード再設定の完了（P11-12）'],
-    ['p11-2', 'クリエイター機能申込（P11-2）'], ['p11-3', 'ギャラリー機能申込（P11-3）'], ['p11-4', 'リエゾンプラス機能申込（P11-4）'],
+    ['p11-2', 'クリエイター機能申込（P11-2）'], ['p11-3', 'ギャラリー機能申込（P11-3）'], ['p11-4', 'LIAISON+ 機能申込（P11-4）'],
     ['p5-11', 'プロフィール編集（P5-11）'], ['p5-12', 'パスワード管理（P5-12）'], ['p5-100', '退会（P5-100）'],
     ['p2-11', '展覧会の新規・編集（P2-11）'],
     ['p6-13', '作品へのお問合わせ（P6-13）'], ['p6-14', 'この作品へのお問合わせ（P6-14）'],
     ['p60-11', 'お問合わせ（P60-11）'], ['p60-12', 'ご要望（P60-12）'], ['p60-13', '問題報告（P60-13）'], ['p60-14', '修正依頼（P60-14）'],
     ['p61-11', 'お知らせの新規・編集（P61-11）'],
     ['txn', '取引（P6-2 購入申込・P3-16／P4-16 取引デスク・P5-15 取引ワークスペースの状態の変化・取引メッセージ・事務局への相談）'],
-    ['p3-15-1', 'リエゾン+コンソール（P3-15-1／P4-15-1）'],
-    ['p90-12', 'リエゾンプラスコンソール（管理・P90-12）'],
+    ['p3-15-1', 'LIAISON+ コンソール（P3-15-1／P4-15-1）'],
+    ['p90-12', 'LIAISON+ コンソール（管理・P90-12）'],
     ['p7-11', '記事・レビューの新規・編集（P7-11／P8-11）'],
     ['p90-5', '展覧会の確認・削除の依頼（P90-5）'],
     ['p90', '管理者の削除（P90 系）'],
     ['campaign', 'キャンペーン（P90-20 の設定に従って自動・イベントのクーポンは P2-12-1 から）'],
     ['p90-1', 'ユーザーの新規作成（P90-1）'], ['p3-17', '販売代金の明細（P3-17／P4-17）'],
-    ['p90-11-1', 'リエゾンプラス機能申込の詳細（P90-11-1）'], ['p90-14', '販売代金管理（P90-14）'],
+    ['p90-11-1', 'LIAISON+ 機能申込の詳細（P90-11-1）'], ['p90-14', '販売代金管理（P90-14）'],
     ['batch', '定期送信・ほかの利用者の操作による送信（特定のページによらない）'],
     ['other', 'その他（ページ未設定）']
   ];
@@ -13324,11 +13324,11 @@ KTN.pages['p90-9'] = function () {
           '精算下限額の変更'
       ],
       'A-T-11J': [
-          'リエゾン+コンソール（P3-15-1／P4-15-1）',
+          'LIAISON+ コンソール（P3-15-1／P4-15-1）',
           '「会場売約済にする」（申込の有無にかかわらず）'
       ],
       'A-T-22J': [
-          'リエゾン+コンソール（P3-15-1／P4-15-1）',
+          'LIAISON+ コンソール（P3-15-1／P4-15-1）',
           '「出品取消」（申込の有無にかかわらず）'
       ],
       'A-U-03': [
@@ -13424,7 +13424,7 @@ KTN.pages['p90-9'] = function () {
           'フォームの送信'
       ],
       'A-M-05': [
-          'リエゾンプラス機能申込',
+          'LIAISON+ 機能申込',
           'フォームの送信'
       ],
       'A-M-11': [
@@ -13432,7 +13432,7 @@ KTN.pages['p90-9'] = function () {
           '振込先口座の登録・Stripe との連携が完了したとき'
       ],
       'A-T-01': [
-          '作品ページ（リエゾンプラス）',
+          '作品ページ（LIAISON+）',
           '購入の申込'
       ],
       'A-G-01': [
@@ -13440,7 +13440,7 @@ KTN.pages['p90-9'] = function () {
           '「応募する」（氏名〔本名〕を入れて応募したとき）'
       ],
       'A-T-27': [
-          '作品ページ（リエゾンプラス）',
+          '作品ページ（LIAISON+）',
           '購入の申込（出品者あて・A-T-01 と同時）'
       ],
       'A-T-30': [
@@ -13452,7 +13452,7 @@ KTN.pages['p90-9'] = function () {
           '同じ作品のほかの取引が取引完了になったとき（申込済の申込者あて）'
       ],
       'A-T-28': [
-          '購入管理（P5-14）・作品ページ（リエゾンプラス）',
+          '購入管理（P5-14）・作品ページ（LIAISON+）',
           '申込済のうちの「申込をキャンセル」（出品者あて）'
       ],
       'A-T-02': [
@@ -13492,7 +13492,7 @@ KTN.pages['p90-9'] = function () {
           '確定期限を過ぎたとき'
       ],
       'A-T-11': [
-          'リエゾン+コンソール（展覧会ごと）',
+          'LIAISON+ コンソール（展覧会ごと）',
           '出品者が「会場売約済にする」を押したとき'
       ],
       'A-T-12': [
@@ -13520,15 +13520,15 @@ KTN.pages['p90-9'] = function () {
           '発送期限を過ぎたとき'
       ],
       'A-T-22': [
-          'リエゾン+コンソール（展覧会ごと）',
+          'LIAISON+ コンソール（展覧会ごと）',
           '出品者が「出品取消」を実行したとき'
       ],
       'A-T-24': [
-          'リエゾンプラスコンソール（管理）',
+          'LIAISON+ コンソール（管理）',
           '管理者が作品を公開に戻し、止めていた申込を再開したとき'
       ],
       'A-T-25': [
-          'リエゾンプラスコンソール（管理）',
+          'LIAISON+ コンソール（管理）',
           '管理者が作品を公開に戻したとき（取引中の取引がある作品）'
       ],
       'A-N-01': [
@@ -13571,8 +13571,8 @@ KTN.pages['p90-9'] = function () {
   /* 手動の送信ページ＝テンプレートを使う管理画面 */
   /* テンプレートを使う画面（複数のときは「・」でつなぐ・2026-11-20） */
   function allPages(t) { return (t.screens || [t.screenId]).map(function (id) { return ALL_SCREEN_PAGE[id] || SCREEN_LABEL[id] || id; }).join('・') || '—'; }
-  var ALL_SCREEN_PAGE = { 'p2-11': '展覧会の編集（管理者の欄）', 'p90-21-1': 'お問合わせ・報告の詳細', 'p90-5': '展覧会の確認（管理）', 'p90-2': 'クリエイター/ギャラリー機能申込管理', 'p90-11': 'リエゾンプラス機能申込管理', 'p2-sns': '展覧会掲載依頼（管理）',
-    'p60-11': 'お問合わせの管理', 'p60-12': 'ご要望の管理', 'p60-13': '問題報告の管理', 'p60-14': '修正依頼の管理', 'p61-11': 'お知らせの新規・編集（管理）', 'p90-13': '取引管理（事務局）', 'p90-14': '販売代金管理（事務局）', 'p90-1': 'ユーザーの編集（管理）', 'p90-12': 'リエゾンプラスコンソール', 'p90-15': 'リエゾンプラス申込者一覧', 'p90-16': '作品購入ユーザー一覧' };
+  var ALL_SCREEN_PAGE = { 'p2-11': '展覧会の編集（管理者の欄）', 'p90-21-1': 'お問合わせ・報告の詳細', 'p90-5': '展覧会の確認（管理）', 'p90-2': 'クリエイター/ギャラリー機能申込管理', 'p90-11': 'LIAISON+ 機能申込管理', 'p2-sns': '展覧会掲載依頼（管理）',
+    'p60-11': 'お問合わせの管理', 'p60-12': 'ご要望の管理', 'p60-13': '問題報告の管理', 'p60-14': '修正依頼の管理', 'p61-11': 'お知らせの新規・編集（管理）', 'p90-13': '取引管理（事務局）', 'p90-14': '販売代金管理（事務局）', 'p90-1': 'ユーザーの編集（管理）', 'p90-12': 'LIAISON+ コンソール', 'p90-15': 'LIAISON+ 申込者一覧', 'p90-16': '作品購入ユーザー一覧' };
   function allNoKey(no) { /* 番号順：頭の文字→数字→A（事務局あて）が後 */
     var m = /^([AS])-([A-Z]+)-(\d+)(J?)/.exec(no); return m ? m[2] + m[1] + ('000' + m[3]).slice(-3) + m[4] : 'ZZZ' + no;   /* 送り方-系統-番号（2026-11-13）：系統→送り方→番号→J（事務局あて）の順 */
   }
@@ -25108,7 +25108,7 @@ KTN.pages['p1'] = function () {
         n('おすすめ', '【招待券プレゼント】秋の展覧会めぐりキャンペーンを開催します', '2026.09.20', '2026.10.31'),
         n('おすすめ', 'エリア・ジャンルから探せる展覧会特集「秋の銅版画」を公開しました', '2026.09.24', '2026.10.20'),
         n('おすすめ', 'ウォッチを使うと、好きなクリエイターの新しい展覧会を見逃しません', '2026.09.10', '2026.10.10'),
-        n('おすすめ', 'リエゾンプラスで使える初回購入クーポンをお配りしています', '2026.09.05', '2026.10.15')
+        n('おすすめ', 'LIAISON+ で使える初回購入クーポンをお配りしています', '2026.09.05', '2026.10.15')
       ],
       /* 期限内のものが無い＝帯ごと隠す */
       none: []
@@ -25831,16 +25831,16 @@ KTN.NOTICES = {
     /* イベントのクーポン（C-05）の案内（デモ・2026-10-19）。説明と使い方はお知らせに書く決まり＝画面は最小限で「くわしく →」からここへ */
     { id: 'n16', target: 'all',     tag: 'おすすめ',     cls: 'at-b', title: '【春のギフトシーズン】ウォッチ中のクリエイター・ギャラリーから、クーポンが届きます', date: '2026.02.12', until: '2026.03.19', campaign: 'C-05-02', mail: true,
       mine: { target: 'cg', text: '【春のギフトシーズン】3月4日〜19日に LIAISON+ の展覧会を開く方は、ウォッチャーへクーポンを送れます' }, href: 'kotennavi-p61-1.html' },
-    { id: 'n15', target: 'cg',      tag: 'おすすめ',     cls: 'at-b', title: '【はじめて割】リエゾンプラスのはじめての展覧会は、サービス利用料が半額になります', date: '2026.01.03', until: '2026.04.01', campaign: 'C-01-01', mail: true, href: 'kotennavi-p61-1.html' },
-    { id: 'n14', target: 'creator', tag: 'おすすめ',     cls: 'at-b', title: 'リエゾンプラスの出品の始め方を、オンライン説明会でご案内します', date: '2026.10.10', until: '2026.11.10', href: 'kotennavi-p61-1.html' },
+    { id: 'n15', target: 'cg',      tag: 'おすすめ',     cls: 'at-b', title: '【はじめて割】LIAISON+ のはじめての展覧会は、サービス利用料が半額になります', date: '2026.01.03', until: '2026.04.01', campaign: 'C-01-01', mail: true, href: 'kotennavi-p61-1.html' },
+    { id: 'n14', target: 'creator', tag: 'おすすめ',     cls: 'at-b', title: 'LIAISON+ の出品の始め方を、オンライン説明会でご案内します', date: '2026.10.10', until: '2026.11.10', href: 'kotennavi-p61-1.html' },
     { id: 'n13', target: 'all',     tag: 'ニュース',     cls: 'at-a', title: '年末年始のお問合わせ対応について', date: '2026.10.05', until: '2027.01.10', href: 'kotennavi-p61-1.html' },
     { id: 'n12', target: 'all',     tag: 'ニュース',     cls: 'at-a', title: 'システムメンテナンスのお知らせ（10月14日 深夜）', date: '2026.09.26', until: '2026.10.14', top: true, href: 'kotennavi-p61-1.html' },
-    { id: 'n7',  target: 'user',    tag: 'おすすめ',     cls: 'at-b', title: 'リエゾンプラスで使える初回購入クーポンをお配りしています', date: '2026.09.24', until: '2026.10.15', campaign: 'C-03-01', mail: false, href: 'kotennavi-p61-1.html' },
+    { id: 'n7',  target: 'user',    tag: 'おすすめ',     cls: 'at-b', title: 'LIAISON+ で使える初回購入クーポンをお配りしています', date: '2026.09.24', until: '2026.10.15', campaign: 'C-03-01', mail: false, href: 'kotennavi-p61-1.html' },
     { id: 'n11', target: 'all',     tag: 'おすすめ',     cls: 'at-b', title: '【招待券プレゼント】秋の展覧会めぐりキャンペーンを開催します', date: '2026.09.20', until: '2026.10.31', top: true, href: 'kotennavi-p61-1.html' },
-    { id: 'n8',  target: 'cg',      tag: 'ニュース',     cls: 'at-a', title: 'リエゾンプラスの出品を、会期前から準備できるようになりました', date: '2026.09.15', until: '2026.12.15', href: 'kotennavi-p61-1.html' },
+    { id: 'n8',  target: 'cg',      tag: 'ニュース',     cls: 'at-a', title: 'LIAISON+ の出品を、会期前から準備できるようになりました', date: '2026.09.15', until: '2026.12.15', href: 'kotennavi-p61-1.html' },
     { id: 'n9',  target: 'creator', tag: 'ニュース',     cls: 'at-a', title: 'ポートフォリオに作品をまとめて登録できるようになりました', date: '2026.09.05', until: '2026.12.31', href: 'kotennavi-p61-1.html' },
     { id: 'n10', target: 'gallery', tag: 'ニュース',     cls: 'at-a', title: 'インベントリー管理で作品をまとめて登録できるようになりました', date: '2026.09.03', until: '2026.12.31', href: 'kotennavi-p61-1.html' },
-    { id: 'n1',  target: 'all',     tag: 'ニュース',     cls: 'at-a', title: '新機能「リエゾンプラス」提供開始のお知らせ', date: '2026.08.20', until: '2027.08.20', href: 'kotennavi-p61-1.html' },
+    { id: 'n1',  target: 'all',     tag: 'ニュース',     cls: 'at-a', title: '新機能「LIAISON+」提供開始のお知らせ', date: '2026.08.20', until: '2027.08.20', href: 'kotennavi-p61-1.html' },
     { id: 'n2',  target: 'all',     tag: 'ニュース',     cls: 'at-a', title: 'システムメンテナンスのお知らせ（8月25日 深夜）', date: '2026.08.15', until: '2026.08.25', href: 'kotennavi-p61-1.html' },
     { id: 'n3',  target: 'all',     tag: 'ニュース',     cls: 'at-a', title: '【重要】利用規約改定のお知らせ（10月1日 施行）', date: '2026.08.02', until: '2026.10.01', top: true, href: 'kotennavi-p61-1.html' },
     { id: 'n4',  target: 'all',     tag: 'おすすめ',     cls: 'at-b', title: 'エリア・ジャンルから探せる展覧会特集を公開しました', date: '2026.07.18', until: '2026.12.31', href: 'kotennavi-p61-1.html' },
@@ -30410,7 +30410,7 @@ KTN.pages['p90-13'] = function () {
     if (bn) {
       bn.hidden = !ex;
       bn.innerHTML = !ex ? '' : ex === '?' ? '<span>この NID・URL の展覧会の取引はありません。</span>'
-        : '<span>展覧会「' + EX[ex].name + '」（NID ' + ex + '）の取引だけを出しています。順番を待っている申込（申込済）は出ません（対応が要るものを除く）。出品している作品と申込の数は <a class="ktn-guide-link" href="kotennavi-p90-12.html">リエゾンプラスコンソール →</a></span><a class="ktn-guide-link" href="kotennavi-p90-13.html">すべての取引を見る →</a>';
+        : '<span>展覧会「' + EX[ex].name + '」（NID ' + ex + '）の取引だけを出しています。順番を待っている申込（申込済）は出ません（対応が要るものを除く）。出品している作品と申込の数は <a class="ktn-guide-link" href="kotennavi-p90-12.html">LIAISON+ コンソール →</a></span><a class="ktn-guide-link" href="kotennavi-p90-13.html">すべての取引を見る →</a>';
     }
     /* 申込NID で探したとき、順番を待っている申込（申込済）も見つける。一覧の行にはせず、上に1件ずつのカードで出す */
     var qh = document.getElementById('p9013QueueHit');
@@ -31868,7 +31868,7 @@ KTN.pages['p90-3'] = function () {
     var cg = /(^|\/)(creator|p3)\b|kotennavi-p3|^cr-/i.test(v) ? ['p90-7', 'クリエイター管理'] : /(^|\/)(gallery|p4)\b|kotennavi-p4|^ga-/i.test(v) ? ['p90-8', 'ギャラリー管理'] : null;
     if (!t && cg) { msg.innerHTML = 'クリエイター・ギャラリーは「' + cg[1] + '」で扱います。<a class="ktn-guide-link" href="kotennavi-' + cg[0] + '.html?nid=' + encodeURIComponent(v) + '">' + cg[1] + 'で探す →</a>'; return; }
     /* 作品の URL は作品管理（P90-23・独立）へ案内する */
-    if (!t && /(^|\/)(artwork|work|p6)\b|kotennavi-p6/.test(v)) { msg.innerHTML = KTN.adminAccess('p90-23') ? '作品は「作品管理」で扱います。<a class="ktn-guide-link" href="kotennavi-p90-23.html?nid=' + encodeURIComponent(v) + '">作品管理で探す →</a>' : (KTN.adminAccess('p90-12') ? '作品は「作品管理」（Admin）で扱います。LIAISON+ に出品した作品の非公開は<a class="ktn-guide-link" href="kotennavi-p90-12.html?work=' + encodeURIComponent(v) + '">リエゾンプラスコンソールで、この作品を出品した展覧会を探す →</a>でできます。' : '作品は「作品管理」（Admin）で扱います（問題報告への対応なら、お問合わせ・報告の「一時非公開にする」から）。'); return; }
+    if (!t && /(^|\/)(artwork|work|p6)\b|kotennavi-p6/.test(v)) { msg.innerHTML = KTN.adminAccess('p90-23') ? '作品は「作品管理」で扱います。<a class="ktn-guide-link" href="kotennavi-p90-23.html?nid=' + encodeURIComponent(v) + '">作品管理で探す →</a>' : (KTN.adminAccess('p90-12') ? '作品は「作品管理」（Admin）で扱います。LIAISON+ に出品した作品の非公開は<a class="ktn-guide-link" href="kotennavi-p90-12.html?work=' + encodeURIComponent(v) + '">LIAISON+ コンソールで、この作品を出品した展覧会を探す →</a>でできます。' : '作品は「作品管理」（Admin）で扱います（問題報告への対応なら、お問合わせ・報告の「一時非公開にする」から）。'); return; }
     if (!t) { msg.textContent = '見つかりませんでした。NID・URL を確かめてください。'; return; }
     show(t.key); setNid(t.key, v);
     msg.textContent = t.label + 'のタブで探しました。';
@@ -31892,7 +31892,7 @@ KTN.AUDIT = (function () {
   var T = { exh: '展覧会', article: '記事', review: 'レビュー', comment: 'コメント', work: '作品', creator: 'クリエイター', gallery: 'ギャラリー', user: 'ユーザー', setting: '設定', guide: 'ガイド', txn: '取引', news: 'お知らせ' };
   var L = [
     { at: '2026.10.31 14:20', by: 'U-90003', act: '非公開', t: 'review', nid: '52310', name: '静かな熱量', url: 'kotennavi-p8.html', why: '問題報告への対応：個人の名前が書かれている（本人の確認を待つあいだ）' },
-    { at: '2026.10.31 16:30', by: 'U-90001', act: '文面・ガイド・お知らせ・特集の変更', t: 'guide', nid: 'p70-2', name: 'リエゾンプラス-作品販売ガイド', url: 'kotennavi-p70-2.html', why: '最低価格の言い方を直した', change: '「販売できるのは」→「作品の最低価格以上で」' },
+    { at: '2026.10.31 16:30', by: 'U-90001', act: '文面・ガイド・お知らせ・特集の変更', t: 'guide', nid: 'p70-2', name: 'LIAISON+-作品販売ガイド', url: 'kotennavi-p70-2.html', why: '最低価格の言い方を直した', change: '「販売できるのは」→「作品の最低価格以上で」' },
     { at: '2026.10.31 11:05', by: 'U-90001', act: '料率・キャンペーンの変更', t: 'setting', nid: '', name: '料率設定（2026-04-01 から）', url: 'kotennavi-p90-20.html', why: '', change: '作品の最低価格 1,000円 → 3,000円' },
     { at: '2026.10.30 16:40', by: 'U-90002', act: '個別の適用', t: 'creator', nid: 'CR-1042', name: '田中 透', url: 'kotennavi-p3.html', why: '申込の承認が遅れ、はじめて割の受付に間に合わなかったため', change: 'はじめて割 50%（あなたが知らないオノマトペ）' },
     { at: '2026.10.30 10:12', by: 'U-90003', act: '確認', t: 'exh', nid: '198650', name: '松田啓佑展 vol.2', url: 'kotennavi-p2.html', why: '', change: '確認待ち → 確認済み（公開日 2026.10.31）' },
@@ -32005,7 +32005,7 @@ KTN.pages['p60-21'] = function () {
   var VARS = [['{{rate}}', 'サービス利用料の料率（例：10%）'], ['{{minPrice}}', '作品の最低価格（例：1,000円）'], ['{{contact}}', 'お問合わせフォームへのリンク'], ['{{pushGuide}}', 'スマホの通知の設定方法へのリンク']];
   /* デモの中身：P70-2 は章の見本、ほかは同じ形の見本 */
   var DEMO = {
-    'p70-2': { lead: '展示した作品を、展覧会と連動してオンラインで販売するためのガイドです。', desc: 'リエゾンプラスで作品を販売する方法。出品の手順、価格の設定、サービス利用料、取引の流れを説明します。', blocks: [
+    'p70-2': { lead: '展示した作品を、展覧会と連動してオンラインで販売するためのガイドです。', desc: 'LIAISON+ で作品を販売する方法。出品の手順、価格の設定、サービス利用料、取引の流れを説明します。', blocks: [
       { t: 'h', text: '出品の前に' },
       { t: 'p', text: 'LIAISON+ の申込が承認されると、展覧会の作品管理から作品を出品できます。' },
       { t: 'note', title: '価格設定について', text: '販売価格は税込の金額で、作品の最低価格（{{minPrice}}）以上でご設定ください。料率は{{rate}}です。' },
@@ -32030,7 +32030,7 @@ KTN.pages['p60-21'] = function () {
     $('p6021Title').value = data.title; $('p6021Lead').value = data.lead; $('p6021Desc').value = data.desc;
     var url = './kotennavi-' + id + '.html';
     $('p6021CtxName').textContent = nameOf(id); $('p6021CtxName').href = url; $('p6021CtxView').href = url;
-    $('p6021CtxMeta').textContent = id.toUpperCase() + '・ガイド（' + (id.indexOf('p70') === 0 ? 'リエゾン' : 'ご利用ガイド') + '）';
+    $('p6021CtxMeta').textContent = id.toUpperCase() + '・ガイド（' + (id.indexOf('p70') === 0 ? 'LIAISON' : 'ご利用ガイド') + '）';
     termsMode(id);
     var log = $('p6021Log'); log.dataset.nid = id;
     log.innerHTML = '<div class="ktn-admin-note__head"><span class="ktn-admin-note__badge">Admin</span><span class="ktn-admin-note__title">編集の記録</span></div>' + (typeof ktnAdminOpsLog === 'function' ? ktnAdminOpsLog(log) : '');
@@ -32540,7 +32540,7 @@ KTN.pages['p90-12'] = function () {
       onDone: function () { var m = document.getElementById('ktnOpConfirmModal'), st = m.querySelector('[data-k="st"]').value, why = m.querySelector('[data-k="why"]').value.trim();
         var from = AWS[w.st]; w.st = st;
         host.querySelectorAll('.p9012-wrow[data-ex="' + w.exh.nid + '"] > td').forEach(function (td) { td.innerHTML = worksInner(w.exh); });
-        KTN.auditRecord('販売状態の変更', tg, from + ' → ' + AWS[st] + '（' + why + '）'); if (KTN.caseLink) KTN.caseLink.record(wc, 'リエゾンプラスコンソール（P90-12）で：販売状態を ' + from + ' → ' + AWS[st] + ' に変えた（' + why + '）'); KTN.toast('販売状態を「' + AWS[st] + '」にしました（デモ）'); } });
+        KTN.auditRecord('販売状態の変更', tg, from + ' → ' + AWS[st] + '（' + why + '）'); if (KTN.caseLink) KTN.caseLink.record(wc, 'LIAISON+ コンソール（P90-12）で：販売状態を ' + from + ' → ' + AWS[st] + ' に変えた（' + why + '）'); KTN.toast('販売状態を「' + AWS[st] + '」にしました（デモ）'); } });
   });
   host.addEventListener('click', function (e) {
     var b = e.target.closest('[data-wact="pub"]'); if (!b) return;
@@ -32553,7 +32553,7 @@ KTN.pages['p90-12'] = function () {
       note: wwarn + '作品のページと展覧会の作品の一覧に、また出るようになります。' + (w.paused && w.q ? '止めていた申込は元の順で再開し、申込者に A-T-24 が届きます。' : '') + (w.txPaused ? '一時停止していた取引（' + w.tx[1] + '）を再開し、購入者に A-T-25 が届きます。' : '') + '出品者へのご連絡（S-W-05）は、戻したあとに下から送れます（送らないこともできます）。',
       done: '公開に戻しました（デモ）',
       onDone: function () { var wasPaused = w.paused, wasTx = w.txPaused; w.hidden = false; w.paused = false; w.txPaused = false; redraw();   /* 非公開で止めていた取引も再開（2026-11-17） */
-        KTN.auditRecord('公開に戻す', tg); if (KTN.caseLink) KTN.caseLink.record(wc2, 'リエゾンプラスコンソール（P90-12）で：作品を公開に戻した'); if ((wasPaused && w.q) || wasTx) KTN.toast((wasPaused && w.q ? '止めていた申込者（A-T-24・元の順で再開）' : '') + (wasTx ? (wasPaused && w.q ? '・' : '') + '止めていた取引（' + w.tx[1] + '）の購入者（A-T-25）' : '') + 'にメールを送りました（デモ）'); },
+        KTN.auditRecord('公開に戻す', tg); if (KTN.caseLink) KTN.caseLink.record(wc2, 'LIAISON+ コンソール（P90-12）で：作品を公開に戻した'); if ((wasPaused && w.q) || wasTx) KTN.toast((wasPaused && w.q ? '止めていた申込者（A-T-24・元の順で再開）' : '') + (wasTx ? (wasPaused && w.q ? '・' : '') + '止めていた取引（' + w.tx[1] + '）の購入者（A-T-25）' : '') + 'にメールを送りました（デモ）'); },
       mail: { screen: 'p90-12', keys: ['work-reshown'], heading: '出品者へのご連絡（任意）', tokens: { userName: w.who, artworkName: w.title, exhibitionName: w.exh.title, commonFooter: '（共通のフッター）' },
         done: '出品者にお知らせを送りました（デモ）', onSent: function (x) { KTN.auditRecord('出品者への連絡', tg, (x.no || 'S-W-05') + ' を送った'); } } }); }
     /* 非公開にするのは、確認が済むまで売買を止めたいとき＝進んでいる取引も一時停止する（2026-11-17 ユーザー判断。取引を続けてよい程度の問題なら、非公開にせず出品者に連絡する） */
@@ -32567,7 +32567,7 @@ KTN.pages['p90-12'] = function () {
         ['each', '取引管理で1件ずつ決める（決めるまで申込は進めずに止め、取引管理（P90-13）のその申込の行に「止めている申込」の対応待ちとして出す。出品者のコンソールでは「公開停止」で、出品者は操作できない。申込者には「確認しています」と知らせる〔A-T-20〕。キャンセルするときは強制キャンセル＝購入者と出品者にメール）']] } : null,
       done: '非公開にしました（デモ）',
       onDone: function (x) {
-        w.hidden = true; if (KTN.caseLink) KTN.caseLink.record(wc2, 'リエゾンプラスコンソール（P90-12）で：作品を非公開にした（' + (x.reason || '') + '）');
+        w.hidden = true; if (KTN.caseLink) KTN.caseLink.record(wc2, 'LIAISON+ コンソール（P90-12）で：作品を非公開にした（' + (x.reason || '') + '）');
         if (x.choice === 'all') { var n = w.q; w.q = 0; KTN.toast('申込 ' + n + '件をキャンセルし、申込者（A-T-18）にメールを送りました（デモ）'); }
         else if (x.choice === 'each') { w.paused = true; KTN.toast('申込者（A-T-20）にメールを送りました（デモ）'); }
         if (txActive(w)) { w.txPaused = true; KTN.toast('取引（' + w.tx[1] + '）を一時停止し、購入者（A-T-21）に知らせました（デモ）'); }
@@ -32632,7 +32632,7 @@ KTN.setTxnPaused = function (on) {
   var pg = window.ktnState && window.ktnState.page;
   if (on && /^p(5-15|3-16|4-16)$/.test(pg || '') && KTN.opConfirm) {
     var buyer = pg === 'p5-15', back = buyer ? './kotennavi-p5-14.html' : pg === 'p4-16' ? './kotennavi-p4-15-1.html' : './kotennavi-p3-15-1.html';
-    KTN.opConfirm({ title: 'このお取引は一時停止しています', okLabel: (buyer ? '購入管理' : 'リエゾン+コンソール') + 'へ戻る →', cancelLabel: '閉じて内容を見る', done: false,
+    KTN.opConfirm({ title: 'このお取引は一時停止しています', okLabel: (buyer ? '購入管理' : 'LIAISON+ コンソール') + 'へ戻る →', cancelLabel: '閉じて内容を見る', done: false,
       note: '事務局が確認のために、この作品の公開とお取引を止めています。確認が済むまで、お取引の操作と取引メッセージはご利用いただけません（期限は進みません）。確認が済みましたら、あらためてお知らせいたします。ご不明な点は、この画面の「取引について事務局に相談する」からご相談ください。',
       onDone: function () { location.href = back; } });
   }
