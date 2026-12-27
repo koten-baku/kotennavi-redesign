@@ -185,10 +185,10 @@
 
         <!-- 管理者の種類（管理者の新規・編集のとき・2026-11-18）。ここで作れるのは 編集・問合せ（E）と LIAISON+ 対応（L）。admin（A）はここでは作らない -->
         <div class="p211-block" id="p901AdminRoleBlock" hidden>
-          <div class="p211-block__head"><div class="p211-block__title">管理者の種類 <span class="p211-block__title-en">Admin Role</span></div></div>
+          <div class="p211-block__head"><div class="p211-block__title">管理者の種類 <span class="p211-block__title-en">Admin Type</span></div></div>
           <div class="p211-block__body">
             <div class="p211-field">
-              <span class="p211-label">ロール<span class="ktn-req">必須</span></span>
+              <span class="p211-label">管理者の種類<span class="ktn-req">必須</span></span>
               <p class="p9011-fixed" id="p901AdminRoleA" hidden>Admin。Admin の種類は、この画面では変えられません。</p>
               <div class="p901-adminrole" id="p901AdminRoleOpts">
                 <label><input type="radio" name="p901AdminRole" value="E"> モデレーター</label>
@@ -202,14 +202,14 @@
         <!-- ロール（不具合・誤りの訂正のために、ここでも変えられる・2026-11-01 ユーザー指示。ふだんは本人の申込と P90-2・P90-11 の審査で付く）。
              止めずに注意を出す：クリエイター・ギャラリーはページと結びつく／LIAISON+ は本人確認と口座が要る。変えたら保存のときに理由が必須で、操作の記録に残る -->
         <div class="p211-block" id="p901RoleBlock">
-          <div class="p211-block__head"><div class="p211-block__title">ロール <span class="p211-block__title-en">Role</span></div></div>
+          <div class="p211-block__head"><div class="p211-block__title">機能 <span class="p211-block__title-en">Features</span></div></div>
           <div class="p211-block__body">
             <!-- ロール（2026-11-15 ユーザー指示で直した）：ユーザー・クリエイター・ギャラリーを ON／OFF で、複数付けられる（例：ユーザー＋クリエイター）。
                  クリエイターとギャラリーはどちらか1つ（片方を ON にすると、もう片方は OFF）。アカウントの状態（有効／ブロック中）は1行目。
                  LIAISON+ での購入（ユーザーの機能）を先に、区切りの線のあとに LIAISON+（出品・販売）。止める・戻すはボタン＋モーダルで、その場で変える -->
             <div class="p9011-sws">
               <div class="p9011-sw" id="acct"><span class="p9011-sw__label">アカウント <span id="p901AcctState"></span></span><span class="p9011-sw__ops" data-p901-ops="acct"></span></div>
-              <div class="p9011-sw p9011-radio"><span class="p9011-sw__label">ロール</span><span class="p9011-radio__opts" aria-label="ロール"><label><input type="checkbox" id="p901RoleUser" checked> ユーザー</label><label><input type="checkbox" name="p901cg" value="creator"> クリエイター</label><label><input type="checkbox" name="p901cg" value="gallery"> ギャラリー</label></span></div>
+              <div class="p9011-sw p9011-radio"><span class="p9011-sw__label">機能</span><span class="p9011-radio__opts" aria-label="機能"><label><input type="checkbox" id="p901RoleUser" checked> ユーザー</label><label><input type="checkbox" name="p901cg" value="creator"> クリエイター</label><label><input type="checkbox" name="p901cg" value="gallery"> ギャラリー</label></span></div>
             </div>
             <!-- オーナーのページ（見るだけ・2026-11-15 ユーザー指示）：ページとアカウントの結びつけは、ページの側（P3-11／P4-11）でオーナーの UID を設定する。ここでは結びついているページを出すだけ -->
             <div class="p211-field p9011-page" id="p901PageField" hidden>
@@ -366,10 +366,10 @@
     document.getElementById('p901SwsOwner').hidden = !role;
     var w = '';
     var uOn = document.getElementById('p901RoleUser').checked;
-    if (!uOn && !role) w += 'ロールが1つもありません。少なくとも1つ ON にしてください。';
-    if (b.user && !uOn) w += 'ユーザーのロールを外すと、myページ・ウォッチ・興味あり！・チェックイン・LIAISON+ での購入など、ユーザーの機能が使えなくなります。';
+    if (!uOn && !role) w += '機能が1つもありません。少なくとも1つ ON にしてください。';
+    if (b.user && !uOn) w += 'ユーザーの機能を外すと、myページ・ウォッチ・興味あり！・チェックイン・LIAISON+ での購入など、ユーザーの機能が使えなくなります。';
     if (b.role && role !== b.role) w += (b.page ? 'ページ（' + b.page + '）は' : '今のページは') + 'オーナーのいないページになります。';
-    if (!role && lp === 'on') w += 'ロールがユーザーのときは、LIAISON+ は使えません（クリエイターかギャラリーで使えます）。';
+    if (!role && lp === 'on') w += 'ユーザーの機能だけのときは、LIAISON+ は使えません（クリエイターかギャラリーで使えます）。';
     if (lp === 'on' && !b.idOk) w += '本人確認と口座の登録が済んでいないので、作品が売れても代金を振り込めません。';
     var rw = document.getElementById('p901RoleWarn'); rw.textContent = w; rw.hidden = !w;
     /* LIAISON+ の申込の状況（P90-11 と同じ状態名・2026-11-02）と、本人確認・口座 */
@@ -481,13 +481,13 @@
     var L = { on: 'ON', off: 'OFF' }, b = P901_BASE;
     var role = p901CurRole(), lp = p901SwOn('lp') ? 'on' : '';
     var rl = function (u, r) { return [u ? 'ユーザー' : '', r === 'creator' ? 'クリエイター' : r === 'gallery' ? 'ギャラリー' : ''].filter(Boolean).join('＋') || 'なし'; };
-    var change = 'ロール ' + rl(b.user, b.role) + ' → ' + rl(document.getElementById('p901RoleUser').checked, role) + (b.page && role !== b.role ? '（ページ ' + b.page + ' はオーナーのいないページになる）' : '');   /* LIAISON+・LIAISON+ での購入は保存では変えない（ボタンでその場で） */
-    KTN.adminDelete({ kind: 'ユーザー', name: nickEl.value.trim(), verb: 'ロールの変更', title: 'ロールを変えて保存しますか？', label: 'ロールの変更', okLabel: '変更して保存', danger: false,
+    var change = '機能 ' + rl(b.user, b.role) + ' → ' + rl(document.getElementById('p901RoleUser').checked, role) + (b.page && role !== b.role ? '（ページ ' + b.page + ' はオーナーのいないページになる）' : '');   /* LIAISON+・LIAISON+ での購入は保存では変えない（ボタンでその場で） */
+    KTN.adminDelete({ kind: 'ユーザー', name: nickEl.value.trim(), verb: '機能の変更', title: '機能を変えて保存しますか？', label: '機能の変更', okLabel: '変更して保存', danger: false,
       reasons: ['不具合の訂正', '誤って付けた・外したものを直す', '本人からの依頼', 'その他'],
       placeholder: '例：申込の承認のときに不具合でクリエイターが付かなかったため（P90-2 の申込 A-1032）',
       note: change + '。理由は操作の記録に残ります。',
-      done: 'ロールを変えて保存しました（デモ）',
-      onDone: function (r) { if (KTN.auditRecord) KTN.auditRecord('ロールの変更', { t: 'user', nid: QUID || '', name: nickEl.value.trim() }, KTN.reasonText(r) + '（' + change + '）'); done(); } });
+      done: '機能を変えて保存しました（デモ）',
+      onDone: function (r) { if (KTN.auditRecord) KTN.auditRecord('機能の変更', { t: 'user', nid: QUID || '', name: nickEl.value.trim() }, KTN.reasonText(r) + '（' + change + '）'); done(); } });
   }
 
   /* 購入の停止：「購入停止」のボタンから（2026-11-15 にトグル＋保存から、その場で止めるモーダルへ。作品の出品停止〔S-M-12〕は 2026-11-29 にやめた）。費用の未払い（管理者マニュアル L6 の最後）・規約に反する利用など。
