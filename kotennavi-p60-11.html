@@ -297,6 +297,8 @@ function p6011ReadContext() {
      「開示を請求する作品」に、作品（題名＝作品のページへのリンク・作品の ID）・出品者（ページへのリンク）・出品先の展覧会を出し、隠しの欄に入れる */
   /* 広告を出したい方（P60-3）から来たとき：種類を「広告・タイアップのご相談」にしておく（変えられる・2026-12-27） */
   if (q.get('about') === 'ad') document.getElementById('p6011Cat').value = '広告・タイアップのご相談';
+  /* クリエイター機能・ギャラリー機能の申込のよくある質問（CAP-・GAP-）から来たとき：種類を「クリエイター・ギャラリー機能について」にしておく（2026-12-27） */
+  if (/^(CAP|GAP)-/.test(q.get('qa') || '')) document.getElementById('p6011Cat').value = 'クリエイター・ギャラリー機能について';
   if (q.get('about') === 'tokusho' && q.get('from') === 'p6-2' && q.get('work')) {
     var cat = document.getElementById('p6011Cat'); cat.value = '販売事業者の情報の開示(特定商取引法)'; cat.disabled = true;
     var sj = document.getElementById('p6011Subject'); if (sj && !sj.value) sj.value = '販売事業者の情報の開示の請求';

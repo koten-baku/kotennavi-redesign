@@ -126,7 +126,7 @@
         <li class="p70-toc__item"><span class="p70-toc__num">2</span><a class="p70-toc__link" href="#steps">掲載までの流れ</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">3</span><a class="p70-toc__link" href="#role">クリエイターとギャラリー</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">4</span><a class="p70-toc__link" href="#liaison">オンライン展示・販売(LIAISON)</a></li>
-        <li class="p70-toc__item"><span class="p70-toc__num">5</span><a class="p70-toc__link" href="#more">さらに詳しく</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">5</span><a class="p70-toc__link" href="#more">よくある質問</a></li>
       </ol>
     </nav>
 
@@ -288,16 +288,15 @@
       <p><a class="ktn-guide-link" href="./kotennavi-p70.html">LIAISON・LIAISON+ とは →</a></p>
     </section>
 
-    <!-- 5. さらに詳しく -->
+    <!-- 5. よくある質問（2026-12-27：クリエイター機能・ギャラリー機能とその申込についての Q&A＝P11-2・P11-3 と同じ。
+         よくある質問のクリエイター編・ギャラリー編〔P60-6・P60-7〕は機能を使っている人だけが見られるので、ここからは案内しない） -->
     <section class="p70-section" id="more">
       <div class="p70-section__head">
         <span class="p70-section__num">5</span>
-        <h2 class="p70-section__title">さらに詳しく</h2>
-        <span class="p70-section__en">More</span>
+        <h2 class="p70-section__title">よくある質問</h2>
+        <span class="p70-section__en">FAQ</span>
       </div>
-      <p class="p70-body">クリエイター・ギャラリーそれぞれのよくある質問もあわせてご覧ください。</p>
-      <p><a class="ktn-guide-link" href="./kotennavi-p60-6.html">よくある質問-クリエイター編 →</a></p>
-      <p><a class="ktn-guide-link" href="./kotennavi-p60-7.html">よくある質問-ギャラリー編 →</a></p>
+      <div id="p602Faq"></div>
     </section>
 
   </div>
@@ -318,6 +317,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   KTN.init({ page: 'p60-2' });
+  if (typeof KTN.renderQA === 'function') KTN.renderQA('#p602Faq', { category: ['creator-apply', 'gallery-apply'], style: 'guide', hideGroup: true });
 
   var dbarView = document.getElementById('dbarView');
   if (dbarView) {
