@@ -25,6 +25,7 @@
 
 <!-- デモバー（ギャラリー専用ページのためロール切替なし・状態のみ） -->
 <div class="dbar" id="dbar">
+  <span class="dbar-sep">ロール：</span><button class="dbtn" onclick="setR('guest',this)">ゲスト</button><button class="dbtn on" onclick="setR('login',this)">ユーザー</button><button class="dbtn" onclick="setR('creator',this)">クリエイター</button><button class="dbtn" onclick="setR('gallery',this)">ギャラリー</button>
   <span class="dbar-sep">状態：</span>
   <button class="dbtn on" id="dbarForm" onclick="setDemoMode('form')">申込フォーム</button>
   <button class="dbtn" id="dbarPending" onclick="setDemoMode('pending')">確認中</button>
@@ -106,6 +107,36 @@
 
   <main class="ktn-main" id="ktnMain">
     <div class="ktn-content">
+      <!-- ロールで出し分け（2026-12-27・共通の data-roles）：申込のフォームはユーザー（クリエイター・ギャラリーの機能をまだ持たない人）だけ。
+           ゲストはログインが必要・ギャラリー機能をお使いの方は申込済み・クリエイター機能をお使いの方は申し込めない（どちらか一方だけ）。
+           本番：ゲストはサーバーがログインのページへ回す／ギャラリー・クリエイターの機能を持つ人には、このパネルを返す -->
+      <div class="ktn-statepanel ktn-statepanel--page" data-roles="guest">
+        <p class="ktn-statepanel__en">Login Required</p>
+        <p class="ktn-statepanel__ttl">ギャラリー機能のお申込みには、ログインが必要です</p>
+        <div class="ktn-statepanel__btns">
+          <button class="ktn-op-btn ktn-op-btn--primary" type="button" onclick="location.href=KTN.authUrl('kotennavi-p11.html')">ログイン</button>
+          <button class="ktn-op-btn" type="button" onclick="location.href=KTN.authUrl('kotennavi-p11-1.html')">新規ユーザー登録(無料)</button>
+        </div>
+        <div class="ktn-statepanel__alt">
+          <a class="ktn-action-btn" href="kotennavi-p60-2.html">展覧会を掲載する →</a>
+        </div>
+      </div>
+      <div class="ktn-statepanel ktn-statepanel--page" data-roles="gallery">
+        <p class="ktn-statepanel__en">Already in Use</p>
+        <p class="ktn-statepanel__ttl">すでにギャラリー機能をお使いです</p>
+        <div class="ktn-statepanel__alt">
+          <a class="ktn-action-btn" href="kotennavi-p4.html">ギャラリーページへ →</a>
+        </div>
+      </div>
+      <div class="ktn-statepanel ktn-statepanel--page" data-roles="creator">
+        <p class="ktn-statepanel__en">Not Available</p>
+        <p class="ktn-statepanel__ttl">クリエイター機能をお使いの方は、ギャラリー機能をお申込みいただけません</p>
+        <p class="ktn-statepanel__desc">1つのアカウントで使えるのは、クリエイター機能かギャラリー機能のどちらかです。</p>
+        <div class="ktn-statepanel__alt">
+          <a class="ktn-action-btn" href="kotennavi-p3.html">クリエイターページへ →</a>
+        </div>
+      </div>
+      <div class="p11-apply-body" data-roles="user admin">
 
       <!-- 申込者ストリップ（ログイン中のユーザー＝申込アカウント。myページへリンク） -->
       <div class="ktn-mgmt-context">
@@ -487,6 +518,7 @@
         </div>
 
       </div>
+      </div><!-- /.p11-apply-body -->
     </div>
   </main>
 <footer class="ktn-footer" id="ktnFooter"></footer>
@@ -665,7 +697,7 @@ document.addEventListener('click', function(e) {
 
 /* ?claim（修正依頼・問題報告から引き継いだページ）を既存の掲載ページ欄に入れる。送信時は申込の内容として事務局あて通知（A-M-01J／A-M-03J）に載る */
 KTN.applyClaim('p113ClaimLead', 'p113ExistingPage', 'gallery');
-KTN.init({ page: 'p11-3', role: 'gallery' });
+KTN.init({ page: 'p11-3', role: 'login' });
 /* 審査中の取り下げと、取消のあとの再申込（KTN.applyFlow・2026-11-23） */
 window.p113Flow = KTN.applyFlow({ key: 'p11-3', pending: ["p113PendingBanner"], cancelled: 'p113CancelledBanner', mail: 'A-M-12J', mailTo: 'register@', setMode: setDemoMode, agree: "input[name=\"gallery-agree\"], #p113TermsCheck" });
 

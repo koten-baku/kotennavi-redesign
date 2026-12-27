@@ -8119,7 +8119,7 @@ body.ktn-offline-page{background:var(--paper)}
 .ktn-mgmt-context[hidden]{display:none}
 /* strip がコンテンツにある管理ページはパンくず直下の余白を0に（32→16px・2026-07-09→0px・2026-08-16 p3-11トライアル後ユーザー確定・mgmt-page全体へ展開）。
    人物ページは strip が先頭、p2-11/p6-11 は先頭にクローンバナー（hidden既定）→strip の順のため :first-child を外して両対応 */
-body.mgmt-page .ktn-content:has(> .ktn-mgmt-context){padding-top:0}
+body.mgmt-page .ktn-content:has(> .ktn-mgmt-context),body.mgmt-page .ktn-content:has(> .p11-apply-body > .ktn-mgmt-context){padding-top:0}
 .ktn-mgmt-context__media{flex-shrink:0;width:46px;height:46px;border-radius:4px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-weight:700;color:#fff;font-size:1.05rem;text-decoration:none}
 /* 人物ロール別アバター形状・枠（アバター形状ルール準拠：creator角丸中/gallery角丸小/user円） */
 .ktn-mgmt-context__media--creator{border-radius:12px;border:2px solid #fff;outline:2px solid rgba(42,95,122,.45);outline-offset:2px}
