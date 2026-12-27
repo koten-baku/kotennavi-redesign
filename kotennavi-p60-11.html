@@ -25,9 +25,11 @@
 
 <!-- デモバー（送信者の状態切替：ログイン中 / ゲスト ＋ 問合せ元コンテキストの切替） -->
 <div class="dbar" id="dbar">
-  <span class="dbar-sep">送信者：</span>
-  <button class="dbtn on" id="dbarLogin" onclick="p6011SetRole('login')">ログイン中</button>
-  <button class="dbtn" id="dbarGuest" onclick="p6011SetRole('guest')">ゲスト</button>
+  <span class="dbar-sep">ロール：</span>
+  <button class="dbtn" data-p6011-role="guest" onclick="p6011SetRole('guest')">ゲスト</button>
+  <button class="dbtn on" data-p6011-role="login" onclick="p6011SetRole('login')">ユーザー</button>
+  <button class="dbtn" data-p6011-role="creator" onclick="p6011SetRole('creator')">クリエイター</button>
+  <button class="dbtn" data-p6011-role="gallery" onclick="p6011SetRole('gallery')">ギャラリー</button>
   <span class="dbar-sep">問合せ元：</span>
   <button class="dbtn on" id="dbarRefNone" onclick="p6011SetRef('','')">なし(直接)</button>
   <button class="dbtn" id="dbarRefQa" onclick="p6011SetRef('p11-2','CAP-08')">QA経由(クリエイター機能申込/CAP-08)</button>
@@ -233,28 +235,37 @@
 <script src="./kotennavi-pages.js"></script>
 <script>
 /* デモ用のログインアカウント。後工程でセッションの実ユーザー名・メール・UIDに差し替える。 */
-var P6011_DEMO = { name: '山田 花子', email: 'hanako.yamada@example.com', uid: 'U-100482' };
+/* デモの送信者（ロールごと・2026-12-27）。名前はサイトの中の名前（ニックネーム） */
+var P6011_DEMO = {
+  login:   { name: '山田 花子', email: 'hanako.yamada@example.com', uid: 'U-100482', label: '送信者アカウント' },
+  creator: { name: '田中 透', email: 'toru.tanaka@example.com', uid: 'U-100215', label: '送信者アカウント(クリエイター)' },
+  gallery: { name: 'Gallery SOIL 渋谷', email: 'info@gallery-soil.example.com', uid: 'U-100318', label: '送信者アカウント(ギャラリー)' },
+};
 
 /* 送信者の状態切替（デモ）。ログイン中＝アカウント表示＋氏名/メール/UIDを自動セット、ゲスト＝空欄 */
 function p6011SetRole(role) {
-  var login = (role === 'login');
-  document.getElementById('dbarLogin').classList.toggle('on', login);
-  document.getElementById('dbarGuest').classList.toggle('on', !login);
+  var d = P6011_DEMO[role], login = !!d;
+  document.querySelectorAll('[data-p6011-role]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-p6011-role') === role); });
   document.getElementById('p6011Account').hidden = !login;
+  if (login) {
+    document.getElementById('p6011AccountName').innerHTML = d.name + ' <small>' + d.email + '</small>';
+    var lb = document.querySelector('#p6011Account .p114-applicant__label'); if (lb) lb.textContent = d.label;
+  }
 
   var name = document.getElementById('p6011Name');
   var email = document.getElementById('p6011Email');
   var uid = document.getElementById('p6011Uid');
   if (login) {
     name.value = '';   /* お名前は自動で入れない：アカウントの名前はサイト内のニックネームのため。お問合わせ等は本名で送ってもらう（2026.09.27） */
-    email.value = P6011_DEMO.email;
-    uid.value = P6011_DEMO.uid;      /* ← 本番はセッションの実UID */
+    email.value = d.email;
+    uid.value = d.uid;      /* ← 本番はセッションの実UID */
   } else {
     name.value = '';
     email.value = '';
     uid.value = '';
   }
-  window.ktnState.role = login ? 'login' : 'guest';
+  /* ヘッダー・サイドバーもロールに合わせる（共通の setR と同じ） */
+  window.curRole = role; if (typeof renderAll === 'function') renderAll(); else window.ktnState.role = role;
 }
 
 /* 問い合わせ元コンテキストの表示＋hidden 格納（from/qa 無指定でクリア）。URL・デモバー双方から呼ぶ単一ソース */
