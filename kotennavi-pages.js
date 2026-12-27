@@ -9706,7 +9706,7 @@ function P902Data() {
     'input-error': '入力不足・入力誤り',
     'duplicate':   '以前に別アカウントで申込済み',
     'claim':       '既存の掲載ページの確認',
-    'role-switch': '希望する機能の変更（申込者からの連絡による）',
+    'role-switch': '希望ロールの変更（申込者からの連絡による）',
     'creator-name': 'クリエイター名の確認',
     'gallery-relation': 'ギャラリーとのご関係の確認',
     'activity':    '活動・展覧会の予定の確認',
@@ -9723,7 +9723,7 @@ function P902Data() {
     'identity':       '本人確認書類',
     'duplicate':      '重複申込',
     'input-error':    '入力内容',
-    'role-switch':    '希望する機能の変更',
+    'role-switch':    '希望ロールの変更',
     'creator-name':   'クリエイター名',
     'gallery-relation': 'ギャラリーとの関係',
     'activity':       '活動・展覧会の予定',
@@ -9825,11 +9825,11 @@ function P902Data() {
       name: '以前に別アカウントで申込済み', subject: '【個展なび】{{roleName}}機能のお申込みの取消について', body: MAIL_CANCEL_BODY_STD,
       status: 'active', usageNote: '重複申込が確認できたことを理由に取消を確定した時に送る（S-M-07パターン②・送信は任意）。', updatedAt: '2026.8.8' },
     { id: 'mt-9', screenId: 'p90-2', screenLabel: 'クリエイター/ギャラリー機能申込管理', pattern: 'abnormal', variantKey: 'cancel-role-switch', from: 'register@koten-navi.com',
-      name: '希望する機能の変更', subject: '【個展なび】{{roleName}}機能のお申込みの取消について',
+      name: '希望ロールの変更', subject: '【個展なび】{{roleName}}機能のお申込みの取消について',
       body: '{{userName}} 様\n\nご連絡いただきありがとうございました。\n' +
         'ご希望のとおり、今回の{{roleName}}機能のお申込み（申込NID：{{applyId}}）は取消とさせていただきました。\n\n' +
         'あらためて別の機能でお申込みをご希望の場合は、お手数ですが再度お申込みフォームよりお手続きください。\n\n{{commonFooter}}',
-      status: 'active', usageNote: '申込者本人からの希望する機能の変更の連絡をもとに取消を確定した時に送る（S-M-07パターン③・送信は任意）。', updatedAt: '2026.8.8' },
+      status: 'active', usageNote: '申込者本人からの希望ロール変更の連絡をもとに取消を確定した時に送る（S-M-07パターン③・送信は任意）。', updatedAt: '2026.8.8' },
     { id: 'mt-10n', screenId: 'p90-2', screenLabel: 'クリエイター/ギャラリー機能申込管理', pattern: 'abnormal', variantKey: 'cancel-creator-name', role: 'creator', from: 'register@koten-navi.com',
       name: 'クリエイター名を確認できなかった', subject: '【個展なび】クリエイター機能のお申込みの取消について',
       body: '{{userName}} 様\n\nこのたびは個展なびのクリエイター機能にお申し込みいただき、ありがとうございます。\n' +
@@ -11427,7 +11427,7 @@ KTN.pages['p90-11'] = function () {
     tr.innerHTML =
       '<td data-label="申込日時" class="p902-cell--muted">' + ktnAppWhen(a.submitted) + '</td>' +
       '<td data-label="申込NID" class="p902-cell--muted">' + a.nid + '</td>' +
-      '<td data-label="機能">' + (ROLE_LABEL[a.role] || a.role) + '</td>' +
+      '<td data-label="ロール">' + (ROLE_LABEL[a.role] || a.role) + '</td>' +
       '<td data-label="申込者" class="p902-cell--who">' + ktnAppWho(a) + '</td>' +
       '<td data-label="状態">' + statusCell + '</td>' +
       '<td data-label="操作" class="p90cm-acts"><a class="ktn-action-btn" href="kotennavi-p90-11-1.html?id=' + encodeURIComponent(a.id) + '">審査する →</a></td>';
@@ -11448,7 +11448,7 @@ KTN.pages['p90-11'] = function () {
     tr.innerHTML =
       '<td data-label="申込日時" class="p902-cell--muted">' + ktnAppWhen(a.submitted) + '</td>' +
       '<td data-label="申込NID" class="p902-cell--muted">' + a.nid + '</td>' +
-      '<td data-label="機能">' + (ROLE_LABEL[a.role] || a.role) + '</td>' +
+      '<td data-label="ロール">' + (ROLE_LABEL[a.role] || a.role) + '</td>' +
       '<td data-label="申込者" class="p902-cell--who">' + ktnAppWho(a) + '</td>' +
       '<td data-label="状態">' + lp5 + '</td>' +
       '<td data-label="操作" class="p90cm-acts"><a class="ktn-action-btn" href="kotennavi-p90-11-1.html?id=' + encodeURIComponent(a.id) + '">詳細を見る →</a></td>';
@@ -11990,11 +11990,11 @@ function ktnMailTemplates() {
       name: '以前に別アカウントで申込済み', subject: '【個展なび】{{roleName}}機能のお申込みの取消について', body: CANCEL_BODY_STD,
       status: 'active', usageNote: '重複申込が確認できたことを理由に取消を確定した時に送る（S-M-07パターン②・送信は任意）。', updatedAt: '2026.8.8' },
     { id: 'mt-9', screenId: 'p90-2', pattern: 'abnormal', variantKey: 'cancel-role-switch', from: 'register@koten-navi.com',
-      name: '希望する機能の変更', subject: '【個展なび】{{roleName}}機能のお申込みの取消について',
+      name: '希望ロールの変更', subject: '【個展なび】{{roleName}}機能のお申込みの取消について',
       body: '{{userName}} 様\n\nご連絡いただきありがとうございました。\n' +
         'ご希望のとおり、今回の{{roleName}}機能のお申込み（申込NID：{{applyId}}）は取消とさせていただきました。\n\n' +
         'あらためて別の機能でお申込みをご希望の場合は、お手数ですが再度お申込みフォームよりお手続きください。\n\n{{commonFooter}}',
-      status: 'active', usageNote: '申込者本人からの希望する機能の変更の連絡をもとに取消を確定した時に送る（S-M-07パターン③・送信は任意）。', updatedAt: '2026.8.8' },
+      status: 'active', usageNote: '申込者本人からの希望ロール変更の連絡をもとに取消を確定した時に送る（S-M-07パターン③・送信は任意）。', updatedAt: '2026.8.8' },
     { id: 'mt-10n', screenId: 'p90-2', pattern: 'abnormal', variantKey: 'cancel-creator-name', role: 'creator', from: 'register@koten-navi.com',
       name: 'クリエイター名を確認できなかった', subject: '【個展なび】クリエイター機能のお申込みの取消について',
       body: '{{userName}} 様\n\nこのたびは個展なびのクリエイター機能にお申し込みいただき、ありがとうございます。\n' +
@@ -12682,7 +12682,7 @@ function ktnAutoMails() {
     { id: 'A-M-03', category: 'apply', event: 'ギャラリー機能 申込受付', aud: '申込者', source: 'p11-3 submit', timing: '送信直後（自動）',
       subject: "【個展なび】ギャラリー機能のお申込みを受け付けました", body: "{{userName}} 様\n\nこのたびは個展なびのギャラリー機能にお申し込みいただき、\nありがとうございます。\n以下の内容でお申込みを受け付けました。\n\n──────────────────────────────\n お申込み日：{{applyDate}}\n ギャラリー名：{{galleryName}}\n──────────────────────────────\n\n内容は個展なび事務局にて確認いたします。\n確認・設定が完了しましたら、あらためて\n「設定完了（ご利用開始）」のメールでお知らせします。\n（通常、数営業日以内にご連絡します）\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: 'A-M-01と同文面を{{roleName}}差替で共有予定。', updatedAt: '2026.10.5' },
     { id: 'A-M-05', category: 'apply', event: 'LIAISON+ 申込受付', aud: '申込者', source: 'p11-4 submit', timing: '送信直後（自動）', subject: "【個展なび】リエゾンプラス機能のお申込みを受け付けました", body: "{{userName}} 様\n\nこのたびは個展なびのリエゾンプラス（LIAISON+）機能に\nお申し込みいただき、ありがとうございます。\n以下の内容でお申込みを受け付けました。\n\n──────────────────────────────\n お申込み日：{{applyDate}}\n 申込ID：{{applyId}}\n お申込みのページ：{{pageName}}（{{roleName}}）\n──────────────────────────────\n\n個展なび事務局にて本人確認の審査を行います。\n審査のうえ、通常3〜5営業日以内に、続きのお手続き\n（振込先口座の登録・Stripe との連携）のご案内をメールでお送りします。\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: '', updatedAt: '2026.10.5' },
-    { id: 'A-M-05J', category: 'apply', event: "LIAISON+ 機能 申込の受付通知（事務局あて）", aud: "事務局", source: "p11-4 submit", timing: "送信直後（自動）", subject: "【LIAISON+ 申込】{{roleName}}：{{pageName}}（{{applyId}}）", body: "LIAISON+ 機能の申込が届きました。\n\n──────────────────────────────\n 申込番号：{{applyId}}\n 申込日時：{{applyDate}}\n 申込者：{{userName}}（{{senderEmail}}／{{senderUid}}）\n 機能：{{roleName}}\n {{roleName}}名：{{pageName}}\n 　{{pageUrl}}\n──────────────────────────────\n\n■ 審査はこちら\n {{adminUrl}}\n\n■ 対応の目安\n・申込の内容と本人確認を確かめる（P90-11）\n・問題がなければ、続きのお手続き（振込先口座の登録）を案内する（S-M-08）\n・内容に不足・誤りがあれば確認を依頼する（S-M-09）。取り消すときは S-M-10", note: "docs/email-templates.md A-M-05J と同内容。", updatedAt: '2026.10.27' },
+    { id: 'A-M-05J', category: 'apply', event: "LIAISON+ 機能 申込の受付通知（事務局あて）", aud: "事務局", source: "p11-4 submit", timing: "送信直後（自動）", subject: "【LIAISON+ 申込】{{roleName}}：{{pageName}}（{{applyId}}）", body: "LIAISON+ 機能の申込が届きました。\n\n──────────────────────────────\n 申込番号：{{applyId}}\n 申込日時：{{applyDate}}\n 申込者：{{userName}}（{{senderEmail}}／{{senderUid}}）\n ロール：{{roleName}}\n {{roleName}}名：{{pageName}}\n 　{{pageUrl}}\n──────────────────────────────\n\n■ 審査はこちら\n {{adminUrl}}\n\n■ 対応の目安\n・申込の内容と本人確認を確かめる（P90-11）\n・問題がなければ、続きのお手続き（振込先口座の登録）を案内する（S-M-08）\n・内容に不足・誤りがあれば確認を依頼する（S-M-09）。取り消すときは S-M-10", note: "docs/email-templates.md A-M-05J と同内容。", updatedAt: '2026.10.27' },
     { id: 'A-M-12J', category: 'apply', event: "クリエイター・ギャラリー機能の申込の取り下げ（事務局あて）", aud: "事務局", source: "申込者が P11-2／P11-3 の「申込を取り下げる」を押したとき", timing: "取り下げた直後（自動）", subject: "【申込の取り下げ】{{roleName}}機能：{{userName}}（{{applicationId}}）", body: "申込者が、機能の申込を取り下げました。\n\n──────────────────────────────\n 申込：{{applicationId}}（{{roleName}}機能）\n 申込者：{{userName}}（{{senderUid}}）\n 申込日時：{{appliedAt}}\n 取り下げた日時：{{withdrawnAt}}\n──────────────────────────────\n\n申込は「取消（本人の取り下げ）」になりました。審査を止めてください。\n※ 申込者にはメールを送っていません（画面に表示しています）。", note: "2026-11-23 ユーザー確認（register@）。", updatedAt: '2026.11.23' },
     { id: 'A-M-14', category: 'apply', event: "申込の確認のお願いへの返信の期限が近い（7日前）", aud: "申込者", source: "S-M-06／S-M-09 を送ってから23日たっても、返信・出し直しがないとき", timing: "期限の7日前（自動・1回だけ）", subject: "【個展なび】{{roleName}}機能のお申込みについて（ご返信の期限が近づいています）", body: "{{userName}} 様\n\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n先日お送りした確認のお願いへのご返信を、まだいただいておりません。\n\n{{replyDeadline}}までにご返信（または出し直し）がない場合は、\nお申込みを取り下げとし、ご提出いただいた本人確認の情報を削除します。\n\nお手数をおかけいたしますが、先日のメールへの返信にてご回答ください。\n\n{{commonFooter}}", note: "2026-12-25 ユーザー確認（30日の期限・7日前に1回だけ）。お知らせ NT-41 と対。", updatedAt: '2026.12.25' },
     { id: 'A-M-15', category: 'apply', event: "申込の確認のお願いへの返信の期限が過ぎ、申込を取り下げた", aud: "申込者", source: "S-M-06／S-M-09 を送ってから30日たっても、返信・出し直しがないとき", timing: "期限の日（自動）", subject: "【個展なび】{{roleName}}機能のお申込みを取り下げました", body: "{{userName}} 様\n\n{{roleName}}機能のお申込み（申込NID：{{applyId}}）について、\n確認のお願いへのご返信の期限が過ぎたため、お申込みを取り下げました。\nご提出いただいた本人確認の情報（書類の画像・生年月日・性別など）は削除しました。\n\n改めてお申し込みいただく場合は、最初からお手続きください。\n　{{pageUrl}}\n\n{{commonFooter}}", note: "2026-12-25 ユーザー確認。お知らせ NT-42 と対。申込は「取消（返信の期限切れ）」。", updatedAt: '2026.12.25' },
@@ -12756,7 +12756,7 @@ function ktnAutoMails() {
     { id: 'A-O-03J', category: 'monitor', event: "退会の通知（事務局あて）", aud: "事務局", source: "p5-100 退会", timing: "退会の直後（自動）", subject: "【退会】{{userName}}（{{senderUid}}）", body: "ユーザーが退会しました。\n\n──────────────────────────────\n ユーザー：{{userName}}（{{senderEmail}}／{{senderUid}}）\n 退会日時：{{changedAt}}\n 利用開始：{{joinedAt}}\n 持っていた機能：{{userRoles}}\n──────────────────────────────\n\n■ 退会の理由\n{{leaveReason}}\n\n■ ご意見・ご要望（任意）\n{{leaveComment}}\n\n■ 残ったページ（クリエイター・ギャラリー機能を使っていた場合）\n{{leftPages}}\n※ ページと、機能で登録した展覧会はサイトに残り、オーナーのいないページになります。記事・作品は非公開になりました。\n\n※ 通常は対応不要です。退会を知るための知らせです。", note: "docs/email-templates.md A-O-03J と同内容。「残ったページ」はクリエイター・ギャラリー機能を使っていた人のときだけ。", updatedAt: '2026.10.27' },
     { id: 'A-O-05J', category: 'monitor', event: "LIAISON・LIAISON+ の展覧会の会期の開始（事務局あて）", aud: "事務局", source: "LIAISON・LIAISON+ の展覧会の会期の初日", timing: "会期の初日の朝（自動）", subject: "【会期の開始】{{exhibitionName}}（{{liaisonType}}）", body: "LIAISON・LIAISON+ の展覧会の会期が始まりました。\n\n──────────────────────────────\n 展覧会：{{exhibitionName}}（{{liaisonType}}）\n 　{{pageUrl}}\n オーナー：{{ownerName}}\n 会期：{{exhibitionPeriod}}\n 販売期間：{{salePeriod}}（LIAISON+ のとき）\n 出品作品：{{workCount}}点\n──────────────────────────────\n\n※ 対応は不要です。知らせるためのメールです。", note: "2026-11-14 ユーザー指示（liaison-info@＝LIAISON・LIAISON+ の通知だけのアカウント）。同じ日に始まる展覧会が複数あれば、展覧会ごとに1通。", updatedAt: '2026.11.14' },
     { id: 'A-O-06J', category: 'monitor', event: "LIAISON・LIAISON+ の展覧会の会期の終了（事務局あて）", aud: "事務局", source: "LIAISON・LIAISON+ の展覧会の会期の最終日の翌日", timing: "会期の翌日の朝（自動）", subject: "【会期の終了】{{exhibitionName}}（{{liaisonType}}）", body: "LIAISON・LIAISON+ の展覧会の会期が終わりました。\n\n──────────────────────────────\n 展覧会：{{exhibitionName}}（{{liaisonType}}）\n 　{{pageUrl}}\n オーナー：{{ownerName}}\n 会期：{{exhibitionPeriod}}\n 販売期間：{{salePeriod}}（LIAISON+ のとき。会期のあとはアフターセール）\n──────────────────────────────\n\n※ 対応は不要です。知らせるためのメールです。", note: "2026-11-14 ユーザー指示（liaison-info@）。", updatedAt: '2026.11.14' },
-    { id: 'A-O-07J', category: 'monitor', event: "Admin への依頼（事務局あて・admin@）", aud: "事務局（admin）", source: "LIAISON+管理者・モデレーターが「Admin に依頼する」で依頼したとき（P90-12・P90-13・P90-15・P90-16・P90-21-1）", timing: "依頼したとき（自動）", subject: "【Admin への依頼】{{requestKind}}：{{targetName}}", body: "管理者から Admin への依頼が届きました。P90-21 の「Admin への依頼」で対応してください。\n\n──────────────────────────────\n 依頼番号：{{requestId}}\n 依頼の種類：{{requestKind}}\n 対象：{{targetType}} {{targetName}}（{{targetId}}）\n 費用の負担（見込み）：{{costBearer}}\n 依頼した管理者：{{requesterName}}（{{requesterUid}}）\n 依頼日時：{{requestedAt}}\n──────────────────────────────\n\n理由・ここまでの経緯：\n{{requestReason}}\n\nA への依頼の一覧：\n{{requestListUrl}}\n\n※ 操作（強制キャンセル・返金・作品の削除・機能の取消など）は対象の画面で行い、終わったら「対応済み」か「見送り」にしてください。", note: "2026-11-18 ユーザー指示（admin@ を追加）。", updatedAt: '2026.11.18' },
+    { id: 'A-O-07J', category: 'monitor', event: "Admin への依頼（事務局あて・admin@）", aud: "事務局（admin）", source: "LIAISON+管理者・モデレーターが「Admin に依頼する」で依頼したとき（P90-12・P90-13・P90-15・P90-16・P90-21-1）", timing: "依頼したとき（自動）", subject: "【Admin への依頼】{{requestKind}}：{{targetName}}", body: "管理者から Admin への依頼が届きました。P90-21 の「Admin への依頼」で対応してください。\n\n──────────────────────────────\n 依頼番号：{{requestId}}\n 依頼の種類：{{requestKind}}\n 対象：{{targetType}} {{targetName}}（{{targetId}}）\n 費用の負担（見込み）：{{costBearer}}\n 依頼した管理者：{{requesterName}}（{{requesterUid}}）\n 依頼日時：{{requestedAt}}\n──────────────────────────────\n\n理由・ここまでの経緯：\n{{requestReason}}\n\nA への依頼の一覧：\n{{requestListUrl}}\n\n※ 操作（強制キャンセル・返金・作品の削除・ロールの取消など）は対象の画面で行い、終わったら「対応済み」か「見送り」にしてください。", note: "2026-11-18 ユーザー指示（admin@ を追加）。", updatedAt: '2026.11.18' },
   ];
   return AUTO_TRIGGERS;
 }
@@ -26431,8 +26431,8 @@ KTN.pages['p90-18'] = function () {
   /* 見本の差し込み値（{{…}} をそれらしい値にして見せる） */
   var SAMPLE = { artworkName: 'オノマトペの庭', exhibitionName: 'あなたが知らないオノマトペ', applyName: 'クリエイター機能', personName: '田中 透さん', contentKind: '展覧会', contentName: '音のかたち IV', deadlineLabel: '支払期限', watch: 3, checkin: 2, interest: 5, n: 2 };
   var INTRO = {
-    mine: 'お知らせ一覧（P61）の「あなた宛」に出す文言です。左上のチップ（ユーザー／クリエイター／ギャラリー）は「機能」の列で決まります。ニュース（サイトからの一斉のお知らせ）は <a class="ktn-guide-link" href="./kotennavi-p61-11.html">お知らせの新規作成</a> で1件ずつ作ります。',
-    todo: 'サイドバーのアイコンから開く「やること」の一覧に出す文言です（LIAISON+ の取引）。自分の番の状態文と、取引の結果の文があります。状態名そのもの（購入確定待ち など）は変えず、利用者に向けた呼びかけの文をここで管理します。自分の番の文は、スマホなどへのプッシュ通知の題名にもそのまま使います。「プッシュ通知だけで使う文」は、期限が近づいても操作がまだのときに送り直す通知の題名です。プッシュ通知の本文（作品名・相手・期限の日付）は取引ごとに自動で入るので、ここでは題名だけを管理します（編集すると通知の見本が出ます）。'
+    mine: 'お知らせ一覧（P61）の「あなた宛」に出す文言です。左上のチップ（ユーザー／クリエイター／ギャラリー）は「ロール」の列で決まります。ニュース（サイトからの一斉のお知らせ）は <a class="ktn-guide-link" href="./kotennavi-p61-11.html">お知らせの新規作成</a> で1件ずつ作ります。',
+    todo: 'サイドバーのロールアイコンから開く「やること」の一覧に出す文言です（LIAISON+ の取引）。自分の番の状態文と、取引の結果の文があります。状態名そのもの（購入確定待ち など）は変えず、利用者に向けた呼びかけの文をここで管理します。自分の番の文は、スマホなどへのプッシュ通知の題名にもそのまま使います。「プッシュ通知だけで使う文」は、期限が近づいても操作がまだのときに送り直す通知の題名です。プッシュ通知の本文（作品名・相手・期限の日付）は取引ごとに自動で入るので、ここでは題名だけを管理します（編集すると通知の見本が出ます）。'
   };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function fill(t) { return t.replace(/\{\{(\w+)\}\}/g, function (m, k) { return SAMPLE[k] != null ? SAMPLE[k] : m; }); }
@@ -26455,7 +26455,7 @@ KTN.pages['p90-18'] = function () {
   var roleSel = document.getElementById('p9018Role'), qEl = document.getElementById('p9018Q'), roleTab = null;
   function syncRoleSel() {
     if (roleTab === tab) return; roleTab = tab;
-    document.getElementById('p9018RoleLabel').textContent = tab === 'mine' ? '機能' : '誰に';
+    document.getElementById('p9018RoleLabel').textContent = tab === 'mine' ? 'ロール' : '誰に';
     var o = tab === 'mine' ? ROLE : { seller: '出品者', buyer: '購入者' };
     roleSel.innerHTML = '<option value="">すべて</option>' + Object.keys(o).map(function (k) { return '<option value="' + k + '">' + o[k] + '</option>'; }).join('');
   }
@@ -26476,7 +26476,7 @@ KTN.pages['p90-18'] = function () {
     if (tab === 'mine') {
       var M = D.mine.filter(pass); document.getElementById('p9018Count').innerHTML = '<strong>' + M.length + '</strong>件該当';
       listEl.innerHTML = table('お知らせ（あなた宛）', M, [C_ID,
-        { h: '機能', col: 'p9018-col--who', v: function (r) { return roleCell(r.role); } },
+        { h: 'ロール', col: 'p9018-col--who', v: function (r) { return roleCell(r.role); } },
         { h: 'いつ', cls: 'p909-cell--meta', v: function (r) { return esc(r.when) + '<div class="p9018-dest">行き先：' + esc(r.dest) + '</div>'; } },
         C_TEXT, C_MAIL]);
     } else {
@@ -30106,9 +30106,9 @@ KTN.pages['p90-5'] = function () {
    退会の通知 A-O-03J の「退会の理由」に「強制退会：…」として載る。ユーザー作成・編集のフォームは今までどおり下にある ── */
 KTN.pages['p90-1'] = function () {
   ktnAdminContentPage({
-    kind: 'ユーザー', kwPlaceholder: '名前・メール', idLabel: 'UID', idPlaceholder: '例：U-10003・user/U-10003', cols: ['ユーザー', '機能', '登録日時', '最終アクセス', '規約の同意'],
+    kind: 'ユーザー', kwPlaceholder: '名前・メール', idLabel: 'UID', idPlaceholder: '例：U-10003・user/U-10003', cols: ['ユーザー', 'ロール', '登録日時', '最終アクセス', '規約の同意'],
     /* ロールで絞る（2026-11-18 ユーザー指示） */
-    extraFilter: { label: '機能', options: [['', 'すべて'], ['user', 'ユーザーだけ'], ['creator', 'クリエイター'], ['gallery', 'ギャラリー'], ['lp', 'LIAISON+ 利用可能'], ['admin', '管理者']],
+    extraFilter: { label: 'ロール', options: [['', 'すべて'], ['user', 'ユーザーだけ'], ['creator', 'クリエイター'], ['gallery', 'ギャラリー'], ['lp', 'LIAISON+ 利用可能'], ['admin', '管理者']],
       match: function (r, v) { return v === 'admin' ? !!r.admin : r.admin ? false : v === 'user' ? !r.role : v === 'lp' ? (r.lpApp === 'active' || r.lpApp === 'granted') : r.role === v; } },
     /* 全件を登録日の新しい順に20件ずつ（ページ送り・2026-11-01 ユーザー指示）。状態の絞り込みは置かない（停止の印は行に出る） */
     lookup: { all: true, who: false, dateWord: '登録日' },
@@ -31249,7 +31249,7 @@ KTN.aReq = (function () {
   /* 依頼の種類は対象で決める。取引完了・完了確認待ちの取引は強制キャンセルにしない＝「完了後の返金」（2026-11-18 ユーザー確認） */
   var KINDS = {
     cancel: '取引の強制キャンセル', paidCancel: '支払いのあとのキャンセル（相談・申請を受けて・返金を含む）', refundDone: '完了後の返金（取引は完了のまま）', bill: '出品者への費用の請求', del: '作品の削除',
-    role: 'クリエイター・ギャラリー機能の取消（機能を外す）', block: 'アカウントのブロック', other: 'その他',
+    role: 'クリエイター・ギャラリー機能の取消（ロールを外す）', block: 'アカウントのブロック', other: 'その他',
     route: '担当が違う（Admin が対応する）'   /* お問合わせ・報告の担当（一般／LIAISON+）が違うと思ったら A に回し、A がそのまま完了まで対応する＝割り振り直しはしない・E と L のあいだで行ったり来たりさせない（2026-12-20 ユーザー判断） */
   };
   var COST = [['seller', '出品者の側の理由（出品者が負担）'], ['site', '個展なびの不具合・誤り（個展なびが負担）'], ['none', '費用はかからない・まだ分からない']];
@@ -31270,7 +31270,7 @@ KTN.aReq = (function () {
     { id: 'R-0002', at: '2026.11.17 15:40', by: 'U-90002', kind: 'cancel', target: { t: 'txn', nid: 'N-77034', name: '申込 N-77034 の取引', st: 'ship' }, cost: 'seller',
       why: '作品の非公開（無断の転載の疑い）のあと、出品者に確かめたところ転載を認めた。支払い済みのため、強制キャンセルと購入者への全額の返金をお願いします。', status: 'open' },
     { id: 'R-0001', at: '2026.11.10 11:05', by: 'U-90003', kind: 'role', target: { t: 'user', nid: 'U-10412', name: '佐々木 由美' }, cost: 'none',
-      why: '問題報告（F-0861）で、別の作家のなりすましと分かった。クリエイター機能の取消をお願いします。', status: 'done', doneAt: '2026.11.10 16:20', doneBy: 'U-90001', result: '依頼どおりに対応した：機能を外し、ページをオーナーのいないページにした' }
+      why: '問題報告（F-0861）で、別の作家のなりすましと分かった。クリエイター機能の取消をお願いします。', status: 'done', doneAt: '2026.11.10 16:20', doneBy: 'U-90001', result: '依頼どおりに対応した：ロールを外し、ページをオーナーのいないページにした' }
   ];
   function read() { try { var v = sessionStorage.getItem(KEY); return v ? JSON.parse(v) : SEED.slice(); } catch (e) { return SEED.slice(); } }
   function write(a) { try { sessionStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
@@ -31409,7 +31409,7 @@ KTN.userResume = function (o) {
       note: name + ' の' + what + 'を' + vb + 'します' + (st ? '（' + st.date + '・' + st.reason + '）' : '') + '。' + (kind === 'lp' && st && /未払い/.test(st.reason) ? '費用の支払いを確かめてから再開してください。' : '') + '本人に知らせるときは、P90-9 のテンプレートから送ってください。',
       done: what + 'を' + vb + 'しました（デモ）',
       onDone: function (x) {
-        if (KTN.auditRecord) KTN.auditRecord(kind === 'acct' ? 'アカウントのブロック' : '機能の変更', { t: 'user', nid: QUID || '', name: name }, what + 'を' + vb + 'した・' + KTN.reasonText(x));
+        if (KTN.auditRecord) KTN.auditRecord(kind === 'acct' ? 'アカウントのブロック' : 'ロールの変更', { t: 'user', nid: QUID || '', name: name }, what + 'を' + vb + 'した・' + KTN.reasonText(x));
         if (o.onResumed) o.onResumed();
       } });
 };
@@ -31592,7 +31592,7 @@ KTN.pages['p90-15'] = function () {
     for (var si = 0; si < 22; si++) {
       var nm = '見本の出品者 ' + (si + 1), role = si % 3 === 1 ? 'gallery' : 'creator', mo = 2 + Math.floor(si / 4), dd = 28 - (si % 4) * 6, ok = si % 5 !== 3;
       var ap = '2025.' + (mo < 10 ? '0' : '') + mo + '.' + (dd < 10 ? '0' : '') + dd, st = ok ? ap.replace(/\.(\d\d)$/, function (m, d) { var n = Math.min(+d + 6, 28); return '.' + (n < 10 ? '0' : '') + n; }) : '—';
-      list.insertAdjacentHTML('beforeend', '<tr data-role="' + role + '" data-status="' + (ok ? 'granted' : 'pending') + '"><td data-label="申込者名">' + nm + '</td><td data-label="機能"><span class="cb cb-person cb-' + role + '">' + role + '</span></td>' +
+      list.insertAdjacentHTML('beforeend', '<tr data-role="' + role + '" data-status="' + (ok ? 'granted' : 'pending') + '"><td data-label="申込者名">' + nm + '</td><td data-label="ロール"><span class="cb cb-person cb-' + role + '">' + role + '</span></td>' +
         '<td data-label="申込日" class="p902-cell--muted">' + ap + '</td><td data-label="利用開始日" class="p902-cell--muted">' + st + '</td>' +
         '<td data-label="本人確認状態"><span class="ktn-review-status ktn-review-status--' + (ok ? 'granted' : 'pending') + '">' + (ok ? '確認済み' : '確認中') + '</span></td>' +
         '<td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-12.html">展覧会を見る →</a><a class="ktn-action-btn" href="./kotennavi-p90-14.html?seller=' + encodeURIComponent(nm) + '">販売代金を見る →</a></td></tr>');
@@ -31641,9 +31641,9 @@ KTN.pages['p90-15'] = function () {
   /* 申込者名の列：ロールのバッジを名前の上に（ロールの列はやめる）、名前の下に LIAISON+ 機能申込の NID（押すと審査の画面 P90-11-1）（2026-11-16 ユーザー指示）。
      申込の NID はデモの値（P90-11 の見本の申込と同じ人。本番は申込の記録から） */
   var APP = { '田中 透': ['N-61200', 'a1'], 'Gallery SOIL 渋谷': ['N-61180', 'a2'], '佐藤 みなと': ['N-62190', 'a5'], 'YUGEN Gallery': ['N-62265', 'a4'], '高橋 信': ['N-62240', 'a3'], '大野 藍': ['N-62225', 'a7'] };
-  if (ths[1] && ths[1].textContent.trim() === '機能') ths[1].remove();
+  if (ths[1] && ths[1].textContent.trim() === 'ロール') ths[1].remove();
   if (list) [].slice.call(list.children).forEach(function (tr, i) {
-    var nt = tr.querySelector('td[data-label="申込者名"]'), rt = tr.querySelector('td[data-label="機能"]'); if (!nt) return;
+    var nt = tr.querySelector('td[data-label="申込者名"]'), rt = tr.querySelector('td[data-label="ロール"]'); if (!nt) return;
     var nm = nt.textContent.trim(), ap = APP[nm] || ['N-6' + (3000 + i), ''];
     nt.innerHTML = '<span class="p9015-who">' + (rt ? rt.innerHTML.trim() : '') + '</span><span class="p9015-who__name" data-name>' + nm + '</span>' +
       '<a class="p907-nid" href="kotennavi-p90-11-1.html' + (ap[1] ? '?id=' + ap[1] : '') + '">申込 NID ' + ap[0] + '</a>';
@@ -31888,7 +31888,7 @@ KTN.pages['p90-3'] = function () {
 KTN.AUDIT = (function () {
   var ADM = { 'U-90001': ['山本', 'A'], 'U-90002': ['鈴木', 'L'], 'U-90003': ['佐藤', 'E'] };
   /* 操作の種類（docs/admin-audit-log.md「記録する操作」と同じ並び） */
-  var ACTS = ['規約の改定', '規約の版の変更', 'タグをまとめる', 'タグを外す', 'メモ', '編集', '確認', '公開', '非公開', '公開に戻す', '内容の問い合わせ', '出品者への連絡', '削除', '削除の依頼を断る', 'クローン', '強制退会', 'アカウントのブロック', '料率・キャンペーンの変更', '個別の適用', '機能申込の審査', '機能の変更', '管理者の追加', 'LIAISON+ での購入の停止', '注意行為の確認', '注意行為の連絡', '取引の期限の変更', '注意行為の目安の変更', '作品の出品停止', 'お問合わせ・報告の更新', '取引の事務局の操作', '返金の手続き', '強制キャンセル', 'Stripe で回答済み', '出品者への費用の請求', '費用の支払いの記録', '振込の調整', '取引の状態の訂正', 'Admin への依頼', 'Admin への依頼の処理', '文面・ガイド・お知らせ・特集の変更', 'Q&A の削除'];   /* docs/admin-audit-log.md「記録する操作」と同じ並び（2026-11-14 に31種類へそろえた・2026-11-15 に「振込の調整」「アカウントのブロック」を足して33種類・2026-11-17 に「削除の依頼を断る」を足して34種類） */
+  var ACTS = ['規約の改定', '規約の版の変更', 'タグをまとめる', 'タグを外す', 'メモ', '編集', '確認', '公開', '非公開', '公開に戻す', '内容の問い合わせ', '出品者への連絡', '削除', '削除の依頼を断る', 'クローン', '強制退会', 'アカウントのブロック', '料率・キャンペーンの変更', '個別の適用', '機能申込の審査', 'ロールの変更', '管理者の追加', 'LIAISON+ での購入の停止', '注意行為の確認', '注意行為の連絡', '取引の期限の変更', '注意行為の目安の変更', '作品の出品停止', 'お問合わせ・報告の更新', '取引の事務局の操作', '返金の手続き', '強制キャンセル', 'Stripe で回答済み', '出品者への費用の請求', '費用の支払いの記録', '振込の調整', '取引の状態の訂正', 'Admin への依頼', 'Admin への依頼の処理', '文面・ガイド・お知らせ・特集の変更', 'Q&A の削除'];   /* docs/admin-audit-log.md「記録する操作」と同じ並び（2026-11-14 に31種類へそろえた・2026-11-15 に「振込の調整」「アカウントのブロック」を足して33種類・2026-11-17 に「削除の依頼を断る」を足して34種類） */
   var T = { exh: '展覧会', article: '記事', review: 'レビュー', comment: 'コメント', work: '作品', creator: 'クリエイター', gallery: 'ギャラリー', user: 'ユーザー', setting: '設定', guide: 'ガイド', txn: '取引', news: 'お知らせ' };
   var L = [
     { at: '2026.10.31 14:20', by: 'U-90003', act: '非公開', t: 'review', nid: '52310', name: '静かな熱量', url: 'kotennavi-p8.html', why: '問題報告への対応：個人の名前が書かれている（本人の確認を待つあいだ）' },
