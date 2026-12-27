@@ -149,7 +149,7 @@
           <div class="ktn-admin-note__head">
             <span class="ktn-admin-note__title">管理者コメント</span>
           </div>
-          <p class="ktn-admin-note__desc">申込者には表示されません（内部の引き継ぎメモ）。</p>
+          <p class="ktn-admin-note__desc">申込者には表示されません(内部の引き継ぎメモ)。</p>
           <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p902AdminNote" placeholder="確認事項・引き継ぎメモなど"></textarea>
         </div>
 
@@ -160,7 +160,7 @@
         <div class="p902-flow-panel" id="p902CreatePanel" hidden>
           <p class="p902-flow-panel__title" id="p902CreatePanelTitle">新規ページの作成</p>
           <div class="p902-flow-panel__row">
-            <input type="text" class="p902-flow-panel__input" id="p902AliasInput" placeholder="alias（半角英数字・ハイフン）" autocomplete="off">
+            <input type="text" class="p902-flow-panel__input" id="p902AliasInput" placeholder="alias(半角英数字・ハイフン)" autocomplete="off">
             <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p902AliasCheckBtn">確認する</button>
             <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p902AliasCancelBtn">キャンセル</button>
           </div>
@@ -175,7 +175,7 @@
         <div class="p902-flow-panel" id="p902LinkPanel" hidden>
           <p class="p902-flow-panel__title">既存ページとのリンク付け</p>
           <div class="p902-flow-panel__row">
-            <input type="text" class="p902-flow-panel__input" id="p902NidLinkInput" placeholder="既存ページのNID（例：N-30210）" autocomplete="off">
+            <input type="text" class="p902-flow-panel__input" id="p902NidLinkInput" placeholder="既存ページのNID(例：N-30210)" autocomplete="off">
             <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p902NidCheckBtn">確認する</button>
             <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p902NidCancelBtn">キャンセル</button>
           </div>
@@ -214,7 +214,7 @@
             <input maxlength="60" data-count type="text" class="p902-flow-panel__input" id="p902InquirySubject">
           </div>
           <textarea class="p902-flow-panel__textarea" id="p902InquiryBody" rows="10"></textarea>
-          <p class="p902-flow-panel__hint">本文を確認・編集のうえ送信してください。送信後は一覧に「確認中（返信待ち）」の注記が表示されます。</p>
+          <p class="p902-flow-panel__hint">本文を確認・編集のうえ送信してください。送信後は一覧に「確認中(返信待ち)」の注記が表示されます。</p>
           <div class="p902-flow-panel__actions">
             <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p902InquiryCancelBtn">キャンセル</button>
             <button type="button" class="ktn-op-btn ktn-op-btn--primary" id="p902InquirySendBtn">このメールを送信する</button>
@@ -227,15 +227,15 @@
           <div class="p902-flow-panel__row">
             <select class="p902-flow-panel__input" id="p902CancelReasonSel">
               <option value="cancel-input-error">入力不足・入力誤り</option>
-              <option value="cancel-duplicate">以前に別アカウントで申込済み</option>
+              <option value="cancel-duplicate">以前に別アカウントで申込済</option>
               <option value="cancel-role-switch">希望ロールの変更</option>
               <option value="cancel-other">その他</option>
               <option value="__new__" data-admin-lv="A">＋ 新しいテンプレートとして追加</option>
             </select>
           </div>
           <!-- 再申込を受け付けない（なりすましの疑いなど・2026-11-23）。選ぶと、取消のご連絡の「改めてお申込み…」の文が「お問い合わせください」に替わり、申込者の画面に「改めて申し込む」を出さない -->
-          <label class="p211-check p902-noreapply"><input type="checkbox" id="p902CancelNoReapply"> 再申込を受け付けない（なりすましの疑いなど。申込者の画面に「改めて申し込む」を出さず、お問合わせを案内します）</label>
-          <p class="p902-flow-panel__hint">「取消を確定する」は取消だけを行います。取消のご連絡メールは下の欄から、取消を確定したあとに送れます（送らないこともできます）。</p>
+          <label class="p211-check p902-noreapply"><input type="checkbox" id="p902CancelNoReapply"> 再申込を受け付けない(なりすましの疑いなど。申込者の画面に「改めて申し込む」を出さず、お問い合わせを案内します)</label>
+          <p class="p902-flow-panel__hint">「取消を確定する」は取消だけを行います。取消のご連絡メールは下の欄から、取消を確定したあとに送れます(送らないこともできます)。</p>
           <div class="p902-flow-panel__actions">
             <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p902CancelBackBtn">戻る</button>
             <button type="button" class="ktn-op-btn ktn-op-btn--danger" id="p902CancelConfirmBtn">取消を確定する</button>

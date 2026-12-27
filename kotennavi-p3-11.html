@@ -36,13 +36,13 @@
   <button class="dbtn" id="dbarLpNone" onclick="setLpMode('none')">未申請</button>
   <button class="dbtn" id="dbarLpPending" onclick="setLpMode('pending')">審査中</button>
   <button class="dbtn on" id="dbarLpApproved" onclick="setLpMode('approved')">承認済</button>
-  <button class="dbtn" id="dbarLpCancelled" onclick="setLpMode('cancelled')">取消（再申込できる）</button>
-  <button class="dbtn" id="dbarLpCancelledNo" onclick="setLpMode('cancelledNo')">取消（再申込を受け付けない）</button>
-  <span class="dbar-sep">はじめて割（管理者の枠）：</span>
+  <button class="dbtn" id="dbarLpCancelled" onclick="setLpMode('cancelled')">取消(再申込できる)</button>
+  <button class="dbtn" id="dbarLpCancelledNo" onclick="setLpMode('cancelledNo')">取消(再申込を受け付けない)</button>
+  <span class="dbar-sep">はじめて割(管理者の枠)：</span>
   <button class="dbtn on" data-camp-acct onclick="ktnCampAcctDemo('creator','on',this)">適用中</button>
   <button class="dbtn" data-camp-acct onclick="ktnCampAcctDemo('creator','progress',this)">申込の審査中</button>
   <button class="dbtn" data-camp-acct onclick="ktnCampAcctDemo('creator','missed',this)">承認済・未適用</button>
-  <span class="dbar-sep">記念の割引（管理者の枠）：</span>
+  <span class="dbar-sep">記念の割引(管理者の枠)：</span>
   <button class="dbtn on" data-anniv-acct onclick="ktnAnnivAcctDemo('none',this)">なし</button>
   <button class="dbtn" data-anniv-acct onclick="ktnAnnivAcctDemo('on',this)">実施中</button>
   <button class="dbtn" data-anniv-acct onclick="ktnAnnivAcctDemo('end',this)">終了</button>
@@ -547,7 +547,7 @@ function setLpMode(mode) {
     var no = mode === 'cancelledNo';
     try { sessionStorage.setItem('ktnApplyCancel:p11-4', JSON.stringify({ by: 'office', no: no })); } catch (e) {}   /* P11-4 を開いたときも同じ取消になる */
     var box = document.getElementById('p311LpCancelled');
-    box.querySelector('[data-lp-cancel-text]').innerHTML = no ? '前回の LIAISON+ のお申込みは、取消となりました。改めてのお申込みは、お受けしておりません。ご不明な点につきましては、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">お問合わせ</a>ください。' : '前回の LIAISON+ のお申込みは、取消となりました。理由につきましては、お送りしたメールをご確認ください。改めてお申し込みいただけます。';
+    box.querySelector('[data-lp-cancel-text]').innerHTML = no ? '前回の LIAISON+ のお申込みは、取消となりました。改めてのお申込みは、お受けしておりません。ご不明な点につきましては、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">問合せ</a>ください。' : '前回の LIAISON+ のお申込みは、取消となりました。理由につきましては、お送りしたメールをご確認ください。改めてお申込みいただけます。';
     box.querySelector('[data-lp-cancel-link]').hidden = no;
   }
   document.getElementById('dbarLpNone').classList.toggle('on', mode === 'none');

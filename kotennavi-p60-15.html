@@ -187,9 +187,9 @@
    ・ログイン済みだがロールが足りない場合はここへ来ない（機能申込 P11-2／P11-3／P11-4 へ誘導する）。
      ただし**他人の識別子を含むURL**でのロール不足は誘導せず 'notfound'（IDの存在が漏れるため） */
 var P6015_CASES = {
-  'own-expired': { url: '/mypage/edit',             session: '未ログイン（セッション切れ）',       role: 'guest', state: 'login' },
+  'own-expired': { url: '/mypage/edit',             session: '未ログイン(セッション切れ)',       role: 'guest', state: 'login' },
   'other-guest': { url: '/txn/T-2041',              session: '未ログイン',                         role: 'guest', state: 'login' },
-  'other-login': { url: '/exhibition/E-2041/edit',  session: 'ログイン済み（このページの持ち主ではない）', role: 'login', state: 'notfound' },
+  'other-login': { url: '/exhibition/E-2041/edit',  session: 'ログイン済み(このページの持ち主ではない)', role: 'login', state: 'notfound' },
   'gone':        { url: '/exhibition/E-9999',       session: 'ログイン状態を問わない',             role: 'login', state: 'notfound' }
 };
 
@@ -235,7 +235,7 @@ function p6015Case(key, btn) {
   }
 
   document.getElementById('p6015Ctx').textContent =
-    '想定URL：' + c.url + '　セッション：' + c.session + '　→ ' + (login ? '①要ログイン' : '②見つかりません（404）');
+    '想定URL：' + c.url + '　セッション：' + c.session + '　→ ' + (login ? '①要ログイン' : '②見つかりません(404)');
 
   /* ヘッダー・サイドバーも状況に合わせる（ログイン済みの②でも同じ404が出ることを確認するため） */
   window.ktnState.role = c.role;

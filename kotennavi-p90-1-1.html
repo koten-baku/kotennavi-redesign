@@ -28,19 +28,19 @@
   <span class="dbar-sep">ロール：</span>
   <button class="dbtn on" onclick="setR('admin',this)">管理者</button>
   <span class="dbar-sep">モード：</span>
-  <button class="dbtn on" id="dbarNew" onclick="setDemoMode('new')">新規（管理者）</button>
+  <button class="dbtn on" id="dbarNew" onclick="setDemoMode('new')">新規(管理者)</button>
   <button class="dbtn" id="dbarEdit" onclick="setDemoMode('edit')">編集</button>
   <span class="dbar-sep">編集するユーザー：</span>
   <button class="dbtn" data-demo-uid="U-10007" onclick="p901DemoUser('U-10007')">ユーザー</button>
-  <button class="dbtn" data-demo-uid="U-10003" onclick="p901DemoUser('U-10003')">クリエイター＋LIAISON+（利用可能）</button>
-  <button class="dbtn" data-demo-uid="U-10120" onclick="p901DemoUser('U-10120')">ギャラリー＋LIAISON+（利用可能）</button>
-  <button class="dbtn" data-demo-uid="U-10530" onclick="p901DemoUser('U-10530')">LIAISON+（承認済・Stripe設定中）</button>
-  <button class="dbtn" data-demo-uid="U-10640" onclick="p901DemoUser('U-10640')">LIAISON+（取消）</button>
+  <button class="dbtn" data-demo-uid="U-10003" onclick="p901DemoUser('U-10003')">クリエイター＋LIAISON+(利用可能)</button>
+  <button class="dbtn" data-demo-uid="U-10120" onclick="p901DemoUser('U-10120')">ギャラリー＋LIAISON+(利用可能)</button>
+  <button class="dbtn" data-demo-uid="U-10530" onclick="p901DemoUser('U-10530')">LIAISON+(承認済・Stripe設定中)</button>
+  <button class="dbtn" data-demo-uid="U-10640" onclick="p901DemoUser('U-10640')">LIAISON+(取消)</button>
   <button class="dbtn" data-demo-uid="U-20131" onclick="p901DemoUser('U-20131')">購入を止めている</button>
   <button class="dbtn" data-demo-uid="U-10712" onclick="p901DemoUser('U-10712')">停止中</button>
-  <button class="dbtn" data-demo-uid="U-90001" onclick="p901DemoUser('U-90001')">管理者（A）</button>
-  <button class="dbtn" data-demo-uid="U-90002" onclick="p901DemoUser('U-90002')">管理者（L）</button>
-  <button class="dbtn" data-demo-uid="U-90003" onclick="p901DemoUser('U-90003')">管理者（E）</button>
+  <button class="dbtn" data-demo-uid="U-90001" onclick="p901DemoUser('U-90001')">管理者(A)</button>
+  <button class="dbtn" data-demo-uid="U-90002" onclick="p901DemoUser('U-90002')">管理者(L)</button>
+  <button class="dbtn" data-demo-uid="U-90003" onclick="p901DemoUser('U-90003')">管理者(E)</button>
 </div>
 
 <div class="shell">
@@ -157,7 +157,7 @@
               <p class="p211-help" id="p901PwHelp">8文字以上。英字と数字をまぜてください。</p>
             </div>
             <div class="p211-field" data-admin-new hidden>
-              <label class="p211-label" for="p901Pw2">パスワード（確認用）<span class="ktn-req" data-pw-req>必須</span></label>
+              <label class="p211-label" for="p901Pw2">パスワード(確認用)<span class="ktn-req" data-pw-req>必須</span></label>
               <div class="ktn-pw-wrap"><input class="p211-input" type="password" id="p901Pw2" autocomplete="new-password"><button type="button" class="ktn-pw-toggle" data-target="p901Pw2" aria-label="パスワードを表示" aria-pressed="false"><svg class="icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg></button></div>
             </div>
             <div class="p211-field">
@@ -328,7 +328,7 @@
 
   var MODE_TITLES = { new: '管理者を新規作成', edit: 'ユーザーを編集' };   /* 2026-11-18：新規は管理者だけ（ユーザーは本人が登録する）・クローンはやめた */
   var MODE_BANNER = {
-    new:   '管理者（モデレーター／LIAISON+管理者）のアカウントを作成します。作成してもメールは送りません。ログイン ID（メールアドレスかユーザー名）とパスワードは、本人に直接伝えてください。',
+    new:   '管理者(モデレーター／LIAISON+管理者)のアカウントを作成します。作成してもメールは送りません。ログイン ID(メールアドレスかユーザー名)とパスワードは、本人に直接伝えてください。',
     clone: '',
     edit:  ''
   };
@@ -340,7 +340,7 @@
   /* 今の選び方を、前の形（role＝creator／gallery／''、lp＝'on'／''）にして比べる */
   function p901CurRole() { var r = document.querySelector('input[name="p901cg"]:checked'); return r ? r.value : ''; }
   function p901Roles(u) {
-    P901_BASE = { cgApp: u && u.cgApp || null, user: !(u && u.noUser), role: u ? u.role : '', page: u && u.page || '', lp: u && u.lp === 'on' ? 'on' : '', lpApp: u && u.lpApp || '', lpRevoked: u && u.lpRevoked || null, buy: u && u.buyStop ? '' : 'on', buyStop: u && u.buyStop || null, idOk: !!(u && u.idOk), block: u && u.status === 'suspended' ? (u.block || { date: '2026.10.27', reason: '規約に反する利用（迷惑行為・なりすましなど）' }) : null };
+    P901_BASE = { cgApp: u && u.cgApp || null, user: !(u && u.noUser), role: u ? u.role : '', page: u && u.page || '', lp: u && u.lp === 'on' ? 'on' : '', lpApp: u && u.lpApp || '', lpRevoked: u && u.lpRevoked || null, buy: u && u.buyStop ? '' : 'on', buyStop: u && u.buyStop || null, idOk: !!(u && u.idOk), block: u && u.status === 'suspended' ? (u.block || { date: '2026.10.27', reason: '規約に反する利用(迷惑行為・なりすましなど)' }) : null };
     document.querySelectorAll('input[name="p901cg"]').forEach(function (x) { x.checked = x.value === P901_BASE.role; });
     document.getElementById('p901RoleUser').checked = P901_BASE.user;
     p901RoleSync();
@@ -361,15 +361,15 @@
     document.getElementById('p901PageField').hidden = !role;
     var pg = b.page && role === b.role ? b.page : '';
     var PNAME = { 'CR-1042': '田中 透', 'GA-0412': 'YUGEN Gallery', 'CR-2210': '早坂 美緒' };   /* ページのタイトル（クリエイター名・ギャラリー名）。デモの値・本番はページから */
-    document.getElementById('p901PageView').innerHTML = pg ? '<a class="ktn-guide-link" href="./' + (role === 'gallery' ? 'kotennavi-p4.html' : 'kotennavi-p3.html') + '" target="_blank" rel="noopener">' + (PNAME[pg] || '（ページ）') + '</a><span class="p9011-page__nid">NID ' + pg + '</span>'
-      : '<span class="p902-cell--muted">結びついているページはありません。</span>ページとの結びつけは、そのページの編集（' + (role === 'gallery' ? 'P4-11' : 'P3-11') + '）でオーナーの UID を設定します。';
+    document.getElementById('p901PageView').innerHTML = pg ? '<a class="ktn-guide-link" href="./' + (role === 'gallery' ? 'kotennavi-p4.html' : 'kotennavi-p3.html') + '" target="_blank" rel="noopener">' + (PNAME[pg] || '(ページ)') + '</a><span class="p9011-page__nid">NID ' + pg + '</span>'
+      : '<span class="p902-cell--muted">結びついているページはありません。</span>ページとの結びつけは、そのページの編集(' + (role === 'gallery' ? 'P4-11' : 'P3-11') + ')でオーナーの UID を設定します。';
     document.getElementById('p901SwsOwner').hidden = !role;
     var w = '';
     var uOn = document.getElementById('p901RoleUser').checked;
     if (!uOn && !role) w += 'ロールが1つもありません。少なくとも1つ ON にしてください。';
     if (b.user && !uOn) w += 'ユーザーのロールを外すと、myページ・ウォッチ・興味あり！・チェックイン・LIAISON+ での購入など、ユーザーの機能が使えなくなります。';
-    if (b.role && role !== b.role) w += (b.page ? 'ページ（' + b.page + '）は' : '今のページは') + 'オーナーのいないページになります。';
-    if (!role && lp === 'on') w += 'ロールがユーザーのときは、LIAISON+ は使えません（クリエイターかギャラリーで使えます）。';
+    if (b.role && role !== b.role) w += (b.page ? 'ページ(' + b.page + ')は' : '今のページは') + 'オーナーのいないページになります。';
+    if (!role && lp === 'on') w += 'ロールがユーザーのときは、LIAISON+ は使えません(クリエイターかギャラリーで使えます)。';
     if (lp === 'on' && !b.idOk) w += '本人確認と口座の登録が済んでいないので、作品が売れても代金を振り込めません。';
     var rw = document.getElementById('p901RoleWarn'); rw.textContent = w; rw.hidden = !w;
     /* LIAISON+ の申込の状況（P90-11 と同じ状態名・2026-11-02）と、本人確認・口座 */
@@ -377,10 +377,10 @@
     var lk = b.lp === 'on' ? 'active' : b.lpApp === 'granted' ? 'stripe' : b.lpApp === 'new' ? 'new' : b.lpApp === 'pending' ? 'pending' : b.lpApp === 'cancelled' ? 'cancelled' : '';
     var lpChip = lk ? '<span class="ktn-review-status ktn-review-status--' + KTN_LP_STATE[lk][1] + (lk === 'stripe' ? ' ktn-review-status--asis' : '') + '">' + KTN_LP_STATE[lk][0] + '</span>' : '<span class="ktn-review-status ktn-review-status--new">申込なし</span>';
     document.getElementById('p901LpState').innerHTML = lpChip;
-    var bs = b.buyStop ? ['cancelled', '購入停止中（' + b.buyStop.date + '・' + b.buyStop.reason + '）'] : ['granted', '利用中'];
+    var bs = b.buyStop ? ['cancelled', '購入停止中(' + b.buyStop.date + '・' + b.buyStop.reason + ')'] : ['granted', '利用中'];
     document.getElementById('p901BuyState').innerHTML = '<span class="ktn-review-status ktn-review-status--' + bs[0] + '">' + bs[1] + '</span>';
     /* アカウント（ユーザーは必ず付く）：有効＝「ブロック」／ブロック中＝「ブロック解除」。新規・クローンはまだアカウントが無いので出さない */
-    document.getElementById('p901AcctState').innerHTML = b.block ? '<span class="ktn-review-status ktn-review-status--cancelled">ブロック中（' + b.block.date + '・' + b.block.reason + '）</span>' : '<span class="ktn-review-status ktn-review-status--granted">有効</span>';
+    document.getElementById('p901AcctState').innerHTML = b.block ? '<span class="ktn-review-status ktn-review-status--cancelled">ブロック中(' + b.block.date + '・' + b.block.reason + ')</span>' : '<span class="ktn-review-status ktn-review-status--granted">有効</span>';
     document.querySelector('[data-p901-ops="acct"]').innerHTML = !QUID || document.getElementById('p901ModeBanner') && !document.getElementById('p901ModeBanner').hidden ? '' : b.block ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-p901-resume="acct">ブロック解除</button>' : '<button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" data-p901-stop="acct">ブロック</button>';
     /* LIAISON+ を外すのは P90-11-1 の「承認を取り消す」（A）。作品の出品停止は 2026-11-29 にやめた（作品の非公開・展覧会の非公開で対応する） */
     document.querySelector('[data-p901-ops="lp"]').innerHTML = b.lp === 'on' ? '<a class="ktn-action-btn" href="kotennavi-p90-11-1.html">LIAISON+ の審査で見る →</a>' : '';
@@ -415,7 +415,7 @@
     if (KTN.setBcLast) KTN.setBcLast(MODE_TITLES[mode] || MODE_TITLES.new);   /* パンくずも形に合わせる（2026-12-25） */
     document.title = MODE_TITLES[mode] + ' — 管理者 | 個展なび';
     var banner = document.getElementById('p901ModeBanner'), bannerText = document.getElementById('p901ModeBannerText');
-    if (mode === 'clone') MODE_BANNER.clone = '既存のユーザー「<strong>' + DEMO_USER.nick + '</strong>」の設定（通知設定）を元に新しいアカウントを作成します。メールアドレスとニックネームは新しいものを入れてください。';
+    if (mode === 'clone') MODE_BANNER.clone = '既存のユーザー「<strong>' + DEMO_USER.nick + '</strong>」の設定(通知設定)を元に新しいアカウントを作成します。メールアドレスとニックネームは新しいものを入れてください。';
     if (MODE_BANNER[mode]) { bannerText.innerHTML = MODE_BANNER[mode]; banner.hidden = false; } else banner.hidden = true;
     P901_MODE = mode;
     p901DemoUserSync(mode);
@@ -425,7 +425,7 @@
     document.querySelectorAll('[data-admin-only]').forEach(function (x) { x.hidden = !adm; });
     document.querySelectorAll('[data-admin-new]').forEach(function (x) { x.hidden = !adm; });   /* パスワード：新規は必須・管理者の編集は変えるときだけ */
     document.querySelectorAll('[data-pw-req]').forEach(function (x) { x.hidden = mode !== 'new'; });
-    document.getElementById('p901PwHelp').textContent = mode === 'new' ? '8文字以上。英字と数字をまぜてください。' : '変えるときだけ入力します（8文字以上・英字と数字をまぜる）。空のままなら今のパスワードのままです。';
+    document.getElementById('p901PwHelp').textContent = mode === 'new' ? '8文字以上。英字と数字をまぜてください。' : '変えるときだけ入力します(8文字以上・英字と数字をまぜる)。空のままなら今のパスワードのままです。';
     document.getElementById('p901NickHelp').textContent = adm ? '操作の記録や対応履歴に、操作した管理者として表示されます。' : 'ユーザーカードやユーザーページに表示されます。';
     document.getElementById('p901AdminNote').hidden = mode === 'new';   /* 管理者コメントは編集のときに出す（管理者のアカウントも・2026-11-18 ユーザー指示）。新規では出さない */
     document.getElementById('p901Pw').value = ''; document.getElementById('p901Pw2').value = '';
@@ -458,12 +458,12 @@
         : !/^[A-Za-z0-9_.-]+$/.test(un) ? 'ユーザー名は半角の英数字で入力してください'
         : (P901_MODE === 'new' || pw || pw2) && (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/\d/.test(pw)) ? 'パスワードは8文字以上で、英字と数字をまぜてください'
         : (P901_MODE === 'new' || pw || pw2) && pw !== pw2 ? 'パスワードと確認用のパスワードが同じではありません'
-        : !rl && !(DEMO_USER && DEMO_USER.admin === 'A' && P901_MODE === 'edit') ? '管理者の種類（モデレーター／LIAISON+管理者）を選んでください' : '';
+        : !rl && !(DEMO_USER && DEMO_USER.admin === 'A' && P901_MODE === 'edit') ? '管理者の種類(モデレーター／LIAISON+管理者)を選んでください' : '';
       if (msg) { note.textContent = msg; return; }
       note.textContent = '';
       var lvl = rl ? rl.value : 'A', label = KTN.ADMIN_LEVELS[lvl].label;
       if (KTN.auditRecord) KTN.auditRecord(P901_MODE === 'new' ? '管理者の追加' : '編集', { t: 'user', nid: P901_MODE === 'new' ? '' : QUID, name: nickEl.value.trim() }, '', (P901_MODE === 'new' ? '管理者を作成：' : '管理者の種類：') + label + '・ユーザー名 ' + un);
-      KTN.submitDone({ title: P901_MODE === 'new' ? '管理者を作成しました' : '保存しました', message: P901_MODE === 'new' ? nickEl.value.trim() + '（' + label + '）のアカウントを作成しました。メールは送っていません。ログイン ID とパスワードは、本人に直接伝えてください。' : '管理者の情報を保存しました。' + (pw ? 'パスワードを変えました（本人に直接伝えてください）。' : ''), action: { label: 'ユーザー管理へ戻る', href: './kotennavi-p90-1.html' } });
+      KTN.submitDone({ title: P901_MODE === 'new' ? '管理者を作成しました' : '保存しました', message: P901_MODE === 'new' ? nickEl.value.trim() + '(' + label + ')のアカウントを作成しました。メールは送っていません。ログイン ID とパスワードは、本人に直接伝えてください。' : '管理者の情報を保存しました。' + (pw ? 'パスワードを変えました(本人に直接伝えてください)。' : ''), action: { label: 'ユーザー管理へ戻る', href: './kotennavi-p90-1.html' } });
       return;
     }
     if (!emailEl || !emailEl.value.trim() || !nickEl.value.trim()) {
@@ -481,13 +481,13 @@
     var L = { on: 'ON', off: 'OFF' }, b = P901_BASE;
     var role = p901CurRole(), lp = p901SwOn('lp') ? 'on' : '';
     var rl = function (u, r) { return [u ? 'ユーザー' : '', r === 'creator' ? 'クリエイター' : r === 'gallery' ? 'ギャラリー' : ''].filter(Boolean).join('＋') || 'なし'; };
-    var change = 'ロール ' + rl(b.user, b.role) + ' → ' + rl(document.getElementById('p901RoleUser').checked, role) + (b.page && role !== b.role ? '（ページ ' + b.page + ' はオーナーのいないページになる）' : '');   /* LIAISON+・LIAISON+ での購入は保存では変えない（ボタンでその場で） */
+    var change = 'ロール ' + rl(b.user, b.role) + ' → ' + rl(document.getElementById('p901RoleUser').checked, role) + (b.page && role !== b.role ? '(ページ ' + b.page + ' はオーナーのいないページになる)' : '');   /* LIAISON+・LIAISON+ での購入は保存では変えない（ボタンでその場で） */
     KTN.adminDelete({ kind: 'ユーザー', name: nickEl.value.trim(), verb: 'ロールの変更', title: 'ロールを変えて保存しますか？', label: 'ロールの変更', okLabel: '変更して保存', danger: false,
       reasons: ['不具合の訂正', '誤って付けた・外したものを直す', '本人からの依頼', 'その他'],
-      placeholder: '例：申込の承認のときに不具合でクリエイターが付かなかったため（P90-2 の申込 A-1032）',
+      placeholder: '例：申込の承認のときに不具合でクリエイターが付かなかったため(P90-2 の申込 A-1032)',
       note: change + '。理由は操作の記録に残ります。',
-      done: 'ロールを変えて保存しました（デモ）',
-      onDone: function (r) { if (KTN.auditRecord) KTN.auditRecord('ロールの変更', { t: 'user', nid: QUID || '', name: nickEl.value.trim() }, KTN.reasonText(r) + '（' + change + '）'); done(); } });
+      done: 'ロールを変えて保存しました(デモ)',
+      onDone: function (r) { if (KTN.auditRecord) KTN.auditRecord('ロールの変更', { t: 'user', nid: QUID || '', name: nickEl.value.trim() }, KTN.reasonText(r) + '(' + change + ')'); done(); } });
   }
 
   /* 購入の停止：「購入停止」のボタンから（2026-11-15 にトグル＋保存から、その場で止めるモーダルへ。作品の出品停止〔S-M-12〕は 2026-11-29 にやめた）。費用の未払い（管理者マニュアル L6 の最後）・規約に反する利用など。

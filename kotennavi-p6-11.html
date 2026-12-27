@@ -36,9 +36,9 @@
   <!-- 出品：この作品が展覧会に出ているか（2026-11-04）。出品中は削除できない／申込あり・取引完了は編集できない -->
   <span class="dbar-sep" style="margin-left:8px">出品：</span>
   <button class="dbtn" data-p611-list onclick="p611Listing('none',this)">なし</button>
-  <button class="dbtn on" data-p611-list onclick="p611Listing('on',this)">出品中（LIAISON+）</button>
-  <button class="dbtn" data-p611-list onclick="p611Listing('li',this)">出品中（LIAISON）</button>
-  <button class="dbtn" data-p611-list onclick="p611Listing('apply',this)">出品中（申込あり）</button>
+  <button class="dbtn on" data-p611-list onclick="p611Listing('on',this)">出品中(LIAISON+)</button>
+  <button class="dbtn" data-p611-list onclick="p611Listing('li',this)">出品中(LIAISON)</button>
+  <button class="dbtn" data-p611-list onclick="p611Listing('apply',this)">出品中(申込あり)</button>
   <button class="dbtn" data-p611-list onclick="p611Listing('sold',this)">取引完了</button>
 </div>
 
@@ -121,7 +121,7 @@
       <div class="p211-mode-banner" id="p611CloneBanner" hidden>
         <span class="p211-mode-banner__icon">📋</span>
         <div class="p211-mode-banner__text">
-          <strong>《オノマトペの庭》</strong>のクローンです。内容を確認・修正の上、公開してください。<strong>タイトルとメイン画像は必ず更新</strong>してください（他の項目は元作品の内容を引き継いでいます）。
+          <strong>《オノマトペの庭》</strong>のクローンです。内容を確認・修正の上、公開してください。<strong>タイトルとメイン画像は必ず更新</strong>してください(他の項目は元作品の内容を引き継いでいます)。
         </div>
       </div>
 
@@ -187,7 +187,7 @@
 
           <!-- タイトル読み -->
           <div class="p211-field">
-            <label class="p211-label">作品タイトル読み（カナ）<span class="ktn-req">必須</span></label>
+            <label class="p211-label">作品タイトル読み(カナ)<span class="ktn-req">必須</span></label>
             <input maxlength="80" data-count class="p211-input" type="text" value="オノマトペノニワ" placeholder="全角カタカナ">
           </div>
 
@@ -217,7 +217,7 @@
             </a>
             <div class="p211-acc-panel" id="p611AccBasicOpt" hidden>
               <div class="p211-field">
-                <label class="p211-label">作品タイトル（英語）</label>
+                <label class="p211-label">作品タイトル(英語)</label>
                 <input maxlength="120" data-count class="p211-input" type="text" value="Onomatopoeia Garden" placeholder="English title (optional)">
               </div>
               <div class="p211-field">
@@ -230,7 +230,7 @@
                   <input maxlength="20" data-count class="p211-tag-input" id="p611TagInput" type="text" placeholder="タグを入力してEnter">
                   <span class="p211-tag-hint">半角スペース区切り</span>
                 </div>
-                <p class="p211-help">使われているタグが候補に出ます（候補に無い言葉も追加できます）。タグは作品のページに表示され、同じタグの作品の一覧につながります。</p>
+                <p class="p211-help">使われているタグが候補に出ます(候補に無い言葉も追加できます)。タグは作品のページに表示され、同じタグの作品の一覧につながります。</p>
               </div>
             </div>
           </div>
@@ -257,7 +257,7 @@
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" width="12" height="12"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg>
                   </button>
                 </div>
-                <input data-count type="text" class="p211-img-caption" maxlength="60" placeholder="キャプション（任意）例：作品全体" value="全体 — キャンバスに油彩 116.7×91.0cm">
+                <input data-count type="text" class="p211-img-caption" maxlength="60" placeholder="キャプション(任意)例：作品全体" value="全体 — キャンバスに油彩 116.7×91.0cm">
               </div>
             </div>
             <div class="p211-img-drop" id="p611MainDrop" onclick="document.getElementById('p611MainFile').click()">
@@ -271,7 +271,7 @@
           <div class="p211-sub-links">
             <a class="p211-sub-link" href="#" onclick="toggleAcc('p611AccSubImg', this); return false;">
               <svg class="p211-sub-link__icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M1.5 1.5h5l6 6-5 5-6-6z" stroke-linejoin="round"/><circle cx="4.5" cy="4.5" r="1"/></svg>
-              <span class="p211-sub-link__label">サブ画像を追加する（最大9枚）</span>
+              <span class="p211-sub-link__label">サブ画像を追加する(最大9枚)</span>
               <span class="p211-sub-link__state">✓ 入力あり</span>
               <span class="p211-sub-link__opt">＋ 追加項目</span>
               <span class="p211-sub-link__arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" width="13" height="13"><path d="M3.5 5.25 7 8.75l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -279,7 +279,7 @@
             </a>
             <div class="p211-acc-panel" id="p611AccSubImg" hidden>
               <div class="p211-field">
-                <label class="p211-label">サブ画像（最大9枚）</label>
+                <label class="p211-label">サブ画像(最大9枚)</label>
                 <p class="p211-help" style="margin-bottom:8px">部分・側面・額装・展示風景など。⠿ をドラッグすると順番を入れ替えられます。</p>
                 <div class="p211-img-list" id="p611SubList">
                   <div class="p211-img-uploaded">
@@ -294,7 +294,7 @@
                           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" width="12" height="12"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg>
                         </button>
                       </div>
-                      <input data-count type="text" class="p211-img-caption" maxlength="60" placeholder="キャプション（任意）" value="詳細① — 中央部分のテクスチャー">
+                      <input data-count type="text" class="p211-img-caption" maxlength="60" placeholder="キャプション(任意)" value="詳細① — 中央部分のテクスチャー">
                     </div>
                   </div>
                   <div class="p211-img-uploaded">
@@ -309,7 +309,7 @@
                           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" width="12" height="12"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg>
                         </button>
                       </div>
-                      <input data-count type="text" class="p211-img-caption" maxlength="60" placeholder="キャプション（任意）" value="詳細② — 左上の筆致">
+                      <input data-count type="text" class="p211-img-caption" maxlength="60" placeholder="キャプション(任意)" value="詳細② — 左上の筆致">
                     </div>
                   </div>
                   <div class="p211-img-uploaded">
@@ -324,7 +324,7 @@
                           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" width="12" height="12"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg>
                         </button>
                       </div>
-                      <input data-count type="text" class="p211-img-caption" maxlength="60" placeholder="キャプション（任意）" value="展示 — Gallery SOIL 渋谷 展示風景">
+                      <input data-count type="text" class="p211-img-caption" maxlength="60" placeholder="キャプション(任意)" value="展示 — Gallery SOIL 渋谷 展示風景">
                     </div>
                   </div>
                 </div>
@@ -350,7 +350,7 @@
 
           <div class="p211-field">
             <label class="p211-label">作品説明</label>
-            <textarea maxlength="3000" data-count class="p211-textarea p211-textarea--tall">日本語特有の音象徴語（オノマトペ）が持つ音の質感を、色彩と筆跡によって視覚化した連作のうちの一点。
+            <textarea maxlength="3000" data-count class="p211-textarea p211-textarea--tall">日本語特有の音象徴語(オノマトペ)が持つ音の質感を、色彩と筆跡によって視覚化した連作のうちの一点。
 
 緑のグラデーションと白の余白が織りなす画面には、「さわさわ」「ぽつぽつ」といった言葉にならない庭の気配が静かに満ちている。
 
@@ -371,7 +371,7 @@
           <div class="p211-field">
             <label class="p211-label">制作年<span class="ktn-req">必須</span></label>
             <div class="p211-pill-group" id="p611YearMode">
-              <label class="p211-pill is-active"><input type="radio" name="p611yearmode" value="single" checked>年（西暦）</label>
+              <label class="p211-pill is-active"><input type="radio" name="p611yearmode" value="single" checked>年(西暦)</label>
               <label class="p211-pill"><input type="radio" name="p611yearmode" value="unknown">不明</label>
             </div>
             <div class="p611-year-input" data-year-input="single" style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -391,7 +391,7 @@
           <div class="p211-field">
             <label class="p211-label">サイズ<span class="p211-label__unit">cm</span><span class="ktn-req">必須</span></label>
             <input maxlength="60" data-count class="p211-input" type="text" value="H116.7 × W91.0 × D4.0" placeholder="H × W × D">
-            <p class="p211-help">縦・横・（立体は）奥行の順に、センチで入力してください。額装込みの外寸が基本で、立体は最大寸法でかまいません。</p>
+            <p class="p211-help">縦・横・(立体は)奥行の順に、センチで入力してください。額装込みの外寸が基本で、立体は最大寸法でかまいません。</p>
           </div>
 
           <!-- 追加項目：重さ・額装・状態・付属品・エディション -->
@@ -410,7 +410,7 @@
                 <label class="p211-label">重さ</label>
                 <div style="display:flex;align-items:center;gap:8px">
                   <input class="p211-input" type="number" value="3.2" placeholder="0" style="width:120px">
-                  <span style="font-size:.82rem;color:var(--muted)">kg（額装込み）</span>
+                  <span style="font-size:.82rem;color:var(--muted)">kg(額装込み)</span>
                 </div>
                 <p class="p211-help">送料の目安計算に使用します。</p>
               </div>
@@ -422,7 +422,7 @@
                   <label class="p211-pill is-active"><input type="radio" name="p611frame" value="framed" checked>額装あり</label>
                   <label class="p211-pill"><input type="radio" name="p611frame" value="unframed">額装なし</label>
                 </div>
-                <p class="p211-help">選択中の項目をもう一度押すと選択を解除できます（＝額装の記載なし）。</p>
+                <p class="p211-help">選択中の項目をもう一度押すと選択を解除できます(＝額装の記載なし)。</p>
               </div>
 
               <!-- 作品状態 -->
@@ -466,13 +466,13 @@
             <p class="p211-presave__title">保存する前にご確認をお願いします</p>
             <ul class="p211-presave__list">
               <li id="p611ListedNote" hidden></li>
-              <li id="p611DraftLi">入力の途中で保存しておきたいときは、下の「一時保存（下書き）として保存する」にチェックを入れてください。下書きは作品管理にだけ残り、作品のページ・検索・出品の候補には出ません。続きを入力してから、あらためて保存できます。</li>
+              <li id="p611DraftLi">入力の途中で保存しておきたいときは、下の「一時保存(下書き)として保存する」にチェックを入れてください。下書きは作品管理にだけ残り、作品のページ・検索・出品の候補には出ません。続きを入力してから、あらためて保存できます。</li>
             </ul>
           </div>
           <label class="p211-check p211-draft-check p211-presave__draft-solo" id="p611DraftWrap">
             <input type="checkbox" id="p611DraftChk" onchange="syncDraftMode()">
             <span class="p211-draft-check__text">
-              <span class="p211-draft-check__label">一時保存（下書き）として保存する</span>
+              <span class="p211-draft-check__label">一時保存(下書き)として保存する</span>
             </span>
           </label>
         </div>
@@ -679,7 +679,7 @@ var syncSubImgCount;
           cap.type = 'text';
           cap.className = 'p211-img-caption';
           cap.maxLength = 60;
-          cap.placeholder = 'キャプション（任意）';
+          cap.placeholder = 'キャプション(任意)';
           body.appendChild(r);
           body.appendChild(cap);
 
@@ -836,17 +836,17 @@ function handleSubmit() {
   var chk = document.getElementById('p611DraftChk');
   var note = document.getElementById('p611SubmitNote');
   if (chk && chk.checked) {
-    if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('下書きとして在庫に保存しました（デモ）');
+    if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('下書きとして在庫に保存しました(デモ)');
     return;
   }
   var missing = collectMissing();
   if (missing.length) {
     if (note) { note.textContent = '必須項目が未入力です：' + missing.join('、'); note.style.color = '#b43c14'; }
-    if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('必須項目を入力してください（デモ）');
+    if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('必須項目を入力してください(デモ)');
     return;
   }
   if (note) note.style.color = '';
-  if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('作品を保存しました（デモ）');
+  if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('作品を保存しました(デモ)');
 }
 syncDraftMode();
 

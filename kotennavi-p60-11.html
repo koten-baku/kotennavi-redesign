@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>お問合わせ | 個展なび</title>
-  <meta name="description" content="個展なびへのお問合わせフォーム。アカウント・機能・LIAISON（作品展示・販売）・取引・不具合のご報告やご要望を、事務局へお送りいただけます。">
+  <title>問合せ | 個展なび</title>
+  <meta name="description" content="個展なびへのお問い合わせフォーム。アカウント・機能・LIAISON(作品展示・販売)・取引・不具合のご報告やご要望を、事務局へお送りいただけます。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
   <!-- PWA（docs/PWA設計ガイド.md 4 章・2026-10-09）。本番の URL に合わせて href は後工程で直す -->
@@ -29,8 +29,8 @@
   <button class="dbtn on" id="dbarLogin" onclick="p6011SetRole('login')">ログイン中</button>
   <button class="dbtn" id="dbarGuest" onclick="p6011SetRole('guest')">ゲスト</button>
   <span class="dbar-sep">問合せ元：</span>
-  <button class="dbtn on" id="dbarRefNone" onclick="p6011SetRef('','')">なし（直接）</button>
-  <button class="dbtn" id="dbarRefQa" onclick="p6011SetRef('p11-2','CAP-08')">QA経由（クリエイター機能申込/CAP-08）</button>
+  <button class="dbtn on" id="dbarRefNone" onclick="p6011SetRef('','')">なし(直接)</button>
+  <button class="dbtn" id="dbarRefQa" onclick="p6011SetRef('p11-2','CAP-08')">QA経由(クリエイター機能申込/CAP-08)</button>
 </div>
 
 <!-- ヘッダー -->
@@ -109,7 +109,7 @@
 <div class="p70-title-band">
   <div class="p70-title-band__inner">
     <div class="p70-head__sub"><span class="p70-head__updated">サポート</span></div>
-    <h1 class="p70-head__title">お問合わせ</h1>
+    <h1 class="p70-head__title">問合せ</h1>
     <p class="p70-head__en">Contact</p>
     <p class="p70-head__lead">ご不明な点や、アカウント・機能に関するご質問、サイトの不具合をお寄せください。<br>いただいた内容は個展なび事務局で確認し、順次ご返信します。</p>
   </div>
@@ -120,12 +120,12 @@
 
     <!-- FAQ 誘導（問い合わせ前に） -->
     <div class="ktn-form-faqhint">
-      よくあるご質問は <a class="ktn-guide-link" href="./kotennavi-p60-6.html">よくある質問 — クリエイター編</a> ／ <a class="ktn-guide-link" href="./kotennavi-p60-7.html">ギャラリー編</a> にまとまっています。お問合わせの前にあわせてご確認ください。
+      よくあるご質問は <a class="ktn-guide-link" href="./kotennavi-p60-6.html">よくある質問 — クリエイター編</a> ／ <a class="ktn-guide-link" href="./kotennavi-p60-7.html">ギャラリー編</a> にまとまっています。お問い合わせの前にあわせてご確認ください。
     </div>
 
     <!-- 窓口の使い分け（返信するのはお問合わせだけ＝要望・掲載内容への苦情や削除要求がここへ集まらないように・2026-09-27） -->
     <div class="ktn-form-faqhint">
-      サービスへのご要望は <a class="ktn-guide-link" href="./kotennavi-p60-12.html">サービス機能改善要望</a>、掲載内容の誤りや問題は、各ページの「…」メニューの「修正を依頼する」「問題を報告する」からお知らせください（<a class="ktn-guide-link" href="./kotennavi-p60-16.html#window">ご連絡方法について</a>）。
+      サービスへのご要望は <a class="ktn-guide-link" href="./kotennavi-p60-12.html">サービス機能改善要望</a>、掲載内容の誤りや問題は、各ページの「…」メニューの「修正を依頼する」「問題を報告する」からお知らせください(<a class="ktn-guide-link" href="./kotennavi-p60-16.html#window">ご連絡方法について</a>)。
     </div>
 
     <!-- お問合わせ元（?from / ?qa から自動セット・該当時のみ表示） -->
@@ -163,15 +163,15 @@
         </div>
 
         <div class="p211-field" style="margin-top:12px">
-          <label class="p211-label">お問合わせ種別<span class="ktn-req">必須</span></label>
+          <label class="p211-label">問合せ種別<span class="ktn-req">必須</span></label>
           <select class="p211-select" id="p6011Cat">
             <option value="">選択してください</option>
             <option>アカウント・ログインについて</option>
-            <option>ユーザー機能について（ウォッチ・チェックイン等）</option>
+            <option>ユーザー機能について(ウォッチ・チェックイン等)</option>
             <option>クリエイター・ギャラリー機能について</option>
-            <option>LIAISON（作品展示・販売）について</option>
+            <option>LIAISON(作品展示・販売)について</option>
             <option>取引について</option>
-            <option hidden>販売事業者の情報の開示（特定商取引法）</option>   <!-- 特定商取引法に基づく開示の請求：一覧には出さず、作品のページ（P6-2）の「販売事業者の情報の開示を請求する」から開いたときだけ（作品・出品者が付く・ログインが必要）。だれのどの作品のことか分からない請求を受けないため（2026-12-21 ユーザー判断） -->
+            <option hidden>販売事業者の情報の開示(特定商取引法)</option>   <!-- 特定商取引法に基づく開示の請求：一覧には出さず、作品のページ（P6-2）の「販売事業者の情報の開示を請求する」から開いたときだけ（作品・出品者が付く・ログインが必要）。だれのどの作品のことか分からない請求を受けないため（2026-12-21 ユーザー判断） -->
             <option>不具合の報告</option>
             <option>その他</option>
           </select>
@@ -179,13 +179,13 @@
         </div>
 
         <div class="p211-field" style="margin-top:12px">
-          <label class="p211-label">件名（任意）</label>
+          <label class="p211-label">件名(任意)</label>
           <input maxlength="60" data-count class="p211-input" type="text" id="p6011Subject" placeholder="例：ログインができない">
         </div>
 
         <div class="p211-field" style="margin-top:12px">
-          <label class="p211-label">お問合わせ内容<span class="ktn-req">必須</span></label>
-          <textarea maxlength="2000" data-count class="p211-textarea" id="p6011Body" rows="6" placeholder="お問合わせの内容をできるだけ具体的にご記入ください。不具合のご報告の場合は、発生した操作・画面・日時などもあわせてお知らせいただけると、確認がスムーズです。"></textarea>
+          <label class="p211-label">問合せ内容<span class="ktn-req">必須</span></label>
+          <textarea maxlength="2000" data-count class="p211-textarea" id="p6011Body" rows="6" placeholder="お問い合わせの内容をできるだけ具体的にご記入ください。不具合のご報告の場合は、発生した操作・画面・日時などもあわせてお知らせいただけると、確認がスムーズです。"></textarea>
         </div>
 
         <label class="p114-terms-agree" id="p6011AgreeLabel" style="margin-top:16px">
@@ -212,7 +212,7 @@
 
         <div class="p114-submit-wrap" style="margin-top:8px">
           <button class="ktn-op-btn ktn-op-btn--primary ktn-op-btn--lg" id="p6011SubmitBtn" disabled onclick="p6011Submit()">送信する</button>
-          <p class="p114-submit-note">内容を確認のうえ、ご入力のメールアドレス宛にご返信します。お問合わせが集中する時期は、ご返信までにお時間をいただく場合があります。</p>
+          <p class="p114-submit-note">内容を確認のうえ、ご入力のメールアドレス宛にご返信します。お問い合わせが集中する時期は、ご返信までにお時間をいただく場合があります。</p>
         </div>
 
       </div>
@@ -269,9 +269,9 @@ function p6011ApplyContext(from, qa) {
      ページ番号（p11-2 等）は利用者に見せない（hidden の from_page で事務局に渡す） */
   var pname = from ? ((typeof KTN.pageName === 'function') ? KTN.pageName(from) : from) : '';
   var item = qa ? (KTN.QA || []).filter(function (x) { return x.id === qa; })[0] : null;
-  document.getElementById('p6011RefLabel').textContent = item ? 'ご覧になっていたよくある質問' : 'お問合わせ元';
+  document.getElementById('p6011RefLabel').textContent = item ? 'ご覧になっていたよくある質問' : '問合せ元';
   refPage.textContent = item ? '「' + item.q + '」' : pname;
-  refQa.textContent = item && pname ? '（' + pname + 'のページ）' : '';
+  refQa.textContent = item && pname ? '(' + pname + 'のページ)' : '';
   refQa.hidden = !(item && pname);
   document.getElementById('p6011Ref').hidden = !from;
 }
@@ -284,16 +284,16 @@ function p6011ReadContext() {
   /* 作品のページ（P6-2 → P70-6）から来たときだけ、この種類にして変えられなくする（2026-12-21）。
      「開示を請求する作品」に、作品（題名＝作品のページへのリンク・作品の ID）・出品者（ページへのリンク）・出品先の展覧会を出し、隠しの欄に入れる */
   if (q.get('about') === 'tokusho' && q.get('from') === 'p6-2' && q.get('work')) {
-    var cat = document.getElementById('p6011Cat'); cat.value = '販売事業者の情報の開示（特定商取引法）'; cat.disabled = true;
+    var cat = document.getElementById('p6011Cat'); cat.value = '販売事業者の情報の開示(特定商取引法)'; cat.disabled = true;
     var sj = document.getElementById('p6011Subject'); if (sj && !sj.value) sj.value = '販売事業者の情報の開示の請求';
     /* お問合わせ内容の例を、開示の請求のための文に（2026-12-21 ユーザー指示） */
-    document.getElementById('p6011Body').placeholder = '例：この作品の購入を検討しています。特定商取引法に基づき、販売事業者（出品者）の氏名または屋号・住所・電話番号・メールアドレスの開示を請求します。';
+    document.getElementById('p6011Body').placeholder = '例：この作品の購入を検討しています。特定商取引法に基づき、販売事業者(出品者)の氏名または屋号・住所・電話番号・メールアドレスの開示を請求します。';
     var esc = function (v) { return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var w = q.get('work'), aw = q.get('awid') || '', sl = q.get('seller') || '', sr = q.get('srole') === 'gallery' ? 'gallery' : 'creator', ex = q.get('exh') || '';
     document.getElementById('p6011RefLabel').textContent = '開示を請求する作品';
     document.getElementById('p6011RefPage').innerHTML = '<a class="ktn-guide-link" href="./kotennavi-p6-2.html" target="_blank" rel="noopener">《' + esc(w) + '》</a>' + (aw ? '<span class="ktn-aw-id" style="margin-left:8px">' + esc(aw) + '</span>' : '');
     var rn = document.getElementById('p6011RefQa');
-    rn.innerHTML = (sl ? '出品者：<a class="ktn-guide-link" href="./kotennavi-' + (sr === 'gallery' ? 'p4' : 'p3') + '.html" target="_blank" rel="noopener">' + esc(sl) + '</a>（' + (sr === 'gallery' ? 'ギャラリー' : 'クリエイター') + '）' : '') + (ex ? '<br>出品先の展覧会：' + esc(ex) : '');
+    rn.innerHTML = (sl ? '出品者：<a class="ktn-guide-link" href="./kotennavi-' + (sr === 'gallery' ? 'p4' : 'p3') + '.html" target="_blank" rel="noopener">' + esc(sl) + '</a>(' + (sr === 'gallery' ? 'ギャラリー' : 'クリエイター') + ')' : '') + (ex ? '<br>出品先の展覧会：' + esc(ex) : '');
     rn.hidden = !(sl || ex);
     document.getElementById('p6011Ref').hidden = false;
     [['p6011Work', w], ['p6011Awid', aw], ['p6011Seller', sl], ['p6011SellerRole', sr], ['p6011Exh', ex]].forEach(function (x) { document.getElementById(x[0]).value = x[1]; });
@@ -301,7 +301,7 @@ function p6011ReadContext() {
   p6011SyncCat();
 }
 /* 種類が「販売事業者の情報の開示」のときだけ、書いてほしいことの説明を出す */
-function p6011SyncCat() { var h = document.getElementById('p6011TokushoHelp'); if (h) h.hidden = document.getElementById('p6011Cat').value !== '販売事業者の情報の開示（特定商取引法）'; }
+function p6011SyncCat() { var h = document.getElementById('p6011TokushoHelp'); if (h) h.hidden = document.getElementById('p6011Cat').value !== '販売事業者の情報の開示(特定商取引法)'; }
 document.addEventListener('change', function (e) { if (e.target && e.target.id === 'p6011Cat') p6011SyncCat(); });
 
 /* デモ：問い合わせ元の切替（dbar）。URL 無しでも .p6011-ref の表示挙動を確認できる */
@@ -368,8 +368,8 @@ function p6011ValidateRequired() {
 function p6011Submit() {
   if (!p6011ValidateRequired()) return;
   KTN.submitDone({
-    title: 'お問合わせを送信しました',
-    message: 'お問合わせを受け付けました。<br>内容を確認のうえ、ご入力のメールアドレス宛にご返信します。',
+    title: 'お問い合わせを送信しました',
+    message: 'お問い合わせを受け付けました。<br>内容を確認のうえ、ご入力のメールアドレス宛にご返信します。',
     action: { label: 'トップページへ', href: './kotennavi-p1.html' }
   });
 }

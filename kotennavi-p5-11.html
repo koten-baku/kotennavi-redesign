@@ -73,8 +73,8 @@
   <button class="dbtn" data-user-apps-btn="cr-lp-pending" onclick="KTN.setUserApps('cr-lp-pending')">クリエイター＋LIAISON+確認中</button>
   <button class="dbtn" data-user-apps-btn="cr-lp-stripe" onclick="KTN.setUserApps('cr-lp-stripe')">クリエイター＋LIAISON+口座の設定待ち</button>
   <button class="dbtn" data-user-apps-btn="ga-lp-granted" onclick="KTN.setUserApps('ga-lp-granted')">ギャラリー＋LIAISON+利用開始</button>
-  <button class="dbtn" data-user-apps-btn="ga-cancelled" onclick="KTN.setUserApps('ga-cancelled')">ギャラリー取消（表示なし）</button>
-  <span class="dbar-sep" style="margin-left:12px">興味あり！のクーポン（管理者の枠）：</span>
+  <button class="dbtn" data-user-apps-btn="ga-cancelled" onclick="KTN.setUserApps('ga-cancelled')">ギャラリー取消(表示なし)</button>
+  <span class="dbar-sep" style="margin-left:12px">興味あり！のクーポン(管理者の枠)：</span>
   <button class="dbtn on" data-camp-buyer onclick="ktnCampBuyerDemo('has',this)">未使用</button>
   <button class="dbtn" data-camp-buyer onclick="ktnCampBuyerDemo('expired',this)">期限切れで戻った</button>
 </div>
@@ -239,10 +239,10 @@
              確認メールのリンクを開くと変更が完了する。見た目も paper 地の別枠にして区別する。 -->
         <div class="p511-login">
           <div class="p511-login__head">
-            <span class="p511-login__title">ログインID（メールアドレス）</span>
+            <span class="p511-login__title">ログインID(メールアドレス)</span>
             <span class="p511-login__en">LOGIN ID</span>
           </div>
-          <p class="p511-login__desc">ログインに使うアドレスで、公開されません。変更すると新しいアドレスに確認メールが届き、リンクを開くと変更が完了します（変更前のアドレスにもお知らせします）。</p>
+          <p class="p511-login__desc">ログインに使うアドレスで、公開されません。変更すると新しいアドレスに確認メールが届き、リンクを開くと変更が完了します(変更前のアドレスにもお知らせします)。</p>
           <div class="p511-login__current" id="p511EmailCurrent">
             <span class="p511-login__val">hanako.yamada@example.com</span>
             <button class="ktn-op-btn ktn-op-btn--sm" type="button" id="p511EmailEditBtn">変更する</button>
@@ -343,7 +343,7 @@ KTN.init({ page: 'p5-11', role: 'user+' });
     var v = newEmail.value.trim();
     if (!v || v.indexOf('@') < 1) { newEmail.closest('.p211-field').classList.add('is-error'); newEmail.focus(); return; }
     newEmail.closest('.p211-field').classList.remove('is-error');
-    sent.textContent = v + ' に確認メールを送りました。メール内のリンクを開くと変更が完了します（それまでは現在のアドレスでログインできます）。現在のアドレスにも、変更手続きのお知らせを送りました。';
+    sent.textContent = v + ' に確認メールを送りました。メール内のリンクを開くと変更が完了します(それまでは現在のアドレスでログインできます)。現在のアドレスにも、変更手続きのお知らせを送りました。';
     form.hidden = true; cur.hidden = false; sent.hidden = false; newEmail.value = '';
   });
 }());

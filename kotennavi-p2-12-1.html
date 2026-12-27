@@ -28,11 +28,11 @@
   <button class="dbtn" onclick="setR('user+gallery',this)">gallery本人</button>
   <button class="dbtn" onclick="setR('admin',this)">管理者</button>
   <span class="dbar-sep">候補：</span>
-  <button class="dbtn on" onclick="p2121DemoCands(false,this)">多い（絞込あり）</button>
-  <button class="dbtn" onclick="p2121DemoCands(true,this)">少ない（絞込なし）</button>
+  <button class="dbtn on" onclick="p2121DemoCands(false,this)">多い(絞込あり)</button>
+  <button class="dbtn" onclick="p2121DemoCands(true,this)">少ない(絞込なし)</button>
   <!-- 会期（1つ）：ページのロック（会期が始まるとモード・販売期間などが変えられない）とオーナーメニューの項目の両方を切り替える（2026-10-21） -->
   <span class="dbar-sep" style="margin-left:8px">会期：</span>
-  <button class="dbtn dbtn-exh" data-exh-key="phase" onclick="ktnSetExh('phase','before',this);p2121DemoTerm(false)">会期前（変更可）</button>
+  <button class="dbtn dbtn-exh" data-exh-key="phase" onclick="ktnSetExh('phase','before',this);p2121DemoTerm(false)">会期前(変更可)</button>
   <button class="dbtn dbtn-exh on" data-exh-key="phase" onclick="ktnSetExh('phase','during',this);p2121DemoTerm(true)">会期中</button>
   <button class="dbtn dbtn-exh" data-exh-key="phase" onclick="ktnSetExh('phase','after',this);p2121DemoTerm(true)">終了後</button>
   <!-- 確認：事務局の確認の前は、作品管理を入力できない（2026-11-04） -->
@@ -45,19 +45,19 @@
   <button class="dbtn" data-offline-demo-btn="off" onclick="ktnDemoOffline(true)">オフライン</button>
   <span class="dbar-sep" style="margin-left:12px">特典：</span>
   <!-- はじめて割をこの展覧会から見た状態（2026-10-25）。「対象になる予定」は会期の前だけ＝押すと会期も「会期前」に切り替わる（会期が始まると対象は決まっている） -->
-  <button class="dbtn on" data-terms-demo="seller" onclick="ktnTermsDemo('seller','active',this)">適用中（この展覧会が対象）</button>
-  <button class="dbtn" data-terms-demo="seller" data-perk-waiting onclick="p2121PerkWaiting(this)">会期の前（対象になる予定）</button>
-  <button class="dbtn" data-terms-demo="seller" onclick="ktnTermsDemo('seller','none',this)">なし（ほかの展覧会が対象）</button>
+  <button class="dbtn on" data-terms-demo="seller" onclick="ktnTermsDemo('seller','active',this)">適用中(この展覧会が対象)</button>
+  <button class="dbtn" data-terms-demo="seller" data-perk-waiting onclick="p2121PerkWaiting(this)">会期の前(対象になる予定)</button>
+  <button class="dbtn" data-terms-demo="seller" onclick="ktnTermsDemo('seller','none',this)">なし(ほかの展覧会が対象)</button>
   <span class="dbar-sep" style="margin-left:8px">会期の変更：</span>
   <button class="dbtn on" data-term-mm onclick="p2121TermMismatch(false,this)">なし</button>
-  <button class="dbtn" data-term-mm onclick="p2121TermMismatch(true,this)">販売期間（カスタム）と合わない</button>
+  <button class="dbtn" data-term-mm onclick="p2121TermMismatch(true,this)">販売期間(カスタム)と合わない</button>
   <span class="dbar-sep">はじめて割の予定：</span>
   <button class="dbtn on" data-perk-shift onclick="ktnPerkShiftDemo(false,this)">そのまま</button>
   <button class="dbtn" data-perk-shift onclick="ktnPerkShiftDemo(true,this)">保存で変わる</button>
   <span class="dbar-sep">記念の割引：</span>
   <button class="dbtn on" data-anniv-demo onclick="ktnAnnivDemo(false,this)">なし</button>
   <button class="dbtn" data-anniv-demo onclick="ktnAnnivDemo(true,this)">実施中</button>
-  <button class="dbtn" data-anniv-demo onclick="ktnAnnivDemo(true,this,'first')">実施中（最初の展覧会だけ）</button>
+  <button class="dbtn" data-anniv-demo onclick="ktnAnnivDemo(true,this,'first')">実施中(最初の展覧会だけ)</button>
 <span class="dbar-sep">イベントのクーポン：</span>
 <button class="dbtn on" data-watch-demo onclick="ktnWatchDemo(false,this)">開始前</button>
 <button class="dbtn" data-watch-demo onclick="ktnWatchDemo(true,this)">実施中</button>
@@ -166,7 +166,7 @@
         <h2 class="ktn-mgmt-head__title">LIAISON+ 展示・販売設定</h2>
         <p class="ktn-mgmt-head__en">LIAISON+ SETTINGS</p>
         <p class="ktn-mgmt-head__desc">作品と販売情報は、展覧会ページの LIAISON タブに載ります。</p>
-        <p class="ktn-mgmt-head__guides">公開期間（会期開始日〜販売終了日または会期終了日の遅い方）の外でも、出品者と管理者は展覧会ページの作品タブから実際の表示を確認できます（公開前プレビュー）。詳しくは <a class="ktn-guide-link" href="kotennavi-p70-2.html" target="_blank" rel="noopener">LIAISON+ 作品販売ガイド →</a></p>
+        <p class="ktn-mgmt-head__guides">公開期間(会期開始日〜販売終了日または会期終了日の遅い方)の外でも、出品者と管理者は展覧会ページの作品タブから実際の表示を確認できます(公開前プレビュー)。詳しくは <a class="ktn-guide-link" href="kotennavi-p70-2.html" target="_blank" rel="noopener">LIAISON+ 作品販売ガイド →</a></p>
       </div>
 
       <!-- 利用料と特典の1行は、展示作品の上の「サービス利用料と作品の最低価格」の箱（data-fee-box）の中へ移した（2026-10-31） -->
@@ -185,7 +185,7 @@
           </div>
         </div>
         <!-- 会期開始ロック（2026-07-19 仕様＝モード切替は展覧会会期開始日以降は変更不可） -->
-        <p class="p2-12-mode-bar__locknote" id="p2121ModeLockNote" hidden>展覧会の会期開始日（2026.02.18）を過ぎているため、モード（LIAISON／LIAISON+）は変更できません。</p>
+        <p class="p2-12-mode-bar__locknote" id="p2121ModeLockNote" hidden>展覧会の会期開始日(2026.02.18)を過ぎているため、モード(LIAISON／LIAISON+)は変更できません。</p>
       </div>
 
       <!-- 2. LIAISON+ 展示・販売設定（統合セクション） -->
@@ -199,8 +199,8 @@
           <p class="p2-121-period-hint">作品のオンライン販売を受け付ける期間を設定します。期間終了後は自動的に購入受付が停止されます。<br>この設定は展覧会の会期開始日以降、変更できなくなります。</p>
           <!-- 会期開始ロック（2026-07-19 仕様＝販売期間は展覧会会期開始日以降は変更不可） -->
           <!-- 会期が変わって、カスタムの販売期間が合わなくなったとき（P2-11 で会期を変えた・2026-11-04）。設定し直すまで販売は始まらない -->
-          <p class="ktn-form-error p2121-term-mismatch" id="p2121TermMismatch" role="alert" hidden>展覧会の会期が変わったため、販売期間（カスタム）が会期と合わなくなりました。販売期間を設定し直して保存してください（設定し直すまで、販売は始まりません）。</p>
-          <p class="p2-12-mode-bar__locknote" id="p2121PeriodLockNote" hidden>展覧会の会期開始日（2026.02.18）を過ぎているため、販売期間は変更できません。</p>
+          <p class="ktn-form-error p2121-term-mismatch" id="p2121TermMismatch" role="alert" hidden>展覧会の会期が変わったため、販売期間(カスタム)が会期と合わなくなりました。販売期間を設定し直して保存してください(設定し直すまで、販売は始まりません)。</p>
+          <p class="p2-12-mode-bar__locknote" id="p2121PeriodLockNote" hidden>展覧会の会期開始日(2026.02.18)を過ぎているため、販売期間は変更できません。</p>
 
           <div class="p2-121-period-opts" role="radiogroup" aria-label="販売期間の選択">
 
@@ -257,7 +257,7 @@
                 </div>
               </div>
             </div>
-            <p class="p2-121-custom-picker__note">設定できる範囲：2026.02.18 — 2026.03.19（会期終了後2週間まで）。時刻の初期値は開始 0:00・終了 23:59 です（変更できます）。</p>
+            <p class="p2-121-custom-picker__note">設定できる範囲：2026.02.18 — 2026.03.19(会期終了後2週間まで)。時刻の初期値は開始 0:00・終了 23:59 です(変更できます)。</p>
           </div>
 
         </div>
@@ -305,9 +305,9 @@
               <select class="p2-121-ship-field__select" id="p2121ShipMethod">
                 <option value="">選択してください</option>
                 <option value="ヤマト宅急便">ヤマト宅急便</option>
-                <option value="ヤマト らくらく家財宅急便">ヤマト らくらく家財宅急便（大型・額装向け）</option>
+                <option value="ヤマト らくらく家財宅急便">ヤマト らくらく家財宅急便(大型・額装向け)</option>
                 <option value="佐川急便">佐川急便</option>
-                <option value="日本郵便（ゆうパック）">日本郵便（ゆうパック）</option>
+                <option value="日本郵便(ゆうパック)">日本郵便(ゆうパック)</option>
                 <option value="その他">その他</option>
               </select>
               <p class="p2-121-custom-picker__note" style="margin-top:auto">発送時に変更がある場合、購入申込者に事前にお知らせください。</p>
@@ -339,7 +339,7 @@
             <h3 class="p2-12-section-head__title">購入者のためのクーポン</h3>
           </div>
           <div class="p2-121-coupon-body">
-            <p class="p2-121-period-hint">この展覧会の作品を LIAISON+ で買う人（購入者）が使えるクーポンです。</p>
+            <p class="p2-121-period-hint">この展覧会の作品を LIAISON+ で買う人(購入者)が使えるクーポンです。</p>
             <div class="p2-12-coupon-opt" data-venue-optout="あなたが知らないオノマトペ" hidden></div>
             <!-- イベントのクーポン（ウォッチャーへ送る・イベントの実施中だけ出る）。購入者のクーポンなので、この欄の中に（2026-10-24 ユーザー） -->
             <div class="p2-12-coupon-opt p2-12-watch-coupon" data-watch-coupon hidden></div>
@@ -363,10 +363,10 @@
           <!-- サービス利用料と作品の最低価格（この展覧会の会期の初日の値・2026-11-09。pages.js KTN.CAMPAIGN の feeBox が描く・2026-10-31） -->
           <div class="ktn-fee-box" id="p2121FeeBox" data-fee-box data-terms-ex="あなたが知らないオノマトペ" hidden></div>
           <!-- 旧・上部の販売期間中通知帯とここの「購入申込者が1人以上〜」補足をマージ（2026-07-19・販売期間開始後のみ表示） -->
-          <p class="p2-12-works-hint" id="p2121SaleNotice" hidden>販売期間中です（2026.02.18 — 2026.03.05）。購入申込者が1人以上いる作品の操作（申込対応・会場売約済への変更など）は <a class="ktn-guide-link" href="kotennavi-p3-15-1.html?ex=a1" data-console-link>LIAISON+ コンソール →</a> から行ってください。</p>
+          <p class="p2-12-works-hint" id="p2121SaleNotice" hidden>販売期間中です(2026.02.18 — 2026.03.05)。購入申込者が1人以上いる作品の操作(申込対応・会場売約済への変更など)は <a class="ktn-guide-link" href="kotennavi-p3-15-1.html?ex=a1" data-console-link>LIAISON+ コンソール →</a> から行ってください。</p>
 
           <div class="p2-12-reorder-bar">
-            <span class="p2-12-section-head__note">ドラッグで並び順を変更できます（作品No.は並び順で自動採番）</span>
+            <span class="p2-12-section-head__note">ドラッグで並び順を変更できます(作品No.は並び順で自動採番)</span>
             <button class="p2-12-reorder-btn" id="p212ReorderBtn" type="button">並べ替え</button>
           </div>
           <ul class="p2-12-work-list" id="p212WorkList" aria-label="展示作品リスト"></ul>
@@ -438,7 +438,7 @@
         <div class="p2-12-modal__bg" onclick="p2121CloseModal('switch')"></div>
         <div class="p2-12-modal__box">
           <h3 class="p2-12-modal__title">LIAISON に切り替えますか？</h3>
-          <div class="p2-12-modal__warn" id="p2121SwitchWarn">⚠️ LIAISON+ の設定（価格・販売期間）がすべて失われます。この操作は取り消せません。</div>
+          <div class="p2-12-modal__warn" id="p2121SwitchWarn">⚠️ LIAISON+ の設定(価格・販売期間)がすべて失われます。この操作は取り消せません。</div>
           <div class="p2-12-modal__blocked" id="p2121SwitchBlocked" hidden>現在、購入申込のある出品作品があるため切り替えできません。コンソールで申込への対応が完了すると切り替えできるようになります。</div>
           <ul class="p2-12-modal__notes">
             <li>購入申込のある作品がある場合は切り替えできません。</li>

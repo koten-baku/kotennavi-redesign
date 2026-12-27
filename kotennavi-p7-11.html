@@ -32,7 +32,7 @@
   <span class="dbar-sep">モード：</span>
   <button class="dbtn" id="dbarNew" onclick="setDemoMode('new')">新規</button>
   <button class="dbtn on" id="dbarEdit" onclick="setDemoMode('edit')">編集</button>
-  <span class="dbar-sep">作成元ページ（デモ用）：</span>
+  <span class="dbar-sep">作成元ページ(デモ用)：</span>
   <button class="dbtn on" id="dbarEntryArtwork" onclick="p711SetEntry('artwork')">作品</button>
   <button class="dbtn" id="dbarEntryExhibition" onclick="p711SetEntry('exhibition')">展覧会</button>
   <button class="dbtn" id="dbarEntryCreator" onclick="p711SetEntry('creator')">クリエイターページ</button>
@@ -200,7 +200,7 @@
 
           <!-- 記事種別「その他」の自由入力（選択時のみ表示） -->
           <div class="p211-field" id="p711CustomTypeField" hidden>
-            <label class="p211-label">記事種別（自由入力）<span class="ktn-req">必須</span></label>
+            <label class="p211-label">記事種別(自由入力)<span class="ktn-req">必須</span></label>
             <input maxlength="20" data-count class="p211-input" type="text" id="p711CustomTypeInput" placeholder="例：座談会">
             <p class="p211-help">一覧・検索では「その他」に分類され、入力した言葉は記事ページに表示されます。</p>
           </div>
@@ -228,7 +228,7 @@
                   <input maxlength="20" data-count class="p211-tag-input" id="p711TagInput" type="text" placeholder="タグを入力してEnter">
                   <span class="p211-tag-hint">半角スペース区切り</span>
                 </div>
-                <p class="p211-help">使われているタグが候補に出ます（候補に無い言葉も追加できます）。タグは記事のページに表示され、あなたの記事のうち同じタグのものの一覧につながります。</p>
+                <p class="p211-help">使われているタグが候補に出ます(候補に無い言葉も追加できます)。タグは記事のページに表示され、あなたの記事のうち同じタグのものの一覧につながります。</p>
               </div>
             </div>
           </div>
@@ -254,7 +254,7 @@
                 <button class="p711-block__del" type="button" title="このブロックを削除" onclick="p711RemoveBlock(this)">✕</button>
               </div>
               <div class="p711-block__body">
-                <input maxlength="80" data-count type="text" class="p211-input p711-block__subtitle" placeholder="サブタイトル（任意）">
+                <input maxlength="80" data-count type="text" class="p211-input p711-block__subtitle" placeholder="サブタイトル(任意)">
                 <textarea maxlength="5000" data-count class="p211-textarea p211-textarea--tall">「ふわふわ」「ざわざわ」「きらきら」――日本語のオノマトペは、音でも、手触りでも、光の揺らぎでもある不思議な言葉たちだ。今回の新作《オノマトペの庭》は、そうした感覚の断片を一枚の画面に集め、ひとつの「庭」として編み直す試みだった。制作期間はおよそ4ヶ月。ここでは、そのプロセスの一部を振り返ってみたい。</textarea>
               </div>
             </div>
@@ -276,7 +276,7 @@
                         <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" width="12" height="12"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg>
                       </button>
                     </div>
-                    <input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション（任意）" value="制作初期のドローイング。「ふわふわ」という言葉から浮かんだ最初の形。">
+                    <input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション(任意)" value="制作初期のドローイング。「ふわふわ」という言葉から浮かんだ最初の形。">
                   </div>
                 </div>
               </div>
@@ -290,7 +290,7 @@
                 <button class="p711-block__del" type="button" title="このブロックを削除" onclick="p711RemoveBlock(this)">✕</button>
               </div>
               <div class="p711-block__body">
-                <input maxlength="80" data-count type="text" class="p211-input p711-block__subtitle" placeholder="サブタイトル（任意）" value="言葉を「感じ」に変える">
+                <input maxlength="80" data-count type="text" class="p211-input p711-block__subtitle" placeholder="サブタイトル(任意)" value="言葉を「感じ」に変える">
                 <textarea maxlength="5000" data-count class="p211-textarea p211-textarea--tall">最初に手を動かしたのは、言葉そのものを絵にしようとするのではなく、言葉を口にしたときの「感じ」を線にすることだった。「ふわふわ」なら弾むような曲線、「ざわざわ」なら細かく震える短い線。ドローイングを何十枚も重ねるうちに、画面全体を「庭」として構成するアイデアが生まれた。</textarea>
               </div>
             </div>
@@ -308,9 +308,9 @@
                   <input class="p211-input" type="url" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ" placeholder="https://www.youtube.com/watch?v=…">
                   <p class="p211-help">YouTube・Vimeo などの動画のページの URL を入力してください。</p>
                 </div>
-                <input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション（任意）" value="アトリエでの制作風景。緑がかった色面を少しずつ重ねていく。">
+                <input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション(任意)" value="アトリエでの制作風景。緑がかった色面を少しずつ重ねていく。">
                 <div class="p711-video-meta">
-                  <label class="p211-label">再生時間（表示用）</label>
+                  <label class="p211-label">再生時間(表示用)</label>
                   <input class="p211-input" type="text" value="0:52" placeholder="0:45" style="width:100px">
                 </div>
               </div>
@@ -324,7 +324,7 @@
                 <button class="p711-block__del" type="button" title="このブロックを削除" onclick="p711RemoveBlock(this)">✕</button>
               </div>
               <div class="p711-block__body">
-                <input maxlength="80" data-count type="text" class="p211-input p711-block__subtitle" placeholder="サブタイトル（任意）">
+                <input maxlength="80" data-count type="text" class="p211-input p711-block__subtitle" placeholder="サブタイトル(任意)">
                 <textarea maxlength="5000" data-count class="p211-textarea p211-textarea--tall">画面中央の緑がかった空間は、複数の「やわらかい音」が重なり合う場所として描いた。色を置いては拭き取り、また置く――その反復のなかで、ようやく「静かな庭」の気配が画面に宿り始めた。F30号という大きさは、鑑賞者が作品の前に立ったとき、その場の空気ごと体験できるようにという意図から選んでいる。</textarea>
               </div>
             </div>
@@ -361,7 +361,7 @@
                     </div>
                   </div>
                 </div>
-                <input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション（任意・2枚共通）" value="左：制作中盤のラフ。右：完成に近づいた状態。">
+                <input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション(任意・2枚共通)" value="左：制作中盤のラフ。右：完成に近づいた状態。">
               </div>
             </div>
 
@@ -373,7 +373,7 @@
                 <button class="p711-block__del" type="button" title="このブロックを削除" onclick="p711RemoveBlock(this)">✕</button>
               </div>
               <div class="p711-block__body">
-                <input maxlength="80" data-count type="text" class="p211-input p711-block__subtitle" placeholder="サブタイトル（任意）">
+                <input maxlength="80" data-count type="text" class="p211-input p711-block__subtitle" placeholder="サブタイトル(任意)">
                 <textarea maxlength="5000" data-count class="p211-textarea p211-textarea--tall">「庭」という言葉を頭に浮かべたとき、まず耳に届いたのは「しんと静まり返った空気感」と「葉が揺れる微かな音」だった。その二つの感覚が混ざり合う瞬間を、画面の上に留めておきたい――そう思いながら筆を置いた。完成した《オノマトペの庭》は、会場でじっくり向き合っていただけたら嬉しい。</textarea>
               </div>
             </div>
@@ -399,13 +399,13 @@
         <div class="p211-block__body">
           <div class="p211-presave__box">
             <ul class="p211-presave__list">
-              <li>入力の途中で保存しておきたいときは、下の「一時保存（下書き）として保存する」にチェックを入れてください。下書きは記事管理にだけ残り、公開ページ・記事一覧・検索には出ません。続きを入力してから、あらためて保存できます。</li>
+              <li>入力の途中で保存しておきたいときは、下の「一時保存(下書き)として保存する」にチェックを入れてください。下書きは記事管理にだけ残り、公開ページ・記事一覧・検索には出ません。続きを入力してから、あらためて保存できます。</li>
             </ul>
           </div>
           <label class="p211-check p211-draft-check p211-presave__draft-solo">
             <input type="checkbox" id="p711DraftChk" onchange="syncDraftMode()">
             <span class="p211-draft-check__text">
-              <span class="p211-draft-check__label">一時保存（下書き）として保存する</span>
+              <span class="p211-draft-check__label">一時保存(下書き)として保存する</span>
             </span>
           </label>
         </div>
@@ -555,14 +555,14 @@ var P711_ENTRY = {
   },
   creator: {
     role: 'creator', label: 'クリエイターページ', standalone: true,
-    standaloneText: 'クリエイターページの記事（単独掲載）', href: 'kotennavi-p3.html',
+    standaloneText: 'クリエイターページの記事(単独掲載)', href: 'kotennavi-p3.html',
     articleTitle: '田中透インタビュー：言語と絵画のあいだで',
     typeDefault: 'b', typeBadgeText: 'インタビュー',
     articleId: 'AT-B05-0012', created: '2025年11月15日', updated: '2025年11月20日'
   },
   gallery: {
     role: 'gallery', label: 'ギャラリーページ', standalone: true,
-    standaloneText: 'ギャラリーページの記事（単独掲載）', href: 'kotennavi-p4.html',
+    standaloneText: 'ギャラリーページの記事(単独掲載)', href: 'kotennavi-p4.html',
     articleTitle: 'Gallery SOIL 渋谷 ノート：展示替えの舞台裏',
     typeDefault: 'c', typeBadgeText: 'ギャラリーノート',
     articleId: 'AT-C09-0027', created: '2026年3月9日', updated: '2026年3月12日'
@@ -719,17 +719,17 @@ function handleSubmit() {
   var chk = document.getElementById('p711DraftChk');
   var note = document.getElementById('p711SubmitNote');
   if (chk && chk.checked) {
-    if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('下書きとして記事管理に保存しました（デモ）');
+    if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('下書きとして記事管理に保存しました(デモ)');
     return;
   }
   var missing = collectMissing();
   if (missing.length) {
     if (note) { note.textContent = '必須項目が未入力です：' + missing.join('、'); note.style.color = '#b43c14'; }
-    if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('必須項目を入力してください（デモ）');
+    if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('必須項目を入力してください(デモ)');
     return;
   }
   if (note) note.style.color = '';
-  if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('記事を保存しました（デモ）');
+  if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('記事を保存しました(デモ)');
 }
 syncDraftMode();
 
@@ -870,7 +870,7 @@ function p711MakeBlock(type) {
   var body = '';
   if (type === 'text') {
     body =
-      '<input maxlength="80" data-count type="text" class="p211-input p711-block__subtitle" placeholder="サブタイトル（任意）">' +
+      '<input maxlength="80" data-count type="text" class="p211-input p711-block__subtitle" placeholder="サブタイトル(任意)">' +
       '<textarea maxlength="5000" data-count class="p211-textarea p211-textarea--tall" placeholder="本文を入力してください"></textarea>';
   } else if (type === 'image') {
     body =
@@ -879,7 +879,7 @@ function p711MakeBlock(type) {
         '<div>または、画像をドラッグ＆ドロップ</div>' +
         '<input type="file" class="p711-img-file" accept="image/jpeg" hidden>' +
       '</div>' +
-      '<input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション（任意）" style="margin-top:8px">';
+      '<input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション(任意)" style="margin-top:8px">';
   } else if (type === 'pair') {
     body =
       '<div class="p711-pair-imgs">' +
@@ -892,7 +892,7 @@ function p711MakeBlock(type) {
           '<input type="file" class="p711-img-file" accept="image/jpeg" hidden>' +
         '</div>' +
       '</div>' +
-      '<input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション（任意・2枚共通）">';
+      '<input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション(任意・2枚共通)">';
   } else if (type === 'video') {
     body =
       '<div class="p211-field">' +
@@ -900,9 +900,9 @@ function p711MakeBlock(type) {
         '<input class="p211-input" type="url" placeholder="https://www.youtube.com/watch?v=…">' +
         '<p class="p211-help">YouTube・Vimeo などの動画のページの URL を入力してください。</p>' +
       '</div>' +
-      '<input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション（任意）">' +
+      '<input data-count type="text" class="p211-img-caption" maxlength="80" placeholder="キャプション(任意)">' +
       '<div class="p711-video-meta">' +
-        '<label class="p211-label">再生時間（表示用）</label>' +
+        '<label class="p211-label">再生時間(表示用)</label>' +
         '<input class="p211-input" type="text" placeholder="0:45" style="width:100px">' +
       '</div>';
   }
@@ -929,7 +929,7 @@ function p711RemoveBlock(btn) {
   if (!block || !blocks) return;
   /* 最後の1ブロックは削除させない（記事本文を空にしないため） */
   if (blocks.children.length <= 1) {
-    if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('本文には最低1つのブロックが必要です（デモ）');
+    if (typeof KTN !== 'undefined' && KTN.toast) KTN.toast('本文には最低1つのブロックが必要です(デモ)');
     return;
   }
   block.remove();

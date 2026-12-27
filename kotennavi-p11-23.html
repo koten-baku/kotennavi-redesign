@@ -28,10 +28,10 @@
      パスワードを入れて「設定して登録を完了する」を押すと、パターンごとの完了メッセージと戻り先を確認できる -->
 <div class="dbar" id="dbar">
   <span class="dbar-sep">登録の入口：</span>
-  <button class="dbtn" data-demo-entry="watch" onclick="p1123Demo('watch')">ウォッチを押した（クリエイターページ）</button>
-  <button class="dbtn" data-demo-entry="checkin" onclick="p1123Demo('checkin')">チェックインを押した（展覧会ページ）</button>
-  <button class="dbtn" data-demo-entry="return" onclick="p1123Demo('return')">検索の入口（作品検索へ）</button>
-  <button class="dbtn" data-demo-entry="none" onclick="p1123Demo('none')">サイドバーから（戻り先なし）</button>
+  <button class="dbtn" data-demo-entry="watch" onclick="p1123Demo('watch')">ウォッチを押した(クリエイターページ)</button>
+  <button class="dbtn" data-demo-entry="checkin" onclick="p1123Demo('checkin')">チェックインを押した(展覧会ページ)</button>
+  <button class="dbtn" data-demo-entry="return" onclick="p1123Demo('return')">検索の入口(作品検索へ)</button>
+  <button class="dbtn" data-demo-entry="none" onclick="p1123Demo('none')">サイドバーから(戻り先なし)</button>
 </div>
 
 <div class="shell">
@@ -114,7 +114,7 @@
         </div>
 
         <div class="p211-field" style="margin-top:12px">
-          <label class="p211-label">パスワード（確認用）<span class="ktn-req">必須</span></label>
+          <label class="p211-label">パスワード(確認用)<span class="ktn-req">必須</span></label>
           <div class="ktn-pw-wrap">
             <input class="p211-input" type="password" id="p1123Pw2" placeholder="もう一度入力してください">
             <button class="ktn-pw-toggle" type="button" aria-label="パスワードを表示" aria-pressed="false" data-target="p1123Pw2">
@@ -161,10 +161,10 @@ function p1123Submit() {
   var errList = document.getElementById('p1123SaveErrorList');
   var errs = [];
   if (pw1f.value.trim() === '') { f1.classList.add('is-error'); errs.push('「パスワード」が未入力です。'); }
-  if (pw2f.value.trim() === '') { f2.classList.add('is-error'); errs.push('「パスワード（確認用）」が未入力です。'); }
+  if (pw2f.value.trim() === '') { f2.classList.add('is-error'); errs.push('「パスワード(確認用)」が未入力です。'); }
   if (pw1f.value && pw2f.value && pw1f.value !== pw2f.value) {
     f1.classList.add('is-error'); f2.classList.add('is-error');
-    errs.push('入力されたパスワードが一致しません。');
+    errs.push('入力されたパスワードが一いたしません。');
   }
   if (errs.length) {
     errList.innerHTML = errs.map(function (e) { return '<li class="ktn-form-error__item">' + e + '</li>'; }).join('');

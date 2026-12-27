@@ -73,10 +73,10 @@
   <button class="dbtn" data-user-apps-btn="cr-lp-pending" onclick="KTN.setUserApps('cr-lp-pending')">クリエイター＋LIAISON+確認中</button>
   <button class="dbtn" data-user-apps-btn="cr-lp-stripe" onclick="KTN.setUserApps('cr-lp-stripe')">クリエイター＋LIAISON+口座の設定待ち</button>
   <button class="dbtn" data-user-apps-btn="ga-lp-granted" onclick="KTN.setUserApps('ga-lp-granted')">ギャラリー＋LIAISON+利用開始</button>
-  <button class="dbtn" data-user-apps-btn="ga-cancelled" onclick="KTN.setUserApps('ga-cancelled')">ギャラリー取消（表示なし）</button>
+  <button class="dbtn" data-user-apps-btn="ga-cancelled" onclick="KTN.setUserApps('ga-cancelled')">ギャラリー取消(表示なし)</button>
   <span class="dbar-sep" style="margin-left:12px">この端末：</span>
   <button class="dbtn on" data-p513-push-btn onclick="p513SetPush('ok',this)">受け取れる</button>
-  <button class="dbtn" data-p513-push-btn onclick="p513SetPush('ios',this)">iPhone（Safari）</button>
+  <button class="dbtn" data-p513-push-btn onclick="p513SetPush('ios',this)">iPhone(Safari)</button>
   <button class="dbtn" data-p513-push-btn onclick="p513SetPush('denied',this)">許可しない</button>
   <button class="dbtn" data-p513-push-btn onclick="p513SetPush('unsupported',this)">非対応</button>
   <span class="dbar-sep" style="margin-left:12px">試しに通知を出す：</span>
@@ -198,7 +198,7 @@
         <div class="ktn-mgmt-head">
           <h2 class="ktn-mgmt-head__title">通知設定</h2>
           <p class="ktn-mgmt-head__en">NOTIFICATION SETTINGS</p>
-          <p class="ktn-mgmt-head__desc">スイッチを切り替えると、すぐに設定が変わります（保存の操作はいりません）。</p>
+          <p class="ktn-mgmt-head__desc">スイッチを切り替えると、すぐに設定が変わります(保存の操作はいりません)。</p>
         </div>
 
         <!-- セクション1：ユーザーとして受け取るメール（全ユーザー）。仕様＝docs/email-templates.md「ユーザーが選べるメール（P5-13）」A-R-01/A-01/N-01 -->
@@ -281,19 +281,19 @@
              ②〜④でスイッチを押せると「設定したのに届かない」になるため。本番の判定：② iPhone かつ display-mode: standalone でない／③ Notification.permission === 'denied'／④ PushManager が無い。 -->
         <div class="p513-section">
           <div class="p513-section__head">
-            <div class="p513-section__title">プッシュ通知（この端末）</div>
+            <div class="p513-section__title">プッシュ通知(この端末)</div>
             <div class="p513-section__desc">使う端末ごとの設定です。</div>
           </div>
 
           <div class="p513-row">
             <div class="p513-row__body">
-              <div class="p513-row__label">取引で対応が必要になったとき（LIAISON+）<span class="p513-row__freq">随時</span></div>
-              <div class="p513-row__desc">出品者として：購入の確定・作品の発送・取引の完了の確認が必要になったとき。購入者として：お支払い・作品の受取の確認が必要になったとき。期限が近づいても操作がまだのときは、もう一度お知らせします。夜（22時〜翌8時）は送らず、朝8時にお届けします。取引の連絡のメールは、この設定に関係なく必ずお届けします。<a class="ktn-guide-link" href="./kotennavi-p60-17.html#push">くわしい手順 →</a></div>
+              <div class="p513-row__label">取引で対応が必要になったとき(LIAISON+)<span class="p513-row__freq">随時</span></div>
+              <div class="p513-row__desc">出品者として：購入の確定・作品の発送・取引の完了の確認が必要になったとき。購入者として：お支払い・作品の受取の確認が必要になったとき。期限が近づいても操作がまだのときは、もう一度お知らせします。夜(22時〜翌8時)は送らず、朝8時にお届けします。取引の連絡のメールは、この設定に関係なく必ずお届けします。<a class="ktn-guide-link" href="./kotennavi-p60-17.html#push">くわしい手順 →</a></div>
               <div class="p513-push-note" data-p513-push-note="ios" hidden>iPhone では、個展なびをホーム画面に追加し、そこから開くとオンにできます。<a class="ktn-guide-link" href="./kotennavi-p60-17.html#home">ホーム画面に追加する手順 →</a></div>
               <div class="p513-push-note" data-p513-push-note="denied" hidden>この端末では、個展なびからの通知が「許可しない」になっています。端末の設定で、通知を許可してください。<a class="ktn-guide-link" href="./kotennavi-p60-17.html#trouble">許可する手順 →</a></div>
               <div class="p513-push-note" data-p513-push-note="unsupported" hidden>この端末・ブラウザでは、プッシュ通知を受け取れません。取引の連絡はメールでお届けします。</div>
             </div>
-            <button type="button" class="ktn-switch" role="switch" aria-checked="false" data-p513-key="push" aria-label="プッシュ通知（取引で対応が必要になったとき）">
+            <button type="button" class="ktn-switch" role="switch" aria-checked="false" data-p513-key="push" aria-label="プッシュ通知(取引で対応が必要になったとき)">
               <span class="ktn-switch__track"><span class="ktn-switch__knob"></span></span>
               <span class="ktn-switch__label">受け取らない</span>
             </button>
@@ -307,20 +307,20 @@
             <ul class="p513-devices__list" id="p513DevList">
               <li class="p513-dev" data-p513-dev="this" hidden>
                 <div class="p513-dev__body">
-                  <div class="p513-dev__name">iPhone（ホーム画面の個展なび）<span class="p513-dev__this">この端末</span></div>
+                  <div class="p513-dev__name">iPhone(ホーム画面の個展なび)<span class="p513-dev__this">この端末</span></div>
                   <div class="p513-dev__meta">登録 2026.10.11</div>
                 </div>
               </li>
               <li class="p513-dev" data-p513-dev="android">
                 <div class="p513-dev__body">
-                  <div class="p513-dev__name">Android（Chrome）</div>
+                  <div class="p513-dev__name">Android(Chrome)</div>
                   <div class="p513-dev__meta">登録 2026.09.12・最後に届いた日 2026.10.08</div>
                 </div>
                 <button type="button" class="ktn-op-btn ktn-op-btn--sm" data-p513-dev-remove>外す</button>
               </li>
               <li class="p513-dev" data-p513-dev="pc">
                 <div class="p513-dev__body">
-                  <div class="p513-dev__name">Windows（Edge）</div>
+                  <div class="p513-dev__name">Windows(Edge)</div>
                   <div class="p513-dev__meta">登録 2026.08.30・最後に届いた日 2026.09.21</div>
                 </div>
                 <button type="button" class="ktn-op-btn ktn-op-btn--sm" data-p513-dev-remove>外す</button>
@@ -347,7 +347,7 @@
 
           <div class="p513-row">
             <div class="p513-row__body">
-              <div class="p513-row__label">取引の連絡（LIAISON+）</div>
+              <div class="p513-row__label">取引の連絡(LIAISON+)</div>
               <div class="p513-row__desc">購入の申込から取引の完了まで、各段階のご案内や期限のお知らせ、キャンセルのご連絡をお送りします。</div>
             </div>
             <span class="p513-row__mandatory">常に受け取る</span>
@@ -355,15 +355,15 @@
 
           <div class="p513-row">
             <div class="p513-row__body">
-              <div class="p513-row__label">お問合わせ</div>
-              <div class="p513-row__desc">お問合わせを受け付けたことのご連絡、作品へのお問合わせに返信があったときのお知らせ、あなたの作品にお問合わせが届いたときのお知らせです。</div>
+              <div class="p513-row__label">問合せ</div>
+              <div class="p513-row__desc">お問い合わせを受け付けたことのご連絡、作品へのお問い合わせに返信があったときのお知らせ、あなたの作品にお問い合わせが届いたときのお知らせです。</div>
             </div>
             <span class="p513-row__mandatory">常に受け取る</span>
           </div>
 
           <div class="p513-row">
             <div class="p513-row__body">
-              <div class="p513-row__label">個展なびからのお知らせ（ニュース）</div>
+              <div class="p513-row__label">個展なびからのお知らせ(ニュース)</div>
               <div class="p513-row__desc">メンテナンスや障害、利用規約や機能の変更など、サービスを使ううえで必要なご連絡です。</div>
             </div>
             <span class="p513-row__mandatory">常に受け取る</span>
@@ -428,7 +428,7 @@ document.addEventListener('click', function (e) {
   var li = b.closest('.p513-dev'), name = li.querySelector('.p513-dev__name').textContent;
   li.remove();
   p513SyncDevices();
-  KTN.toast(name + 'への通知を止めました（その端末でオンにすると、また届きます）');
+  KTN.toast(name + 'への通知を止めました(その端末でオンにすると、また届きます)');
 });
 p513SyncDevices();
 /* プッシュ通知の行：端末の状態ごとの表示（デモバー「この端末」）。ok＝スイッチ／ios・unsupported＝スイッチを隠して案内／denied＝スイッチをオフで押せなくして案内 */

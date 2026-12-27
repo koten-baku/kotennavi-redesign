@@ -31,14 +31,14 @@
   <span class="dbar-sep" style="opacity:.5">LIAISON+：</span>
   <button class="dbtn dbtn-lp on" onclick="p212DemoPlus('none',this)">未申込</button>
   <button class="dbtn dbtn-lp" onclick="p212DemoPlus('pending',this)">確認中</button>
-  <button class="dbtn dbtn-lp" onclick="p212DemoPlus('returned',this)">要確認（差し戻し）</button>
+  <button class="dbtn dbtn-lp" onclick="p212DemoPlus('returned',this)">要確認(差し戻し)</button>
   <button class="dbtn dbtn-lp" onclick="p212DemoPlus('granted',this)">利用開始</button>
   <span class="dbar-sep">候補：</span>
-  <button class="dbtn on" onclick="p212DemoCands(false,this)">多い（絞込あり）</button>
-  <button class="dbtn" onclick="p212DemoCands(true,this)">少ない（絞込なし）</button>
+  <button class="dbtn on" onclick="p212DemoCands(false,this)">多い(絞込あり)</button>
+  <button class="dbtn" onclick="p212DemoCands(true,this)">少ない(絞込なし)</button>
   <!-- 会期（1つ）：ページのロック（会期が始まるとモード・販売期間などが変えられない）とオーナーメニューの項目の両方を切り替える（2026-10-21） -->
   <span class="dbar-sep" style="margin-left:8px">会期：</span>
-  <button class="dbtn dbtn-exh" data-exh-key="phase" onclick="ktnSetExh('phase','before',this);p212DemoTerm(false)">会期前（変更可）</button>
+  <button class="dbtn dbtn-exh" data-exh-key="phase" onclick="ktnSetExh('phase','before',this);p212DemoTerm(false)">会期前(変更可)</button>
   <button class="dbtn dbtn-exh on" data-exh-key="phase" onclick="ktnSetExh('phase','during',this);p212DemoTerm(true)">会期中</button>
   <button class="dbtn dbtn-exh" data-exh-key="phase" onclick="ktnSetExh('phase','after',this);p212DemoTerm(true)">終了後</button>
   <!-- 確認：事務局の確認の前は、作品管理を入力できない（2026-11-04） -->
@@ -151,7 +151,7 @@
         <h2 class="ktn-mgmt-head__title">LIAISON 展示設定</h2>
         <p class="ktn-mgmt-head__en">LIAISON SETTINGS</p>
         <p class="ktn-mgmt-head__desc">展示した作品は、展覧会ページの LIAISON タブに載ります。</p>
-        <p class="ktn-mgmt-head__guides">公開期間（＝会期）の外でも、出品者と管理者は展覧会ページの作品タブから実際の表示を確認できます（公開前プレビュー）。詳しくは <a class="ktn-guide-link" href="kotennavi-p70-1.html" target="_blank" rel="noopener">LIAISON 作品出品ガイド →</a></p>
+        <p class="ktn-mgmt-head__guides">公開期間(＝会期)の外でも、出品者と管理者は展覧会ページの作品タブから実際の表示を確認できます(公開前プレビュー)。詳しくは <a class="ktn-guide-link" href="kotennavi-p70-1.html" target="_blank" rel="noopener">LIAISON 作品出品ガイド →</a></p>
       </div>
 
       <!-- モード切替バー -->
@@ -168,7 +168,7 @@
           </div>
         </div>
         <p class="p2-12-mode-bar__plus" data-plus-app="none">
-          <span class="p2-12-mode-bar__plus-text">LIAISON+ に切り替えると、作品を販売できます。切り替えには、LIAISON+ の利用の申込と承認が必要です（切り替えられるのは会期の初日の前まで）。</span>
+          <span class="p2-12-mode-bar__plus-text">LIAISON+ に切り替えると、作品を販売できます。切り替えには、LIAISON+ の利用の申込と承認が必要です(切り替えられるのは会期の初日の前まで)。</span>
           <span class="p2-12-mode-bar__plus-links"><a class="ktn-action-btn" href="kotennavi-p11-4.html">LIAISON+ を申し込む →</a><a class="ktn-guide-link" href="kotennavi-p70.html" target="_blank" rel="noopener">LIAISON+ とは →</a></span>
         </p>
         <p class="p2-12-mode-bar__plus" data-plus-app="pending" hidden>
@@ -179,7 +179,7 @@
           <span class="p2-12-mode-bar__plus-text"><span class="p2-12-mode-bar__plus-state p2-12-mode-bar__plus-state--returned">LIAISON+ の申込：<strong>要確認</strong></span>LIAISON+ の利用の申込について、事務局からご連絡しています。詳しくは、申込のページをご確認ください。</span>
           <span class="p2-12-mode-bar__plus-links"><a class="ktn-action-btn" href="kotennavi-p11-4.html">申込の状況を確認する →</a></span>
         </p>
-        <p class="p2-12-mode-bar__locknote" id="p212ModeLockNote" hidden>展覧会の会期開始日（2026.02.18）を過ぎているため、モード（LIAISON／LIAISON+）は変更できません。</p>
+        <p class="p2-12-mode-bar__locknote" id="p212ModeLockNote" hidden>展覧会の会期開始日(2026.02.18)を過ぎているため、モード(LIAISON／LIAISON+)は変更できません。</p>
       </div>
 
       <!-- 展示設定セクション -->
@@ -200,7 +200,7 @@
           </div>
           <p class="p2-12-works-hint">販売状態は会場の状況に合わせて随時更新してください。不明な場合は「要問合せ」に設定することを推奨します。</p>
           <div class="p2-12-reorder-bar">
-            <span class="p2-12-section-head__note">ドラッグで並び順を変更できます（作品No.は並び順で自動採番）</span>
+            <span class="p2-12-section-head__note">ドラッグで並び順を変更できます(作品No.は並び順で自動採番)</span>
             <button class="p2-12-reorder-btn" id="p212ReorderBtn" type="button">並べ替え</button>
           </div>
           <ul class="p2-12-work-list" id="p212WorkList" aria-label="展示作品リスト"></ul>

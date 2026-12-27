@@ -103,7 +103,7 @@
         </div>
 
         <div class="p211-field" style="margin-top:12px">
-          <label class="p211-label">新しいパスワード（確認用）<span class="ktn-req">必須</span></label>
+          <label class="p211-label">新しいパスワード(確認用)<span class="ktn-req">必須</span></label>
           <div class="ktn-pw-wrap">
             <input class="p211-input" type="password" id="p1112Pw2" placeholder="もう一度入力してください">
             <button class="ktn-pw-toggle" type="button" aria-label="パスワードを表示" aria-pressed="false" data-target="p1112Pw2">
@@ -150,10 +150,10 @@ function p1112Submit() {
   var errList = document.getElementById('p1112SaveErrorList');
   var errs = [];
   if (pw1f.value.trim() === '') { f1.classList.add('is-error'); errs.push('「新しいパスワード」が未入力です。'); }
-  if (pw2f.value.trim() === '') { f2.classList.add('is-error'); errs.push('「新しいパスワード（確認用）」が未入力です。'); }
+  if (pw2f.value.trim() === '') { f2.classList.add('is-error'); errs.push('「新しいパスワード(確認用)」が未入力です。'); }
   if (pw1f.value && pw2f.value && pw1f.value !== pw2f.value) {
     f1.classList.add('is-error'); f2.classList.add('is-error');
-    errs.push('入力されたパスワードが一致しません。');
+    errs.push('入力されたパスワードが一いたしません。');
   }
   if (errs.length) {
     errList.innerHTML = errs.map(function (e) { return '<li class="ktn-form-error__item">' + e + '</li>'; }).join('');

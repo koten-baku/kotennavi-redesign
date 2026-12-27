@@ -73,7 +73,7 @@
   <button class="dbtn" data-user-apps-btn="cr-lp-pending" onclick="KTN.setUserApps('cr-lp-pending')">クリエイター＋LIAISON+確認中</button>
   <button class="dbtn" data-user-apps-btn="cr-lp-stripe" onclick="KTN.setUserApps('cr-lp-stripe')">クリエイター＋LIAISON+口座の設定待ち</button>
   <button class="dbtn" data-user-apps-btn="ga-lp-granted" onclick="KTN.setUserApps('ga-lp-granted')">ギャラリー＋LIAISON+利用開始</button>
-  <button class="dbtn" data-user-apps-btn="ga-cancelled" onclick="KTN.setUserApps('ga-cancelled')">ギャラリー取消（表示なし）</button>
+  <button class="dbtn" data-user-apps-btn="ga-cancelled" onclick="KTN.setUserApps('ga-cancelled')">ギャラリー取消(表示なし)</button>
 </div>
 
 <div class="shell">
@@ -208,7 +208,7 @@
                   <svg class="icon-hide" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/><line x1="2" y1="2" x2="14" y2="14"/></svg>
                 </button>
               </div>
-              <p class="p211-help">現在のパスワードがわからない場合は、<a class="ktn-guide-link" href="./kotennavi-p11-11.html">パスワードをお忘れの方 →</a>から再設定できます（登録メールアドレスに再設定用のメールが届きます）。</p>
+              <p class="p211-help">現在のパスワードがわからない場合は、<a class="ktn-guide-link" href="./kotennavi-p11-11.html">パスワードをお忘れの方 →</a>から再設定できます(登録メールアドレスに再設定用のメールが届きます)。</p>
             </div>
 
             <!-- 新しいパスワード -->
@@ -235,7 +235,7 @@
 
             <!-- 新しいパスワード（確認） -->
             <div class="p211-field" id="p512ConfirmField">
-              <label class="p211-label" for="p512ConfirmPw">新しいパスワード（確認）<span class="ktn-req">必須</span></label>
+              <label class="p211-label" for="p512ConfirmPw">新しいパスワード(確認)<span class="ktn-req">必須</span></label>
               <div class="ktn-pw-wrap">
                 <input class="p211-input" id="p512ConfirmPw" type="password" autocomplete="new-password" placeholder="もう一度入力">
                 <button class="ktn-pw-toggle" type="button" aria-label="パスワードを表示" aria-pressed="false" data-target="p512ConfirmPw">
@@ -309,8 +309,8 @@ KTN.init({ page: 'p5-12', role: 'user+' });
       if (!cur.value)     errs.push(['p512CurrentField', '「現在のパスワード」が未入力です。']);
       if (!newPw.value)   errs.push(['p512NewField', '「新しいパスワード」が未入力です。']);
       else if (newPw.value.length < 8) errs.push(['p512NewField', '「新しいパスワード」は8文字以上で入力してください。']);
-      if (!confirm.value) errs.push(['p512ConfirmField', '「新しいパスワード（確認）」が未入力です。']);
-      else if (newPw.value && newPw.value !== confirm.value) errs.push(['p512ConfirmField', '「新しいパスワード（確認）」が「新しいパスワード」と一致しません。']);
+      if (!confirm.value) errs.push(['p512ConfirmField', '「新しいパスワード(確認)」が未入力です。']);
+      else if (newPw.value && newPw.value !== confirm.value) errs.push(['p512ConfirmField', '「新しいパスワード(確認)」が「新しいパスワード」と一いたしません。']);
       ['p512CurrentField', 'p512NewField', 'p512ConfirmField'].forEach(function (id) {
         document.getElementById(id).classList.toggle('is-error', errs.some(function (e) { return e[0] === id; }));
       });
