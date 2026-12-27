@@ -373,7 +373,7 @@ KTN.cl = (function () {
     gallery: [
       { ttl: '白日ギャラリー', meta: '東京・渋谷区', cap: '渋谷の路地奥。若手の初個展を継続して扱ってきた画廊です。', href: 'kotennavi-p4.html', bg: 'linear-gradient(135deg,#9a8a6a,#5e5238)', ini: '白', exh: 1 },
       { ttl: 'gallery TRACE', meta: '東京・港区', cap: '実験的な平面作品を中心に、年10本の企画展を組んでいます。', href: 'kotennavi-p4.html', bg: 'linear-gradient(135deg,#a05a4a,#6a3428)', ini: 'T', exh: 5 },
-      { ttl: 'studio hue', meta: '東京・世田谷区', cap: '元印刷所を改装した会場。夜20時まで開いている珍しい画廊です。', href: 'kotennavi-p4.html', bg: 'linear-gradient(135deg,#b08aa0,#7a4e68)', ini: 'h', exh: 11 },
+      { ttl: 'studio hue', meta: '東京・世田谷区', cap: '元印刷所を改装した会場。夜20:00まで開いている珍しい画廊です。', href: 'kotennavi-p4.html', bg: 'linear-gradient(135deg,#b08aa0,#7a4e68)', ini: 'h', exh: 11 },
       { ttl: '天神ガラス工房', meta: '福岡・中央区', cap: '工房併設のギャラリー。制作風景をそのまま見ることができます。', href: 'kotennavi-p4.html', bg: 'linear-gradient(135deg,#7ab0a8,#3e6e66)', ini: '天', exh: 12 }
     ]
   };
@@ -924,7 +924,7 @@ var P7_CONTEXTS = {
       </span>`,
     articleHtml: `
       <div class="p7-article__block p7-article__block--text">
-        <p>「ふわふわ」「ざわざわ」「きらきら」――日本語のオノマトペは、音でも、手触りでも、光の揺らぎでもある不思議な言葉たちだ。今回の新作《オノマトペの庭》は、そうした感覚の断片を一枚の画面に集め、ひとつの「庭」として編み直す試みだった。制作期間はおよそ4ヶ月。ここでは、そのプロセスの一部を振り返ってみたい。</p>
+        <p>「ふわふわ」「ざわざわ」「きらきら」――日本語のオノマトペは、音でも、手触りでも、光の揺らぎでもある不思議な言葉たちだ。今回の新作《オノマトペの庭》は、そうした感覚の断片を一枚の画面に集め、ひとつの「庭」として編み直す試みだった。制作期間はおよそ4か月。ここでは、そのプロセスの一部を振り返ってみたい。</p>
       </div>
       <figure class="p7-article__block p7-article__block--media p7-article__media--single">
         <div class="p7-article__media-img" style="background:linear-gradient(155deg,#e8e0c8,#c4b888)"></div>
@@ -9777,7 +9777,7 @@ function P902Data() {
       name: '重複申込の可能性', subject: '【個展なび】{{roleName}}機能のお申込みについて確認のお願い(重複申込の可能性)',
       body: '{{userName}} 様\n\nこのたびは個展なびの{{roleName}}機能にお申込みいただき、ありがとうございます。\n' +
         '確認したところ、以前に別のアカウントで同様のお申込みをいただいている可能性がございます。\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にて、以前にお申込みいただいたアカウント(メールアドレス等)についてご確認いただけますと幸いです。\n\n' +
+        'お手数をおかけいたしますが、本メールへの返信にて、以前にお申込みいただいたアカウント(メールアドレスなど)についてご確認いただけますと幸いです。\n\n' +
         '※ご返信内容を確認のうえ、重複が確認できた場合は、今回のお申込みを取消とさせていただきます。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '以前に別アカウントで同様の申込がある疑いがある時に事情を確認する1通(S-M-06パターン②)。', updatedAt: '2026.8.8' },
     { id: 'mt-6c', screenId: 'p90-2', screenLabel: 'クリエイター/ギャラリー機能申込管理', pattern: 'abnormal', variantKey: 'confirm-claim', from: 'register@koten-navi.com',
@@ -9994,7 +9994,7 @@ function P902Data() {
       links: [], contact: { name: '中村 悠', kana: 'ナカムラ ユウ', relation: 'スタッフ', dept: '企画', title: '' },
       notes: '',
       submitted: '2026.7.10 8:55', ss: 20260710,
-      adminNote: 'ギャラリーの実在確認ができる資料(登記簿・賃貸契約書等)の追加提出を依頼し確認中。',
+      adminNote: 'ギャラリーの実在確認ができる資料(登記簿・賃貸契約書など)の追加提出を依頼し確認中。',
       reviewReason: 'documents',
       linkedPage: null, grantedDate: null, processType: null, procSS: null },
     { id: 'a6', role: 'creator', status: 'pending', procStatus: 'reviewing', nid: 'N-56390', uid: 'U-10355',
@@ -11164,7 +11164,7 @@ function P9011Data() {
       shipPref: '愛知県', invoiceNumber: '',
       resp: { name: '西田 玲', kana: 'ニシダ レイ', relation: '従業員', corpNumber: '', birth: '1990.6.6', zip: '460-0008', pref: '愛知県', addr: '名古屋市中区X-X-X', tel: '052-XXXX-XXXX' },
       submitted: '2026.7.5 11:52', ss: 20260705,
-      adminNote: '責任者情報にご入力の住所と、本人確認書類(運転免許証)記載の住所が異なっていました。現住所が確認できる書類(住民票の写し等)とあわせてご提出をお願いする予定。', grantedDate: null, stripeStatus: null,
+      adminNote: '責任者情報にご入力の住所と、本人確認書類(運転免許証)記載の住所が異なっていました。現住所が確認できる書類(住民票の写しなど)とあわせてご提出をお願いする予定。', grantedDate: null, stripeStatus: null,
       reviewReason: 'info-mismatch' },
     { id: 'a7', role: 'creator', status: 'granted', nid: 'N-62225', uid: 'U-10530', email: 'hayasaka.mio@example.com',
       name: '早坂 澪', kana: 'はやさか みお', genre: '彫刻', existingUrl: 'kotennavi-p3.html?c=hayasaka-demo', existingNid: 'N-31200',
@@ -11942,7 +11942,7 @@ function ktnMailTemplates() {
       name: '重複申込の可能性', subject: '【個展なび】{{roleName}}機能のお申込みについて確認のお願い(重複申込の可能性)',
       body: '{{userName}} 様\n\nこのたびは個展なびの{{roleName}}機能にお申込みいただき、ありがとうございます。\n' +
         '確認したところ、以前に別のアカウントで同様のお申込みをいただいている可能性がございます。\n\n' +
-        'お手数をおかけいたしますが、本メールへの返信にて、以前にお申込みいただいたアカウント(メールアドレス等)についてご確認いただけますと幸いです。\n\n' +
+        'お手数をおかけいたしますが、本メールへの返信にて、以前にお申込みいただいたアカウント(メールアドレスなど)についてご確認いただけますと幸いです。\n\n' +
         '※ご返信内容を確認のうえ、重複が確認できた場合は、今回のお申込みを取消とさせていただきます。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
       status: 'active', usageNote: '以前に別アカウントで同様の申込がある疑いがある時に事情を確認する1通(S-M-06パターン②)。', updatedAt: '2026.8.8' },
     { id: 'mt-6c', screenId: 'p90-2', pattern: 'abnormal', variantKey: 'confirm-claim', from: 'register@koten-navi.com',
@@ -30203,7 +30203,7 @@ KTN.pages['p90-13'] = function () {
   };
   var TODAY = (function () { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); })();
   var STKEY = { '申込済': 'wait', '購入確定待ち': 'stock', '支払待ち': 'pay', '発送待ち': 'ship', '受取確認待ち': 'recv', '完了確認待ち': 'finish', '取引完了': 'done', 'キャンセル済': 'cancelled' };
-  function yen(n) { return Number(n).toLocaleString('ja-JP') + '円'; }
+  function yen(n) { return '¥' + Number(n).toLocaleString('ja-JP'); }   /* 内訳の表は ¥（文の中は円・2026-12-27） */
   function day(s) { return String(s).replace(/-/g, '.'); }
   /* 料率：展覧会の会期の初日の料率設定（価格の区切りがあれば作品の販売価格で選ぶ・2026-11-09） */
   function rateOf(e, price) {
@@ -30702,6 +30702,7 @@ KTN.pages['p90-13'] = function () {
     var shipped = /^(recv|finish|done)$/.test(r.st), fee4 = Math.round(pay * 0.04), gal = !!r.tr.querySelector('td[data-label="出品者"] .cb-gallery');
     var wk = r.tr.querySelector('td[data-label="作品名"] a'), work = wk ? wk.textContent.trim() : '';
     function yn(n) { return Number(n).toLocaleString('ja-JP') + '円'; }
+    function ynk(n) { return '¥' + Number(n).toLocaleString('ja-JP'); }   /* 内訳の表は ¥ */
     function kindOf(reason) { return /^購入者の事由/.test(reason) ? 'buyer' : /^(出品者の事由|配送事故|出品者の取消)/.test(reason) ? 'seller' : reason ? 'other' : ''; }
     var C = {}, X = {};
     opModal('返金の手続き', '<p class="p211-modal__note">「返金する」を押すと、Stripe を通じて購入者に返金します(元に戻せません。Stripe の管理画面を開く必要はありません)。理由を選ぶと、管理者マニュアル L2 の表で返金額と、出品者の次の振込に足す・引く額(振込の調整)を計算します。' + (/^(ship|recv)$/.test(r.st) ? '返金すると、この取引はキャンセル済になります。' : '取引は完了のままです。') + '出品者・購入者へのご連絡は、返金したあとに下のメールで送ります(相談・申請からの手続きのため、自動のメールは届きません)。</p>' +
@@ -30727,12 +30728,12 @@ KTN.pages['p90-13'] = function () {
       m.querySelector('[data-rf-help]').textContent = k === 'other' ? '返金額を入れてください。出品者の振込の調整は作りません(要るときは admin が P90-14 で足します)。' : k ? '上の計算で決まります。' : '理由を選ぶと計算します。';
       C = {};
       if (!k || k === 'other' || !t) { box.hidden = true; if (k !== 'other') inA.value = ''; return; }
-      var rows = [['お支払い額', yn(pay)]], amt;
+      var rows = [['お支払い額', ynk(pay)]], amt;
       if (k === 'buyer') {
         var cb = Math.max(+val(m, '[data-k="costb"]') || 0, 0), ded = fee4 + (shipped ? sp : 0) + cb;
-        rows.push(['決済手数料(お支払い額の4%)', '−' + yn(fee4)]);
-        if (shipped) rows.push(['送料・梱包費(発送済)', '−' + yn(sp)]);
-        if (cb) rows.push(['確認などの実費', '−' + yn(cb)]);
+        rows.push(['決済手数料(お支払い額の4%)', '−' + ynk(fee4)]);
+        if (shipped) rows.push(['送料・梱包費(発送済)', '−' + ynk(sp)]);
+        if (cb) rows.push(['確認などの実費', '−' + ynk(cb)]);
         amt = Math.max(pay - ded, 0);
         if (shipped && sp) { C.adj = sp; C.why = '購入者の事由のキャンセル(発送済み)：購入者への返金から差し引いた送料・梱包費'; }
       } else {
@@ -30740,7 +30741,7 @@ KTN.pages['p90-13'] = function () {
         amt = pay;
         C.adj = -(fee4 + cs); C.why = reason.replace(/[（(].*$/, '') + 'のキャンセル：決済手数料(お支払い額の4%)' + yn(fee4) + (cs ? '＋返金のために生じた費用 ' + yn(cs) : '');
       }
-      rows.push(['購入者への返金', yn(amt)]);
+      rows.push(['購入者への返金', ynk(amt)]);
       inA.value = amt;
       box.innerHTML = '<dl class="p9013-bd__col">' + rows.map(function (x, i) { return '<div class="p9013-bd__row' + (i === rows.length - 1 ? ' is-sum' : '') + '"><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' +
         '<p class="p9013-rf__adj">出品者(' + esc9(who(r, '出品者')) + ')の振込の調整：' + (C.adj > 0 ? '<strong>＋' + yn(C.adj) + '</strong>(次の振込で払う)' : C.adj < 0 ? '<strong>−' + yn(-C.adj) + '</strong>(次の振込から引く。引ききれない分は P90-14 の費用の請求へ)' : 'なし') + '</p>';
@@ -30775,7 +30776,7 @@ KTN.pages['p90-13'] = function () {
   }
   /* メモを残す（2026-11-29 ユーザー確認）：操作ではない出来事（返事がない・資料を確かめている など）を、管理者が書いた文のまま記録に残す。書き換え・削除はできない */
   OPS.memo = function (r) {
-    opModal('メモを残す', '<p class="p211-modal__note">事務局の対応の記録に、操作ではない出来事を残します(当事者には届きません)。あとから直したり消したりはできません。</p>' +
+    opModal('メモを残す', '<p class="p211-modal__note">事務局の対応の記録に、操作ではないできごとを残します(当事者には届きません)。あとから直したり消したりはできません。</p>' +
       '<div class="p211-field"><label class="p211-label">メモ<span class="ktn-req">必須</span></label><textarea class="p211-textarea" rows="3" maxlength="300" data-count data-req data-k="memo" placeholder="例：出品者から返事がない(11/25 のメールに返信なし)"></textarea></div>',
       '記録する', function (m) { log(r, 'メモ：' + val(m, '[data-k="memo"]')); KTN.toast('記録しました(デモ)'); });
   };
@@ -30978,7 +30979,7 @@ function ktnPayoutAdj() {
   var box = document.getElementById('p9014Adj'); if (!box || !KTN.PAYOUT_ADJ) return;
   var A = KTN.ADMIN_LEVELS[KTN.adminLevel()].n >= 3;
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function yen(n) { return (n > 0 ? '＋' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ja-JP') + '円'; }
+  function yen(n) { return (n > 0 ? '＋' : n < 0 ? '−' : '') + '¥' + Math.abs(n).toLocaleString('ja-JP'); }
   function num(s) { return +String(s).replace(/[^\d]/g, '') || 0; }
   var ST = { next: ['pending', '次の振込に入る'], paid: ['granted', '振込済'], void: ['cancelled', '取消'] };
   /* 振込の一覧（静的な表）に「調整」の列を足し、振込予定額に入れる（未処理の振込だけ・出品者ごとに一番早い振込に） */
@@ -31104,7 +31105,7 @@ function ktnClaims() {
           (lvN >= 3 ? '<a class="ktn-action-btn ktn-action-btn--alert" href="./kotennavi-p90-11.html">LIAISON+ の承認の取消へ →</a>' : '<span class="p90cm-sub">期限を過ぎたら admin が LIAISON+ の承認を取り消す</span>');   /* 2026-11-29 に作品の出品停止（P90-1-1）から承認の取消（P90-11-1）に */
         if (!done) act += ' <button type="button" class="ktn-op-btn ktn-op-btn--sm" data-paid="' + i + '">支払いを記録する</button>';
         return '<tr><td data-label="出品者"><span class="cb cb-person cb-' + c.role + '">' + c.role + '</span> ' + esc(c.seller) + '</td>' +
-          '<td data-label="取引・請求額">' + esc(c.txn) + '<span class="p90cm-sub">《' + esc(c.work) + '》決済手数料 ' + yen(c.fee) + '＋費用 ' + yen(c.cost) + '・差し引き ' + yen(c.offset) + '・残り <strong>' + yen(rest) + '</strong></span></td>' +
+          '<td data-label="取引・請求額">' + esc(c.txn) + '<span class="p90cm-sub">《' + esc(c.work) + '》決済手数料 ¥' + Number(c.fee).toLocaleString('ja-JP') + '＋費用 ¥' + Number(c.cost).toLocaleString('ja-JP') + '・差し引き ¥' + Number(c.offset).toLocaleString('ja-JP') + '・残り <strong>¥' + Number(rest).toLocaleString('ja-JP') + '</strong></span></td>' +
           '<td data-label="状態"><span class="ktn-review-status ktn-review-status--' + (done ? 'granted' : over ? 'returned' : 'pending') + '">' + STEP[c.step] + '</span></td>' +
           '<td data-label="期限">' + (c.due || '—') + '</td><td data-label="操作" class="p90cm-acts">' + act + '</td></tr>';
       }).join('') + '</tbody></table>';
