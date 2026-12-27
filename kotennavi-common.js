@@ -1362,8 +1362,8 @@ function renderFooter() {
           <ul class="ktn-footer__links">
             <li><a href="kotennavi-p11-1.html" onclick="handleNav(event,'p11-1','kotennavi-p11-1.html')">新規ユーザー登録(無料)</a></li>
             <li><a href="kotennavi-p11.html" onclick="handleNav(event,'p11','kotennavi-p11.html')">ログイン</a></li>
-            <li><a href="/p11-2" onclick="handleNav(event,'p11-2','/p11-2')">クリエイター申込</a></li>
-            <li><a href="/p11-3" onclick="handleNav(event,'p11-3','/p11-3')">ギャラリー申込</a></li>
+            <li><a href="kotennavi-p11-2.html" data-guest="login" data-guest-action="apply">クリエイター申込</a></li>
+            <li><a href="kotennavi-p11-3.html" data-guest="login" data-guest-action="apply">ギャラリー申込</a></li>
           </ul>
         </div>
 
@@ -5998,6 +5998,10 @@ KTN.action = (function () {
     comment: {
       ttl: 'コメントの投稿にはログインが必要です',
       sub: 'ログインすると、作品へのコメントや<br>クリエイター・ギャラリーへのお問い合わせができるようになります',
+    },
+    apply: {   /* クリエイター機能・ギャラリー機能の申込（P11-2・P11-3・2026.12.27） */
+      ttl: 'お申込みにはログインが必要です',
+      sub: 'ログイン(または無料のユーザー登録)のあと、<br>申込のフォームに進みます',
     },
     tokusho: {   /* 特定商取引法に基づく開示の請求（P70-6・2026.12.21） */
       ttl: '開示の請求にはログインが必要です',
