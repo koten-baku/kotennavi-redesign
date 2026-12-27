@@ -12762,7 +12762,7 @@ function ktnAutoMails() {
 }
 KTN.pages['p90-9'] = function () {
 
-  var SCREEN_LABEL = { 'p90-31': '招待券プレゼント', 'p2-11': '展覧会の編集(管理者の欄)', 'p90-21-1': '問合せ・報告の詳細', 'p90-2': 'クリエイター/ギャラリー機能申込管理', 'p90-11': 'LIAISON+ 利用申請管理', 'p2-sns': '展覧会掲載依頼', 'p60-11': '問合せ', 'p60-12': 'ご要望', 'p60-13': '問題報告', 'p60-14': '修正依頼', 'p61-11': 'お知らせ-新規/編集', 'p90-13': '取引管理(事務局)', 'p90-14': '販売代金管理(事務局)', 'p90-1': 'ユーザー管理', 'p90-12': 'LIAISON+ コンソール', 'p90-15': 'LIAISON+ 申請者一覧', 'p90-16': '作品購入ユーザー一覧', 'p90-5': '展覧会の確認' };
+  var SCREEN_LABEL = { 'p90-31': '招待券プレゼント', 'p2-11': '展覧会の編集(管理者の欄)', 'p90-21-1': '問合せ・報告の詳細', 'p90-2': 'クリエイター/ギャラリー機能申込管理', 'p90-11': 'LIAISON+ 利用申請管理', 'p2-sns': '展覧会掲載依頼', 'p60-11': '問合せ', 'p60-12': 'ご要望', 'p60-13': '問題報告', 'p60-14': '修正依頼', 'p61-11': 'お知らせ-新規/編集', 'p90-13': '取引管理(事務局)', 'p90-14': '販売代金管理(事務局)', 'p90-1': 'ユーザー管理', 'p90-12': 'LIAISON+ コンソール', 'p90-15': 'LIAISON+ 出品者一覧', 'p90-16': '作品購入ユーザー一覧', 'p90-5': '展覧会の確認' };
   var PATTERN_LABEL = { normal: '正常系', abnormal: '非正常系' };
   var PATTERN_CLS   = { normal: 'cb-normal', abnormal: 'cb-abnormal' };
 
@@ -13572,7 +13572,7 @@ KTN.pages['p90-9'] = function () {
   /* テンプレートを使う画面（複数のときは「・」でつなぐ・2026-11-20） */
   function allPages(t) { return (t.screens || [t.screenId]).map(function (id) { return ALL_SCREEN_PAGE[id] || SCREEN_LABEL[id] || id; }).join('・') || '—'; }
   var ALL_SCREEN_PAGE = { 'p2-11': '展覧会の編集(管理者の欄)', 'p90-21-1': '問合せ・報告の詳細', 'p90-5': '展覧会の確認(管理)', 'p90-2': 'クリエイター/ギャラリー機能申込管理', 'p90-11': 'LIAISON+ 利用申請管理', 'p2-sns': '展覧会掲載依頼(管理)',
-    'p60-11': '問合せの管理', 'p60-12': 'ご要望の管理', 'p60-13': '問題報告の管理', 'p60-14': '修正依頼の管理', 'p61-11': 'お知らせの新規・編集(管理)', 'p90-13': '取引管理(事務局)', 'p90-14': '販売代金管理(事務局)', 'p90-1': 'ユーザーの編集(管理)', 'p90-12': 'LIAISON+ コンソール', 'p90-15': 'LIAISON+ 申請者一覧', 'p90-16': '作品購入ユーザー一覧' };
+    'p60-11': '問合せの管理', 'p60-12': 'ご要望の管理', 'p60-13': '問題報告の管理', 'p60-14': '修正依頼の管理', 'p61-11': 'お知らせの新規・編集(管理)', 'p90-13': '取引管理(事務局)', 'p90-14': '販売代金管理(事務局)', 'p90-1': 'ユーザーの編集(管理)', 'p90-12': 'LIAISON+ コンソール', 'p90-15': 'LIAISON+ 出品者一覧', 'p90-16': '作品購入ユーザー一覧' };
   function allNoKey(no) { /* 番号順：頭の文字→数字→A（事務局あて）が後 */
     var m = /^([AS])-([A-Z]+)-(\d+)(J?)/.exec(no); return m ? m[2] + m[1] + ('000' + m[3]).slice(-3) + m[4] : 'ZZZ' + no;   /* 送り方-系統-番号（2026-11-13）：系統→送り方→番号→J（事務局あて）の順 */
   }
@@ -31592,7 +31592,7 @@ KTN.pages['p90-15'] = function () {
     for (var si = 0; si < 22; si++) {
       var nm = '見本の出品者 ' + (si + 1), role = si % 3 === 1 ? 'gallery' : 'creator', mo = 2 + Math.floor(si / 4), dd = 28 - (si % 4) * 6, ok = si % 5 !== 3;
       var ap = '2025.' + (mo < 10 ? '0' : '') + mo + '.' + (dd < 10 ? '0' : '') + dd, st = ok ? ap.replace(/\.(\d\d)$/, function (m, d) { var n = Math.min(+d + 6, 28); return '.' + (n < 10 ? '0' : '') + n; }) : '—';
-      list.insertAdjacentHTML('beforeend', '<tr data-role="' + role + '" data-status="' + (ok ? 'granted' : 'pending') + '"><td data-label="申請者名">' + nm + '</td><td data-label="ロール"><span class="cb cb-person cb-' + role + '">' + role + '</span></td>' +
+      list.insertAdjacentHTML('beforeend', '<tr data-role="' + role + '" data-status="' + (ok ? 'granted' : 'pending') + '"><td data-label="出品者名">' + nm + '</td><td data-label="ロール"><span class="cb cb-person cb-' + role + '">' + role + '</span></td>' +
         '<td data-label="申請日" class="p902-cell--muted">' + ap + '</td><td data-label="利用開始日" class="p902-cell--muted">' + st + '</td>' +
         '<td data-label="本人確認状態"><span class="ktn-review-status ktn-review-status--' + (ok ? 'granted' : 'pending') + '">' + (ok ? '確認済' : '確認中') + '</span></td>' +
         '<td data-label="操作"><a class="ktn-action-btn" href="./kotennavi-p90-12.html">展覧会を見る →</a><a class="ktn-action-btn" href="./kotennavi-p90-14.html?seller=' + encodeURIComponent(nm) + '">販売代金を見る →</a></td></tr>');
@@ -31617,7 +31617,7 @@ KTN.pages['p90-15'] = function () {
   /* 「LIAISON+ 規約の同意」の列は 2026-11-15 にやめた（ユーザー指示）。規約が変わったあと同意しない人はログインできないため、
      同意の状態を見る場面が無い。同意した日は P90-1 ユーザー管理・P90-1-1 で見る */
   document.querySelectorAll('#p9015List tr').forEach(function (tr) {
-    var nameTd = tr.querySelector('td[data-label="申請者名"]'), kyc = tr.querySelector('td[data-label="本人確認状態"]'), ops = tr.querySelector('td[data-label="操作"]');
+    var nameTd = tr.querySelector('td[data-label="出品者名"]'), kyc = tr.querySelector('td[data-label="本人確認状態"]'), ops = tr.querySelector('td[data-label="操作"]');
     if (!nameTd || !kyc) return;
     var s = STRIPE[nameTd.textContent.trim()] || (tr.dataset.status === 'granted' ? 'ok' : 'none');
     kyc.setAttribute('data-label', '本人確認・Stripe');
@@ -31643,7 +31643,7 @@ KTN.pages['p90-15'] = function () {
   var APP = { '田中 透': ['N-61200', 'a1'], 'Gallery SOIL 渋谷': ['N-61180', 'a2'], '佐藤 みなと': ['N-62190', 'a5'], 'YUGEN Gallery': ['N-62265', 'a4'], '高橋 信': ['N-62240', 'a3'], '大野 藍': ['N-62225', 'a7'] };
   if (ths[1] && ths[1].textContent.trim() === 'ロール') ths[1].remove();
   if (list) [].slice.call(list.children).forEach(function (tr, i) {
-    var nt = tr.querySelector('td[data-label="申請者名"]'), rt = tr.querySelector('td[data-label="ロール"]'); if (!nt) return;
+    var nt = tr.querySelector('td[data-label="出品者名"]'), rt = tr.querySelector('td[data-label="ロール"]'); if (!nt) return;
     var nm = nt.textContent.trim(), ap = APP[nm] || ['N-6' + (3000 + i), ''];
     nt.innerHTML = '<span class="p9015-who">' + (rt ? rt.innerHTML.trim() : '') + '</span><span class="p9015-who__name" data-name>' + nm + '</span>' +
       '<a class="p907-nid" href="kotennavi-p90-11-1.html' + (ap[1] ? '?id=' + ap[1] : '') + '">利用申請 NID ' + ap[0] + '</a>';
@@ -31666,7 +31666,7 @@ KTN.pages['p90-15'] = function () {
   window.p9015Render = render9015;
   [roleSel, statusSel].forEach(function (el) { if (el) el.addEventListener('change', function () { PAGE = 1; render9015(); }); });
 
-  ktnWarnPage('seller', '申請者名');
+  ktnWarnPage('seller', '出品者名');
   var wo9015 = document.getElementById('p9015WarnOnly'); if (wo9015) wo9015.addEventListener('change', function () { PAGE = 1; render9015(); });
 };
 

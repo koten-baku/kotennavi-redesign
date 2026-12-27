@@ -2562,7 +2562,7 @@ const PAGES = {
   'p90-12': { n: '管理者-LIAISON+ コンソール', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['LIAISON+ コンソール', null]] },
   'p90-13': { n: '管理者-取引管理', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['取引管理', null]] },
   'p90-14': { n: '管理者-販売代金管理', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['販売代金管理', null]] },
-  'p90-15': { n: '管理者-LIAISON+ 申請者一覧', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['LIAISON+ 申請者一覧', null]] },
+  'p90-15': { n: '管理者-LIAISON+ 出品者一覧', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['LIAISON+ 出品者一覧', null]] },
   'p90-16': { n: '管理者-作品購入ユーザー一覧', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['作品購入ユーザー一覧', null]] },
   'p90-19': { n: '管理者-トップページの管理', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['トップページの管理', null]] },
   'p90-20': { n: '管理者-LIAISON+ の設定', bc: [['Top', '/'], ['管理者', 'kotennavi-p90.html'], ['LIAISON+ の設定', null]] },   /* 2026-12-03 に「料率・キャンペーン管理」から改名（取引の期限・注意行為の目安・お知らせの時期・個別の適用も入っているため） */
