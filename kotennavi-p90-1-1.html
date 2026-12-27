@@ -227,7 +227,7 @@
             <p class="p211-help" id="p901LpCheck"></p>
             <p class="p9011-warn" id="p901RoleWarn" hidden></p>
             <p class="p211-help">押した時点で変わります（下の「保存する」は要りません）。本人へのメールは、モーダルの中で別に送ります。</p>
-            <p class="p211-help">ふだんは <a class="ktn-guide-link" href="./kotennavi-p90-2.html">機能申込管理 →</a>・<a class="ktn-guide-link" href="./kotennavi-p90-11.html">LIAISON+ 機能申込管理 →</a> の審査で付きます。ここで変えるのは、不具合や誤りを直すときだけです。</p>
+            <p class="p211-help">ふだんは <a class="ktn-guide-link" href="./kotennavi-p90-2.html">機能申込管理 →</a>・<a class="ktn-guide-link" href="./kotennavi-p90-11.html">LIAISON+ 利用申請管理 →</a> の審査で付きます。ここで変えるのは、不具合や誤りを直すときだけです。</p>
           </div>
         </div>
 
@@ -240,7 +240,7 @@
           </div>
         </div>
 
-        <!-- 規約の同意（見るだけ・2026-11-15 ユーザー指示＝P90-15 の列から移した）。利用規約と、LIAISON+ を申し込んだ人は LIAISON+ 利用規約に同意した日と版。
+        <!-- 規約の同意（見るだけ・2026-11-15 ユーザー指示＝P90-15 の列から移した）。利用規約と、LIAISON+ の利用を申請した人は LIAISON+ 利用規約に同意した日と版。
              規約が変わったあと同意しない人はログインできない（common.js ktnTermsGate）ので、同意の状態は持たない。本番は同意の記録から -->
         <div class="p211-block" id="p901TermsBlock">
           <div class="p211-block__head"><div class="p211-block__title">規約の同意 <span class="p211-block__title-en">Terms</span></div></div>
@@ -313,7 +313,7 @@
     'U-10003': { email: 'toru.t@example.com', nick: '田中 透', role: 'creator', page: 'CR-1042', lp: 'on', lpApp: 'granted', idOk: true, terms: { site: ['2026.04.01', '2026.04.03'], lp: ['2026.04.01', '2026.05.20'] }, status: 'active', notify: { reminder: true, watch: false, news: false, audience: true, insight: true } },
     'U-10120': { email: 'info@yugen.example.com', nick: 'YUGEN Gallery', role: 'gallery', page: 'GA-0412', lp: 'on', lpApp: 'granted', idOk: true, terms: { site: ['2026.04.01', '2026.04.02'], lp: ['2026.04.01', '2026.04.15'] }, status: 'active', notify: { reminder: false, watch: false, news: true, audience: true, insight: false } },
     'U-10530': { email: 'hayasaka.mio@example.com', nick: '早坂 美緒', role: 'creator', page: 'CR-2210', lp: '', lpApp: 'granted', idOk: false, terms: { site: ['2026.04.01', '2026.04.11'], lp: ['2026.04.01', '2026.06.02'] }, status: 'active', notify: { reminder: true, watch: true, news: false, audience: true, insight: true } },
-    'U-10640': { email: 'ishikawa.haruka@example.com', nick: '石川 遥', role: 'creator', page: 'CR-2477', lp: '', lpApp: 'cancelled', idOk: false, terms: { site: ['2026.04.01', '2026.06.20'], lp: ['2026.04.01', '2026.07.01'] }, status: 'active', notify: { reminder: true, watch: true, news: true } },   /* LIAISON+ の申込を取消（2026-11-29） */
+    'U-10640': { email: 'ishikawa.haruka@example.com', nick: '石川 遥', role: 'creator', page: 'CR-2477', lp: '', lpApp: 'cancelled', idOk: false, terms: { site: ['2026.04.01', '2026.06.20'], lp: ['2026.04.01', '2026.07.01'] }, status: 'active', notify: { reminder: true, watch: true, news: true } },   /* LIAISON+ の利用申請を取消（2026-11-29） */
     'U-20131': { email: 'kobayashi.kenta@example.com', nick: '小林 健太', role: '', lp: '', buyStop: { date: '2026.11.02', reason: '支払期限切れが重なる' }, idOk: false, terms: { site: ['2026.04.01', '2026.05.09'] }, status: 'active', notify: { reminder: true, watch: true, news: false } },
     'U-90001': { email: 'yamamoto@koten-navi.com', username: 'yamamoto', nick: '山本', admin: 'A' },
     'U-90002': { email: 'suzuki@koten-navi.com', username: 'suzuki', nick: '鈴木', admin: 'L' },
@@ -389,7 +389,7 @@
     /* クリエイター・ギャラリー機能の申込（承認の前だけ・2026-11-18）。ロールは承認済みのものだけで、申込中はここに状況を出す */
     var cg = document.getElementById('p901CgCheck'), ca = b.cgApp;
     if (cg) { cg.hidden = !ca; if (ca) cg.innerHTML = (ca.role === 'gallery' ? 'ギャラリー' : 'クリエイター') + '機能の申込：<span class="ktn-review-status ktn-review-status--' + ({ new: 'new', pending: 'pending', cancelled: 'cancelled' }[ca.st] || 'pending') + '">' + ({ new: '未処理', pending: '確認中', cancelled: '取消' }[ca.st] || '確認中') + '</span> <a class="ktn-guide-link" href="./kotennavi-p90-2-1.html?id=' + ca.id + '">申込を見る →</a>'; }
-    document.getElementById('p901LpCheck').innerHTML = 'LIAISON+ の申込：' + (b.lpApp ? lpChip + ' <a class="ktn-guide-link" href="./kotennavi-p90-11.html">申込を見る →</a>' : 'なし') + '　本人確認と振込の口座の登録：' + (b.idOk ? '済み' : 'まだ');
+    document.getElementById('p901LpCheck').innerHTML = 'LIAISON+ の利用申請：' + (b.lpApp ? lpChip + ' <a class="ktn-guide-link" href="./kotennavi-p90-11.html">申込を見る →</a>' : 'なし') + '　本人確認と振込の口座の登録：' + (b.idOk ? '済み' : 'まだ');
   }
   function p901RoleChanged() {
     var b = P901_BASE || {}, role = p901CurRole();

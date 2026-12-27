@@ -405,7 +405,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
                 <span>LIAISON+（作品販売）をご利用いただくには、機能申込フォームでの審査が必要です。</span>
               </div>
-              <a class="ktn-guide-link" href="./kotennavi-p11-4.html">LIAISON+ に申し込む →</a>
+              <a class="ktn-guide-link" href="./kotennavi-p11-4.html">LIAISON+ の利用を申請する →</a>
             </div>
 
             <!-- LIAISON+ 取消（事務局の取消・デモ：dbarLpCancelled・2026-12-02）。改めて申し込める＝P11-4 の取消の帯の「改めて申し込む」へ。
@@ -413,7 +413,7 @@
             <div id="p311LpCancelled" hidden>
               <div class="p114-privacy-note">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-                <span data-lp-cancel-text>前回の LIAISON+ のお申込みは、取消となりました。理由につきましては、お送りしたメールをご確認ください。改めてお申し込みいただけます。</span>
+                <span data-lp-cancel-text>前回の LIAISON+ の利用申請は、取消となりました。理由につきましては、お送りしたメールをご確認ください。改めてお申し込みいただけます。</span>
               </div>
               <a class="ktn-guide-link" href="./kotennavi-p11-4.html" data-lp-cancel-link>改めて申し込む →</a>
             </div>
@@ -422,7 +422,7 @@
             <div id="p311LpPending" hidden>
               <div class="p114-privacy-note">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-                <span>LIAISON+ のお申込みを受け付け、現在審査中です（通常3〜5営業日）。審査状況の詳細は LIAISON+ 機能申込ページでご確認いただけます。審査完了まで、上記「本人確認情報」は LIAISON+ の本人確認としては未使用です。</span>
+                <span>LIAISON+ の利用申請を受け付け、現在審査中です（通常3〜5営業日）。審査状況の詳細は LIAISON+ 利用申請ページでご確認いただけます。審査完了まで、上記「本人確認情報」は LIAISON+ の本人確認としては未使用です。</span>
               </div>
               <a class="ktn-guide-link" href="./kotennavi-p11-4.html">申込状況を確認する →</a>
             </div>
@@ -547,14 +547,14 @@ function setLpMode(mode) {
     var no = mode === 'cancelledNo';
     try { sessionStorage.setItem('ktnApplyCancel:p11-4', JSON.stringify({ by: 'office', no: no })); } catch (e) {}   /* P11-4 を開いたときも同じ取消になる */
     var box = document.getElementById('p311LpCancelled');
-    box.querySelector('[data-lp-cancel-text]').innerHTML = no ? '前回の LIAISON+ のお申込みは、取消となりました。改めてのお申込みは、お受けしておりません。ご不明な点につきましては、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">問合せ</a>ください。' : '前回の LIAISON+ のお申込みは、取消となりました。理由につきましては、お送りしたメールをご確認ください。改めてお申込みいただけます。';
+    box.querySelector('[data-lp-cancel-text]').innerHTML = no ? '前回の LIAISON+ の利用申請は、取消となりました。改めての利用申請は、お受けしておりません。ご不明な点につきましては、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">問合せ</a>ください。' : '前回の LIAISON+ の利用申請は、取消となりました。理由につきましては、お送りしたメールをご確認ください。改めてお申込みいただけます。';
     box.querySelector('[data-lp-cancel-link]').hidden = no;
   }
   document.getElementById('dbarLpNone').classList.toggle('on', mode === 'none');
   document.getElementById('dbarLpPending').classList.toggle('on', mode === 'pending');
   document.getElementById('dbarLpApproved').classList.toggle('on', mode === 'approved');
   /* オーナーメニューのLIAISON+コンソール/取引デスク/販売代金管理表示は「承認済」時のみ（審査中・未申請は申込導線に差し替え） */
-  KTN.lp.applied = (mode === 'approved');   /* 取消のあとは、オーナーメニューも「LIAISON+に申し込む」に戻る */
+  KTN.lp.applied = (mode === 'approved');   /* 取消のあとは、オーナーメニューも「LIAISON+ の利用を申請する」に戻る */
   if (typeof ktnRender === 'function') ktnRender();
 }
 

@@ -122,7 +122,7 @@
           <p class="p902-review-head__meta" id="p9011ReviewMeta"></p>
         </div>
 
-        <!-- 入力内容ボックス（申込者が入力した内容であることを明示・P90-2-1と同一パターン） -->
+        <!-- 入力内容ボックス（申請者が入力した内容であることを明示・P90-2-1と同一パターン） -->
         <div class="p902-input-box">
           <div class="p902-input-box__label">
             <span class="p902-input-box__label-jp">入力内容</span>
@@ -130,7 +130,7 @@
           </div>
           <div id="p9011ReviewBody"></div>
 
-          <!-- 入力内容CSV（NID指定で開いた申込内容の自動生成CSV・P90-2-1と同パターン） -->
+          <!-- 入力内容CSV（NID指定で開いた申請内容の自動生成CSV・P90-2-1と同パターン） -->
           <div class="p902-csv">
             <div class="p902-csv__head">
               <h4 class="p902-review-section__title" style="margin:0;padding:0;border:none">入力内容CSV</h4>
@@ -150,7 +150,7 @@
             <span class="ktn-admin-note__badge">ADMIN</span>
             <span class="ktn-admin-note__title">管理者コメント</span>
           </div>
-          <p class="ktn-admin-note__desc">申込者には表示されません(内部の引き継ぎメモ)。</p>
+          <p class="ktn-admin-note__desc">申請者には表示されません(内部の引き継ぎメモ)。</p>
           <textarea maxlength="500" data-count class="ktn-admin-note__textarea" id="p9011AdminNote" placeholder="確認事項・引き継ぎメモなど"></textarea>
         </div>
 
@@ -158,11 +158,11 @@
              ＝管理者コメントの直下・処理完了の申込のみ表示。案内メール送信ボタンもここに内包する） -->
         <div class="p902-review-section p902-review-result" id="p9011ReviewResult" hidden></div>
 
-        <!-- 申込者への確認メール（本フローに差し戻しは無く、確認事項が残る申込は「確認中」のまま扱う。
+        <!-- 申請者への確認メール（本フローに差し戻しは無く、確認事項が残る利用申請は「確認中」のまま扱う。
              P90-2-1のP902InquiryPanelと同パターン：テンプレートから選択し、件名・本文を確認・編集のうえ送信する。
              送信してもステータスは変わらない） -->
         <div class="p902-flow-panel" id="p9011InquiryPanel" hidden>
-          <p class="p902-flow-panel__title">申込者に確認する</p>
+          <p class="p902-flow-panel__title">申請者に確認する</p>
           <div class="p902-flow-panel__row">
             <select class="p902-flow-panel__input" id="p9011InquiryReasonSel"></select>
           </div>
@@ -188,9 +188,9 @@
           </div>
         </div>
 
-        <!-- お申込みの取消（確認メールへの返信内容、または申込者からの取消希望をもとに確定。P902-1のCancelパネルと同パターン） -->
+        <!-- 利用申請の取消（確認メールへの返信内容、または申請者からの取消希望をもとに確定。P902-1のCancelパネルと同パターン） -->
         <div class="p902-return-panel" id="p9011CancelPanel" hidden>
-          <p class="p902-return-panel__title">お申込みを取消にする</p>
+          <p class="p902-return-panel__title">利用申請を取消にする</p>
           <div class="p902-flow-panel__row">
             <select class="p902-flow-panel__input" id="p9011CancelReasonSel">
               <option value="cancel-document-unclear">本人確認書類が不鮮明</option>
@@ -201,8 +201,8 @@
               <option value="__new__" data-admin-lv="A">＋ 新しいテンプレートとして追加</option>
             </select>
           </div>
-          <!-- 再申込を受け付けない（なりすましの疑いなど・2026-11-23）。選ぶと、取消のご連絡の「改めてお申込み…」の文が「お問い合わせください」に替わり、申込者の画面に「改めて申し込む」を出さない -->
-          <label class="p211-check p902-noreapply"><input type="checkbox" id="p9011CancelNoReapply"> 再申込を受け付けない(なりすましの疑いなど。申込者の画面に「改めて申し込む」を出さず、お問い合わせを案内します)</label>
+          <!-- 再申請を受け付けない（なりすましの疑いなど・2026-11-23）。選ぶと、取消のご連絡の「改めて利用申請…」の文が「お問い合わせください」に替わり、申請者の画面に「改めて申請する」を出さない -->
+          <label class="p211-check p902-noreapply"><input type="checkbox" id="p9011CancelNoReapply"> 再申請を受け付けない(なりすましの疑いなど。申請者の画面に「改めて申請する」を出さず、お問い合わせを案内します)</label>
           <p class="p902-flow-panel__hint">「取消を確定する」は取消だけを行います。取消のご連絡メールは下の欄から、取消を確定したあとに送れます(送らないこともできます)。</p>
           <div class="p902-flow-panel__actions">
             <button type="button" class="ktn-op-btn ktn-op-btn--sm" id="p9011CancelBackBtn">戻る</button>
@@ -257,7 +257,7 @@
              2グループに分離：上＝取消トラック（確認する／取消にする）、下＝承認トラック（本人確認OK／一覧へ戻る） -->
         <div class="p902-review-actions" id="p9011ReviewActions">
           <div class="p902-review-actions__group p902-review-actions__group--caution">
-            <button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" id="p9011InquiryBtn">申込者に確認する</button>
+            <button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" id="p9011InquiryBtn">申請者に確認する</button>
             <button type="button" class="ktn-op-btn ktn-op-btn--sm ktn-op-btn--danger-outline" id="p9011CancelFlowBtn">取消にする</button>
             <!-- 利用開始のあとの LIAISON+ の利用の取消（費用の未払いなど）は、アカウントの操作なのでユーザーの編集（P90-1-1）で行う（2026-11-11） -->
             <!-- 利用開始のあとに LIAISON+ を外すのは、この画面の「承認を取り消す」（A・2026-11-23）。ユーザーの編集（P90-1-1）の作品の出品停止は 2026-11-29 にやめた -->
@@ -280,7 +280,7 @@
 
 <nav class="ktn-bottom-nav" id="ktnBottomNav"><div class="ktn-bottom-nav__inner" id="ktnBottomNavInner"></div></nav>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Top","item":"https://koten-navi.com/"},{"@type":"ListItem","position":2,"name":"管理者","item":"https://koten-navi.com/p90"},{"@type":"ListItem","position":3,"name":"LIAISON+ 機能申込管理","item":"https://koten-navi.com/p90-11"},{"@type":"ListItem","position":4,"name":"審査"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Top","item":"https://koten-navi.com/"},{"@type":"ListItem","position":2,"name":"管理者","item":"https://koten-navi.com/p90"},{"@type":"ListItem","position":3,"name":"LIAISON+ 利用申請管理","item":"https://koten-navi.com/p90-11"},{"@type":"ListItem","position":4,"name":"審査"}]}</script>
 
 <script src="./kotennavi-common.js"></script>
 <script src="./kotennavi-pages.js"></script>

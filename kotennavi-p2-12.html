@@ -168,15 +168,15 @@
           </div>
         </div>
         <p class="p2-12-mode-bar__plus" data-plus-app="none">
-          <span class="p2-12-mode-bar__plus-text">LIAISON+ に切り替えると、作品を販売できます。切り替えには、LIAISON+ の利用の申込と承認が必要です(切り替えられるのは会期の初日の前まで)。</span>
-          <span class="p2-12-mode-bar__plus-links"><a class="ktn-action-btn" href="kotennavi-p11-4.html">LIAISON+ を申し込む →</a><a class="ktn-guide-link" href="kotennavi-p70.html" target="_blank" rel="noopener">LIAISON+ とは →</a></span>
+          <span class="p2-12-mode-bar__plus-text">LIAISON+ に切り替えると、作品を販売できます。切り替えには、LIAISON+ の利用申請と承認が必要です(切り替えられるのは会期の初日の前まで)。</span>
+          <span class="p2-12-mode-bar__plus-links"><a class="ktn-action-btn" href="kotennavi-p11-4.html">LIAISON+ の利用を申請する →</a><a class="ktn-guide-link" href="kotennavi-p70.html" target="_blank" rel="noopener">LIAISON+ とは →</a></span>
         </p>
         <p class="p2-12-mode-bar__plus" data-plus-app="pending" hidden>
-          <span class="p2-12-mode-bar__plus-text"><span class="p2-12-mode-bar__plus-state">LIAISON+ の申込：<strong>確認中</strong></span>LIAISON+ の利用の申込を確認しています。承認されると、ここから LIAISON+ に切り替えられます。</span>
+          <span class="p2-12-mode-bar__plus-text"><span class="p2-12-mode-bar__plus-state">LIAISON+ の利用申請：<strong>確認中</strong></span>LIAISON+ の利用申請を確認しています。承認されると、ここから LIAISON+ に切り替えられます。</span>
           <span class="p2-12-mode-bar__plus-links"><a class="ktn-action-btn" href="kotennavi-p11-4.html">申込の状況を確認する →</a></span>
         </p>
         <p class="p2-12-mode-bar__plus" data-plus-app="returned" hidden>
-          <span class="p2-12-mode-bar__plus-text"><span class="p2-12-mode-bar__plus-state p2-12-mode-bar__plus-state--returned">LIAISON+ の申込：<strong>要確認</strong></span>LIAISON+ の利用の申込について、事務局からご連絡しています。詳しくは、申込のページをご確認ください。</span>
+          <span class="p2-12-mode-bar__plus-text"><span class="p2-12-mode-bar__plus-state p2-12-mode-bar__plus-state--returned">LIAISON+ の利用申請：<strong>要確認</strong></span>LIAISON+ の利用申請について、事務局からご連絡しています。詳しくは、申込のページをご確認ください。</span>
           <span class="p2-12-mode-bar__plus-links"><a class="ktn-action-btn" href="kotennavi-p11-4.html">申込の状況を確認する →</a></span>
         </p>
         <p class="p2-12-mode-bar__locknote" id="p212ModeLockNote" hidden>展覧会の会期開始日(2026.02.18)を過ぎているため、モード(LIAISON／LIAISON+)は変更できません。</p>
@@ -285,7 +285,7 @@
 <script>
 KTN.exh.liaison = 'liaison'; // このページ自体がリエゾン（無印）の作品管理画面のため、オーナーメニューの表示と一致させる
 KTN.init({ page: 'p2-12', role: 'user+creator' });
-/* LIAISON+ の利用の申込の状態（none＝未申込／pending＝確認中／returned＝差し戻し〔画面では「要確認」＝再申込とは限らない〕／granted＝利用開始）。
+/* LIAISON+ の利用申請の状態（none＝未申込／pending＝確認中／returned＝差し戻し〔画面では「要確認」＝再申込とは限らない〕／granted＝利用開始）。
    利用開始のときだけ切り替えボタンを出し、それ以外は押す前に状態と次にすることを見せる（押してから申込の案内を出さない）。
    会期が始まったあとは、どの状態でも切り替えボタン・申込の案内を出さない（ロックの注記だけ）。
    本番＝ログイン中のロール（creator／gallery）の LIAISON+ 申込の状態と、会期の初日で決める。デモは dbar で切替 */
