@@ -407,6 +407,7 @@
 | `.lb-pill` / `.lb-circle` / `.lb-dot` | `<LiaisonMark>` | pill/circle/dot, plus | — | L1372/1395/1489 |
 | `.p9013-trow`＋`.p9013-bd-btn`（`ktnRowFold`）・中身 `.ktn-rowbody`＋`dl.ktn-rowdl` | `<RowFold label>`＋`<RowDetail items>` | label（詳細／取引の詳細と操作／対応履歴 N件など）・colSpan・bodyId | 開閉（aria-expanded・中身の行の hidden） | 管理の表の行の下の開け閉め（2026-11-17 に P90-5・P90-9・P90-20 もそろえた） |
 | `.ktn-acc`（details） | `<Accordion title>` | 開いている・閉じている（右端の矢印が回る＝`.ktn-fold__arr` と同じ形） | open | `.ktn-guide-link` の直後（2026-12-22・FAQ の ＋／－ と年のまとまりの › は対象外） |
+| `.p70-features`／`.p70-feature` | `<FeatureGrid items>` | items=[{icon, label, title, desc, wide}]（wide＝横いっぱい） | — | `.p70-flow-diagram__icon` の直後（2026-12-28・P60-2 の1章・追174-589） |
 | `.ktn-btn` | `<PillButton>` | size(なし/lg), on/off, action(watch/interest) | toggle・ゲスト判定 | — |
 | `.ktn-icon-btn` | `<IconButton>` | action(watch/interest), on/off | toggle | — |
 | `.ktn-pwa-card` | `<PushPromptCard who>` | who(seller/buyer)・ios（iPhone の Safari のままなら文言と行き先を替える） | 出さない＝プッシュがオン・PC・非対応／閉じて30日 | 2026-10-09 新設（P3-15/P4-15/P5-14） |
