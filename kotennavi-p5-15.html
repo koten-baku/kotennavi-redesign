@@ -667,9 +667,9 @@
             <div class="p316-action-deadline">
               <div class="p316-action-deadline__row">
                 <span class="p316-action-deadline__label">確認期限</span>
-                <span class="p316-action-deadline__date">2026.03.14(土)</span>
-                <span class="p316-action-deadline__until">まで(発送から14日以内)</span>
-                <span class="ktn-days-chip">あと12日</span>
+                <span class="p316-action-deadline__date">2026.03.05(木)</span>
+                <span class="p316-action-deadline__until">まで(発送から<span data-txn-dl="recv">5</span>日以内)</span>
+                <span class="ktn-days-chip">あと3日</span>
               </div>
               <p class="p316-action-deadline__note">期限を過ぎると自動的に受取確認となります。その後、出品者の取引完了確認(または<span data-txn-dl="finish">5</span>日経過後の自動確定)を経て代金が確定されます。</p>
               <p class="p316-action-deadline__soon">確認期限が迫っています。お早めにご対応ください。</p>
@@ -1079,11 +1079,11 @@
         <div class="p515-comments" id="p515Comments">
           <div class="p515-comments__head">
             <span class="p515-comments__title">取引メッセージ</span>
-            <span class="p515-comments__expire">完了後2週間で非公開</span>
+            <span class="p515-comments__expire">完了後<span data-txn-dl="keep">14</span>日で非公開</span>
           </div>
           <p class="p515-comments__closed" id="p515CommentsClosed" hidden>
             <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" width="13" height="13"><rect x="3" y="6.2" width="8" height="5.5" rx="1"/><path d="M4.6 6.2V4.5a2.4 2.4 0 0 1 4.8 0v1.7"/></svg>
-            取引完了から2週間が経過したため、取引メッセージは非公開になりました。これまでのやり取りはこの取引の記録として保存されています。
+            取引完了から<span data-txn-dl="keep">14</span>日が経過したため、取引メッセージは非公開になりました。これまでのやり取りはこの取引の記録として保存されています。
           </p>
           <div class="p515-comments__list">
             <div class="p515-comment">
@@ -1219,6 +1219,11 @@ KTN.renderQA('#p515QaTxn', { category: 'liaison-txn', side: 'buyer', style: 'des
 
   window.setDemoState = function (key) {
     var isExpired   = (key === 'expired');
+    /* 完了・キャンセルのあとは、することが無い記録なので「取引詳細」と呼ぶ（P5-14 のボタンの名前とそろえる・2026-12-28） */
+    var rec = /^(done|expired|cancelled)$/.test(key), pageName = rec ? '取引詳細' : '取引ワークスペース';
+    var h2 = document.querySelector('.ktn-mgmt-head__title'); if (h2) h2.textContent = pageName;
+    document.title = document.title.replace(/^(取引ワークスペース|取引詳細)/, pageName);
+    if (KTN.setBcLast) KTN.setBcLast(pageName);
     var effectiveKey = isExpired ? 'done' : key;
     var idx = STATE_IDX[effectiveKey];
 

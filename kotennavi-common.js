@@ -446,7 +446,9 @@ KTN.feeMinPrice = function () {
    ページに日数を直書きしない：<span data-txn-dl="pay">5</span>日 と書けば KTN.init が今の設定で埋める（中の数字は読み込み前の仮の値）。よくある質問の答えでは {{dl.pay}}。
    kakuteiEnd／kakuteiApply＝確定期限（会期終了の◯日後か申込の◯日後の遅い方）・pay＝支払期限（購入確定から）・shipEnd／shipPay＝発送期限（会期終了の◯日後か支払いの◯日後の遅い方）・
    recv＝受取確認の期限（発送から）・finish＝完了確認の期限（受取確認から）。変えた日数は、保存したあとにその状態になった取引から使う（進んでいる取引の期限は変わらない） */
-KTN.TXN_DL_DEF = { kakuteiEnd: 7, kakuteiApply: 7, pay: 5, shipEnd: 7, shipPay: 7, recv: 5, finish: 5 };
+/* keep＝取引完了のあと、配送先（氏名・住所）と取引メッセージを見せる日数（2026-12-28 に1つにまとめた・前は配送先1週間／メッセージ2週間）。
+   過ぎたら配送先を消し、取引メッセージを見えなくする（記録は残す）。取引の記録（金額・双方の評価・領収書）はずっと見られる */
+KTN.TXN_DL_DEF = { kakuteiEnd: 7, kakuteiApply: 7, pay: 5, shipEnd: 7, shipPay: 7, recv: 5, finish: 5, keep: 14 };
 KTN.txnDl = function () {
   var d = JSON.parse(JSON.stringify(KTN.TXN_DL_DEF));
   try { var s = JSON.parse(sessionStorage.getItem('ktn-txn-dl') || 'null'); if (s) Object.keys(d).forEach(function (k) { if (s[k]) d[k] = +s[k]; }); } catch (e) {}
@@ -458,6 +460,8 @@ function ktnFillFeeRate() {
   document.querySelectorAll('[data-txn-dl]').forEach(function (el) { var v = dl[el.getAttribute('data-txn-dl')]; if (v) el.textContent = v; });
   document.querySelectorAll('[data-fee-rate]').forEach(function (el) { el.textContent = r; });
   document.querySelectorAll('[data-fee-min]').forEach(function (el) { el.textContent = m; });
+  /* 取引ログの申込の行の注記（CSS の ::after）にも、見せる日数を入れる */
+  document.documentElement.style.setProperty('--txn-keep-note', "'※ 個人情報は取引完了から" + dl.keep + "日後に削除されます'");
 }
 /* ══ P2 系（展覧会のページと、その下のページ）のオーナー向けの帯：下書き／確認依頼中／公開前（2026-10-24 P2 から共通へ）。
    入れ物は各ページの <div class="ktn-content p2-owner-pub-wrap" id="p2OwnerPubWrap" hidden>（P2・P2-1〜5・P2-5-1）。
@@ -1987,7 +1991,7 @@ KTN.QA = [
   { id: 'TXN-S10', cat: 'liaison-txn', side: 'seller', aud: 'common', grp: '出品者の取引', q: '取引完了後、代金はいつ振り込まれますか？', a: '取引完了後、あらかじめ定められた振込日に、サービス利用料を差し引いた金額が登録口座に振り込まれます。振込スケジュールとサービス利用料の詳細は販売代金管理ページでご確認ください。' },
   { id: 'TXN-S11', cat: 'liaison-txn', side: 'seller', aud: 'common', grp: '出品者の取引', q: '売上サマリーの「うち未精算」とは何ですか？', a: '取引が完了しているが、まだ個展なびから振込まれていない金額の合計です。「販売代金管理」ページで精算予定日や振込先口座の確認・登録ができます。' },
   { id: 'TXN-S12', cat: 'liaison-txn', side: 'seller', aud: 'common', grp: '出品者の取引', q: '受け取った作品に問題があると購入者から連絡があった場合は？', a: 'まず取引メッセージで状況を確認し、誠実に対応してください。破損等の問題がある場合は事務局へご連絡ください。取引メッセージのやり取りを保存しておくことをお勧めします。' },
-  { id: 'TXN-S13', cat: 'liaison-txn', side: 'seller', aud: 'common', grp: '出品者の取引', q: '購入者の住所・氏名はいつまで確認できますか？', a: '個人情報保護のため、取引完了から1週間後に購入者の氏名・配送先住所(配送先情報)はこのページから削除されます。発送に必要な情報は期間中に確認してください。取引メッセージは取引完了から2週間後に非公開になります(削除はされず、取引の記録として保存されます)。なお、取引明細・売上情報(個人情報を除く)はアーカイブと販売代金管理ページで引き続き確認できます。' },
+  { id: 'TXN-S13', cat: 'liaison-txn', side: 'seller', aud: 'common', grp: '出品者の取引', q: '購入者の住所・氏名はいつまで確認できますか？', a: '個人情報保護のため、取引完了から{{dl.keep}}日後に、購入者の氏名・配送先住所(配送先情報)はこのページから削除され、取引メッセージは非公開になります(取引メッセージは削除されず、取引の記録として保存されます)。なお、取引明細・売上情報(個人情報を除く)はアーカイブと販売代金管理ページで引き続き確認できます。' },
   { id: 'TXN-S14', cat: 'liaison-txn', side: 'seller', aud: 'common', grp: '出品者の取引', q: '取引が完了した作品は、その後どうなりますか？', a: '作品はポートフォリオ(作品管理)に残り、クリエイターページへの公開/非公開もこれまで通り設定できます。ただし作品はご購入者の所有となるため、LIAISON / LIAISON+ の出品候補からは自動的に外れ、再出品や作品情報の編集はできません(クローンで複製した作品は新規作品として出品できます)。公開ページでは「売約済」と表示されます。会場売却などで手動設定した「売約済」はこの対象外で、状態の変更や再出品ができます。' },
   { id: 'TXN-S15', cat: 'liaison-txn', side: 'seller', aud: 'common', grp: '出品者の取引', q: '取引の知らせを、スマホで受け取れますか？', a: 'はい。購入の申込・支払いなど、あなたの対応が必要になったときに、スマホにプッシュ通知でお知らせできます。会期中は、会場で作品が売れたときの「会場売約済」など、早めの対応が要る場面があるので、オンにしておくことをおすすめします。iPhone では、先に個展なびをホーム画面に追加してください。{{pushGuide}}は「スマホで使う」のページにあります。' },
 

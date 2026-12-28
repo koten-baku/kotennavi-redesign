@@ -8238,7 +8238,6 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p514-aw__strip-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}
 /* 視覚スタイルは ktn-action-btn--ghost に移管。クラス名は HTML の識別子として残す */
 .p514-aw__strip-link{}
-.p514-aw__strip-deadline{font-family:var(--fm);font-size:.68rem;color:var(--muted);flex-shrink:0}
 .p514-aw__collect-row{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
 /* 公開/非公開の操作は p5-4 コレクションルームに集約。ここは読み取り専用の状態バッジ＋導線のみ */
 .p514-collect-status{display:inline-flex;align-items:center;gap:4px;font-family:var(--fn);font-size:.62rem;font-weight:600;border-radius:10px;padding:2px 8px;white-space:nowrap}
@@ -8451,7 +8450,7 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 
 /* ── 申込内容（ログ内） ── */
 .p515-log-apply{margin-top:4px;display:flex;flex-direction:column;gap:2px}
-.p515-log-apply:not(.p515-log-apply--msg)::after{content:'※ 個人情報は取引終了から1週間後に削除されます';font-size:.65rem;color:var(--muted);margin-top:2px}
+.p515-log-apply:not(.p515-log-apply--msg)::after{content:var(--txn-keep-note,'※ 個人情報は取引完了から14日後に削除されます');font-size:.65rem;color:var(--muted);margin-top:2px}
 .p515-log-apply__row{display:flex;gap:6px;font-size:.75rem;color:var(--ink);line-height:1.5}
 .p515-log-apply__label{min-width:52px;flex-shrink:0;color:var(--muted)}
 
