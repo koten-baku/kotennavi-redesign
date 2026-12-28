@@ -11541,14 +11541,19 @@ body.p60-page,body.p11-page{--page-accent:#005da7;--page-accent-bg:rgba(0,93,167
 .p70-feature{flex:1 1 calc(50% - 6px);min-width:0;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--border);border-radius:4px;padding:16px 18px 16px}
 .p70-feature__head{display:flex;align-items:center;gap:12px}   /* イラストと項目名を横に並べる（2026-12-28） */
 .p70-feature--wide{flex-basis:100%}
-.p70-features--3 > .p70-feature{flex-basis:calc((100% - 24px) / 3)}   /* 3列（3つの項目を1列に並べる・2026-12-28 P60-1 の「条件で探す」） */
+/* 一覧の形（--list）：箱を使わず1列に並べ、細い線で区切る。探し方など「やり方を並べる」ときに使い、箱の「できること」と見分ける（2026-12-28 P60-1 の1章） */
+.p70-features--list{flex-direction:column;gap:0;margin:10px 0 6px;border-top:1px solid var(--border)}
+.p70-features--list > .p70-feature{flex:none;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:14px 0 14px;gap:4px}
+.p70-features--list .p70-feature__icon{width:36px;height:36px}
+.p70-features--list .p70-feature__icon svg{width:24px;height:24px}
+.p70-features--list .p70-feature__body{padding-left:48px}
 .p70-feature__icon{flex-shrink:0;width:46px;height:46px;border-radius:4px;background:var(--page-accent-bg,rgba(0,93,167,.08));color:var(--page-accent,#005da7);display:flex;align-items:center;justify-content:center}
 .p70-feature__icon svg{width:30px;height:30px}
 .p70-feature__body{min-width:0}
 .p70-feature__label{font-family:var(--fn);font-size:.86rem;font-weight:700;letter-spacing:.04em;color:var(--page-accent,#005da7);margin:0}
 .p70-feature__title{font-family:var(--fs);font-size:.95rem;font-weight:600;line-height:1.5;color:var(--ink);margin:0 0 6px}
 .p70-feature__desc{font-family:var(--fn);font-size:.8rem;line-height:1.8;color:var(--ink);margin:0}
-@media(max-width:600px){.p70-features--3 > .p70-feature,.p70-feature{flex-basis:100%;padding:14px 14px 14px}.p70-feature__icon{width:40px;height:40px}.p70-feature__icon svg{width:26px;height:26px}}
+@media(max-width:600px){.p70-feature{flex-basis:100%;padding:14px 14px 14px}.p70-feature__icon{width:40px;height:40px}.p70-feature__icon svg{width:26px;height:26px}}
 .p70-flow-diagram__item--mine.p70-flow-diagram__item--seller .p70-flow-diagram__icon{color:#2a5f7a}
 .p70-flow-diagram__item--mine.p70-flow-diagram__item--buyer .p70-flow-diagram__icon{color:var(--actor-buyer)}
 .p70-flow-diagram__item:has(.p70-flow-diagram__icon){min-width:96px;padding:12px 10px}

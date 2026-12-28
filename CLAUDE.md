@@ -1022,7 +1022,7 @@ z-index: 90;
 
 - **構造：** `div.p70-features > div.p70-feature[.p70-feature--wide] > div.p70-feature__head（div.p70-feature__icon(svg) ＋ p.p70-feature__label＝項目名を横に並べる） ＋ div.p70-feature__body > h3.p70-feature__title（太字の一文）＋ p.p70-feature__desc（説明）`。
 - **押す部品ではない**（ページへ移るカードは `.ktn-guide-nav-card`）。手順を順に見せるのは流れの図 `.p70-flow-diagram`。
-- 箱はカードの共通の形（白・細い枠・角丸 4px）。パソコンは2列・600px 以下は1列。`--wide` で横いっぱい（ほかの章につながる最後の箱など）。3つの項目は `.p70-features--3` で1列に3つ並べる（600px 以下は1列）。
+- 箱はカードの共通の形（白・細い枠・角丸 4px）。パソコンは2列・600px 以下は1列。`--wide` で横いっぱい（ほかの章につながる最後の箱など）。**一覧の形 `.p70-features--list`**＝箱を使わず1列に並べ、細い線で区切る（イラストと項目名の下に、太字の一文と説明を少し下げて続ける）。**「〜でできること」は箱、探し方など「やり方を並べる」ものは一覧**にして見分ける（P60-1 の1章＝一覧・P60-1 の2章と P60-2 の1章＝箱・2026-12-28 ユーザー判断）。
 - **イラストは線のアイコン**（40×40 の viewBox・線 1.5・角は丸く＝流れの図のアイコンと同じ描き方）。色は `var(--page-accent)`（地は `--page-accent-bg`）。色・大きさをページで書き換えない。
 - React 変換：`<FeatureGrid items={[{icon,label,title,desc,wide}]}>`。
 
