@@ -2104,7 +2104,8 @@ KTN.renderQA = function (target, opts) {
   var hideGroup = opts.hideGroup;
   var curGrp = null;
   items.forEach(function (x) {
-    if (x.grp !== curGrp) {
+    /* 見出しを出さない（hideGroup）ときは、分類（grp）が違っても1つの囲みにまとめる＝囲みの上の線が途中に1本余分に出ないように（2026-12-28 P60-5 のウォッチ） */
+    if (x.grp !== curGrp && !(hideGroup && curGrp !== null)) {
       if (curGrp !== null) html += '</div>';
       curGrp = x.grp;
       html += (hideGroup ? '' : '<h3 class="p60-faq-group">' + esc(x.grp) + '</h3>') + '<div class="p70-faq">';
