@@ -1016,6 +1016,16 @@ z-index: 90;
 - **▽／△ や ＋／－ などの文字の印をページごとに作らない**。例外＝よくある質問（`.p70-faq-item` などの ＋／－＝FAQ の決まった形）と、表示系の年ごとのまとまり（`.p3-1-year-group` などの ›）。
 - React 変換：`<Accordion title>`。
 
+### ガイド共通：できることの箱（`.p70-features` / `.p70-feature`・2026-12-28）
+
+ガイドで「何ができるか」を並べる箱。canonical は `kotennavi-common.css` の `.p70-flow-diagram__icon` の直後。初出＝P60-2 の1章「個展なびでできること」。
+
+- **構造：** `div.p70-features > div.p70-feature[.p70-feature--wide] > div.p70-feature__icon(svg) ＋ div.p70-feature__body > p.p70-feature__label（小さな名前）＋ h3.p70-feature__title（太字の一文）＋ p.p70-feature__desc（説明）`。
+- **押す部品ではない**（ページへ移るカードは `.ktn-guide-nav-card`）。手順を順に見せるのは流れの図 `.p70-flow-diagram`。
+- 箱はカードの共通の形（白・細い枠・角丸 4px）。パソコンは2列・600px 以下は1列。`--wide` で横いっぱい（ほかの章につながる最後の箱など）。
+- **イラストは線のアイコン**（40×40 の viewBox・線 1.5・角は丸く＝流れの図のアイコンと同じ描き方）。色は `var(--page-accent)`（地は `--page-accent-bg`）。色・大きさをページで書き換えない。
+- React 変換：`<FeatureGrid items={[{icon,label,title,desc,wide}]}>`。
+
 ### 全ページ共通：必須マーカー（`.ktn-req`）
 
 フォームの必須入力項目を示すラベル末尾マーカー。canonical は `kotennavi-common.css`（`.ktn-txn-help__field-label` 付近）、デモは `kotennavi_typography.html`「フォームラベル」行。
