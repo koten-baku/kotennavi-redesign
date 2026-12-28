@@ -1243,7 +1243,7 @@ function renderBottomNav() {
       <div class="ktn-bottom-nav__icon"><img src="./images/kotennavi-logo3.svg" alt="" width="24" height="24"></div>
       <span class="ktn-bottom-nav__label">Top</span>
     </a>
-    <a href="/p10-1" class="ktn-bottom-nav__item" data-page="p10-1" onclick="handleNav(event,'p10-1','/p10-1')">
+    <a href="/p10" class="ktn-bottom-nav__item" data-page="p10" onclick="handleNav(event,'p10','/p10')">
       <div class="ktn-bottom-nav__icon">${ICONS.search}</div>
       <span class="ktn-bottom-nav__label">検索</span>
     </a>
