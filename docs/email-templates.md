@@ -2686,7 +2686,7 @@ LIAISON+ で出品中の作品に、購入のお申込みが届いています�
 ──────────────────────────────
  作品：《{{artworkName}}》
  申込ID{{applyId}}
- 作品代金：{{price}}
+ 販売価格：{{price}}
  送料：{{shippingFee}}
  梱包費：{{packingFee}}
  お支払い金額(税込)：{{totalAmount}}
@@ -3528,7 +3528,7 @@ LIAISON+ の販売代金をお振込しました。
 ──────────────────────────────
  作品：《{{artworkName}}》
  申込ID{{applyId}}
- 作品代金：{{price}}
+ 販売価格：{{price}}
  送料：{{shippingFee}}
  梱包費：{{packingFee}}
  お支払い金額(税込)：{{totalAmount}}
