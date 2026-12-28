@@ -15015,6 +15015,7 @@ body.is-admin-view [aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 
 /* P90-20 取引の期限（2026-11-13） */
 .p9020-dl td{vertical-align:middle;font-size:.8rem}
+.p9020-dl tbody td:last-child{white-space:normal;font-family:var(--fn);font-weight:400}   /* 「過ぎたら」は文なので折り返す（.p70-table は最後の列＝数値で折り返さない＝長い文で列が押しつぶされていた・2026-12-28） */
 .p9020-dl__num{width:64px;display:inline-block;margin:0 2px}
 .p9020-dl__foot{display:flex;gap:8px;margin:12px 0 0}
 
