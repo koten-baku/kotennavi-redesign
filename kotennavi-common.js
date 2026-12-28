@@ -2549,6 +2549,7 @@ const PAGES = {
   'p60-7': { n: 'よくある質問-ギャラリー編', bc: [['Top', '/'], ['ご利用ガイド', 'kotennavi-p60.html'], ['よくある質問(ギャラリー編)', null]] },
   'p60-8': { n: '個展なびとは', bc: [['Top', '/'], ['個展なびとは', null]] },
   'p60-9': { n: '利用規約', bc: [['Top', '/'], ['利用規約', null]] },
+  'p60-19': { n: '作品を購入したい方', bc: [['Top', '/'], ['ご利用ガイド', 'kotennavi-p60.html'], ['作品を購入したい方', null]] },   /* 2026-12-28 新設（買う前の入口・handoff 追174-601） */
   'p60-18': { n: 'LIAISON+ 利用規約', bc: [['Top', '/'], ['LIAISON+ 利用規約', null]] },
   'p60-10': { n: 'プライバシーポリシー', bc: [['Top', '/'], ['プライバシーポリシー', null]] },
   // 掲載内容に関する対応方針（公開用・docs/moderation-policy.md の要約・2026-09-27）
@@ -4299,7 +4300,7 @@ function getActions(page, role) {
     if (role === 'admin') return dd('管理者メニュー', (page === 'p60-5' ? ddi('edit', 'ガイドの編集', false, "location.href='./kotennavi-p60-21.html?page=" + page + "'") : '') + ddi('edit', 'Q&A 管理', false, "location.href='./kotennavi-p90-24.html'"));
     return '';
   }
-  if (['p60', 'p60-1', 'p60-2', 'p60-3', 'p60-4', 'p60-5', 'p60-8', 'p60-9', 'p60-18', 'p60-10', 'p60-16', 'p60-17'].includes(page)) {
+  if (['p60', 'p60-1', 'p60-2', 'p60-19', 'p60-3', 'p60-4', 'p60-5', 'p60-8', 'p60-9', 'p60-18', 'p60-10', 'p60-16', 'p60-17'].includes(page)) {
     if (role === 'admin') return dd('管理者メニュー', ddi('edit', '編集', false, "location.href='./kotennavi-p60-21.html?page=" + page + "'"));
     return '';
   }

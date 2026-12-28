@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品を購入したい方 | 個展なび</title>
+  <meta name="description" content="LIAISON+ の展覧会の作品をオンラインで購入する前に知っておきたいことをご紹介。作品の見つけ方、会場優先のしくみ、お支払い額、クーポン、申し込んだあとの流れ。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Montserrat:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
+  <!-- PWA（docs/PWA設計ガイド.md 4 章・2026.10.09）。本番の URL に合わせて href は後工程で直す -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#231815">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="個展なび">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./kotennavi-common.css">
+</head>
+<body data-w="article" class="p70-page p60-page">
+
+<div class="ktn-toast" id="ktnToast"></div>
+
+<!-- デモバー -->
+<div class="dbar" id="dbar">
+  <!-- ガイドの「管理者メニュー」→「編集」（P60-21・A だけ）を確かめる。「管理者」は共通の処理で 管理者-A／L／E に分かれる（2026.12.08） -->
+  <span class="dbar-sep">ロール：</span><button class="dbtn on" onclick="setR('guest',this)">ゲスト</button><button class="dbtn" onclick="setR('login',this)">ユーザー</button><button class="dbtn" onclick="setR('admin',this)">管理者</button>
+  <span class="dbar-sep">ガイドページ</span>
+</div>
+
+<!-- ヘッダー -->
+<div class="shell">
+
+<!-- サイドバー（kotennavi-p1.html と同一マークアップ・#ktnRoleNav は renderSidebar() がJS注入） -->
+<aside class="ktn-sidebar" id="ktnSidebar">
+
+  <!-- ロゴ (logo5-1) -->
+  <a href="kotennavi-p1.html" class="ktn-sidebar__logo" data-page="p1">
+    <img src="./images/kotennavi-logo5-1.svg" alt="個展なび">
+  </a>
+
+  <!-- 検索 → P10 検索ハブ -->
+  <a href="kotennavi-p10.html" class="ktn-sidebar__item" data-page="p10">
+    <div class="ktn-sidebar__icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <circle cx="11" cy="11" r="7.5"/>
+        <path d="M21 21l-4.5-4.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="ktn-sidebar__label">検索</span>
+  </a>
+
+  <!-- お知らせ → P61（未制作） -->
+  <a href="kotennavi-p61.html" class="ktn-sidebar__item" id="ktnSidebarNotice" data-page="p61">
+    <div class="ktn-sidebar__icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+    </div>
+    <span class="ktn-sidebar__dot" id="ktnNoticeDot" style="display:none"></span>
+    <span class="ktn-sidebar__label">お知らせ</span>
+  </a>
+
+  <!-- ガイド → P60（未制作） -->
+  <a href="kotennavi-p60.html" class="ktn-sidebar__item" data-page="p60">
+    <div class="ktn-sidebar__icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke-linecap="round"/>
+        <path d="M12 16v-4M12 8h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </svg>
+    </div>
+    <span class="ktn-sidebar__label">ガイド</span>
+  </a>
+
+  <div class="ktn-sidebar__divider"></div>
+
+  <!-- ロール別アイコン（JS注入） -->
+  <div id="ktnRoleNav" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>
+
+  <div class="ktn-sidebar__footer">
+    <p class="ktn-sidebar__footer-label">Follow us</p>
+    <div class="ktn-sidebar__sns">
+      <a href="https://www.facebook.com/kotennavi" target="_blank" rel="noopener" class="ktn-sidebar__sns-link" aria-label="Facebook">
+        <svg viewBox="0 0 320 512" fill="currentColor"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+      </a>
+      <a href="https://x.com/kotennavi" target="_blank" rel="noopener" class="ktn-sidebar__sns-link" aria-label="X">
+        <svg viewBox="0 0 512 512" fill="currentColor"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>
+      </a>
+    </div>
+  </div>
+
+</aside>
+
+<div class="content-wrap" id="contentWrap">
+<header class="ktn-header" id="ktnHeader">
+  <div class="ktn-header__inner">
+    <nav class="ktn-bc" id="ktnBc" aria-label="パンくず"></nav>
+    <div class="ktn-hdr-actions" id="ktnActs"></div>
+  </div>
+</header>
+
+<!-- タイトルバンド -->
+<div class="p70-title-band">
+  <div class="p70-title-band__inner">
+    <div class="p70-head__sub">
+      <span class="p70-head__updated">利用ガイド</span>
+    </div>
+    <h1 class="p70-head__title">作品を購入したい方へ</h1>
+    <p class="p70-head__en">Buying artworks</p>
+    <p class="p70-head__lead">LIAISON+ の展覧会では、会場に並ぶ作品をオンラインでも購入できます。作品を購入する前に知っておきたいことをまとめました。</p>
+  </div>
+</div>
+
+<main>
+  <div class="p70-wrap">
+
+    <!-- 目次 -->
+    <nav class="p70-toc" aria-label="目次">
+      <div class="p70-toc__title">目次 — Contents</div>
+      <ol class="p70-toc__list">
+        <li class="p70-toc__item"><span class="p70-toc__num">1</span><a class="p70-toc__link" href="#find">買える作品の見つけ方</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">2</span><a class="p70-toc__link" href="#venue">会場優先のしくみ</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">3</span><a class="p70-toc__link" href="#price">お支払い額</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">4</span><a class="p70-toc__link" href="#coupon">クーポン</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">5</span><a class="p70-toc__link" href="#flow">申し込んだあと</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">6</span><a class="p70-toc__link" href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <!-- P60-19 作品を購入したい方へ（2026-12-28 新設・買う前の入口。申し込んだあとの手順は P70-11 に任せる・handoff 追174-601） -->
+    <section class="p70-section" id="find">
+      <div class="p70-section__head">
+        <span class="p70-section__num">1</span>
+        <h2 class="p70-section__title">買える作品の見つけ方</h2>
+        <span class="p70-section__en">Finding artworks</span>
+      </div>
+      <!-- 探し方の一覧（共通の .p70-feature の一覧の形 --list） -->
+      <div class="p70-features p70-features--list">
+        <div class="p70-feature">
+          <div class="p70-feature__head">
+            <div class="p70-feature__icon"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="10"/><path d="M34 34l-9.5-9.5"/><path d="M13 17h8M17 13v8"/></svg></div>
+            <p class="p70-feature__label">作品を探す</p>
+          </div>
+          <div class="p70-feature__body">
+            <h3 class="p70-feature__title">LIAISON+ の作品を、ジャンル・価格帯から探す</h3>
+            <p class="p70-feature__desc">作品の検索で「LIAISON+」を選ぶと、購入できる作品が並びます(ログインが必要です)。</p>
+          </div>
+        </div>
+        <div class="p70-feature">
+          <div class="p70-feature__head">
+            <div class="p70-feature__icon"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="1"/><rect x="9" y="13" width="9" height="7"/><rect x="22" y="13" width="9" height="7"/><line x1="9" y1="25" x2="31" y2="25"/></svg></div>
+            <p class="p70-feature__label">展覧会のページ</p>
+          </div>
+          <div class="p70-feature__body">
+            <h3 class="p70-feature__title">展覧会の「作品」から、出品されている作品を見る</h3>
+            <p class="p70-feature__desc">LIAISON+ の印がある展覧会では、作品の一覧から購入の申込に進めます。</p>
+          </div>
+        </div>
+        <div class="p70-feature">
+          <div class="p70-feature__head">
+            <div class="p70-feature__icon"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="5" width="22" height="30" rx="1"/><rect x="13" y="10" width="6" height="6"/><rect x="21" y="10" width="6" height="6"/><rect x="13" y="18" width="6" height="6"/><line x1="21" y1="21" x2="27" y2="21"/><line x1="13" y1="29" x2="27" y2="29"/></svg></div>
+            <p class="p70-feature__label">会場で</p>
+          </div>
+          <div class="p70-feature__body">
+            <h3 class="p70-feature__title">会場の作品リストの QR から、作品のページを開く</h3>
+            <p class="p70-feature__desc">会場で気になった作品を、その場でスマホから見られます。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ktn-guide-nav-cards">
+        <a class="ktn-guide-nav-card ktn-guide-nav-card--neutral" href="./kotennavi-p10-1.html?f=liaison%3Alp" data-guest="login">
+          <div class="ktn-guide-nav-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.5-4.5"/></svg>
+          </div>
+          <div class="ktn-guide-nav-card__body">
+            <span class="ktn-guide-nav-card__tag">Artworks</span>
+            <h4 class="ktn-guide-nav-card__title">LIAISON+ の作品を探す</h4>
+            <p class="ktn-guide-nav-card__desc">購入できる作品を、ジャンル・販売状態・価格帯で絞り込めます<span data-roles="guest">(ログインが必要です)</span></p>
+          </div>
+          <span class="ktn-guide-nav-card__arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="p70-section" id="venue">
+      <div class="p70-section__head">
+        <span class="p70-section__num">2</span>
+        <h2 class="p70-section__title">会場優先のしくみ</h2>
+        <span class="p70-section__en">Venue first</span>
+      </div>
+      <p class="p70-lead">LIAISON+ の作品は、会場での販売が優先です。</p>
+      <p class="p70-body">会期中にオンラインで申し込むと、申し込んだ順に、出品者が会場の在庫を確かめてから購入を確定します。会場で先に売れた作品の申込はキャンセルになり、メールでお知らせします。購入が確定した作品は、基本的に会期が終わってから発送されます。会期が終わったあとも、販売期間の終わりまで申し込めます。</p>
+    </section>
+
+    <section class="p70-section" id="price">
+      <div class="p70-section__head">
+        <span class="p70-section__num">3</span>
+        <h2 class="p70-section__title">お支払い額</h2>
+        <span class="p70-section__en">Payment</span>
+      </div>
+      <p class="p70-body">お支払い額は、販売価格＋送料＋梱包費から、使ったクーポンの値引きを引いた額です。送料と梱包費は、出品者が購入を確定するときに決まります。お支払いはクレジットカードで、取引ワークスペースで内訳を確かめてから支払います。</p>
+    </section>
+
+    <section class="p70-section" id="coupon">
+      <div class="p70-section__head">
+        <span class="p70-section__num">4</span>
+        <h2 class="p70-section__title">クーポン</h2>
+        <span class="p70-section__en">Coupons</span>
+      </div>
+      <p class="p70-body">興味あり！を付けたときや、会場でチェックインしたときなどに、購入に使えるクーポンを受け取れることがあります。使えるのは、1回の購入に1枚です。持っているクーポンにつきましては、myページの<a class="ktn-guide-link" href="./kotennavi-p5-17.html" data-guest="login">キャンペーン・クーポン →</a>をご覧ください。</p>
+    </section>
+
+    <section class="p70-section" id="flow">
+      <div class="p70-section__head">
+        <span class="p70-section__num">5</span>
+        <h2 class="p70-section__title">申し込んだあと</h2>
+        <span class="p70-section__en">After you apply</span>
+      </div>
+      <div class="p70-flow-diagram">
+        <div class="p70-flow-diagram__title">申込から取引完了まで — Overview</div>
+        <ol class="p70-flow-diagram__list">
+          <li class="p70-flow-diagram__item p70-flow-diagram__item--buyer">
+            <span class="p70-flow-diagram__actor">あなた</span>
+            <span class="p70-flow-diagram__num">STEP 1</span>
+            <span class="p70-flow-diagram__action">申込</span>
+          </li>
+          <li class="p70-flow-diagram__arrow">—</li>
+          <li class="p70-flow-diagram__item p70-flow-diagram__item--seller">
+            <span class="p70-flow-diagram__actor">出品者</span>
+            <span class="p70-flow-diagram__num">STEP 2</span>
+            <span class="p70-flow-diagram__action">購入確定</span>
+          </li>
+          <li class="p70-flow-diagram__arrow">—</li>
+          <li class="p70-flow-diagram__item p70-flow-diagram__item--buyer">
+            <span class="p70-flow-diagram__actor">あなた</span>
+            <span class="p70-flow-diagram__num">STEP 3</span>
+            <span class="p70-flow-diagram__action">支払</span>
+          </li>
+          <li class="p70-flow-diagram__arrow">—</li>
+          <li class="p70-flow-diagram__item p70-flow-diagram__item--seller">
+            <span class="p70-flow-diagram__actor">出品者</span>
+            <span class="p70-flow-diagram__num">STEP 4</span>
+            <span class="p70-flow-diagram__action">発送</span>
+          </li>
+          <li class="p70-flow-diagram__arrow">—</li>
+          <li class="p70-flow-diagram__item p70-flow-diagram__item--buyer">
+            <span class="p70-flow-diagram__actor">あなた</span>
+            <span class="p70-flow-diagram__num">STEP 5</span>
+            <span class="p70-flow-diagram__action">受取確認</span>
+          </li>
+          <li class="p70-flow-diagram__arrow">—</li>
+          <li class="p70-flow-diagram__end">取引完了</li>
+        </ol>
+      </div>
+      <p class="p70-body">それぞれの段の詳しい手順につきましては、<a class="ktn-guide-link" href="./kotennavi-p70-11.html">取引ガイド(購入者編) →</a>をご覧ください。</p>
+    </section>
+
+    <section class="p70-section" id="faq">
+      <div class="p70-section__head">
+        <span class="p70-section__num">6</span>
+        <h2 class="p70-section__title">よくある質問</h2>
+        <span class="p70-section__en">FAQ</span>
+      </div>
+      <div id="p6019Faq"></div>
+      <p class="p70-body">ここで解決しない場合は、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">お問い合わせフォーム →</a>からご連絡ください。</p>
+    </section>
+
+  </div>
+</main>
+
+<!-- フッター -->
+<footer class="ktn-footer" id="ktnFooter"></footer>
+</div><!-- /content-wrap -->
+</div><!-- /shell -->
+
+
+<nav class="ktn-bottom-nav" id="ktnBottomNav">
+  <div class="ktn-bottom-nav__inner" id="ktnBottomNavInner"></div>
+</nav>
+
+<script src="./kotennavi-common.js"></script>
+<script src="./kotennavi-pages.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  KTN.init({ page: 'p60-19' });
+  /* よくある質問＝P60-5 の「作品の購入」と同じ（新しい2問 purchase＋購入者の取引の Q&A から6問・2026-12-28） */
+  var BUY = ['TXN-B01', 'TXN-B03', 'TXN-B05', 'TXN-B06', 'TXN-B08', 'TXN-B11'];
+  if (typeof KTN.renderQA === 'function') KTN.renderQA('#p6019Faq', { category: ['purchase', 'liaison-txn'], hideGroup: true, filter: function (x) { return x.cat === 'purchase' || BUY.indexOf(x.id) >= 0; } });
+
+  var dbarView = document.getElementById('dbarView');
+  if (dbarView) {
+    dbarView.addEventListener('click', function () {
+      this.classList.add('dbtn--active');
+    });
+  }
+});
+</script>
+</body>
+</html>

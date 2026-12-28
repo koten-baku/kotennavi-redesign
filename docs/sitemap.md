@@ -235,6 +235,7 @@
 | P60 | ご利用ガイド |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60.html | 調整中 |
 | P60-1 | 展覧会情報を探したい方 |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-1.html | Fix済 |
 | P60-2 | 展覧会情報を掲載したい方 |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-2.html | 調整中 |
+| P60-19 | 作品を購入したい方（2026-12-28 新設・買う前の入口：作品の見つけ方・会場優先・お支払い額・クーポン・申し込んだあと〔手順は P70-11〕・よくある質問） |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-19.html | 調整中 |
 | P60-3 | 広告を出したい方 |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-3.html | 調整中 |
 | P60-4 | よくある質問-一般 |  | R | R | R | R | R | R/W | --w-article | kotennavi-p60-4.html | 調整中 |
 | P60-5 | よくある質問-ユーザー編 |  |  | R | R | R | R | R/W | --w-article | kotennavi-p60-5.html | Fix済 |
