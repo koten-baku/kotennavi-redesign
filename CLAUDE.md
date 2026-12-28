@@ -1020,7 +1020,7 @@ z-index: 90;
 
 ガイドで「何ができるか」を並べる箱。canonical は `kotennavi-common.css` の `.p70-flow-diagram__icon` の直後。初出＝P60-2 の1章「個展なびでできること」。
 
-- **構造：** `div.p70-features > div.p70-feature[.p70-feature--wide] > div.p70-feature__icon(svg) ＋ div.p70-feature__body > p.p70-feature__label（小さな名前）＋ h3.p70-feature__title（太字の一文）＋ p.p70-feature__desc（説明）`。
+- **構造：** `div.p70-features > div.p70-feature[.p70-feature--wide] > div.p70-feature__head（div.p70-feature__icon(svg) ＋ p.p70-feature__label＝項目名を横に並べる） ＋ div.p70-feature__body > h3.p70-feature__title（太字の一文）＋ p.p70-feature__desc（説明）`。
 - **押す部品ではない**（ページへ移るカードは `.ktn-guide-nav-card`）。手順を順に見せるのは流れの図 `.p70-flow-diagram`。
 - 箱はカードの共通の形（白・細い枠・角丸 4px）。パソコンは2列・600px 以下は1列。`--wide` で横いっぱい（ほかの章につながる最後の箱など）。
 - **イラストは線のアイコン**（40×40 の viewBox・線 1.5・角は丸く＝流れの図のアイコンと同じ描き方）。色は `var(--page-accent)`（地は `--page-accent-bg`）。色・大きさをページで書き換えない。

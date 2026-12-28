@@ -11535,18 +11535,19 @@ body.p60-page,body.p11-page{--page-accent:#005da7;--page-accent-bg:rgba(0,93,167
 .p70-flow-diagram__icon{display:flex;justify-content:center;margin-bottom:6px;color:var(--muted)}
 .p70-flow-diagram__icon svg{width:28px;height:28px}
 /* ── できることの箱（.p70-features／.p70-feature・ガイドの共通の部品・2026-12-28 初出＝P60-2 の1章）──
-   何ができるかを、線のアイコン＋小さな名前＋太字の一文＋説明の箱で並べる（押す部品ではない＝リンクのカード .ktn-guide-nav-card と分ける）。
+   何ができるかを、見出しの行（線のアイコン＋項目名を横に並べる）＋太字の一文＋説明の箱で並べる（押す部品ではない＝リンクのカード .ktn-guide-nav-card と分ける）。
    パソコンは2列・スマホ（600px 以下）は1列。--wide で横いっぱい。箱はカードの共通の形（白・細い枠・角丸 4px） */
 .p70-features{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
-.p70-feature{flex:1 1 calc(50% - 6px);min-width:0;display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid var(--border);border-radius:4px;padding:18px 18px 16px}
+.p70-feature{flex:1 1 calc(50% - 6px);min-width:0;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--border);border-radius:4px;padding:16px 18px 16px}
+.p70-feature__head{display:flex;align-items:center;gap:12px}   /* イラストと項目名を横に並べる（2026-12-28） */
 .p70-feature--wide{flex-basis:100%}
-.p70-feature__icon{flex-shrink:0;width:52px;height:52px;border-radius:4px;background:var(--page-accent-bg,rgba(0,93,167,.08));color:var(--page-accent,#005da7);display:flex;align-items:center;justify-content:center}
-.p70-feature__icon svg{width:34px;height:34px}
+.p70-feature__icon{flex-shrink:0;width:46px;height:46px;border-radius:4px;background:var(--page-accent-bg,rgba(0,93,167,.08));color:var(--page-accent,#005da7);display:flex;align-items:center;justify-content:center}
+.p70-feature__icon svg{width:30px;height:30px}
 .p70-feature__body{min-width:0}
-.p70-feature__label{font-family:var(--fn);font-size:.68rem;font-weight:600;letter-spacing:.06em;color:var(--page-accent,#005da7);margin:0 0 4px}
+.p70-feature__label{font-family:var(--fn);font-size:.86rem;font-weight:700;letter-spacing:.04em;color:var(--page-accent,#005da7);margin:0}
 .p70-feature__title{font-family:var(--fs);font-size:.95rem;font-weight:600;line-height:1.5;color:var(--ink);margin:0 0 6px}
 .p70-feature__desc{font-family:var(--fn);font-size:.8rem;line-height:1.8;color:var(--ink);margin:0}
-@media(max-width:600px){.p70-feature{flex-basis:100%;padding:16px 14px 14px;gap:12px}.p70-feature__icon{width:44px;height:44px}.p70-feature__icon svg{width:28px;height:28px}}
+@media(max-width:600px){.p70-feature{flex-basis:100%;padding:14px 14px 14px}.p70-feature__icon{width:40px;height:40px}.p70-feature__icon svg{width:26px;height:26px}}
 .p70-flow-diagram__item--mine.p70-flow-diagram__item--seller .p70-flow-diagram__icon{color:#2a5f7a}
 .p70-flow-diagram__item--mine.p70-flow-diagram__item--buyer .p70-flow-diagram__icon{color:var(--actor-buyer)}
 .p70-flow-diagram__item:has(.p70-flow-diagram__icon){min-width:96px;padding:12px 10px}
