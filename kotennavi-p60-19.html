@@ -266,6 +266,7 @@
         <span class="p70-section__en">FAQ</span>
       </div>
       <div id="p6019Faq"></div>
+      <div id="p6019FaqInq"></div>
       <p class="p70-body">ここで解決しない場合は、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">お問い合わせフォーム →</a>からご連絡ください。</p>
     </section>
 
@@ -287,9 +288,10 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   KTN.init({ page: 'p60-19' });
-  /* よくある質問＝P60-5 の「作品の購入」と同じ（新しい2問 purchase＋購入者の取引の Q&A から6問・2026-12-28） */
+  /* よくある質問＝作品の購入（新しい2問 purchase＋購入者の取引の Q&A から6問＝P70-11・P5-14・P5-15 と同じ文）と作品への問合せの1問。作品の購入・問合せの Q&A はここだけに置く（P60-5 は案内だけ・2026-12-28） */
   var BUY = ['TXN-B01', 'TXN-B03', 'TXN-B05', 'TXN-B06', 'TXN-B08', 'TXN-B11'];
   if (typeof KTN.renderQA === 'function') KTN.renderQA('#p6019Faq', { category: ['purchase', 'liaison-txn'], hideGroup: true, filter: function (x) { return x.cat === 'purchase' || BUY.indexOf(x.id) >= 0; } });
+  if (typeof KTN.renderQA === 'function') KTN.renderQA('#p6019FaqInq', { category: 'inquiry-send', hideGroup: true });   /* 作品への問合せは購入のあとに */
 
   var dbarView = document.getElementById('dbarView');
   if (dbarView) {

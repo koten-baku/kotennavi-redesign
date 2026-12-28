@@ -4105,7 +4105,7 @@ function getActions(page, role) {
       'p5-13': './kotennavi-p60-5.html#notification',
       'p5-14': './kotennavi-p70-11.html#overview',
       'p5-15': './kotennavi-p70-11.html#trouble',
-      'p5-16': './kotennavi-p60-5.html#inquiry',
+      'p5-16': './kotennavi-p60-19.html#faq',
       'p5-100': './kotennavi-p60-5.html#withdraw',   /* 退会（2026.12.02） */
       'p5-17': './kotennavi-p70-3.html#coupon',   /* 購入ガイドの「クーポンを使うとき」（2026.10.25） */
     };
