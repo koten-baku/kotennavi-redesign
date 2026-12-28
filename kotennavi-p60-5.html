@@ -194,6 +194,8 @@
         <span class="p70-section__en">Artworks</span>
       </div>
       <p class="p70-body">LIAISON は、会場の展示と連動して、展覧会の作品をオンラインでも見られるサービスです。LIAISON+ の展覧会では、作品をオンラインで購入することもできます。詳しくは、<a class="ktn-guide-link" href="./kotennavi-p70.html">LIAISON・LIAISON+ とは →</a>をご覧ください。購入の流れにつきましては、<a class="ktn-guide-link" href="./kotennavi-p70-11.html">取引ガイド(購入者編) →</a>をご覧ください。</p>
+      <h3 class="p70-subhead">作品の購入</h3>
+      <div id="p605QaPurchase"></div>
       <h3 class="p70-subhead ktn-index-target" id="inquiry">作品への問合せ</h3>
       <div id="p605QaInquiry"></div>
     </section>
@@ -275,6 +277,9 @@ document.addEventListener('DOMContentLoaded', function () {
   KTN.renderQA('#p605QaWatch', { audience: 'user', category: 'watch', hideGroup: true });
   KTN.renderQA('#p605QaInterest', { audience: 'user', category: 'interest', hideGroup: true });
   KTN.renderQA('#p605QaMypage', { audience: 'user', category: 'mypage', hideGroup: true });
+  /* 作品の購入＝新しい2問（purchase）＋購入者の取引の Q&A から6問（P70-11・P5-14・P5-15 と同じ文・2026-12-28） */
+  var P605_BUY = ['TXN-B01', 'TXN-B03', 'TXN-B05', 'TXN-B06', 'TXN-B08', 'TXN-B11'];
+  KTN.renderQA('#p605QaPurchase', { category: ['purchase', 'liaison-txn'], hideGroup: true, filter: function (x) { return x.cat === 'purchase' || P605_BUY.indexOf(x.id) >= 0; } });
   KTN.renderQA('#p605QaInquiry', { audience: 'user', category: 'inquiry-send', hideGroup: true });
   KTN.renderQA('#p605QaReview', { audience: 'user', category: 'account-review', hideGroup: true });
   KTN.renderQA('#p605QaWithdraw', { audience: 'user', category: 'account-withdraw', hideGroup: true });
