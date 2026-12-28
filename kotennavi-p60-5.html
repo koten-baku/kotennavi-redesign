@@ -136,7 +136,7 @@
         <li class="p70-toc__item"><span class="p70-toc__num">1</span><a class="p70-toc__link" href="#watch">ウォッチ</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">2</span><a class="p70-toc__link" href="#interest">興味あり！</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">3</span><a class="p70-toc__link" href="#review">チェックイン</a></li>
-        <li class="p70-toc__item"><span class="p70-toc__num">4</span><a class="p70-toc__link" href="#mycalendar">myカレンダー</a></li>
+        <li class="p70-toc__item"><span class="p70-toc__num">4</span><a class="p70-toc__link" href="#mypage">myページ</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">5</span><a class="p70-toc__link" href="#liaison">作品の購入・問合せ</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">6</span><a class="p70-toc__link" href="#profile-edit">プロフィール編集</a></li>
         <li class="p70-toc__item"><span class="p70-toc__num">7</span><a class="p70-toc__link" href="#password">パスワード管理</a></li>
@@ -176,14 +176,14 @@
       <div id="p605QaReview"></div>
     </section>
 
-    <!-- myカレンダー（2026-12-28） -->
-    <section class="p70-section" id="mycalendar">
+    <!-- myページ（2026-12-28：各ページの中身・myカレンダー・ほかの人にも見えるか） -->
+    <section class="p70-section" id="mypage">
       <div class="p70-section__head">
         <span class="p70-section__num">4</span>
-        <h2 class="p70-section__title">myカレンダー</h2>
-        <span class="p70-section__en">My Calendar</span>
+        <h2 class="p70-section__title">myページ</h2>
+        <span class="p70-section__en">My Page</span>
       </div>
-      <div id="p605QaCalendar"></div>
+      <div id="p605QaMypage"></div>
     </section>
 
     <!-- LIAISON・LIAISON+（2026-12-28：作品への問合せは独立した章にせず、この章の中に。#inquiry は小見出しに残す＝ほかのページからのリンク用） -->
@@ -193,7 +193,7 @@
         <h2 class="p70-section__title">作品の購入・問合せ</h2>
         <span class="p70-section__en">Artworks</span>
       </div>
-      <p class="p70-body">LIAISON+ の展覧会の作品は、オンラインで購入できます。購入の流れにつきましては、<a class="ktn-guide-link" href="./kotennavi-p70-11.html">取引ガイド(購入者編) →</a>をご覧ください。</p>
+      <p class="p70-body">LIAISON は、会場の展示と連動して、展覧会の作品をオンラインでも見られるサービスです。LIAISON+ の展覧会では、作品をオンラインで購入することもできます。詳しくは、<a class="ktn-guide-link" href="./kotennavi-p70.html">LIAISON・LIAISON+ とは →</a>をご覧ください。購入の流れにつきましては、<a class="ktn-guide-link" href="./kotennavi-p70-11.html">取引ガイド(購入者編) →</a>をご覧ください。</p>
       <h3 class="p70-subhead ktn-index-target" id="inquiry">作品への問合せ</h3>
       <div id="p605QaInquiry"></div>
     </section>
@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', function () {
   KTN.renderQA('#p605QaNotify', { audience: 'user', category: 'account-notify', hideGroup: true });
   KTN.renderQA('#p605QaWatch', { audience: 'user', category: 'watch', hideGroup: true });
   KTN.renderQA('#p605QaInterest', { audience: 'user', category: 'interest', hideGroup: true });
-  KTN.renderQA('#p605QaCalendar', { audience: 'user', category: 'mycalendar', hideGroup: true });
+  KTN.renderQA('#p605QaMypage', { audience: 'user', category: 'mypage', hideGroup: true });
   KTN.renderQA('#p605QaInquiry', { audience: 'user', category: 'inquiry-send', hideGroup: true });
   KTN.renderQA('#p605QaReview', { audience: 'user', category: 'account-review', hideGroup: true });
   KTN.renderQA('#p605QaWithdraw', { audience: 'user', category: 'account-withdraw', hideGroup: true });
