@@ -1264,6 +1264,10 @@ function renderBottomNav() {
         <div class="ktn-bottom-nav__login-btn">${ICONS.login}</div>
         <span class="ktn-bottom-nav__label">ログイン</span>
       </a>
+      <a href="kotennavi-p11-1.html" class="ktn-bottom-nav__item" data-page="p11-1" onclick="handleNav(event,'p11-1','kotennavi-p11-1.html')">
+        <div class="ktn-bottom-nav__icon">${ICONS.register}</div>
+        <span class="ktn-bottom-nav__label">新規登録</span>
+      </a>
     `;
   } else {
     html += `
