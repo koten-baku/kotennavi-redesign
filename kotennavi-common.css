@@ -9207,6 +9207,7 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .p316-done__actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 /* 双方の評価（取引の最終記録・永続表示） */
 .p316-done__reviews{display:flex;gap:14px;width:100%;margin:4px 0 14px;text-align:left}
+.p515-done > .p515-ship-confirm{text-align:left;margin:4px 0 14px}   /* 取引完了のブロック（中央寄せ）の中のお支払い内訳は、評価の欄と同じく左寄せ（2026-12-28） */
 .p316-done__review{flex:1;min-width:0;border:1px solid var(--border);border-radius:4px;padding:12px 14px;background:#fff}
 .p316-done__review-head{font-family:var(--fm);font-size:.62rem;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
 .p316-done__review-stars{font-size:.82rem;color:#e0a82e;letter-spacing:.08em;margin-bottom:5px}
