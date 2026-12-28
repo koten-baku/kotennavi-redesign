@@ -1033,6 +1033,7 @@ on/off の2状態を切り替える汎用トグルスイッチ。canonical は `
 - **構造：** `button.ktn-switch[.is-on] > span.ktn-switch__track > span.ktn-switch__knob` ＋ `span.ktn-switch__label`。`role="switch"` と `aria-checked` を必ず併記し、JS でクラス・aria・ラベルテキストを同時にトグルする。
 - **on 色は `var(--page-accent)`**（ロール連動：p3系=creator青緑／p5系=user桃…）。色のハードコード禁止。off はトラック `#c9c4bc`・ラベル `var(--muted)`。
 - **ラベルは状態テキスト**（「公開中」「非公開」等）を on/off で書き換える。ラベル無し運用はしない（状態が色だけになるため）。
+- **ラベルの幅は2つの言葉の長い方にそろえる**（2026-12-28・後工程からの指摘＝切り替えるたびに隣の文の幅が変わらないように）。common.js の `KTN_SWITCH_PAIRS`（受け取る／受け取らない・公開中／非公開・出す／出さない・送る／送らない・対象にする／対象にしない・毎年／この年だけ）が長い方を `data-alt` に入れ、CSS が幅を取る。**新しい言葉の組を使うときは KTN_SWITCH_PAIRS に足す**（ページごとに幅を書かない）。
 - **適用済み：** p3-14（作品の公開/非公開 `.p314-pub-sw`）／p5-4（コレクションルームの公開/非公開 `.p54-vis-sw`）。ページ側フッククラスは位置調整（`flex-shrink` 等）のみに使い、**見た目のCSSをページ側に再定義しない**。
 - 新規ページはHTMLをコピーするだけでよい（ページ個別CSS不要）。「その場で実行される操作」だが押しボタンではなく**状態の切替**である場合にこれを使う（実行系は `.ktn-op-btn`）。
 - React 変換：`<Switch checked onChange label={{on,off}}>`。

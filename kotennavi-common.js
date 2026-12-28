@@ -2351,6 +2351,30 @@ function syncRoleOwnerOnly() {
   });
 }
 
+/* ── トグルスイッチ（.ktn-switch）のラベルの幅（2026-12-28・後工程からの指摘）──
+   ラベルは切り替えるたびに言葉が変わる（受け取る⇄受け取らない）。幅が変わると、隣の文の幅も変わってしまうので、
+   2つの言葉の長い方を data-alt に入れ、CSS（.ktn-switch__label[data-alt]::after）で幅を取っておく。
+   スイッチは HTML にも JS で作るものにもあるので、ページの中の変化を見て入れる。新しい言葉の組はここに足す */
+var KTN_SWITCH_PAIRS = [['受け取る', '受け取らない'], ['公開中', '非公開'], ['出す', '出さない'], ['送る', '送らない'], ['対象にする', '対象にしない'], ['毎年', 'この年だけ']];
+function ktnSwitchAlt() {
+  [].forEach.call(document.querySelectorAll('.ktn-switch__label'), function (el) {
+    var t = el.textContent.trim();
+    for (var i = 0; i < KTN_SWITCH_PAIRS.length; i++) {
+      var p = KTN_SWITCH_PAIRS[i];
+      if (p.indexOf(t) >= 0) { var alt = p[0].length >= p[1].length ? p[0] : p[1]; if (el.getAttribute('data-alt') !== alt) el.setAttribute('data-alt', alt); return; }
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', function () {
+  ktnSwitchAlt();
+  if (!window.MutationObserver) return;
+  var queued = false;
+  new MutationObserver(function () {
+    if (queued) return; queued = true;
+    (window.requestAnimationFrame || setTimeout)(function () { queued = false; ktnSwitchAlt(); });
+  }).observe(document.body, { childList: true, subtree: true });
+});
+
 /* ── DOMContentLoaded で初期化 ── */
 document.addEventListener('DOMContentLoaded', function () {
   renderAll();

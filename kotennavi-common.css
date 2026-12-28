@@ -8179,6 +8179,12 @@ body.mgmt-page .ktn-content:has(> .ktn-mgmt-context),body.mgmt-page .ktn-content
 @media(max-width:540px){
   .ktn-mgmt-context{flex-wrap:wrap;gap:10px 12px}
   .ktn-mgmt-context__actions{width:100%;justify-content:flex-end;order:3}
+  /* 紐づくページの段（Your Page）：狭い幅で見出し・アイコン・名前・「〇〇ページへ →」を1行に詰めると、名前の欄が細くなって何行にも折り返し、
+     見出しとアイコンが名前とずれる（後工程からの指摘・2026-12-28）。見出しを1行目に、リンクを下の行の右に置き、アイコンと名前で1行を使う */
+  .ktn-mgmt-context__linked > .ktn-mgmt-context__apps-label{flex-basis:100%}
+  .ktn-mgmt-context__linked-view{flex-basis:100%;text-align:right}
+  /* 右端のリンクは下の行に回るので、縦に伸びたとき用の高さ（46px）を外す（余白になる） */
+  .ktn-mgmt-context:has(> .ktn-mgmt-context__body > .ktn-mgmt-context__linked:not([hidden]), > .ktn-mgmt-context__body > .ktn-mgmt-context__apps:not([hidden])) > .ktn-mgmt-context__actions{min-height:0}
 }
 
 /* ════════════════════════════════════════════════════
@@ -9722,7 +9728,10 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .ktn-switch.is-on .ktn-switch__track{background:var(--page-accent)}
 .ktn-switch.is-on .ktn-switch__knob{left:15px}
 .ktn-switch:hover .ktn-switch__track{filter:brightness(.94)}
-.ktn-switch__label{font-size:.62rem;font-weight:600;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.ktn-switch__label{font-size:.62rem;font-weight:600;letter-spacing:.06em;color:var(--muted);white-space:nowrap;text-align:left}
+/* ラベルの幅は、切り替えの2つの言葉の長い方にそろえる（受け取る／受け取らない など。切り替えるたびに隣の文の幅が変わらないように・後工程からの指摘・2026-12-28）。
+   data-alt＝長い方の言葉（common.js の KTN_SWITCH_PAIRS が入れる）。見えない高さ0の行で幅だけを取る */
+.ktn-switch__label[data-alt]::after{content:attr(data-alt);display:block;height:0;overflow:hidden;visibility:hidden}
 .ktn-switch[hidden]{display:none}
 .ktn-switch:disabled{cursor:not-allowed;opacity:.45}
 .ktn-switch:disabled:hover .ktn-switch__track{filter:none}
