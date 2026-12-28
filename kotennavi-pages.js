@@ -27450,7 +27450,7 @@ KTN.CAMPAIGN = (function () {
       var cell = tot && (tot.tagName === 'TR' ? tot.querySelector('td') : tot.querySelector('span:last-child'));
       if (cell) cell.textContent = ymark(pay);
     });
-    document.querySelectorAll('[data-pay-total]').forEach(function (x) { var cp = couponsFor(x.dataset.price, x.dataset.venue === 'on')[0]; x.textContent = ymark(+x.dataset.payTotal - (cp ? cp.off : 0)); });
+    document.querySelectorAll('[data-pay-total]').forEach(function (x) { var cp = x.dataset.coupon === 'none' ? null : couponsFor(x.dataset.price, x.dataset.venue === 'on')[0];   /* data-coupon="none"＝この取引ではクーポンを使っていない（P5-14・2026-12-28） */ x.textContent = ymark(+x.dataset.payTotal - (cp ? cp.off : 0)); });
   }
   /* 会場に置く作品リスト（P2-6）の来場者の表示：チェックインクーポンの券（.ktn-coupon の L・2026-10-21）。data-qr-banner data-sale-end
      見ているのは来場者なので、券には来場者の得（最大の値引き）と操作（チェックインして受け取る）を置く。
@@ -27985,7 +27985,7 @@ function ktnCampFullDemo(on, btn) {
   KTN.CAMPAIGN.mount();
 }
 (function () {
-  var SEL = '[data-fee-box],[data-terms],[data-terms-line],[data-watch-coupon],[data-exh-perk],[data-flyer-camp],[data-venue-optout],[data-flyer-online],[data-p26-flyer-hint],[data-checkin-camp],[data-coupon-hint],[data-apply-coupon],[data-txn-net],[data-pay-breakdown],[data-qr-banner],[data-admin-camp],[data-camp-summary],[data-camp-box],[data-camp-select]';
+  var SEL = '[data-fee-box],[data-terms],[data-terms-line],[data-watch-coupon],[data-exh-perk],[data-flyer-camp],[data-venue-optout],[data-flyer-online],[data-p26-flyer-hint],[data-checkin-camp],[data-coupon-hint],[data-apply-coupon],[data-txn-net],[data-pay-breakdown],[data-pay-total],[data-qr-banner],[data-admin-camp],[data-camp-summary],[data-camp-box],[data-camp-select]';
   if (!document.querySelector(SEL)) return;
   KTN.CAMPAIGN.mount();
   /* ロール・作品の切替（デモバー）のあとに描き直す。管理者の枠だけのページでは描き直さない（選んだ値を消さない） */

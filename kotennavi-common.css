@@ -8229,6 +8229,9 @@ span.p514-aw__title-link{cursor:default;color:#8a9199}   /* 作品のページ�
 a.p514-aw__exh-name{text-decoration:none}
 a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p514-aw__price{font-family:var(--fm);font-size:.86rem;font-weight:500;color:var(--ink);margin-top:2px}
+/* 金額の名前（販売価格／お支払い額）：作品の金額と、実際に払う額（販売価格＋送料＋梱包費−クーポン）を見分ける（P5-14・P5-15・2026-12-28） */
+.p514-aw__price-label{font-family:var(--fn);font-size:.68rem;font-weight:400;color:var(--muted);margin-right:6px}
+.p514-aw__pay{font-family:var(--fm);font-size:.86rem;font-weight:700;color:var(--ink);margin-top:1px}
 
 /* ── 状態帯（カード下部） ── */
 .p514-aw__strip{display:flex;align-items:center;gap:8px;padding:8px 16px;border-top:1px solid;font-size:.75rem;flex-wrap:wrap}
