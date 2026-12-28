@@ -296,7 +296,13 @@
         <h2 class="p70-section__title">よくある質問</h2>
         <span class="p70-section__en">FAQ</span>
       </div>
-      <div id="p602Faq"></div>
+      <h3 class="p70-subhead">クリエイター機能・ギャラリー機能(共通)</h3>
+      <div id="p602FaqCommon"></div>
+      <h3 class="p70-subhead">クリエイター機能</h3>
+      <div id="p602FaqCreator"></div>
+      <h3 class="p70-subhead">ギャラリー機能</h3>
+      <div id="p602FaqGallery"></div>
+      <div id="p602FaqLast"></div>
     </section>
 
   </div>
@@ -317,7 +323,17 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   KTN.init({ page: 'p60-2' });
-  if (typeof KTN.renderQA === 'function') KTN.renderQA('#p602Faq', { category: ['creator-apply', 'gallery-apply'], style: 'guide', hideGroup: true });
+  /* よくある質問：共通・クリエイターだけ・ギャラリーだけに分けて出す（2026-12-28＝見出しなしで混ぜると、どちら向けの質問か分からない）。
+     「ここで解決しない場合は？」（CAP-09）は最後に */
+  if (typeof KTN.renderQA === 'function') {
+    var cats = function (x) { return Array.isArray(x.cat) ? x.cat : [x.cat]; };
+    var isC = function (x) { return cats(x).indexOf('creator-apply') >= 0; }, isG = function (x) { return cats(x).indexOf('gallery-apply') >= 0; };
+    var o = { category: ['creator-apply', 'gallery-apply'], style: 'guide', hideGroup: true };
+    KTN.renderQA('#p602FaqCommon', Object.assign({}, o, { filter: function (x) { return isC(x) && isG(x) && x.id !== 'CAP-09'; } }));
+    KTN.renderQA('#p602FaqCreator', Object.assign({}, o, { filter: function (x) { return isC(x) && !isG(x); } }));
+    KTN.renderQA('#p602FaqGallery', Object.assign({}, o, { filter: function (x) { return isG(x) && !isC(x); } }));
+    KTN.renderQA('#p602FaqLast', Object.assign({}, o, { filter: function (x) { return x.id === 'CAP-09'; } }));
+  }
 
   var dbarView = document.getElementById('dbarView');
   if (dbarView) {
