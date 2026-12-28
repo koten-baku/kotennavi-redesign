@@ -1886,7 +1886,7 @@ function applyVenueRole() {
   if (help) help.textContent = VENUE_HELP[role];
   /* FAQ参照リンクをロール別に（creator＝p60-6 クリエイター編／gallery＝p60-7 ギャラリー編） */
   var faq = document.getElementById('p211FaqLink');
-  if (faq) faq.setAttribute('href', role === 'creator' ? '/p60-6' : '/p60-7');
+  if (faq) faq.setAttribute('href', role === 'creator' ? './kotennavi-p60-6.html' : './kotennavi-p60-7.html');
   /* 新規モードのみ default を反映（編集・クローンは既存値を保持）
      開催場所＝gallery のみ自ギャラリー／出展クリエイター＝creator のみ自分 */
   if (demoMode === 'new') {
