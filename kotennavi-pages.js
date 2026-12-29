@@ -139,49 +139,42 @@ function buildSideEcCard(e) {
     + '</a>';
 }
 
-/* 展示作品カード（.p25c） — p2-5/p2-5-1/p3 共通 */
-function buildP25cCard(w, liaisonType) {
-  var STATUS_BADGE = {
+/* 作品カード（.aw）を作る処理はこれ1つ（2026-12-29・handoff 追174-612）。P2-5・P2-5-1・P3 の作品・P10-1 が使う（旧 .p25c と、ページごとの作り方はやめた）。
+   w：title・name（作者）・creatorUrl・spec（または year・medium・size）・interest・status（sale／negot／inquiry／sold／nsale）・price・queue（申込の人数）・no（作品番号）・bg（仮の画像の色）・liaison（li／li-plus）
+   o：href・attrs（a に足す属性）・plus（価格の行を出す＝LIAISON+。省略時は w.liaison==='li-plus'）・status:false（販売状態の印を出さない）・console（価格の行の下に足す HTML＝オーナー向け）
+   売約済は、販売状態の印「売約済」と画像を薄くする（.aw--sold）だけ＝「SOLD」の帯は使わない（サイト共通の書き方） */
+function buildArtworkCard(w, o) {
+  o = o || {};
+  var e = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var STATUS = {
     sale:    '<span class="aws aws-sale">販売中</span>',
     negot:   '<span class="aws aws-negot">商談中</span>',
     inquiry: '<span class="aws aws-inquiry">要問合せ</span>',
     sold:    '<span class="aws aws-sold">売約済</span>',
-    nsale:   '<span class="aws aws-nsale">非売品</span>',
+    nsale:   '<span class="aws aws-nsale">非売品</span>'
   };
-  var soldRibbon  = w.status === 'sold' ? '<div class="p25c__sold-ribbon"><div class="p25c__sold-ribbon-inner">SOLD</div></div>' : '';
-  var artworkBadge = '<span class="cb cb-content cb-artwork">artwork</span>';
-  var badgeRow   = '<div class="aw__badge-row">'+KTN.newBadge(w)+artworkBadge+(liaisonType ? (STATUS_BADGE[w.status]||'') : '')+'</div>';
-  var titleHtml  = '<div class="aw__title-row"><div class="aw__title">'+(w.title||'')+'</div></div>';
-  var creatorUrl  = w.creatorUrl || '#';
-  var creatorHtml = w.name
-    ? '<div class="aw__creator p25c__creator-link" onclick="event.stopPropagation();event.preventDefault();location.href=\''+creatorUrl+'\'">'+w.name+'</div>'
-    : '';
-  var specParts = [];
-  if (w.year)   specParts.push(w.year);
-  if (w.medium) specParts.push(w.medium);
-  if (w.size)   specParts.push(w.size);
-  var specHtml  = specParts.length ? '<div class="aw__spec">'+specParts.join(' / ')+'</div>' : '';
-  var svgHeart  = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z"/></svg>';
-  var svgBtnOff = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z" fill="#7a8a99" fill-opacity=".3" stroke="#7a8a99" stroke-opacity=".25" stroke-width=".6" stroke-linejoin="round"/></svg>';
-  var counterHtml = (w.interest != null)
-    ? '<span class="aw__counter">'+svgHeart+w.interest+'</span>' : '';
-  var actionHtml  = '<div class="aw__action-row">'+counterHtml
-    +'<button class="ktn-icon-btn" data-action="interest" onclick="handleAction(this,\'interest\');event.stopPropagation();event.preventDefault()">'+svgBtnOff+'<span class="tip">興味あり！に追加する</span></button>'
-    +'</div>';
-  var priceHtml = '';
-  if (w.price) {
-    var priceNum   = typeof w.price === 'number' ? w.price.toLocaleString() : w.price;
-    var applicants = w.queue ? '<span class="p25c__applicants">'+w.queue+'人が申込中</span>' : '';
-    priceHtml = '<div class="p25c__footer"><div class="p25c__footer-l">'+applicants+'</div>'
-      +'<div class="p25c__price"><span class="p25c__price-currency">¥</span>'+priceNum+'<span class="p25c__price-tax">税込</span></div>'
-      +'</div>';
+  var isPlus = o.plus != null ? !!o.plus : w.liaison === 'li-plus';
+  var lb = w.liaison ? '<div class="aw__lb"><span class="lb-dot ' + (w.liaison === 'li-plus' ? 'li-plus' : 'li') + '">' + (w.liaison === 'li-plus' ? 'LIAISON+' : 'LIAISON') + '</span></div>' : '';
+  var no = w.no ? '<span class="aw__no">No.' + e(w.no) + '</span>' : '';
+  var img = '<div class="aw__img">' + lb + no + '<div class="aw__img-ph" style="background:' + w.bg + '"><div class="aw__img-ph-text">' + e(w.title) + '</div></div></div>';
+  var badge = '<div class="aw__badge-row">' + KTN.newBadge(w) + '<span class="cb cb-content cb-artwork">artwork</span>' + (o.status === false ? '' : (STATUS[w.status] || '')) + '</div>';
+  var title = '<div class="aw__title-row"><div class="aw__title">《' + e(w.title) + '》</div></div>';
+  var creator = w.name ? '<div class="aw__creator" onclick="event.stopPropagation();event.preventDefault();location.href=\'' + (w.creatorUrl || '#') + '\'">' + e(w.name) + '</div>' : '';
+  var spec = w.spec ? (w.year ? w.year + ' / ' : '') + w.spec : [w.year, w.medium, w.size].filter(Boolean).join(' / ');
+  var specHtml = spec ? '<div class="aw__spec">' + spec + '</div>' : '';
+  var heart = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z"/></svg>';
+  var heartOff = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z" fill="#7a8a99" fill-opacity=".3" stroke="#7a8a99" stroke-opacity=".25" stroke-width=".6" stroke-linejoin="round" opacity=".3" class="wi-inner"/></svg>';
+  var action = '<div class="aw__action-row">' + (w.interest != null ? '<span class="aw__counter">' + heart + w.interest + '</span>' : '')
+    + '<button class="ktn-icon-btn" data-action="interest" onclick="handleAction(this,\'interest\');event.stopPropagation();event.preventDefault()">' + heartOff + '<span class="tip">興味あり！に追加する</span></button></div>';
+  var foot = '';
+  if (isPlus && w.price) {
+    var q = w.queue || (w.status === 'sale' ? w.applicants : 0);
+    foot = '<div class="aw__foot"><div class="aw__price"><span class="currency">¥</span>' + (typeof w.price === 'number' ? w.price.toLocaleString() : w.price) + '<span class="tax">税込</span></div>'
+      + (q ? '<div class="aw__queue">' + q + '人が申込中</div>' : '') + (o.console || '') + '</div>';
   }
-  var cls = 'p25c' + (w.status === 'sold' ? ' p25c--sold' : '');
-  return '<a class="'+cls+'" href="#">'
-    +'<div class="p25c__img"><div class="p25c__img-bg" style="background:'+w.bg+'"></div>'
-    +soldRibbon+'</div>'
-    +'<div class="p25c__body">'+badgeRow+titleHtml+creatorHtml+specHtml+actionHtml+'</div>'
-    +priceHtml+'</a>';
+  var cls = 'aw' + (isPlus ? ' aw--plus' : '') + (w.status === 'sold' ? ' aw--sold' : '');
+  return '<a class="' + cls + '" href="' + (o.href || '#') + '"' + (o.attrs || '') + '>' + img
+    + '<div class="aw__body">' + badge + title + creator + specHtml + action + '</div>' + foot + '</a>';
 }
 
 /* グリッド展覧会カード（.ktn-card-grid__item .ec） — cards_exhibition.html マソンリー完全準拠 */
@@ -1761,34 +1754,8 @@ KTN.pages['p2-5'] = function () {
   };
 
   function renderWork(w) {
-    var cardClass = 'p25c' + (w.status === 'sold' ? ' p25c--sold' : '');
-    var ribbon    = w.status === 'sold' ? '<div class="aw__sold-ribbon"><div class="aw__sold-ribbon-inner">SOLD OUT</div></div>' : '';
     var statusMap = { sale: 'forsale', negot: 'forsale', inquiry: 'forsale', nsale: 'nsale', sold: 'sold' };
-    var dataStatus = statusMap[w.status] || 'nsale';
-    var svgHeart = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z"/></svg>';
-    var svgBtnOff = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z" fill="#7a8a99" fill-opacity=".3" stroke="#7a8a99" stroke-opacity=".25" stroke-width=".6" stroke-linejoin="round"/></svg>';
-    var noHtml = w.no ? '<span class="p25c__no">No.' + w.no + '</span>' : '';
-    return '<a class="' + cardClass + '" href="./kotennavi-p6-1.html" data-creator="' + w.creator + '" data-status="' + dataStatus + '">' +
-      '<div class="p25c__img">' +
-        '<div class="p25c__img-bg" style="background:' + w.bg + '"></div>' +
-        noHtml +
-        '<div class="p25c__img-title" style="color:' + w.tc + '">' + w.title + '</div>' +
-        ribbon +
-      '</div>' +
-      '<div class="p25c__body">' +
-        '<div class="aw__badge-row"><span class="cb cb-content cb-artwork">artwork</span>' + (STATUS_BADGE[w.status] || '') + '</div>' +
-        '<div class="aw__title-row"><div class="aw__title">' + w.title + '</div></div>' +
-        '<div class="aw__creator p25c__creator-link" onclick="event.stopPropagation();event.preventDefault();location.href=\'./kotennavi-p4.html\'">' + w.name + '</div>' +
-        '<div class="aw__spec">' + w.year + ' / ' + w.spec + '</div>' +
-        '<div class="aw__action-row">' +
-          '<span class="aw__counter">' + svgHeart + w.interest + '</span>' +
-          '<button class="ktn-icon-btn" onclick="this.classList.toggle(\'on\');event.stopPropagation();event.preventDefault()">' +
-            svgBtnOff +
-            '<span class="tip">\u8208\u5473\u3042\u308b\uff01\u306b\u8ffd\u52a0\u3059\u308b</span>' +
-          '</button>' +
-        '</div>' +
-      '</div>' +
-    '</a>';
+    return buildArtworkCard(w, { href: './kotennavi-p6-1.html', plus: false, attrs: ' data-creator="' + w.creator + '" data-status="' + (statusMap[w.status] || 'nsale') + '"' });   /* 作品カードは共通の処理（2026-12-29） */
   }
 
   /* 作品グリッド描画 */
@@ -1819,7 +1786,7 @@ KTN.pages['p2-5'] = function () {
         document.querySelectorAll('.p25-filter__btn').forEach(function (b) { b.classList.remove('is-active'); });
         this.classList.add('is-active');
         var f = this.dataset.filter;
-        var cards = grid ? grid.querySelectorAll('.p25c') : [];
+        var cards = grid ? grid.querySelectorAll('.aw') : [];
         var shown = 0;
         cards.forEach(function (c) {
           var show = (f === 'all' || c.dataset.status === f);
@@ -1942,49 +1909,12 @@ KTN.pages['p2-5-1'] = function () {
   };
 
   function renderWork(w) {
-    var cardClass = 'p25c' + (w.status === 'sold' ? ' p25c--sold' : '');
-    var ribbon    = w.status === 'sold' ? '<div class="aw__sold-ribbon"><div class="aw__sold-ribbon-inner">SOLD OUT</div></div>' : '';
     var statusMap = { sale: 'forsale', negot: 'forsale', inquiry: 'forsale', nsale: 'nsale', sold: 'sold' };
-    var dataStatus = statusMap[w.status] || 'nsale';
-    var applicantsHtml = (w.status === 'sale' && w.applicants)
-      ? '<span class="p25c__applicants">' + w.applicants + '\u4eba\u304c\u7533\u8fbc\u4e2d</span>'
-      : '';
-    var priceHtml = w.price
-      ? '<div class="p25c__footer"><div class="p25c__footer-l">' + applicantsHtml + '</div><div class="p25c__price"><span class="p25c__price-currency">&yen;</span>' + w.price.toLocaleString() + '<span class="p25c__price-tax">\uff08\u7a0e\u8fbc\uff09</span></div></div>'
-      : '';
+    /* オーナー向けの「取引デスクへ」（申込がある販売中の作品だけ・表示は applyOwner251） */
     var consoleHtml = (w.status === 'sale' && w.applicants)
-      ? '<div class="p25c__console-wrap">'
-        + '<button class="p25c__console-btn ktn-action-btn ktn-action-btn--alert-dark"'
-        + ' onclick="event.stopPropagation();event.preventDefault();p251GotoConsole()">'
-        + '\u53d6\u5f15\u30c7\u30b9\u30af\u3078 \u2192</button>'
-        + '</div>'
+      ? '<div class="aw__console"><button class="ktn-action-btn ktn-action-btn--alert-dark" onclick="event.stopPropagation();event.preventDefault();p251GotoConsole()">取引デスクへ →</button></div>'
       : '';
-    var svgHeart = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z"/></svg>';
-    var svgBtnOff = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z" fill="#7a8a99" fill-opacity=".3" stroke="#7a8a99" stroke-opacity=".25" stroke-width=".6" stroke-linejoin="round"/></svg>';
-    var noHtml = w.no ? '<span class="p25c__no">No.' + w.no + '</span>' : '';
-    return '<a class="' + cardClass + '" href="#" data-creator="' + w.creator + '" data-status="' + dataStatus + '">' +
-      '<div class="p25c__img">' +
-        '<div class="p25c__img-bg" style="background:' + w.bg + '"></div>' +
-        noHtml +
-        '<div class="p25c__img-title" style="color:' + w.tc + '">' + w.title + '</div>' +
-        ribbon +
-      '</div>' +
-      '<div class="p25c__body">' +
-        '<div class="aw__badge-row"><span class="cb cb-content cb-artwork">artwork</span>' + (STATUS_BADGE[w.status] || '') + '</div>' +
-        '<div class="aw__title-row"><div class="aw__title">' + w.title + '</div></div>' +
-        '<div class="aw__creator p25c__creator-link" onclick="event.stopPropagation();event.preventDefault();location.href=\'./kotennavi-p4.html\'">' + w.name + '</div>' +
-        '<div class="aw__spec">' + w.year + ' / ' + w.spec + '</div>' +
-        '<div class="aw__action-row">' +
-          '<span class="aw__counter">' + svgHeart + w.interest + '</span>' +
-          '<button class="ktn-icon-btn" onclick="this.classList.toggle(\'on\');event.stopPropagation();event.preventDefault()">' +
-            svgBtnOff +
-            '<span class="tip">\u8208\u5473\u3042\u308b\uff01\u306b\u8ffd\u52a0\u3059\u308b</span>' +
-          '</button>' +
-        '</div>' +
-      '</div>' +
-      priceHtml +
-      consoleHtml +
-    '</a>';
+    return buildArtworkCard(w, { href: '#', plus: true, console: consoleHtml, attrs: ' data-creator="' + w.creator + '" data-status="' + (statusMap[w.status] || 'nsale') + '"' });   /* 作品カードは共通の処理（2026-12-29） */
   }
 
   /* 作品グリッド描画 */
@@ -2014,7 +1944,7 @@ KTN.pages['p2-5-1'] = function () {
         document.querySelectorAll('.p25-filter__btn').forEach(function (b) { b.classList.remove('is-active'); });
         this.classList.add('is-active');
         var f = this.dataset.filter;
-        var cards = grid ? grid.querySelectorAll('.p25c') : [];
+        var cards = grid ? grid.querySelectorAll('.aw') : [];
         var shown = 0;
         cards.forEach(function (c) {
           var show = (f === 'all' || c.dataset.status === f);
@@ -2037,7 +1967,7 @@ KTN.pages['p2-5-1'] = function () {
   function applyOwner251() {
     var r = window.ktnState && window.ktnState.role;
     var isOwner = (r === 'user+creator' || r === 'user+gallery');
-    document.querySelectorAll('.p25c__console-wrap').forEach(function (el) {
+    document.querySelectorAll('.aw__console').forEach(function (el) {
       el.style.display = isOwner ? 'flex' : 'none';
     });
     /* 公開前プレビューバンド（本番＝「公開期間外 かつ オーナーor管理者」で表示。取引デスク導線〔console-wrap〕は期間に関わらず owner のみ） */
@@ -2313,7 +2243,7 @@ function _p6Init(opts) {
        価格帯は LIAISON+ だけ（オンラインで買える作品の予算で探すための条件で、作品の検索でも LIAISON+ と一緒のときだけ効く）。
        作者（クリエイター）と出品者も載せる。押すとそのページへ移る（KTN.peopleTags と同じ to の形）。作者と出品者が違えば両方、同じなら1つだけ */
     var page6 = window.ktnState && window.ktnState.page, sale = [];
-    var ST_MAP = { available: ['sale', '販売中'], sale: ['sale', '販売中'], reserved: ['negot', '商談中'], negot: ['negot', '商談中'], sold: ['sold', 'SOLD'], inquiry: ['inquiry', '要問合せ'], nsale: ['nsale', '非売品'] };
+    var ST_MAP = { available: ['sale', '販売中'], sale: ['sale', '販売中'], reserved: ['negot', '商談中'], negot: ['negot', '商談中'], sold: ['sold', '売約済'], inquiry: ['inquiry', '要問合せ'], nsale: ['nsale', '非売品'] };
     if (page6 === 'p6-2' && w.price) {
       var ST = ST_MAP[w.status || 'available'];
       if (ST) sale.push({ k: 'st', v: ST[0], label: ST[1] });
@@ -4824,7 +4754,7 @@ KTN.pages['p3'] = function () {
       worksGrid.className = 'p2-5-grid ktn-card-grid ktn-card-grid--works';
       var sorted = d.works.slice().sort(function(a,b){ return (b.isLiaison?1:0)-(a.isLiaison?1:0); });
       worksGrid.innerHTML = sorted.slice(0, 4).map(function(w){
-        return buildP25cCard(w, null);
+        return buildArtworkCard(w, { status: false, plus: !!w.price });
       }).join('');
 
     } else {
@@ -4843,7 +4773,7 @@ KTN.pages['p3'] = function () {
 
         var liaisonType = isPlus ? 'li-plus' : 'li';
         var cards = (ex.works || []).slice(0, 3).map(function(w){
-          return buildP25cCard(w, liaisonType);
+          return buildArtworkCard(w, { plus: !!w.price });
         }).join('');
 
         return '<div class="'+bandCls+'">'
@@ -4853,7 +4783,7 @@ KTN.pages['p3'] = function () {
           +venueHtml
           +'<span class="p3-works-liaison-band__meta">'+metaText+'</span>'
           +'</div>'
-          +'<div class="p3-works-liaison-band__cards">'+cards+'</div>'
+          +'<div class="p3-works-liaison-band__cards ktn-card-grid ktn-card-grid--works">'+cards+'</div>'
           +'</div>';
       }).join('');
 
@@ -20506,41 +20436,7 @@ KTN.pages['p10-1'] = function () {
   };
   var WORK_SVG_HEART = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z"/></svg>';
   var WORK_SVG_HEART_OFF = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z" fill="#7a8a99" fill-opacity=".3" stroke="#7a8a99" stroke-opacity=".25" stroke-width=".6" stroke-linejoin="round"/></svg>';
-  function buildWorkCard(w) {
-    var isPlus = w.liaison === 'li-plus';
-    var lbHtml = w.liaison
-      ? '<div class="aw__lb"><span class="lb-dot ' + (isPlus ? 'li-plus' : 'li') + '">' + (isPlus ? 'LIAISON+' : 'LIAISON') + '</span></div>'
-      : '';
-    /* 画像は 1:1 に切り抜く（.ktn-card-grid と共通の画像の比率・2026-12-29）＝高さを1枚ずつ変えない */
-    var imgHtml = '<div class="aw__img">' + lbHtml
-      + '<div class="aw__img-ph" style="background:' + w.bg + '"><div class="aw__img-ph-text">' + esc(w.title || '') + '</div></div>'
-      + '</div>';
-    var badgeRow = '<div class="aw__badge-row">' + KTN.newBadge(w) + '<span class="cb cb-content cb-artwork">artwork</span>' + (WORK_STATUS_BADGE[w.status] || '') + '</div>';
-    var titleHtml = '<div class="aw__title-row"><div class="aw__title">《' + esc(w.title || '') + '》</div></div>';
-    var creatorUrl = w.creatorUrl || '#';
-    var creatorHtml = w.name
-      ? '<div class="aw__creator" onclick="event.stopPropagation();event.preventDefault();location.href=\'' + creatorUrl + '\'">' + esc(w.name) + '</div>'
-      : '';
-    var specParts = [];
-    if (w.year)   specParts.push(w.year);
-    if (w.medium) specParts.push(w.medium);
-    if (w.size)   specParts.push(w.size);
-    var specHtml = specParts.length ? '<div class="aw__spec">' + specParts.join(' / ') + '</div>' : '';
-    var counterHtml = (w.interest != null) ? '<span class="aw__counter">' + WORK_SVG_HEART + w.interest + '</span>' : '';
-    var actionHtml = '<div class="aw__action-row">' + counterHtml
-      + '<button class="ktn-icon-btn" data-action="interest" onclick="handleAction(this,\'interest\');event.stopPropagation();event.preventDefault()">' + WORK_SVG_HEART_OFF + '<span class="tip">興味あり！に追加する</span></button>'
-      + '</div>';
-    var footHtml = '';
-    if (isPlus && w.price) {
-      var priceNum = typeof w.price === 'number' ? w.price.toLocaleString() : w.price;
-      var queueHtml = w.queue ? '<div class="aw__queue">' + w.queue + '人が申込中</div>' : '';
-      footHtml = '<div class="aw__foot"><div class="aw__price"><span class="currency">¥</span>' + priceNum + '<span class="tax">税込</span></div>' + queueHtml + '</div>';
-    }
-    var cls = 'aw' + (isPlus ? ' aw--plus' : '');
-    return '<a class="' + cls + '" href="#">' + imgHtml
-      + '<div class="aw__body">' + badgeRow + titleHtml + creatorHtml + specHtml + actionHtml + '</div>'
-      + footHtml + '</a>';
-  }
+  function buildWorkCard(w) { return buildArtworkCard(w); }   /* 作品カードは共通の処理（2026-12-29） */
 
   /* ── 状態 ── */
   var activePreset = null;
@@ -20663,7 +20559,7 @@ KTN.pages['p10-1'] = function () {
   }
 
   var FLABEL = {
-    'st:sale': '販売中', 'st:negot': '商談中', 'st:inquiry': '要問合せ', 'st:sold': 'SOLD', 'st:nsale': '非売品',
+    'st:sale': '販売中', 'st:negot': '商談中', 'st:inquiry': '要問合せ', 'st:sold': '売約済', 'st:nsale': '非売品',
     'new:1': '新着', 'pop:1': '人気の作品', 'liaison:li': 'LIAISON', 'liaison:lp': 'LIAISON+',
     'price:~5': '〜5万円', 'price:5-10': '5〜10万円', 'price:10-30': '10〜30万円', 'price:30-': '30万円〜',
   };
