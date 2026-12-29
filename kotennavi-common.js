@@ -1790,9 +1790,10 @@ KTN.QA = [
   { id: 'EXH-29', cat: 'exhibition-edit', aud: 'common', grp: '画像', q: '画像は何枚載せられますか？', a: 'メイン画像1枚(必須)と、サブ画像を最大9枚まで(＋ 追加項目)掲載できます。' },
   // H. LIAISON / LIAISON+
   { id: 'EXH-49', cat: 'exhibition-edit', aud: 'common', grp: '記事', q: '展覧会について、どんな記事を書けますか？', a: '会期の前から後まで、いつでも書けます。たとえば、会期前は制作や搬入の様子、会期中は展示の様子やお客様の声、会期のあとはお礼(THANK YOU)のメッセージなど。文章のほか、画像・動画も載せられます。展覧会のページのオーナーメニュー「記事管理」から作成すると、その展覧会のページに掲載されます。' },   /* 2026-12-29 */
-  { id: 'EXH-32', cat: 'exhibition-edit', aud: 'common', grp: 'LIAISON / LIAISON+', q: 'LIAISON とは何ですか？', a: '会場の展覧会と連動したオンライン作品展示サービス(無料)です。展覧会に設定すると、オンラインでも作品を見てもらえます。' },
-  { id: 'EXH-33', cat: 'exhibition-edit', aud: 'common', grp: 'LIAISON / LIAISON+', q: 'LIAISON+ とは何が違いますか？', a: '展示に加えてオンライン販売ができるサービスです(作品が売れたときにサービス利用料あり)。' },
-  { id: 'EXH-34', cat: 'exhibition-edit', aud: 'common', grp: 'LIAISON / LIAISON+', q: '展覧会登録時に LIAISON を設定できますか？', a: 'はい。登録画面の LIAISON ブロックで設定します。作品の登録・出品は作品管理から行います。サービス利用料・取引の流れは「LIAISON ガイド」をご参照ください。' },
+  { id: 'EXH-32', cat: 'exhibition-edit', aud: 'common', grp: 'LIAISON / LIAISON+', q: 'LIAISON とは何ですか？', a: '会場の展示と連動して、展覧会の作品をオンラインでも見てもらえるサービスです。費用はかかりません。会場に来られない方や、来場の前後にもう一度作品を見たい方にも、作品を届けられます。詳しくは、{{link:./kotennavi-p70.html|LIAISON・LIAISON+ とは}}をご覧ください。' },
+  { id: 'EXH-33', cat: 'exhibition-edit', aud: 'common', grp: 'LIAISON / LIAISON+', q: 'LIAISON+ とは何が違いますか？', a: 'LIAISON の展示に加えて、作品をオンラインで販売できます。会場での販売が優先で、会期のあとも、販売期間の終わりまで購入の申込を受け付けられます(アフターセール)。購入の申込・お支払い・発送の連絡は取引の画面で進み、代金は個展なびがお預かりしてお振り込みします。掲載・展示は無料で、作品が売れたときにサービス利用料がかかります。詳しくは、{{link:./kotennavi-p70-2.html|LIAISON+ 作品販売ガイド}}をご覧ください。' },
+  { id: 'EXH-34', cat: 'exhibition-edit', aud: 'common', grp: 'LIAISON / LIAISON+', q: 'LIAISON は、いつから使えますか？', a: '展覧会を登録したあと、展覧会のページのオーナーメニュー「展示設定・作品管理」から、作品を登録して展示できます。作品は会期のあいだ公開され、会期の前でも、プレビューで見え方を確かめられます。詳しくは、{{link:./kotennavi-p70-1.html|LIAISON 作品出品ガイド}}をご覧ください。' },
+  { id: 'EXH-51', cat: 'exhibition-edit', aud: 'common', grp: 'LIAISON / LIAISON+', q: 'LIAISON+ は、いつから使えますか？', a: 'LIAISON+ の利用申請をして、承認されると使えます(本人確認と、代金を受け取る口座の登録があります)。承認のあとは、展覧会ごとに「展示設定・作品管理」で LIAISON+ に切り替えられます。LIAISON で展示している展覧会も、あとから切り替えられます。詳しくは、{{link:./kotennavi-p70-2.html|LIAISON+ 作品販売ガイド}}をご覧ください。' },   /* 2026-12-30 */
   { id: 'EXH-35', cat: 'exhibition-edit', aud: 'gallery', grp: 'LIAISON / LIAISON+', q: 'ギャラリーが出品した作品は、ギャラリーページに公開されますか？', a: 'いいえ。ギャラリーの作品在庫は非公開で、展覧会に出品されたときに公開されます。' },
   // I. 編集・修正・クローン
   { id: 'EXH-36', cat: 'exhibition-edit', aud: 'common', grp: '編集・修正・クローン', q: '公開後に内容を修正できますか？', a: '編集できます。確認が済んだ展覧会の変更は、保存するとすぐに反映されます。ただし、開催期間・開催場所・出展クリエイターは、確認のあとは変えられません。変更が必要な場合は{{contact}}よりご連絡ください。' },
@@ -2098,6 +2099,8 @@ KTN.renderQA = function (target, opts) {
     s = s.split('{{minPrice}}').join((KTN.feeMinPrice ? KTN.feeMinPrice() : 1000).toLocaleString() + '円');   /* 作品の最低価格（同上） */
     var dl9 = KTN.txnDl ? KTN.txnDl() : {}; s = s.replace(/\{\{dl\.(\w+)\}\}/g, function (m, k) { return dl9[k] != null ? dl9[k] : m; });   /* 取引の期限の日数（P90-20 の「取引の期限」） */
     s = s.split('{{pushGuide}}').join('<a href="./kotennavi-p60-17.html#push" class="ktn-guide-link">設定方法</a>');
+    /* {{link:./kotennavi-pXX.html#id|名前}}＝サイトの中のページへのリンク（ガイドなど・2026-12-30）。サイトの外の URL は使わない */
+    s = s.replace(/\{\{link:(\.\/kotennavi-[a-z0-9-]+\.html(?:#[A-Za-z0-9_-]+)?)\|([^}]+)\}\}/g, function (m, href, txt) { return '<a href="' + href + '" class="ktn-guide-link">' + txt + ' →</a>'; });
     /* {{for:ロール…|文}}＝その文を、書いたロールのときだけ出す（data-roles＝ロールを切り替えたら _applyRoleVis が付け外し。描いた時点のロールでも hidden を決める・2026-12-29） */
     s = s.replace(/\{\{for:([a-z ]+)\|([^}]*)\}\}/g, function (m, roles, txt) { return '<span' + rolesAttr(roles) + '>' + txt + '</span>'; });
     /* {{perksGuide}}＝作品販売ガイドの「特典とクーポン」（P70-2・2026-10-22） */
