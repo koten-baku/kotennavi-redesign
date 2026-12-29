@@ -3870,7 +3870,7 @@ function p3OwnerMenuItems(curPage) {
     ? ddiP(curPage, 'p3-15', 'shop', 'LIAISON+ コンソール', "location.href='./kotennavi-p3-15.html'", 'ktn-ddi--lp') +
       ddiP(curPage, 'p3-17', 'sales', '販売代金管理', "location.href='./kotennavi-p3-17.html'", 'ktn-ddi--lp')
     : ddi('shop', 'LIAISON+ の利用を申請する', false, "location.href='./kotennavi-p11-4.html'", 'ktn-ddi--lp');
-  return ddiP(curPage, 'p3-11', 'edit', 'プロフィール編集', "location.href='./kotennavi-p3-11.html'") + ddSep() +
+  return ddiP(curPage, 'p3-11', 'edit', 'クリエイターページ編集', "location.href='./kotennavi-p3-11.html'") + ddSep() +
     ddiP(curPage, 'p3-18', 'grid', '展覧会を管理', "location.href='./kotennavi-p3-18.html'") +
     ddiP(curPage, 'p3-14', 'frame', 'ポートフォリオ管理', "location.href='./kotennavi-p3-14.html'") +
     ddiP(curPage, 'p3-19', 'file', '記事管理', "location.href='./kotennavi-p3-19.html'") +
@@ -3891,7 +3891,7 @@ function p4OwnerMenuItems(curPage) {
     ? ddiP(curPage, 'p4-15', 'shop', 'LIAISON+ コンソール', "location.href='./kotennavi-p4-15.html'", 'ktn-ddi--lp') +
       ddiP(curPage, 'p4-17', 'sales', '販売代金管理', "location.href='./kotennavi-p4-17.html'", 'ktn-ddi--lp')
     : ddi('shop', 'LIAISON+ の利用を申請する', false, "location.href='./kotennavi-p11-4.html'", 'ktn-ddi--lp');
-  return ddiP(curPage, 'p4-11', 'edit', 'ギャラリー情報編集', "location.href='./kotennavi-p4-11.html'") + ddSep() +
+  return ddiP(curPage, 'p4-11', 'edit', 'ギャラリーページ編集', "location.href='./kotennavi-p4-11.html'") + ddSep() +
     ddiP(curPage, 'p4-18', 'grid', '展覧会を管理', "location.href='./kotennavi-p4-18.html'") +
     ddiP(curPage, 'p4-14', 'frame', 'インベントリー管理', "location.href='./kotennavi-p4-14.html'") +
     ddiP(curPage, 'p4-19', 'file', '記事管理', "location.href='./kotennavi-p4-19.html'") +
