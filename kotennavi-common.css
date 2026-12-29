@@ -8082,6 +8082,8 @@ body.ktn-offline-page{background:var(--paper)}
 @container (min-width:400px){.ktn-card-grid--works > *{--cols:2}}
 @container (min-width:640px){.ktn-card-grid--works > *{--cols:3}}
 @container (min-width:880px){.ktn-card-grid--works.ktn-card-grid--wide > *{--cols:4}}
+/* ページの下のおすすめ（.ktn-sub-rec）は、作品も全幅で4列（2026-12-29 ユーザー指示） */
+@container (min-width:880px){.ktn-sub-rec .ktn-card-grid--works > *{--cols:4}}
 /* P10 の作品の棚（4件描く）は、3列のときだけ4件目を隠す＝半端な1件を残さない */
 @container (min-width:640px){.p10-shelf .ktn-card-grid--works:not(.ktn-card-grid--wide):has(> :nth-child(4):last-child) > :nth-child(4){display:none}}
 /* 画像の比率 */
