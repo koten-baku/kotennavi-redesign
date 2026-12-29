@@ -7999,9 +7999,8 @@ body.ktn-offline-page{background:var(--paper)}
 .ktn-card-grid > * > :is(.ec,.aw,.mc,.cc,.gc,.uc){flex:1}
 .ktn-card-grid :is(.ec,.aw){display:flex;flex-direction:column}
 .ktn-card-grid .aw__foot{margin-top:auto}
-/* 展覧会カード：タイトルはいつも2行分・会場は1行＝LIAISON の帯がないカードどうしは、興味あり！の行（.ec__foot）がそろう。LIAISON／LIAISON+ の帯（.ec__liaison-strip）があるカードは、その分だけ下に伸びる（行の高さはそろえない・2026-12-29 ユーザー指示） */
+/* 展覧会カード：タイトルと会場は1行（はみ出しは「…」・タイトルの1行はカード共通の決まり＝下の「展覧会カードのタイトルは1行」）＝LIAISON の帯がないカードどうしは、興味あり！の行（.ec__foot）がそろう。LIAISON／LIAISON+ の帯（.ec__liaison-strip）があるカードは、その分だけ下に伸びる（行の高さはそろえない・2026-12-29 ユーザー指示） */
 .ktn-card-grid:has(.ec){align-items:flex-start}
-.ktn-card-grid .ec__title{min-height:3em}
 .ktn-card-grid .ec__venue{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @container (min-width:600px){.ktn-card-grid > *{--cols:3}}
 @container (min-width:880px){.ktn-card-grid > *{--cols:4}}
@@ -8013,6 +8012,8 @@ body.ktn-offline-page{background:var(--paper)}
 @container (min-width:880px){.ktn-sub-rec .ktn-card-grid--works > *{--cols:4}}
 /* P10 の作品の棚（4件描く）は、3列のときだけ4件目を隠す＝半端な1件を残さない */
 @container (min-width:640px){.p10-shelf .ktn-card-grid--works:not(.ktn-card-grid--wide):has(> :nth-child(4):last-child) > :nth-child(4){display:none}}
+/* 展覧会カードのタイトルは1行（長いときは「…」・2026-12-29 ユーザー指示）。横長・小さなカードは対象外 */
+.ec:not(.ec--h):not(.ec--mini) .ec__title{-webkit-line-clamp:1;line-clamp:1}
 /* 画像の比率 */
 .ec:not(.ec--h):not(.ec--mini) > .ec__poster{aspect-ratio:3/4}
 .ec:not(.ec--h):not(.ec--mini) > .ec__poster > img,
