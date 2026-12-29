@@ -184,7 +184,7 @@ function buildP25cCard(w, liaisonType) {
     +priceHtml+'</a>';
 }
 
-/* グリッド展覧会カード（.masonry-item .ec） — cards_exhibition.html マソンリー完全準拠 */
+/* グリッド展覧会カード（.ktn-card-grid__item .ec） — cards_exhibition.html マソンリー完全準拠 */
 /* 会期文字列は 'MM.DD'（＝当年）と 'YYYY.MM.DD'（終了済みなど別年）の2形を受ける。
    年つきは検索で過去の展覧会も扱えるようにしたときに追加した（追174-45）。年と月日を分けて返す */
 function ecYmd(v) {
@@ -238,9 +238,9 @@ function buildGridEcCard(e) {
     + '<span class="tip">興味あり！に追加する</span></button>';
 
   var dS = ecYmd(e.s), dE = ecYmd(e.e);
-  return '<div class="masonry-item"><a href="kotennavi-p2.html" class="ec">'
+  return '<div class="ktn-card-grid__item"><a href="kotennavi-p2.html" class="ec">'
     + '<div class="ec__poster" style="background:' + e.bg + '">'
-    + '<div class="ec__poster-noimg' + (e.light ? ' ec__poster-noimg--light' : '') + '" style="min-height:' + (e.imgH || 190) + 'px"></div>'
+    + '<div class="ec__poster-noimg' + (e.light ? ' ec__poster-noimg--light' : '') + '"></div>'
     + '<div class="ec__poster-overlay">'
     + '<div class="ec__poster-dates"><span class="year">' + dS.y + '.</span><strong>' + dS.md + '</strong>' + ecDow(e.s) + '<span class="sep">—</span><strong>' + dE.md + '</strong>' + ecDow(e.e) + '</div>'
     + metaHtml
@@ -2430,7 +2430,7 @@ function _p6Init(opts) {
     var el = document.getElementById('relGrid');
     if (!el) return;
     el.innerHTML = RELATED.map(function(w) {
-      return '<div class="masonry-item"><a href="' + opts.relLink + '?id=' + w.id + '" class="rel-card">' +
+      return '<div class="ktn-card-grid__item"><a href="' + opts.relLink + '?id=' + w.id + '" class="rel-card">' +
         '<div class="rel-card-img">' +
         '<div class="rel-card-bg" style="background:' + w.bg + '">' + w.title + '</div>' +
         (w.status === 'sold' ? '<div class="rel-card-sold-ribbon">SOLD</div>' : '') +
@@ -2714,9 +2714,9 @@ function _p6Init(opts) {
     var el = document.getElementById('p6RecGrid');
     if (!el) return;
     el.innerHTML = P6_REC.map(function(w) {
-      return '<div class="masonry-item">' +
+      return '<div class="ktn-card-grid__item">' +
         '<a class="aw aw--portfolio" href="#">' +
-        '<div class="aw__img"><div class="aw__img-ph" style="background:' + w.bg + ';min-height:180px"></div></div>' +
+        '<div class="aw__img"><div class="aw__img-ph" style="background:' + w.bg + '"></div></div>' +
         '<div class="aw__body">' +
         '<div class="aw__badge-row"><span class="cb cb-content cb-artwork">artwork</span></div>' +
         '<div class="aw__title-row"><div class="aw__title">' + w.title + '</div></div>' +
@@ -2865,7 +2865,7 @@ KTN.pages['p6'] = function() {
         grid.innerHTML = MORE_BY.map(function(w) {
           return '<a class="aw" href="' + w.href + '" data-liaison="normal" data-status="nsale">' +
             '<div class="aw__img">' +
-              '<div class="aw__img-ph" style="background:' + w.bg + ';aspect-ratio:1/1">' +
+              '<div class="aw__img-ph" style="background:' + w.bg + '">' +
                 '<div class="aw__img-ph-text">\u300a' + w.title + '\u300b</div>' +
               '</div>' +
             '</div>' +
@@ -4821,7 +4821,7 @@ KTN.pages['p3'] = function () {
 
     } else if (!hasLiaison) {
       // パターン1: 通常グリッド表示（p25c）
-      worksGrid.className = 'p2-5-grid';
+      worksGrid.className = 'p2-5-grid ktn-card-grid ktn-card-grid--works';
       var sorted = d.works.slice().sort(function(a,b){ return (b.isLiaison?1:0)-(a.isLiaison?1:0); });
       worksGrid.innerHTML = sorted.slice(0, 4).map(function(w){
         return buildP25cCard(w, null);
@@ -6791,7 +6791,7 @@ KTN.pages['p5-3'] = function () {
     function applyLiaisonFilter() {
         var active = document.querySelector('#p53Row2Aw .p5-filter-btn.is-active');
         var val = active ? active.dataset.liaison : 'all';
-        document.querySelectorAll('#p53AwBox .masonry-item').forEach(function (item) {
+        document.querySelectorAll('#p53AwBox .ktn-card-grid__item').forEach(function (item) {
             var isPortfolio = !!item.querySelector('.aw--portfolio');
             var show = val === 'all'
                 || (val === 'portfolio' && isPortfolio)
@@ -6896,7 +6896,7 @@ KTN.pages['p5-3'] = function () {
         btn.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
-            var item = btn.closest('.masonry-item');
+            var item = btn.closest('.ktn-card-grid__item');
             if (item) item.style.display = 'none';
         });
     });
@@ -18064,7 +18064,7 @@ KTN.axis = (function () {
         + '</div>';
     }).join('');
   }
-  function grid(list) { return '<div class="p10-shelf-grid">' + list.map(buildGridEcCard).join('') + '</div>'; }
+  function grid(list) { return '<div class="p10-shelf-grid ktn-card-grid">' + list.map(buildGridEcCard).join('') + '</div>'; }
 
   /* ── 注目枠の選定＝固定枠＋ローテーション枠 ──
      完全ランダムにしない理由は2つ。①掲載が集中する主要エリアには常に入口を置きたい
@@ -20511,11 +20511,9 @@ KTN.pages['p10-1'] = function () {
     var lbHtml = w.liaison
       ? '<div class="aw__lb"><span class="lb-dot ' + (isPlus ? 'li-plus' : 'li') + '">' + (isPlus ? 'LIAISON+' : 'LIAISON') + '</span></div>'
       : '';
-    /* プレースホルダーの高さに軽い変化をつける（実画像なら自然なアスペクト比で可変になる箇所・
-       min-heightは見た目の変化用の仮値）。 */
-    var minH = [190, 220, 200][w.id % 3];
+    /* 画像は 1:1 に切り抜く（.ktn-card-grid と共通の画像の比率・2026-12-29）＝高さを1枚ずつ変えない */
     var imgHtml = '<div class="aw__img">' + lbHtml
-      + '<div class="aw__img-ph" style="background:' + w.bg + ';min-height:' + minH + 'px"><div class="aw__img-ph-text">' + esc(w.title || '') + '</div></div>'
+      + '<div class="aw__img-ph" style="background:' + w.bg + '"><div class="aw__img-ph-text">' + esc(w.title || '') + '</div></div>'
       + '</div>';
     var badgeRow = '<div class="aw__badge-row">' + KTN.newBadge(w) + '<span class="cb cb-content cb-artwork">artwork</span>' + (WORK_STATUS_BADGE[w.status] || '') + '</div>';
     var titleHtml = '<div class="aw__title-row"><div class="aw__title">《' + esc(w.title || '') + '》</div></div>';

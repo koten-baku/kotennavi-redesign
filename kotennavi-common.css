@@ -4716,7 +4716,6 @@ top:calc(var(--dh,32px) + var(--hh,50px));
 
 /* カードグリッド（PC:4列 / SP:横スクロール） */
 
-.ktn-sub-rec .masonry{columns:4 200px;column-gap:14px}
 
 /* ミニカード 1件 */
 .p2-sub-near-item {
@@ -4780,7 +4779,6 @@ margin: 0 auto;
 }
 
 @media(max-width:540px){
-  .ktn-sub-rec .masonry{columns:2;column-gap:10px}
 }
 
 /* p2-1-wrap 内のレイアウト幅修正 */
@@ -5136,9 +5134,7 @@ margin: 0 auto;
 
 /* .p2-5-works__count → .ktn-count に統合（重複定義削除・ダーク版のみ残置） */
 
-.p2-5-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-@media (max-width: 860px) { .p2-5-grid { grid-template-columns: repeat(2,1fr); gap: 12px; } }
-@media (max-width: 560px) { .p2-5-grid { grid-template-columns: 1fr; gap: 10px; } }
+/* .p2-5-grid の並べ方は .ktn-card-grid--works（2026-12-29） */
 
 /* ── 展示作品カード p25c ── */
 .p25c {
@@ -5338,9 +5334,7 @@ margin: 0 auto;
 .p2-side-link[data-liaison-tag="ended"] .p2-side-link__tag{background:rgba(0,0,0,.07);color:var(--muted)}
 .p2-side-link[data-liaison-tag="preview"] .p2-side-link__tag{background:var(--ink);color:#c8a96e}
 
-/* ─── 修正3: masonry ─── */
-.masonry { columns: 4 260px; column-gap: 16px; }
-.masonry-item { break-inside: avoid; margin-bottom: 16px; }
+/* ─── カードを並べる入れ物は .ktn-card-grid（下の「カードの共通の入れ物」）。マソンリー（.masonry）は 2026-12-29 にやめた ─── */
 
 /* ─── p25-venue-note ─── */
 .p25-venue-note{display:flex;gap:10px;align-items:flex-start;background:rgba(0,93,167,.04);border:1px solid rgba(0,93,167,.15);border-radius:6px;padding:14px 16px;margin-top:20px}
@@ -6941,8 +6935,7 @@ body.p3-page .p3-head__bio-profile-link{color:var(--page-accent)}
 .p3-sec-label::after{/* → 廃止 */}
 
 /* C. 展覧会グリッド（3列） */
-.p3-exhibitions-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
-.p3-exh-item{display:flex;flex-direction:column;width:calc(33.333% - 11px);flex-shrink:0}
+/* 並べ方は .ktn-card-grid（2026-12-29） */
 .p3-exh-item__label{margin-bottom:6px}
 .p3-exh-item .ec{flex:1}
 
@@ -6953,9 +6946,7 @@ body.p3-page .p3-head__bio-profile-link{color:var(--page-accent)}
 .p3-archive-link__arr{font-weight:600;flex-shrink:0}
 
 /* D. 作品マソンリー */
-.p3-works-masonry{columns:4;column-gap:16px}
-.p3-works-masonry .aw{break-inside:avoid;margin-bottom:16px;display:block}
-.p6-col-main .p3-works-masonry{columns:3}
+/* 並べ方は .ktn-card-grid--works（2026-12-29） */
 
 /* D-2. 作品 LIAISONバンド */
 .p3-works-liaison-band{border:1px solid rgba(0,93,167,.2);background:rgba(0,93,167,.03);border-radius:6px;overflow:hidden;margin-bottom:12px}
@@ -7108,11 +7099,7 @@ a.p3-works-liaison-band__title:hover{text-decoration:underline;text-underline-of
 /* CTAウォッチボタン：1カラム時はピル型・テキストあり */
   .p3-side-cta .p3-action-watch-btn{width:100%;max-width:300px;padding:13px 20px;font-size:.75rem}
   .p3-side-cta .p3-action-watch-btn svg{width:17px;height:17px}
-  /* 展覧会 3列 → 2列 */
-  .p3-exh-item{width:calc(50% - 8px)}
 
-/* 作品マソンリー 4列 → 3列 */
-  .p3-works-masonry{columns:3}
   /* おすすめ 4列 → 2列 */
 
 }
@@ -7143,10 +7130,6 @@ a.p3-works-liaison-band__title:hover{text-decoration:underline;text-underline-of
   /* メイン余白をさらに縮小 */
   .p3-main{padding:12px 12px 32px}
   /* 展覧会 → 1列 */
-  .p3-exh-item{width:100%}
-  /* 作品グリッド → 2列 / マソンリー → 2列 */
-  
-  .p3-works-masonry{columns:2}
   /* おすすめ → 共通の ktn-sub-rec .masonry で管理（下記 @media(540px) を参照） */
 
 /* flush後のデスクトップ28pxインセットをモバイルで0に戻し、wrapのガター(16px)に委ねる */
@@ -7277,14 +7260,12 @@ a.p3-works-liaison-band__title:hover{text-decoration:underline;text-underline-of
 .p3-3-filter__select--sort{margin-left:auto}
 /* .p3-3-filter__count → .ktn-count--result に統合（canonical） */
 
-.p3-3-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:0}
-.p3-3-grid .aw{width:calc(33.333% - 11px)}
+/* 並べ方は .ktn-card-grid--works（2026-12-29） */
 .p3-3-grid .aw[hidden]{display:none}
 
 .p3-3-empty{display:none}
 .p3-3-empty.is-visible{display:block}
 
-@media(max-width:600px){.p3-3-grid .aw{width:calc(50% - 8px)}}
 
 /* ── コレクション済みアイコン（バッジ行内・作品ステータス） ── */
 .aw__collected-icon {
@@ -7346,8 +7327,7 @@ body.p4-page .p3-tabnav__item.is-active{color:var(--page-accent);border-bottom-c
 .p4-sec-label::after{/* → 廃止 */}
 
 /* ── C. 展覧会グリッド（3列） ── */
-.p4-exhibitions-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
-.p4-exh-item{display:flex;flex-direction:column;width:calc(33.333% - 11px);flex-shrink:0}
+/* 並べ方は .ktn-card-grid（2026-12-29） */
 .p4-exh-item__label{margin-bottom:6px}
 .p4-exh-item .ec{flex:1}
 
@@ -7690,8 +7670,7 @@ body.p5-other .p5-owner-only{display:none!important}
 /* ── G. おすすめ展覧会 ── */
 .p5-recommended{background:var(--warm,#fafaf8);padding:40px 0}
 .p5-recommended__inner{max-width:var(--w-entity);margin:0 auto;padding:0 20px}
-.p5-rec-grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
-.p5-rec-grid .ec{width:calc(25% - 12px)}
+.p5-rec-grid{margin-top:16px}   /* 並べ方は .ktn-card-grid（2026-12-29） */
 
 /* ── レスポンシブ ── */
 @media(max-width:860px){
@@ -7700,13 +7679,10 @@ body.p5-other .p5-owner-only{display:none!important}
   .p5-side{width:100%;position:static;order:2;display:flex;flex-direction:column;gap:12px}
   .p5-main{order:1;max-width:680px;margin-left:auto;margin-right:auto;width:100%;padding-left:0;padding-right:0}
 
-.p5-rec-grid .ec{width:calc(33.333% - 11px)}
 }
 @media(max-width:540px){
   .p5-cal-dot{width:4px;height:4px}
   .p5-exh-card__row2{flex-direction:column;gap:2px;align-items:flex-start}
-  
-  .p5-rec-grid .ec{width:calc(50% - 8px)}
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -7802,8 +7778,6 @@ body.p5-1-page .ktn-content{max-width:800px}
 .p5-sort:focus{border-color:var(--page-accent,#b8608c)}
 /* p5-3 artwork masonry */
 body.p5-3-page .p5-3-pane[data-pane="artwork"]{display:block}
-body.p5-3-page .p5-3-pane .masonry{columns:3 200px;column-gap:14px}
-@media(max-width:540px){body.p5-3-page .p5-3-pane .masonry{columns:1}}
 @media(max-width:540px){
   body.p5-3-page .ec--h .ec__poster{width:68px;grid-template-columns:1fr}
   
@@ -8084,6 +8058,39 @@ body.ktn-offline-page{background:var(--paper)}
    line-clamp 済み要素（.ec/.ac/.rc/.nc/.mc/.lc タイトル等）は overflow:hidden で既に安全だが、連続文字列を
    行内に収めて2行を使い切れるよう anywhere を併せて付与。 */
 .ec__title,.nc__title,.mc__title,.lc__title,.cc__name,.gc__name,.uc__name,.p2-ec__name,.p2-side-ec__name,.p2-title-band__title,.p2-title-band__title--sub,.p3-head__name,.p4-head__name,.p5-head__name,.p1-hero__title,.p6-hero__title,.p2-12-work-card__title,.p6-hero__caption,.p2-poster-caption,.p3-prof-media-caption,.p4-prof-media-caption,.p4-gallery__modal-caption,.p3-gallery__modal-caption,.p6-hero__specs dt,.p6-hero__specs dd{overflow-wrap:anywhere}
+
+/* ════════════════════════════════════════════════════════════════
+   カードの共通の入れ物 .ktn-card-grid と、カードの画像の比率（2026-12-29・handoff 追174-611）
+   ・マソンリー（高さの違うカードを詰める）をやめ、左から右へ行ごとに並べる。行の中のカードは同じ高さ
+   ・列の数は、画面ではなく入れ物の幅で決める（container query）＝右カラムのあるページでも全幅でも同じ決まり
+     標準（展覧会・人物）：880px 以上 4列／600px 以上 3列／それより狭いと 2列
+     --works（作品）：640px 以上 3列／400px 以上 2列／それより狭いと 1列（狭い所では作品＝大きな1列・展覧会＝2列で種類を見分ける・2026-09-03）
+     --wide：作品で 880px 以上 4列（作品の検索の結果・追174-199）
+   ・中の要素は、カードそのもの（.aw など）でも、包み（.ktn-card-grid__item）でもよい
+   ・画像は種類ごとに比率を固定して切り抜く（object-fit:cover）：展覧会 3:4・作品 1:1・記事とレビュー 16:9（.mc は元から）
+     対象外＝横長のカード（.ec--h・.aw--h）・小さなカード（--mini）・ヒーロー・P1 と P10 の Opening
+   ════════════════════════════════════════════════════════════════ */
+.ktn-card-grid{--g:clamp(10px,2.5vw,16px);container-type:inline-size;display:flex;flex-wrap:wrap;gap:var(--g);align-items:stretch}
+.ktn-card-grid > *{--cols:2;width:calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols));flex:none;min-width:0;display:flex;flex-direction:column}
+.ktn-card-grid > [hidden]{display:none}
+.ktn-card-grid > * > :is(.ec,.aw,.p25c,.mc,.cc,.gc,.uc,.rel-card){flex:1}
+.ktn-card-grid :is(.ec,.aw){display:flex;flex-direction:column}
+.ktn-card-grid :is(.ec__foot,.aw__foot){margin-top:auto}
+@container (min-width:600px){.ktn-card-grid > *{--cols:3}}
+@container (min-width:880px){.ktn-card-grid > *{--cols:4}}
+.ktn-card-grid--works > *{--cols:1}
+@container (min-width:400px){.ktn-card-grid--works > *{--cols:2}}
+@container (min-width:640px){.ktn-card-grid--works > *{--cols:3}}
+@container (min-width:880px){.ktn-card-grid--works.ktn-card-grid--wide > *{--cols:4}}
+/* P10 の作品の棚（4件描く）は、3列のときだけ4件目を隠す＝半端な1件を残さない */
+@container (min-width:640px){.p10-shelf .ktn-card-grid--works:not(.ktn-card-grid--wide):has(> :nth-child(4):last-child) > :nth-child(4){display:none}}
+/* 画像の比率 */
+.ec:not(.ec--h):not(.ec--mini) > .ec__poster{aspect-ratio:3/4}
+.ec:not(.ec--h):not(.ec--mini) > .ec__poster > img,
+.ec:not(.ec--h):not(.ec--mini) > .ec__poster > .ec__poster-noimg{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+.aw:not(.aw--h):not(.aw--mini) > .aw__img{aspect-ratio:1/1}
+.aw:not(.aw--h):not(.aw--mini) > .aw__img > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aw:not(.aw--h):not(.aw--mini) > .aw__img > .aw__img-ph{position:absolute;inset:0;height:100%;min-height:0}
 
 /* 共通ガイドリンク（補足の参照リンク・色はブランド青 --accent #005da7 ＝ロゴ kotennavi-logo3.svg と同色）。サイズは文脈継承。末尾「 →」はテキストで付与 */
 .ktn-guide-link{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
@@ -12552,13 +12559,7 @@ body.ktn-gated .p10-content{display:none}
 .p6015-discover__en{font-family:var(--font-en-label);font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 .p6015-discover__ttl{font-family:var(--fs);font-size:1.25rem;font-weight:700;letter-spacing:-.005em;line-height:1.5;color:var(--ink);margin:0 0 10px}
 .p6015-discover__desc{font-family:var(--fs);font-size:var(--rt-size);line-height:var(--rt-lh);letter-spacing:var(--rt-ls);color:var(--ink);margin:0 0 22px;max-width:720px}
-/* カードは buildGridEcCard（`.masonry-item`）をそのまま使うが、ここは段組みでなく3枚横並びの1行 */
-.p6015-picks{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
-.p6015-picks .masonry-item{flex:1 1 240px;min-width:0;margin-bottom:0}
-@media (max-width:540px){
-  .p6015-picks{gap:12px}
-  .p6015-picks .masonry-item{flex:1 1 100%}
-}
+/* カードは buildGridEcCard を .ktn-card-grid に並べる（2026-12-29） */
 
 /* クイックチップ行 */
 .p10-quick-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px}
@@ -12675,54 +12676,14 @@ a.p10-preset{text-decoration:none}
 .p10-content{padding-top:26px}
 .p10-shelf{margin-bottom:38px}
 .p10-shelf__desc{font-size:.78rem;color:var(--muted);font-family:var(--fn);margin:5px 0 0}
-/* マソンリー（cards_exhibition.html 標準準拠・.masonry と同じ columns 方式） */
-.p10-shelf-grid{columns:4 220px;column-gap:16px;margin-top:16px}
-/* ── 並び順を持つ結果グリッドは masonry にしない（2026-09-22 ユーザー指摘）──
-   CSS の columns（マソンリー）は先頭から**1列目を上から下まで埋めてから2列目へ**流すため、
-   並べ替え（人気順・新着順・会期終了が近い順…）の結果を「左から順」に読めない
-   （2位が1位の右隣ではなく下に来る）。**並び順そのものに意味がある結果一覧**
-   （#p10ResultGrid・#p1041Grid・#p1043Grid・#p1044Grid・#p1045Grid）だけ、
-   `display:grid` に切り替えて左→右・上→下のDOM順で敷く。カードの高さが不揃いでも
-   （マソンリーのような）段の詰め直しはせず、行ごとに自然な高さで進む＝この方が
-   「並び順の意図」を裏切らない。列数は columns:N Wpx の見た目を再現するため
-   auto-fill/minmax で近似する（デスクトップ4列相当・モバイル2列相当）。
-   **並び順を持たない棚（Picks・注目のエリア等）は対象外**＝そちらは masonry のまま。 */
-.p10-shelf-grid--ordered{
-  columns:unset;
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:16px;
-}
-/* ── 左カラムの棚は「3件」で組む（2026-09-03・旧「4件描画して3列の帯だけ4件目を隠す」方式を置換）──
-   3列の帯＝1行3件。2列の帯＝先頭カードを全幅リードにした非対称組み（1件＋2件）。
-   .p10-shelf-grid は CSS multi-column なので、先頭の .masonry-item に column-span:all を当てると
-   そこで段が切れ、残り2件が下段の2列へ流れる＝どの幅でも半端な1件が余らない。
-   2列並びが延々と続く単調さを避け、雑誌のリード写真のようなリズムを作るのが狙い（特にスマホ幅）。
-   列数を columns:N 220px の自動決定に任せると幅によって3列/2列が入れ替わるため、左カラムの棚は列数を明示する。
-   3列にするのはカード幅が220pxを割らない帯だけ＝右カラムがある幅（≥1060px：主カラム692px〜）と、
-   右カラムが消えて本文が全幅になる帯（732〜860px）。
-   ちょうど3件の棚だけを対象にするため :has(> :nth-child(3):last-child) で限定する
-   ＝検索結果（#p10ResultGrid）やゼロ状態の多件数グリッドを巻き込まない。
-   リード下の余白は .masonry-item の margin-bottom:16px がそのまま効くので追加指定は不要。 */
-.p10-layout__main .p10-shelf-grid{columns:2}
-.p10-layout__main .p10-shelf-grid:has(> :nth-child(3):last-child) > :first-child{column-span:all}
-@media(min-width:1060px){
-  .p10-layout__main .p10-shelf-grid{columns:3}
-  .p10-layout__main .p10-shelf-grid:has(> :nth-child(3):last-child) > :first-child{column-span:none}
-}
-@media(min-width:732px) and (max-width:860px){
-  .p10-layout__main .p10-shelf-grid{columns:3}
-  .p10-layout__main .p10-shelf-grid:has(> :nth-child(3):last-child) > :first-child{column-span:none}
-}
+/* 棚の並べ方は .ktn-card-grid（2026-12-29 にマソンリーをやめた。下の --ordered・左カラムの段組みの工夫も同じ日にやめた） */
+.p10-shelf-grid{margin-top:16px}
 /* 作品の棚（P10-5）は .p2-5-grid＝3列(≥861px)/2列(561〜860px)/1列(≤560px)。
    2列・1列の帯は4件でも割り切れるので、3列になる帯でだけ4件目を隠す。
    ※スマホ(≤560px)を2列にする案は撤回（2026-09-03）。展覧会の棚が同じ幅で2列のため、
      作品も2列にするとカードが同サイズになり「展覧会か作品か」がひと目で区別できなくなる。
      狭幅では作品＝1列の大きいカード／展覧会＝2列の小さいカードという幅の差を種別のサインとして残す。
    P10-1は2026-09-26（追174-198）に.p101-work-gridへ移行済み（下記）。 */
-@media(min-width:861px){
-  .p10-shelf .p2-5-grid:has(> :nth-child(4):last-child) > :nth-child(4){display:none}
-}
 /* .p2-5-grid 自体は margin-top を持たないため、.p10-shelf 内で使うと直前の .p10-shelf__desc に
    くっついて見える（きょうだいの .p10-shelf-grid / .p10-person-grid / .p10-side-list はいずれも
    margin-top:14〜16px を持つのに、これだけ抜けていた・2026-09-23 ユーザー指摘）。値をそろえる。 */
@@ -12732,12 +12693,7 @@ a.p10-preset{text-decoration:none}
    flex-wrap+align-items:flex-startで各カードが自分の高さのまま並ぶ（マソンリー再配置ではなく
    通常の行優先の並び）。列数のブレークポイントは.p2-5-gridと同じ3/2/1列を維持（展覧会カードと
    列数を揃えない、というP10-1固有の意図＝上のコメント参照）。 */
-.p101-work-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:16px}
-.p101-work-grid .aw{width:calc(33.333% - 11px)}
-/* 検索結果（#p101ResultGrid）は4列＝棚（3件・3列）より一段深い面（追174-199）。狭幅は下のメディアクエリで2/1列 */
-.p101-work-grid--4 .aw{width:calc(25% - 12px)}
-@media(max-width:860px){.p101-work-grid{gap:12px}.p101-work-grid .aw{width:calc(50% - 6px)}}
-@media(max-width:560px){.p101-work-grid{gap:10px}.p101-work-grid .aw{width:100%}}
+.p101-work-grid{margin-top:16px}   /* 並べ方は .ktn-card-grid--works。検索結果（#p101ResultGrid）は --wide で広い所4列＝棚より一段深い面（追174-199）・2026-12-29 */
 .p10-nearby-grid{display:flex;flex-wrap:wrap;column-gap:28px;margin-top:8px}
 .p10-nearby-grid .p2-side-ec{width:calc(33.333% - 19px)}
 /* ── 右カラム（クロスジャンル＋ランキング）── 常設の「回遊ツール」ウィジェットのため
@@ -13020,8 +12976,6 @@ a.p10-preset{text-decoration:none}
   .p10-person-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:540px){
-  .p10-shelf-grid{columns:2 140px;column-gap:12px}
-  .p10-shelf-grid--ordered{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
   .p10-nearby-grid .p2-side-ec{width:100%}
   .p10-person-grid{grid-template-columns:repeat(2,1fr)}
   .p10-rank-tab{font-size:.72rem;padding:6px 10px}
@@ -13538,14 +13492,14 @@ a.p10-preset{text-decoration:none}
 .p1-personal{padding-bottom:0}
 .p1-shelf{margin-bottom:38px}
 .p1-shelf__desc{font-size:.78rem;color:var(--muted);font-family:var(--fn);margin:5px 0 0}
-.p1-shelf-grid{columns:4 220px;column-gap:16px;margin-top:16px}
+.p1-shelf-grid{margin-top:16px}   /* 並べ方は .ktn-card-grid（2026-12-29） */
 .p1-remind-grid{display:flex;flex-wrap:wrap;column-gap:28px;margin-top:8px}
 .p1-remind-grid .p2-side-ec{width:calc(33.333% - 19px)}
 .p1-genres{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .p1-genre{font-family:var(--fn);font-size:.76rem;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px 14px;cursor:pointer;transition:border-color .15s,background .15s,color .15s;line-height:1.3;white-space:nowrap}
 .p1-genre:hover{border-color:rgba(0,0,0,.32)}
 .p1-genre.is-on{background:var(--page-accent,#005da7);border-color:var(--page-accent,#005da7);color:#fff;font-weight:600}
-.p1-feed-grid{columns:4 220px;column-gap:16px;margin-top:18px}
+.p1-feed-grid{margin-top:18px}
 .p1-feed .ktn-more-link{margin-top:26px}
 /* ── G. LIAISON ブランド帯（ダークスレート・P10のカード棚と役割分離） ── */
 .p1-liaison{background:#2e3a4a;color:#fff}
@@ -13593,7 +13547,6 @@ a.p10-preset{text-decoration:none}
   .p1-hero__dots{margin-top:12px;gap:7px}
   .p1-hero__dot{border-color:#fff}
   .p1-hero__dot.is-on{background:#fff}
-  .p1-shelf-grid,.p1-feed-grid{columns:2 140px;column-gap:12px}
   .p1-remind-grid .p2-side-ec{width:100%}
   .p1-search-box__go{padding:12px 14px}
   .p1-intro__points{flex-direction:column}
