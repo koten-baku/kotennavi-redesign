@@ -681,7 +681,7 @@
                 </div>
                 <p class="p211-admin-link-panel__cur" id="p211VenuePageCur">設定中：<strong id="p211VenuePageCurName">YUGEN Gallery</strong> <a class="ktn-guide-link" id="p211VenuePageCurLink" href="kotennavi-p4.html?g=yugen" target="_blank" rel="noopener">ギャラリーページを確認 ↗</a></p>
               </div>
-              <p class="p211-help" style="margin:0">候補から選んだ会場は入力不要です。新しい会場や、住所などが変わったときだけご記入ください。管理者による展覧会の確認時に、ギャラリーページへ反映されます。</p>
+              <p class="p211-help" style="margin:0">候補から選んだ会場は入力不要です。ただし、住所など会場の情報が変わっているときは、変わった情報をご記入ください。新しい会場は、すべてご記入ください。ご記入いただいた内容は、事務局が展覧会を確認するときに、ギャラリーページに反映します。</p>
               <div class="p211-field" id="p211VenueKanaField">
                 <label class="p211-label">場所名読み(カナ)<span class="ktn-req" id="p211VenueKanaReq" hidden>必須</span></label>
                 <input maxlength="120" data-count class="p211-input" type="text" value="ユウゲンギャラリー" placeholder="全角カタカナ">
@@ -918,7 +918,7 @@
                   </div>
                   <button class="ktn-op-btn ktn-op-btn--sm" type="button" onclick="addArtist()">追加</button>
                 </div>
-                <p class="p211-help">過去の展覧会のクリエイターは候補から選べます。新しいクリエイターは、リストの「詳細」からプロフィールをご記入ください(管理者が確認のときにクリエイターページを作ります)。</p>
+                <p class="p211-help">過去の展覧会のクリエイターは候補から選べます。候補から選んだクリエイターは入力不要です。ただし、プロフィールなどが変わっているときは、リストの「詳細」に変わった情報をご記入ください。新しいクリエイターは、リストの「詳細」からプロフィールをご記入ください(クリエイターページは、事務局が確認するときに作成します)。</p>
               </div>
             </div>
           </div>
@@ -1683,10 +1683,10 @@ function initP211Combo(cfg) {
     /* cfg.newMsg あり＝新規テキスト入力不可のコンボ（管理者のページリンク設定）。候補外は案内文のみ表示 */
     if (typed && !exact) {
       html += '<div class="p211-combo__new">' + (cfg.newMsg
-        || '「<strong>' + escHtml(typed) + '</strong>」は候補にありません。このまま新しい' + cfg.newKind + 'として' + cfg.newVerb + 'できます(' + cfg.newKind + 'のページは、事務局が確認するときに作られます)。') + '</div>';
+        || '「<strong>' + escHtml(typed) + '</strong>」は候補にありません。このまま新しい' + cfg.newKind + 'として' + cfg.newVerb + 'できます(' + cfg.newKind + 'のページは、事務局が確認するときに作成します)。') + '</div>';
     } else if (!rows.length) {
       html = '<div class="p211-combo__new">' + (cfg.newMsg
-        || '候補がありません。入力した名前のまま、新しい' + cfg.newKind + 'として' + cfg.newVerb + 'できます(' + cfg.newKind + 'のページは、事務局が確認するときに作られます)。') + '</div>';
+        || '候補がありません。入力した名前のまま、新しい' + cfg.newKind + 'として' + cfg.newVerb + 'できます(' + cfg.newKind + 'のページは、事務局が確認するときに作成します)。') + '</div>';
     }
     list.innerHTML = html;
   }
