@@ -1451,6 +1451,7 @@ body.dark-mode .sb-ending{background:linear-gradient(135deg,#c47808,#d68a10);box
 .dark .sb-soon,.p251-dark .sb-soon,.p6-dark .sb-soon{color:#6a9eda}
 .dark .sb-ending,.p251-dark .sb-ending,.p6-dark .sb-ending{color:#f08a4c}
 .dark .sb-closed,.p251-dark .sb-closed,.p6-dark .sb-closed{color:rgba(255,255,255,.55)}
+.dark .sb-notice,.p251-dark .sb-notice,.p6-dark .sb-notice{color:rgba(255,255,255,.82)}   /* 「開催中/予定」は色を持たないので、ダークでは明るい文字に（2026-12-29） */
 
 /* ════════════════════════════════════════
    デモUI
@@ -5364,14 +5365,11 @@ margin: 0 auto;
 .p251-dark .p2-title-band .sb-ending{color:#c8501c}
 .p251-dark .p2-title-band .sb-closed{color:var(--muted)}
 /* ダーク領域内バッジ（ダーク背景 #3d5166 に対して可読性確保） */
-.p251-dark .cb-creator{background:#5a8fa8;color:#fff}
-.p251-dark .cb-gallery{background:#b8895e;color:#fff}
-.p251-dark .cb-user{background:#e8a0c8;color:#fff}
-.p251-dark .cb-exhibition{background:rgba(90,176,255,.18)!important;color:#5ab0ff;border-left-color:#5ab0ff}
-.p251-dark .cb-article{color:#58c888;background:rgba(88,200,136,.1);border-left-color:#58c888}
-.p251-dark .cb-artwork{color:#c080f0;background:rgba(192,128,240,.1);border-left-color:#c080f0}
-.p251-dark .cb-review{color:#f0a840;background:rgba(240,168,64,.1);border-left-color:#f0a840}
-.p251-dark .cb-news{color:#f07070;background:rgba(240,112,112,.1);border-left-color:#f07070}
+.p251-dark .cb-exhibition,.p6-dark .cb-exhibition{background:rgba(90,176,255,.18)!important;color:#5ab0ff;border-left-color:#5ab0ff}
+.p251-dark .cb-article,.p6-dark .cb-article{color:#58c888;background:rgba(88,200,136,.1);border-left-color:#58c888}
+.p251-dark .cb-artwork,.p6-dark .cb-artwork{color:#c080f0;background:rgba(192,128,240,.1);border-left-color:#c080f0}
+.p251-dark .cb-review,.p6-dark .cb-review{color:#f0a840;background:rgba(240,168,64,.1);border-left-color:#f0a840}
+.p251-dark .cb-news,.p6-dark .cb-news{color:#f07070;background:rgba(240,112,112,.1);border-left-color:#f07070}
 
 /* サブナビ（p2-1と同一配色：white） */
 .p251-dark .p2-subnav-wrap { background: transparent; }
@@ -5595,7 +5593,6 @@ margin: 0 auto;
 }
 
 /* ── p251-dark panel カード補完 ── */
-.p251-dark .sb{color:#4ade80;background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.3)}
 /* CTAウィジェット（ダーク） */
 .p251-dark .p2-action-widget__lead { color: rgba(255,255,255,.75); }
 .p251-dark .p2aw-num { color: rgba(255,255,255,.62); }
@@ -6004,8 +6001,18 @@ body.p6-dark.p6-plus{
 .p6-dark .ktn-section__more{color:var(--lmuted)}
 .p6-dark .ktn-section__more:hover{color:var(--lgold)}
 /* ecカード ダークテーマ */
-.p6-dark .ec{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:rgba(255,255,255,.82)}
-.p6-dark .ec:hover{box-shadow:0 8px 28px rgba(0,0,0,.45)}
+/* ダークのページ（.p6-dark・.p251-dark）の展覧会カード（2026-12-29 に .p251-dark も同じ決まりに） */
+.p6-dark .ec,.p251-dark .ec{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:rgba(255,255,255,.82)}
+.p6-dark .ec:hover,.p251-dark .ec:hover{box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.p6-dark .ec__venue,.p251-dark .ec__venue{color:rgba(255,255,255,.72)}
+.p6-dark .ec-action,.p251-dark .ec-action{color:rgba(255,255,255,.6)}
+.p6-dark .ec__foot,.p251-dark .ec__foot{border-top-color:rgba(255,255,255,.08)}
+.p6-dark .ec__liaison-strip,.p251-dark .ec__liaison-strip{background:rgba(90,176,255,.08);border-top-color:rgba(255,255,255,.08)}
+.p6-dark .ec__liaison-strip--plus,.p251-dark .ec__liaison-strip--plus{background:rgba(200,169,110,.08)}
+.p6-dark .ec__liaison-subtext,.p251-dark .ec__liaison-subtext{color:#7fb8ff}
+.p6-dark .ec__liaison-strip--plus .ec__liaison-subtext,.p251-dark .ec__liaison-strip--plus .ec__liaison-subtext{color:#c8a96e}
+/* 右のカラムの小さな展覧会カードの距離（ダーク） */
+.p6-dark .p2-side-ec__dist,.p251-dark .p2-side-ec__dist{color:#d8b088}
 /* p25c ダークテーマ（p6-dark） */
 
 
