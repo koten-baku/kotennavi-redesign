@@ -142,7 +142,7 @@ function buildSideEcCard(e) {
 /* 作品カード（.aw）を作る処理はこれ1つ（2026-12-29・handoff 追174-612）。P2-5・P2-5-1・P3 の作品・P10-1 が使う（旧 .p25c と、ページごとの作り方はやめた）。
    w：title・name（作者）・creatorUrl・spec（または year・medium・size）・interest・status（sale／negot／inquiry／sold／nsale）・price・queue（申込の人数）・no（作品番号）・bg（仮の画像の色）・liaison（li／li-plus）
    o：href・attrs（a に足す属性）・plus（価格の行を出す＝LIAISON+。省略時は w.liaison==='li-plus'）・status:false（販売状態の印を出さない）・console（価格の行の下に足す HTML＝オーナー向け）
-   売約済は、販売状態の印「売約済」と画像を薄くする（.aw--sold）だけ＝「SOLD」の帯は使わない（サイト共通の書き方） */
+   売約済は、販売状態の印「売約済」＋画像を薄くし、画像の中央に「SOLD OUT」（.aw--sold・CSS が出す＝サイト共通の書き方） */
 function buildArtworkCard(w, o) {
   o = o || {};
   var e = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
@@ -20385,7 +20385,7 @@ KTN.pages['p10-1'] = function () {
      （2026.09.26・追174-198）。旧実装は .p25c（buildP25cCard）＝LIAISON/LIAISON+バッジが
      描画されない・画像が固定領域・SOLDリボン付きだったため、サイト標準の作品カードへ揃える。
      価格・申込人数（.aw__foot）はCSS側で.aw--plus（LIAISON+）のときだけ表示される
-     （.aw:not(.aw--plus) .aw__foot{display:none}）。SOLDでも aw--sold クラス・リボンは
+     （.aw:not(.aw--plus) .aw__foot{display:none}）。（旧）SOLDでも aw--sold クラス・リボンは
      付けない（画像側には何も足さない・ステータスは badge-row の .aws-sold テキストのみ）。 */
   var WORK_STATUS_BADGE = {
     sale:    '<span class="aws aws-sale">販売中</span>',

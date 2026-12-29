@@ -2259,7 +2259,7 @@ line-clamp:2;}
       .aw--plus        → リエゾンプラス（価格・申込）
       .aw--portfolio   → クリエイターページ（状態・カウンター・フッター非表示）
    ── 状態修飾子:
-      .aw--sold        → 売却済（グレーアウト。--plus 時はSOLD OUTリボン）
+      .aw--sold        → 売約済（画像を薄くし、画像の中央に「SOLD OUT」＝すべての作品カードで同じ）
       .aw--nsale       → 非売品（微淡色）
    ══════════════════════════════════════════ */
 .aw{
@@ -2281,9 +2281,8 @@ line-clamp:2;}
 /* 点滅ドットバッジ（画像右上）*/
 .aw__lb{position:absolute;top:8px;right:8px;pointer-events:none;z-index:2}
 
-/* SOLD OUTリボン（.aw--plus.aw--sold のみ）*/
-
-
+/* 売約済の作品の画像に「SOLD OUT」（すべての作品カードで同じ書き方・2026-12-29）。HTML には書かない＝.aw--sold を付けるだけで出る（作るのは buildArtworkCard）。横長・小さなカード（--h・--mini）には出さない */
+.aw--sold:not(.aw--h):not(.aw--mini) > .aw__img::after{content:"SOLD OUT";position:absolute;top:50%;left:50%;z-index:2;transform:translate(-50%,-50%) rotate(-18deg);font-family:var(--fm);font-size:.75rem;font-weight:800;letter-spacing:.22em;color:#fff;background:rgba(0,0,0,.62);padding:8px 22px;white-space:nowrap;pointer-events:none}
 
 /* 売却済・非売品 */
 .aw--sold .aw__img img,.aw--sold .aw__img-ph{filter:grayscale(.45);opacity:.82}
