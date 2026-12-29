@@ -32001,7 +32001,7 @@ KTN.pages['p60-21'] = function () {
   var wrap = document.getElementById('p6021Wrap'); if (!wrap) return;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  var GUIDES = ['p60', 'p60-1', 'p60-2', 'p60-19', 'p60-3', 'p60-4', 'p60-5', 'p60-8', 'p60-9', 'p60-18', 'p60-10', 'p60-16', 'p60-17', 'p70', 'p70-1', 'p70-2', 'p70-3', 'p70-4', 'p70-6', 'p70-8', 'p70-9', 'p70-11', 'p70-12'];
+  var GUIDES = ['p60', 'p60-1', 'p60-2', 'p60-3', 'p60-4', 'p60-5', 'p60-8', 'p60-9', 'p60-18', 'p60-10', 'p60-16', 'p60-17', 'p70', 'p70-1', 'p70-2', 'p70-3', 'p70-4', 'p70-6', 'p70-8', 'p70-9', 'p70-11', 'p70-12'];
   function nameOf(id) { return (typeof PAGES !== 'undefined' && PAGES[id] && PAGES[id].n) || id.toUpperCase(); }
   var TYPES = {
     h: { label: '見出し', fields: [['text', '見出し', 'input']] },
