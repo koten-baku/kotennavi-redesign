@@ -1896,7 +1896,7 @@ KTN.QA = [
   { id: 'ACC-R03', cat: 'account-review', aud: 'user', grp: 'レビュー', q: 'レビューに書いてはいけないことは？', a: 'クリエイター・ギャラリーや来場者を傷つける内容、個人を特定できる情報、展覧会と関係のない内容(宣伝など)は、お控えください。規約に反するレビューは、事務局が非公開にすることがあります。詳しくは「掲載内容に関する対応方針」をご覧ください。' },
   { id: 'ACC-R04', cat: 'account-review', aud: 'user', grp: 'レビュー', q: 'レビューに「公開停止」と表示されています。', a: 'ご依頼・ご報告を受けて、事務局がレビューの公開を止めている状態です。公開停止のあいだも、レビューの編集や削除はできます。公開に戻すのは事務局です。ご事情につきましては、{{contact}}よりご連絡ください。' },   /* 公開停止の説明（2026.12.19） */
   { id: 'ACC-W01', cat: 'account-withdraw', aud: 'user', grp: '退会', q: '退会すると、何が消えますか？', a: 'プロフィール・アカウントの情報、ウォッチ・興味あり！・チェックインの記録、コレクションルームの内容が削除され、元に戻せません。取引が完了した記録は、法令に基づき一定の期間保持します。' },
-  { id: 'ACC-W02', cat: 'account-withdraw', aud: 'user', grp: '退会', q: 'クリエイター・ギャラリー機能を使っていても退会できますか？', a: 'はい。退会しても、クリエイター・ギャラリーのページと、登録した展覧会はサイトに残ります。登録した記事・作品は非公開になり、退会のあとは編集・削除はできなくなります。' },
+  { id: 'ACC-W02', cat: 'account-withdraw', aud: 'user', roles: 'creator gallery admin', grp: '退会', q: 'クリエイター・ギャラリー機能を使っていても退会できますか？', a: 'はい。退会しても、クリエイター・ギャラリーのページと、登録した展覧会はサイトに残ります。登録した記事・作品は非公開になり、退会のあとは編集・削除はできなくなります。' },
   { id: 'ACC-W03', cat: 'account-withdraw', aud: 'user', grp: '退会', q: '退会できないのはどんなときですか？', a: '未完了の取引(発送待ち・受取確認待ちなど)があるとき、開催予定・開催中の LIAISON+ の展覧会があるとき、LIAISON+ の最後の取引が終わってから2週間が過ぎていないときは、退会できません。退会のページに理由が表示されます。' },
   { id: 'ACC-W04', cat: 'account-withdraw', aud: 'user', grp: '退会', q: 'メールが多いので退会したいのですが？', a: 'メールは、退会しなくても myページの「通知設定」で止められます。' },
 
@@ -2069,6 +2069,13 @@ KTN.renderQA = function (target, opts) {
     return true;
   });
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  /* ロールで出し分ける＝1問ごとの roles（'creator gallery admin' など）と答えの中の {{for:…|文}}。data-roles を付け、描いた時点のロールで hidden を決める（切り替えたら _applyRoleVis が付け外し・2026-12-29） */
+  var rolesAttr = function (roles) {
+    if (!roles) return '';
+    var r = (window.ktnState && window.ktnState.role) || 'guest';
+    var g = r === 'admin' ? 'admin' : r === 'guest' ? 'guest' : /creator/.test(r) ? 'creator' : /gallery/.test(r) ? 'gallery' : 'user';
+    return ' data-roles="' + roles + '"' + ((' ' + roles + ' ').indexOf(' ' + g + ' ') < 0 ? ' hidden' : '');
+  };
   /* 回答本文（プレーン単一ソース）内の {{contact}} トークンを、現在ページ＋該当QAを文脈として渡す
      お問合わせフォーム（p60-11）へのリンクに変換する。esc は & < > のみ置換するので {{contact}} はそのまま残る。 */
   var ansHtml = function (x) {
@@ -2084,11 +2091,7 @@ KTN.renderQA = function (target, opts) {
     var dl9 = KTN.txnDl ? KTN.txnDl() : {}; s = s.replace(/\{\{dl\.(\w+)\}\}/g, function (m, k) { return dl9[k] != null ? dl9[k] : m; });   /* 取引の期限の日数（P90-20 の「取引の期限」） */
     s = s.split('{{pushGuide}}').join('<a href="./kotennavi-p60-17.html#push" class="ktn-guide-link">設定方法</a>');
     /* {{for:ロール…|文}}＝その文を、書いたロールのときだけ出す（data-roles＝ロールを切り替えたら _applyRoleVis が付け外し。描いた時点のロールでも hidden を決める・2026-12-29） */
-    s = s.replace(/\{\{for:([a-z ]+)\|([^}]*)\}\}/g, function (m, roles, txt) {
-      var r = (window.ktnState && window.ktnState.role) || 'guest';
-      var g = r === 'admin' ? 'admin' : r === 'guest' ? 'guest' : /creator/.test(r) ? 'creator' : /gallery/.test(r) ? 'gallery' : 'user';
-      return '<span data-roles="' + roles + '"' + ((' ' + roles + ' ').indexOf(' ' + g + ' ') < 0 ? ' hidden' : '') + '>' + txt + '</span>';
-    });
+    s = s.replace(/\{\{for:([a-z ]+)\|([^}]*)\}\}/g, function (m, roles, txt) { return '<span' + rolesAttr(roles) + '>' + txt + '</span>'; });
     /* {{perksGuide}}＝作品販売ガイドの「特典とクーポン」（P70-2・2026-10-22） */
     s = s.split('{{perksGuide}}').join('<a href="./kotennavi-p70-2.html#perks" class="ktn-guide-link">作品販売ガイドの「特典とクーポン」</a>');
     return s;
@@ -2099,7 +2102,7 @@ KTN.renderQA = function (target, opts) {
     /* 取引デスク＝フラット。phase 配列があれば data-faq-phase（半角空白区切り）へ。省略＝常時表示。 */
     html = items.map(function (x) {
       var ph = (x.phase && x.phase.length) ? ' data-faq-phase="' + esc(x.phase.join(' ')) + '"' : '';
-      return '<details class="p315-faq-item"' + ph + '>'
+      return '<details class="p315-faq-item"' + ph + rolesAttr(x.roles) + '>'
            + '<summary class="p315-faq-item__q"><span class="p315-faq-item__q-mark">Q</span> ' + esc(x.q) + '</summary>'
            + '<div class="p315-faq-item__a"><p>' + ansHtml(x) + '</p></div>'
            + '</details>';
@@ -2118,7 +2121,7 @@ KTN.renderQA = function (target, opts) {
       curGrp = x.grp;
       html += (hideGroup ? '' : '<h3 class="p60-faq-group">' + esc(x.grp) + '</h3>') + '<div class="p70-faq">';
     }
-    html += '<details class="p70-faq-item"><summary>' + esc(x.q) + '</summary>'
+    html += '<details class="p70-faq-item"' + rolesAttr(x.roles) + '><summary>' + esc(x.q) + '</summary>'
           + '<div class="p70-faq-item__body">' + ansHtml(x) + '</div></details>';
   });
   if (curGrp !== null) html += '</div>';
