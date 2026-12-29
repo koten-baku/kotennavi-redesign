@@ -163,7 +163,7 @@
             <div class="p211-field">
               <label class="p211-label" for="p901Nick">ニックネーム<span class="ktn-req">必須</span></label>
               <input class="p211-input" type="text" id="p901Nick" maxlength="30" data-count placeholder="例：山田 花子">
-              <p class="p211-help" id="p901NickHelp">ユーザーカードやユーザーページに表示されます。</p>
+              <p class="p211-help" id="p901NickHelp">myページなど、サイトの中で名前として表示されます。</p>
             </div>
             <div class="p211-field">
               <div class="p211-label">プロフィール画像</div>
@@ -426,7 +426,7 @@
     document.querySelectorAll('[data-admin-new]').forEach(function (x) { x.hidden = !adm; });   /* パスワード：新規は必須・管理者の編集は変えるときだけ */
     document.querySelectorAll('[data-pw-req]').forEach(function (x) { x.hidden = mode !== 'new'; });
     document.getElementById('p901PwHelp').textContent = mode === 'new' ? '8文字以上。英字と数字をまぜてください。' : '変えるときだけ入力します(8文字以上・英字と数字をまぜる)。空のままなら今のパスワードのままです。';
-    document.getElementById('p901NickHelp').textContent = adm ? '操作の記録や対応履歴に、操作した管理者として表示されます。' : 'ユーザーカードやユーザーページに表示されます。';
+    document.getElementById('p901NickHelp').textContent = adm ? '操作の記録や対応履歴に、操作した管理者として表示されます。' : 'myページなど、サイトの中で名前として表示されます。';
     document.getElementById('p901AdminNote').hidden = mode === 'new';   /* 管理者コメントは編集のときに出す（管理者のアカウントも・2026.11.18 ユーザー指示）。新規では出さない */
     document.getElementById('p901Pw').value = ''; document.getElementById('p901Pw2').value = '';
     ['p901RoleBlock', 'p901NotifyBlock'].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = adm; });
