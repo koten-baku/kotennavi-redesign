@@ -1886,7 +1886,7 @@ KTN.QA = [
   { id: 'ACC-S02', cat: 'account-security', aud: 'user', grp: 'パスワード管理', q: 'パスワードを忘れてしまいました。', a: 'ログイン画面の「パスワードをお忘れの方」から、登録しているメールアドレスに再設定用のメールをお送りします。メールのリンクから、新しいパスワードを設定できます。' },
   { id: 'ACC-S03', cat: 'account-security', aud: 'user', grp: 'パスワード管理', q: 'パスワードを変更すると、ほかの端末はログアウトされますか？', a: '安全のため、ほかの端末ではログアウトされることがあります。新しいパスワードで、もう一度ログインしてください。' },
 
-  { id: 'ACC-N01', cat: 'account-notify', aud: 'user', grp: '通知設定', q: '通知メールをすべて停止できますか？', a: 'アカウント・セキュリティ(登録・パスワードやメールアドレスの変更・退会)、LIAISON+の取引の連絡、お問い合わせへの返信、個展なびからのお知らせ(ニュース＝メンテナンス・障害・利用規約の変更など)は、安全な利用と取引に欠かせないため停止できません。リマインダー、ウォッチ新着、個展なびからのおすすめ、クリエイター・ギャラリー向けのウォッチ・チェックイン・コメントのお知らせとインサイトの月次レポートは、通知設定でオン・オフを選べます。' },
+  { id: 'ACC-N01', cat: 'account-notify', aud: 'user', grp: '通知設定', q: '通知メールをすべて停止できますか？', a: 'アカウント・セキュリティ(登録・パスワードやメールアドレスの変更・退会)、LIAISON+の取引の連絡、お問い合わせへの返信、個展なびからのお知らせ(ニュース＝メンテナンス・障害・利用規約の変更など)は、安全な利用と取引に欠かせないため停止できません。リマインダー、ウォッチ新着、個展なびからのおすすめは、通知設定でオン・オフを選べます。{{for:creator gallery admin|クリエイター・ギャラリー向けのウォッチ・チェックイン・コメントのお知らせとインサイトの月次レポートも、通知設定でオン・オフを選べます。}}' },
   { id: 'ACC-N02', cat: 'account-notify', aud: 'user', grp: '通知設定', q: '設定はすぐに反映されますか？', a: 'はい。トグルを切り替えると自動的に保存されます。保存ボタンの操作は不要です。' },
   { id: 'ACC-N03', cat: 'account-notify', aud: 'user', grp: '通知設定', q: '取引の連絡メールはオフにできますか？', a: 'いいえ。LIAISON+の取引の連絡(購入確定・お支払い・発送・受取確認・取引完了・キャンセルなど)は、相手のいる取引で期限を過ぎないようにするため、すべて停止できません。取引の状況はいつでも取引ワークスペースでもご確認いただけます。' },
   { id: 'ACC-N04', cat: 'account-notify', aud: 'user', grp: '通知設定', q: 'スマホにプッシュ通知を受け取れますか？', a: 'はい。プッシュ通知で届くのは、LIAISON+ の取引で、あなたの対応が必要になったときの知らせです(そのほかのお知らせはメールとサイト内のお知らせで届きます)。設定は端末ごとで、iPhone では、先に個展なびをホーム画面に追加してください。{{pushGuide}}は「スマホで使う」のページにあります。' },
@@ -2084,6 +2084,12 @@ KTN.renderQA = function (target, opts) {
     s = s.split('{{minPrice}}').join((KTN.feeMinPrice ? KTN.feeMinPrice() : 1000).toLocaleString() + '円');   /* 作品の最低価格（同上） */
     var dl9 = KTN.txnDl ? KTN.txnDl() : {}; s = s.replace(/\{\{dl\.(\w+)\}\}/g, function (m, k) { return dl9[k] != null ? dl9[k] : m; });   /* 取引の期限の日数（P90-20 の「取引の期限」） */
     s = s.split('{{pushGuide}}').join('<a href="./kotennavi-p60-17.html#push" class="ktn-guide-link">設定方法</a>');
+    /* {{for:ロール…|文}}＝その文を、書いたロールのときだけ出す（data-roles＝ロールを切り替えたら _applyRoleVis が付け外し。描いた時点のロールでも hidden を決める・2026-12-29） */
+    s = s.replace(/\{\{for:([a-z ]+)\|([^}]*)\}\}/g, function (m, roles, txt) {
+      var r = (window.ktnState && window.ktnState.role) || 'guest';
+      var g = r === 'admin' ? 'admin' : r === 'guest' ? 'guest' : /creator/.test(r) ? 'creator' : /gallery/.test(r) ? 'gallery' : 'user';
+      return '<span data-roles="' + roles + '"' + ((' ' + roles + ' ').indexOf(' ' + g + ' ') < 0 ? ' hidden' : '') + '>' + txt + '</span>';
+    });
     /* {{perksGuide}}＝作品販売ガイドの「特典とクーポン」（P70-2・2026-10-22） */
     s = s.split('{{perksGuide}}').join('<a href="./kotennavi-p70-2.html#perks" class="ktn-guide-link">作品販売ガイドの「特典とクーポン」</a>');
     return s;
