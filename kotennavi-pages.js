@@ -26595,10 +26595,12 @@ KTN.pages['p90-24'] = function () {
     if (q && (x.id + ' ' + x.q + ' ' + x.a + ' ' + (x.grp || '')).toLowerCase().indexOf(q) < 0) return false;
     return true;
   }
+  var ROLES9024 = [['guest', 'ゲスト'], ['user', 'ユーザー'], ['creator', 'クリエイター'], ['gallery', 'ギャラリー'], ['admin', '管理者']];
   function whoCell(x) {
     var s = '<span class="p9024-chip">' + AUD[x.aud] + '</span>';
     if (x.side) s += '<span class="p9024-chip">' + SIDE[x.side] + '</span>';
     if (x.phase && x.phase.length) s += '<span class="p9024-phase">段階：' + x.phase.map(function (p) { for (var i = 0; i < PHASE.length; i++) if (PHASE[i][0] === p) return PHASE[i][1]; return p; }).join('・') + '</span>';
+    if (x.roles) s += '<span class="p9024-phase">ロール：' + x.roles.split(/\s+/).map(function (r) { for (var i = 0; i < ROLES9024.length; i++) if (ROLES9024[i][0] === r) return ROLES9024[i][1]; return r; }).join('・') + '</span>';
     return s;
   }
   function pagesLine(c) {
@@ -26658,6 +26660,9 @@ KTN.pages['p90-24'] = function () {
   var editing = null;
   fCats.innerHTML = CATS.map(function (c) { return '<label class="p9024-check"><input type="checkbox" value="' + c.k + '"><span>' + esc(c.label) + '</span></label>'; }).join('');
   fPh.innerHTML = PHASE.map(function (p) { return '<label class="p9024-check"><input type="checkbox" value="' + p[0] + '"><span>' + p[1] + '</span></label>'; }).join('');
+  /* 出すロール（x.roles＝空白で区切る・空＝すべて。renderQA が data-roles で出し分ける・2026-12-29） */
+  var fRoles = document.getElementById('p9024EditRoles');
+  fRoles.innerHTML = ROLES9024.map(function (p) { return '<label class="p9024-check"><input type="checkbox" value="' + p[0] + '"><span>' + p[1] + '</span></label>'; }).join('');
   function chosen(box) { return [].slice.call(box.querySelectorAll('input:checked')).map(function (i) { return i.value; }); }
   function syncFields() {
     var cs = chosen(fCats), txn = cs.indexOf('liaison-txn') >= 0 || cs.indexOf('liaison-settlement') >= 0;
@@ -26680,6 +26685,8 @@ KTN.pages['p90-24'] = function () {
     var cs = x ? cats(x) : (selCat.value ? [selCat.value] : []);
     fCats.querySelectorAll('input').forEach(function (i) { i.checked = cs.indexOf(i.value) >= 0; });
     fPh.querySelectorAll('input').forEach(function (i) { i.checked = !!(x && x.phase && x.phase.indexOf(i.value) >= 0); });
+    var rs = x && x.roles ? x.roles.split(/\s+/) : [];
+    fRoles.querySelectorAll('input').forEach(function (i) { i.checked = rs.indexOf(i.value) >= 0; });
     fAud.value = x ? x.aud : 'common'; fSide.value = x && x.side || '';
     fGrp.value = x && x.grp || ''; fQ.value = x ? x.q : ''; fA.value = x ? x.a : '';
     ctx.innerHTML = x ? '<strong>' + esc(x.id) + '</strong>保存すると、表示しているすべてのページに反映します。' : '<strong>新しい Q&amp;A</strong>ID は保存したときに自動で付きます。並びは、そのカテゴリの最後です。';
@@ -26712,6 +26719,7 @@ KTN.pages['p90-24'] = function () {
     var txn = cs.indexOf('liaison-txn') >= 0 || cs.indexOf('liaison-settlement') >= 0;
     if (txn && fSide.value) x.side = fSide.value; else delete x.side;
     var ph = chosen(fPh); if (cs.indexOf('liaison-txn') >= 0 && ph.length) x.phase = ph; else delete x.phase;
+    var rl = chosen(fRoles); if (rl.length && rl.length < ROLES9024.length) x.roles = rl.join(' '); else delete x.roles;
     if (!editing) {
       x.id = newId(cs[0], x.side);
       /* そのカテゴリの最後の Q&A のすぐ後ろに入れる（配列の順＝表示の順） */
