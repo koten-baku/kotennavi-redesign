@@ -2710,6 +2710,7 @@ function _p6Init(opts) {
       { title: '\u300a\u5149\u306e\u65ad\u7247 #2\u300b', creator: '\u5c71\u7530 \u8475',
         bg: 'linear-gradient(160deg,#c8d8c0,#90b080)', spec: '2026 / \u5199\u771f\u30fb\u30b8\u30af\u30ec\u30fc\u30d7\u30ea\u30f3\u30c8' },
     ];
+    /* おすすめの作品（P6・P6-1・P6-2 のページの下・2026-12-29 ユーザー判断）：本番は ①LIAISON+ の販売期間中で、売約済ではない作品 → ②LIAISON の展示作品 → ③新着の作品 の順に、表示している作品を除いて並べる。それぞれの数が多いときは、その中からランダムに選ぶ（開くたびに選び直す）。「もっと見る」は作品の検索（P10-1）。ここはデモの2点 */
     var el = document.getElementById('p6RecGrid');
     if (!el) return;
     el.innerHTML = P6_REC.map(function(w) {

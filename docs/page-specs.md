@@ -266,6 +266,8 @@ common.js の `PAGES` に登録（例：`'p70-2': { n:'…', bc:[['Top','/'],['L
 
 - タグ：ラベル「タグ · Tags」（`.ktn-sub-tags__label`）＋ `.ktn-tag-pills`（折り返し）。padding `14px 24px 20px`
 - おすすめ：`.ktn-section__head`（見出し＋「もっと見る →」）＋カード。padding `8px 24px 36px`
+- 「もっと見る →」の行き先＝P10 系の検索（2026-12-29）：P2 系・P7・P8＝展覧会の検索 P10／P3 系＝クリエイターの検索 P10-2／P4 系＝ギャラリーの検索 P10-3／P6 系＝作品の検索 P10-1（P10-1〜3 はログインが要るので data-guest="login"）
+- P6 系の「おすすめの作品」に出すもの（2026-12-29）：①LIAISON+ の販売期間中で売約済ではない作品 → ②LIAISON の展示作品 → ③新着の作品 の順（表示している作品は除く）。それぞれの数が多いときは、その中からランダムに選ぶ（開くたびに選び直す）
 - おすすめのクリエイター／ギャラリー（P3・P4）：`.ktn-sub-rec` の中の `.masonry`（`columns: 4 200px`・540px 以下2列）
 - 860px 以下は左右 padding 16px
 - `ktn-related-band` / `ktn-sub-tags` / `ktn-sub-rec` は `width:100%` ＋ `max-width:var(--w-entity)` ＋ `margin:0 auto`。親が縦の flex のとき `width:100%` が無いと中央寄せに見える
