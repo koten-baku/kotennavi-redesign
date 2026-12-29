@@ -2184,7 +2184,6 @@ function _p6Init(opts) {
   var _applyState = 'none';
   var _applyCount = 3;
   var mainFaved   = false;
-  var relFavSet   = new Set();
   var _localComments = {};
   var _selectedStars = 0;
   var _deletedCids = {};
@@ -2355,39 +2354,9 @@ function _p6Init(opts) {
     renderActionArea();
   }
 
+  /* 関連の作品は、ページが渡す opts.renderRelated が描く（P6＝「この作家のその他の作品」）。旧 .rel-card の描き方は使われていなかったので 2026-12-29 に消した */
   function renderRelated() {
-    if (opts.renderRelated) { opts.renderRelated(RELATED); return; }
-    var el = document.getElementById('relGrid');
-    if (!el) return;
-    el.innerHTML = RELATED.map(function(w) {
-      return '<div class="ktn-card-grid__item"><a href="' + opts.relLink + '?id=' + w.id + '" class="rel-card">' +
-        '<div class="rel-card-img">' +
-        '<div class="rel-card-bg" style="background:' + w.bg + '">' + w.title + '</div>' +
-        (w.status === 'sold' ? '<div class="rel-card-sold-ribbon">SOLD</div>' : '') +
-        '<button class="rel-card-fav' + (relFavSet.has(w.id) ? ' active' : '') + '" onclick="toggleRelFav(event,' + w.id + ')" title="興味あり！">' +
-        '<svg viewBox="0 0 24 24" stroke-width="2" fill="' + (relFavSet.has(w.id) ? 'currentColor' : 'none') + '"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor"/></svg>' +
-        '</button></div>' +
-        '<div class="rel-card-body">' +
-        '<div class="rel-card-title">《' + w.title + '》</div>' +
-        '<div class="rel-card-medium">' + w.year + '年 / ' + w.medium + '</div>' +
-        '<div class="rel-card-footer">' +
-        '<div class="rel-card-price">' + fmt(w.price) + '</div>' +
-        '<div class="rel-card-status ' + (SC[w.status] || 'available') + '">' + (SL[w.status] || '') + '</div>' +
-        '</div></div></a></div>';
-    }).join('');
-  }
-
-  function toggleRelFav(e, id) {
-    e.preventDefault(); e.stopPropagation();
-    if (!isLoggedIn()) { KTN.action.show('interest'); return; }
-    var btn = e.currentTarget;
-    var svg = btn.querySelector('svg');
-    if (relFavSet.has(id)) {
-      relFavSet.delete(id); btn.classList.remove('active'); svg.setAttribute('fill', 'none');
-    } else {
-      relFavSet.add(id); btn.classList.add('active'); svg.setAttribute('fill', 'currentColor');
-      btn.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(.88)'},{transform:'scale(1)'}], {duration:280,easing:'ease-out'});
-    }
+    if (opts.renderRelated) opts.renderRelated(RELATED);
   }
 
   function toggleFollow(btn) {
@@ -2436,10 +2405,6 @@ function _p6Init(opts) {
       return '<span class="cmt-star"' + (size ? ' style="font-size:' + size + '"' : '') + '>' +
         (i < n ? '★' : '☆') + '</span>';
     }).join('');
-  }
-  function calcAvg(list) {
-    var rated = list.filter(function(c) { return c.stars > 0; });
-    return rated.length ? (rated.reduce(function(s,c) { return s + c.stars; }, 0) / rated.length).toFixed(1) : null;
   }
 
   function renderComments() {
@@ -2627,7 +2592,6 @@ function _p6Init(opts) {
   };
   /* デモバーで管理者の種類を切り替えたら、コメントの削除のボタンの出し分けを描き直す */
   document.addEventListener('ktn:adminlevel', function () { renderComments(); });
-  window.toggleRelFav       = toggleRelFav;
 
   function renderRecGrid() {
     var P6_REC = [
@@ -2781,7 +2745,6 @@ KTN.pages['p2-6'] = function () {
 ──────────────────────────────────────────────────── */
 KTN.pages['p6'] = function() {
   _p6Init({
-    relLink: 'kotennavi-p6.html',
     noRating: true,
     hideSpecRows: ['額装','作品点数/エディション','作品状態','付属品','配送時期','発送方法'],
     renderRelated: function() {
@@ -6612,7 +6575,6 @@ KTN.pages['p5-2'] = function () {
         if (countEl) countEl.textContent = '(' + visible + '件)';
     }
 
-    function closeCardMenu() { ktnCloseOwnerMenu(); }
 
     function cardAction(act, card) {
         var cur = readCard(card);
@@ -12812,8 +12774,6 @@ KTN.pages['p90-9'] = function () {
     return r.length ? r : ['ユーザー'];
   }
   var P909_ROLES = ['ゲスト', 'ユーザー', 'クリエイター', 'ギャラリー', 'クリエイター・ギャラリー', '事務局'];   /* クリエイター／ギャラリー＝そのロールに届くもの（両方に届くものも入る）・クリエイター・ギャラリー＝両方に届くもの（2026.12.03） */
-  function p909ManTo(t) { return String(ktnMailAud(String(TEMPLATE_MAIL_ID[t.id] || '').replace(/[①-⑩]$/, '')) || '—').replace(/[（(].*$/, '').trim() || '—'; }
-  function p909AutoTo(a) { return ADMIN_TO[a.id] || /^事務局/.test(a.aud || '') ? '事務局' : String(a.aud || '—').replace(/[（(].*$/, '').trim() || '—'; }   /* 絞り込みの選択肢は受け取る人だけ（説明の括弧は外す・事務局あてはまとめる） */
   /* ── DOM ── */
   var listEl    = document.getElementById('p909List');
   var emptyEl   = document.getElementById('p909Empty');
@@ -26857,8 +26817,6 @@ KTN.CAMPAIGN = (function () {
   }
   /* 新しく受け取れるか（実施中・開始待ちで、上限に達していない） */
   function isOpen(c, rate) { return isLive(c) && !isFull(c, rate); }
-  /* 案内に必ず添える一言（数に限りがあることを先に伝える） */
-  function capNote(c) { return c.limit.people !== '' && +c.limit.people > 0 ? '先着 ' + c.limit.people + ' 人までです。' : '予定の数に達ししだい、受付を終わります。'; }
   /* 上限に達したあとの理由（2026-10-21 ユーザー確認）：先着の人数で止めたもの＝「先着 N 人に達しました」。個展なびの負担の金額で止めたもの＝理由を書かない（「予定の数」では何の数か分からないため） */
   function fullReason(c) { var n = c.limit.people !== '' && +c.limit.people > 0 ? +c.limit.people : 0; return n && (+c.stat.got || 0) >= n ? '先着 ' + n + ' 人に達しました' : (n && DEMO.full ? '先着 ' + n + ' 人に達しました' : ''); }
   function closedText(c) { var r = fullReason(c); return '受付は終わりました' + (r ? '(' + r + ')' : '') + '。'; }
@@ -27086,7 +27044,6 @@ KTN.CAMPAIGN = (function () {
      文言は直感的に分かる一言だけ（条件・使い方は、くわしく → のお知らせとメールに書く決まり）。
      送ったあとは送った日・人数・使われた取引の件数をここに出す（2026.10.25 に P3-15／P4-15 から移した） */
   /* 値引きの短い言い方：段が1つなら「1,000円引き」、2つ以上なら「最大 3,000円引き」 */
-  function offLabel(c) { return ((c.benefit.tiers || []).length > 1 ? '最大 ' : '') + yen(maxOff(c)) + '引き'; }
   function maxOff(c) { return Math.max.apply(null, [0].concat((c.benefit.tiers || []).map(function (t) { return +t.off || 0; }))); }
   function watchCoupon(el, role) {
     var d = load(), c = byKind(d, 'watch');
@@ -30468,7 +30425,6 @@ KTN.pages['p90-13'] = function () {
     return '<div class="p211-field"><label class="p211-label">理由<span class="ktn-req">必須</span></label><select class="p211-select" data-req data-k="reason"><option value="">選んでください</option>' + list.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>' +
       '<div class="p211-field"><label class="p211-label">詳しい内容<span class="ktn-req">必須</span></label><textarea class="p211-textarea" rows="3" maxlength="500" data-req data-k="detail" placeholder="' + esc9(ph || '例：受付番号 S-0412・購入者からの連絡(11/09)') + '"></textarea></div>';
   }
-  function txnLabel(r) { return (r.txn || r.nid) + '《' + r.tr.querySelector('td[data-label="作品名"] a, td[data-label="作品名"]').textContent.trim().split('\n')[0] + '》'; }
   function stCell(r) { return r.tr.querySelector('td[data-label="取引状態"]'); }
   function dueCell(r) { return r.tr.querySelector('td[data-label="期限"]'); }
   function mark(r, cls, text) { var c = dueCell(r); if (!c) return; var old = c.querySelector('.' + cls); if (old) old.remove(); if (text) c.insertAdjacentHTML('beforeend', '<span class="p9013-mark ' + cls + '">' + text + '</span>'); }
@@ -30776,7 +30732,6 @@ KTN.pages['p90-13'] = function () {
   var toolbar = document.querySelector('.ktn-mgmt-wrap .p319-toolbar');
   var qbox = document.createElement('div'); qbox.className = 'p9013-queue-wrap'; if (toolbar) toolbar.parentNode.insertBefore(qbox, document.getElementById('p9013Tabs') || toolbar);
   function whoCell(key) { var a = HANDLERS[key] || []; return '<span class="p9013-qi__who">対応した管理者：' + (a.length ? a.map(function (u) { return '<span class="p9013-uid">' + u + '</span>'; }).join('') : '<span class="p9013-uid is-none">未着手</span>') + '</span>'; }
-  function joinBtn(key) { return (HANDLERS[key] || []).indexOf(ME) >= 0 ? '' : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-q-join="' + key + '">対応に加わる</button>'; }
   /* 行の「取引の詳細と操作」の中に、その取引の対応待ち（区分・対応する場所・操作・対応した管理者）を出す */
   /* P90-21 の件（2026-12-07）：区分の番号・「対応に加わる」・担当の UID をやめた（担当と状態は P90-21 で持つ） */
   var CASE_OF = { 'N-77080': 'S-0442', 'N-77093': 'H-0011', 'dp-N-75102': 'D-0005' };
@@ -31434,7 +31389,6 @@ function ktnWarnPage(who, nameLabel) {
   }
   /* 種類ごとのテンプレート（S-K-01〜S-K-06・P90-9）。variantKey＝warn-種類 */
   var TP = (typeof ktnMailTemplates === 'function' ? ktnMailTemplates() : []).filter(function (t) { return ktnTplOn(t, who === 'seller' ? 'p90-15' : 'p90-16'); });
-  function tpOf(k) { for (var i = 0; i < TP.length; i++) if (TP[i].variantKey === 'warn-' + k) return TP[i]; return null; }
   document.querySelector('#' + page + 'List').addEventListener('click', function (e) {
     var sb = e.target.closest('[data-warn-stop],[data-warn-resume]');
     if (sb) {

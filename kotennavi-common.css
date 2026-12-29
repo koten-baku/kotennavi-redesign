@@ -1031,7 +1031,7 @@ button{font-family:inherit;cursor:pointer}
 /* 取引の要アクション件数バッジ（ボトムナビ用）。サイドバーの`.ktn-sidebar__badge`と桁数上限を
    揃え（99超で「99+」）、狭いアイコン幅（36px）に収まるよう最小サイズをやや控えめにしている。 */
 /* やることの数字の先頭の LIAISON+ マーク（一覧の見出しのマークと同じ・2026-09-29） */
-.ktn-sidebar__badge--mark,.ktn-bottom-nav__badge--mark{display:inline-flex;align-items:center;justify-content:center;gap:2px}
+
 .ktn-sidebar__badge .ktn-todo-mark{width:9px;height:9px;flex-shrink:0}
 /* 数字の丸は押せる（一覧が開く）。見た目は変えず、押せる範囲だけ周りに広げる（スマホでも押しやすく） */
 .ktn-sidebar__badge,.ktn-bottom-nav__badge{cursor:pointer;z-index:1}
@@ -2836,7 +2836,7 @@ line-clamp:2;}
 }
 .ac:hover{transform:translateY(-1px);box-shadow:0 4px 18px rgba(0,0,0,.06);border-color:rgba(0,0,0,.18)}
 
-.ac__badge-row{display:flex;align-items:center;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+
 
 .ac__lead{
   font-family:var(--fs);font-size:var(--rt-pre-size);line-height:var(--rt-lh);
@@ -2854,7 +2854,7 @@ line-clamp:3;}
    ── [5] 展覧会アイコン → exhibitionバッジに変更
    ════════════════════════════════════════════════════ */
 
-.rc__badge-row{display:flex;align-items:center;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+
 
 /* byline: 著者 + チェックイン日 + 投稿日 */
 
@@ -2977,11 +2977,7 @@ line-clamp:2;}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 /* ── ページ全体ラッパー ── */
-.ktn-page{
-  display:flex;
-  min-height:100vh;
-  padding-top:var(--hh); /* ヘッダー高さ分 */
-}
+
 
 /* ── メインコンテンツエリア ── */
 .ktn-main{
@@ -3106,11 +3102,7 @@ line-clamp:2;}
 /* ─────────────────────────────────────────
    コンテンツ幅ラッパー
 ───────────────────────────────────────── */
-.p2-wrap{
-  max-width:var(--w-entity,1080px);
-  margin:0 auto;
-  padding:0 24px 80px;
-}
+
 
 /* ─────────────────────────────────────────
    サブナビ .p2-subnav
@@ -3134,11 +3126,7 @@ top:calc(var(--dh,32px) + var(--hh,50px));
    縦書きポスター中央配置・4:3
 ───────────────────────────────────────── */
 
-.p2-hero__main{
-  width:100%;aspect-ratio:4/3;
-  display:flex;align-items:center;justify-content:center;
-  position:relative;overflow:hidden;
-}
+
 
 /* ─────────────────────────────────────────
    展覧会について .p2-about（箱の見た目は editorial v2 末尾が単一ソース）
@@ -3402,13 +3390,13 @@ top:calc(var(--dh,32px) + var(--hh,50px));
 
 /* 出展者カード */
 
-.p2-creator__avatar{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--fs);}
+
 
 /* ─────────────────────────────────────────
    Posted by .p2-posted
 ───────────────────────────────────────── */
 
-.p2-posted__avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--fs);}
+
 
 /* ─────────────────────────────────────────
    visitor & review .p2-visitor
@@ -3599,18 +3587,18 @@ top:calc(var(--dh,32px) + var(--hh,50px));
    レスポンシブ
 ───────────────────────────────────────── */
 @media(max-width:860px){
-  .p2-hero__main{aspect-ratio:3/2}
+  
   .p2-about__body{columns:1}
   .p2-liaison-banner__body p{display:none}
   
   .p2-venue{grid-template-columns:1fr}
   .p2-venue__map{width:100%;height:90px}
   
-  .p2-wrap{padding:0 14px 80px}
+  
   .p2-subnav{margin-left:-14px;margin-right:-14px;width:calc(100% + 28px)}
 }
 @media(max-width:520px){
-  .p2-hero__main{aspect-ratio:1/1}
+  
   .p2-subnav__item{padding:0 12px;font-size:.75rem}
   .p2-about{padding:0 16px 20px}
   
@@ -3769,7 +3757,7 @@ top:calc(var(--dh,32px) + var(--hh,50px));
 
 /* ── サイド: Posted by ── */
 
-.p2-side-posted__avatar{width:38px;height:38px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-weight:700;font-size:.92rem;border:2px solid #fff;outline:2px solid rgba(139,94,60,.45);outline-offset:2px}
+
 
 .p2-side-posted__dates{font-size:.56rem;color:var(--muted);letter-spacing:.04em;margin-bottom:10px;padding-top:8px;border-top:1px solid var(--border)}
 
@@ -4498,12 +4486,7 @@ top:calc(var(--dh,32px) + var(--hh,50px));
 
 /* ── 問い合わせフォームエリア ── */
 
-.p2-3-inquiry__avatar {
-  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--fs); font-weight: 800; font-size: .9rem;
-  background: linear-gradient(135deg,#c4a882,#9a7c54); color: rgba(255,255,255,.85);
-}
+
 
 /* ── 関連記事リスト ── */
 .p2-3-article-list { display: flex; flex-direction: column; gap: 12px; padding: 10px 18px 14px; }
@@ -5171,14 +5154,8 @@ margin: 0 auto;
 
 /* ── ④ 出品作家 ── */
 
-.p2-5-creator-card__top { display: flex; gap: 12px; align-items: center; }
-.p2-5-creator-card__avatar {
-  width: 46px; height: 46px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--fs); font-size: 1rem;
-  flex-shrink: 0;
-}
+
+
 
 /* ── レスポンシブ ── */
 @media (max-width: 860px) {
@@ -5292,7 +5269,7 @@ margin: 0 auto;
 
 /* 作品カード */
 
-.p251-dark .p25-card__info { background: rgba(20,30,45,.9); }
+
 
 /* フィルターボタン */
 
@@ -5761,7 +5738,7 @@ margin: 0 auto;
 
 /* ─ 左: 作品ビジュアル ─ */
 
-.wh-thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+
 .wh-thumb{width:52px;height:68px;border-radius:3px;flex-shrink:0;cursor:pointer;opacity:.5;border:1.5px solid transparent;transition:opacity .15s,border-color .15s;display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-size:.44rem;font-weight:700;writing-mode:vertical-rl;letter-spacing:.05em;color:rgba(255,255,255,.5)}
 .wh-thumb:hover{opacity:.78}
 .wh-thumb.active{opacity:1;border-color:var(--lgold)}
@@ -5776,7 +5753,7 @@ margin: 0 auto;
 .wh-badge.available{border:1px solid rgba(39,174,96,.4);color:#5dbe84;background:rgba(39,174,96,.08)}
 .wh-badge.sold{border:1px solid rgba(192,57,43,.4);color:#e07070;background:rgba(192,57,43,.07)}
 .wh-badge.nfs{border:1px solid var(--lborder);color:var(--lmuted);background:rgba(255,255,255,.03)}
-.wh-badge.exhibiting{border:1px solid rgba(201,169,110,.4);color:var(--lgold);background:rgba(201,169,110,.07)}
+
 .wh-badge.reserved{border:1px solid rgba(201,169,110,.35);color:var(--lgold);background:rgba(201,169,110,.07)}
 .wh-badge.inquiry{border:1px solid rgba(100,149,237,.4);color:#7090d0;background:rgba(100,149,237,.07)}
 
@@ -5810,32 +5787,32 @@ margin: 0 auto;
 
 /* ─── CREATOR SECTION ─── */
 
-.btn-creator-page{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border:1px solid var(--border);border-radius:3px;background:rgba(0,93,167,.04);color:var(--accent);font-size:.75rem;letter-spacing:.07em;cursor:pointer;transition:background .15s;font-family:inherit}
-.btn-creator-page:hover{background:rgba(0,93,167,.1)}
-.btn-creator-page svg{width:12px;height:12px}
+
+
+
 
 /* ─── RELATED WORKS ─── */
 
-.rel-card{display:block;background:#fff;border:1px solid var(--border);border-radius:3px;overflow:hidden;transition:border-color .2s,transform .15s;cursor:pointer}
-.rel-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.rel-card-img{aspect-ratio:3/4;position:relative;overflow:hidden}
-.rel-card-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-size:.42rem;font-weight:700;writing-mode:vertical-rl;letter-spacing:.06em;color:rgba(255,255,255,.4);transition:transform .3s}
-.rel-card:hover .rel-card-bg{transform:scale(1.06)}
-.rel-card-sold-ribbon{position:absolute;top:6px;right:-12px;background:rgba(192,57,43,.85);color:#fff;font-size:.38rem;letter-spacing:.07em;font-family:var(--fm);padding:2px 16px;transform:rotate(45deg)}
-.rel-card-fav{position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:rgba(20,20,20,.55);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;z-index:2}
-.rel-card-fav:hover{background:rgba(192,57,43,.6)}
-.rel-card-fav.active{background:#c0392b;border-color:#c0392b}
-.rel-card-fav svg{width:9px;height:9px;stroke:rgba(255,255,255,.7);fill:none;pointer-events:none}
-.rel-card-fav.active svg{stroke:#fff;fill:#fff}
-.rel-card-body{padding:5px 6px 7px}
-.rel-card-title{font-family:var(--fs);font-size:.62rem;font-weight:600;color:var(--ink);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rel-card-medium{font-size:.48rem;color:var(--lmuted);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rel-card-footer{display:flex;align-items:center;justify-content:space-between;gap:3px}
-.rel-card-price{font-family:var(--fm);font-size:.62rem;color:var(--accent)}
-.rel-card-status{font-size:.42rem;letter-spacing:.05em;padding:1px 5px;border-radius:6px;font-family:var(--fm);white-space:nowrap}
-.rel-card-status.available{border:1px solid rgba(39,174,96,.35);color:#5dbe84;background:rgba(39,174,96,.08)}
-.rel-card-status.sold{border:1px solid rgba(192,57,43,.35);color:#e07070;background:rgba(192,57,43,.08)}
-.rel-card-status.reserved{border:1px solid rgba(201,169,110,.35);color:var(--lgold);background:rgba(201,169,110,.08)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ─── BUYER COMMENTS ─── */
 .comments-section{background:var(--warm);border-top:1px solid var(--border);padding:44px 24px}
@@ -5974,13 +5951,13 @@ body.p6-dark.p6-plus{
 .p6-dark .wd-body{color:var(--ltext)}
 
 
-.p6-dark .btn-creator-page{border-color:var(--lborder2);background:rgba(201,169,110,.05);color:var(--lgold)}
-.p6-dark .btn-creator-page:hover{background:rgba(201,169,110,.12)}
 
-.p6-dark .rel-card{background:var(--lbg3);border-color:var(--lborder)}
-.p6-dark .rel-card:hover{border-color:var(--lborder2)}
-.p6-dark .rel-card-title{color:var(--ltext)}
-.p6-dark .rel-card-price{color:var(--lgold)}
+
+
+
+
+
+
 .p6-dark .comments-section{background:var(--lbg);border-top-color:var(--lborder)}
 .p6-dark .cmt-eyebrow{color:var(--lgold)}
 .p6-dark .cmt-ttl{color:var(--ltext)}
@@ -6166,7 +6143,7 @@ body.p6-dark.p6-plus{
 .p6-liaison__price-row{display:flex;align-items:baseline;gap:5px}
 .p6-liaison__price-num{font-family:var(--fm);font-size:1.5rem;font-weight:700;color:var(--dk-gold);letter-spacing:.02em;word-break:break-all}
 .p6-liaison__price-tax{font-size:.75rem;color:rgba(200,169,110,.55)}
-.p6-liaison__price-note{font-size:.62rem;color:var(--dk-sub)}
+
 /* オンライン販売期間（購入者向け表示） */
 .p6-liaison__period{margin-top:8px;padding:10px 12px;background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.3);border-radius:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
 .p6-liaison__period-lbl{font-family:var(--fm);font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dk-gold)}
@@ -6261,7 +6238,7 @@ body.p6-dark.p6-plus{
 
 .p6-dark .p2-ic__head{border-bottom-color:var(--lborder)}
 .p6-dark .p2-ic__head-title{color:var(--ltext)}
-.p6-dark .p2-4-creator-card__top{border-bottom-color:var(--lborder)}
+
 
 .p6-dark .p2-action-widget__num{color:var(--lmuted)}
 .p6-dark .p2-action-widget__lbl{color:var(--lmeta)}
@@ -6319,7 +6296,7 @@ body.p6-dark.p6-plus{
 .p6-liaison--lp .p6-liaison__price-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
 .p6-liaison--lp .p6-liaison__price-num{font-family:var(--fm);font-size:1.5rem;font-weight:700;color:var(--dk-gold);letter-spacing:.02em;word-break:break-all}
 .p6-liaison--lp .p6-liaison__price-tax{font-size:.75rem;color:rgba(200,169,110,.55)}
-.p6-liaison--lp .p6-liaison__price-note{font-size:.62rem;color:var(--dk-sub)}
+
 .p6-liaison--lp .p6-liaison__ship{display:flex;flex-direction:column;gap:4px;margin-top:4px;padding-top:10px;border-top:1px solid var(--dk-border)}
 .p6-liaison--lp .p6-liaison__ship-item{display:grid;grid-template-columns:auto 1fr;gap:0 10px}
 .p6-liaison--lp .p6-liaison__ship-lbl{font-size:.62rem;color:var(--dk-sub);letter-spacing:.06em;white-space:nowrap;line-height:1.9}
@@ -6986,7 +6963,7 @@ a.p3-works-liaison-band__title:hover{text-decoration:underline;text-underline-of
 
 /* 取扱ギャラリー */
 
-.p3-dealer-card__avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:#fff;flex-shrink:0}
+
 
 /* ── ウォッチャーモーダル ── */
 .p3-watcher-modal{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center}
@@ -7436,7 +7413,7 @@ body.p5-page{--page-accent-border:#c97aaa}
 .p5-head{background:#fff;max-width:var(--w-entity);margin:0 auto;position:relative;overflow:hidden}
 .p5-head__inner{padding:28px var(--hero-pad-x)}
 .p5-head__top{display:flex;gap:20px;align-items:flex-start}
-.p5-head__avatar-wrap{flex-shrink:0}
+
 .p5-head__avatar{width:80px;height:80px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-size:1.8rem;color:rgba(255,255,255,.9);font-weight:600;border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.12)}
 /* スマホ幅（680px 以下）は 56px（2026-10-08 ユーザー判断＝P5 は 80px だと大きい。P3・P4 は 84px のまま・追174-297） */
 @media(max-width:680px){.p5-head__avatar{width:56px;height:56px;font-size:1.3rem}}
@@ -7472,7 +7449,7 @@ body.p5-page .p5-tabnav__item:hover{color:var(--page-accent);border-bottom-color
 body.p5-page .p5-tabnav__item.is-active{color:var(--page-accent);border-bottom-color:var(--page-accent)}
 /* ── フィルターバー ── */
 
-.p5-filter-bar__top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
 
 .p5-filter-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:#fff;font-size:.75rem;cursor:pointer;color:var(--muted);transition:all .15s;font-family:inherit}
 .p5-filter-btn:hover{border-color:var(--page-accent);color:var(--page-accent)}
@@ -7652,7 +7629,7 @@ body.p5-1-page .ktn-content{max-width:800px}
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    P5-2 チェックイン記録
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-.p5-2-wrap{max-width:800px;margin:0 auto;padding:20px 20px 80px}
+
 /* 統計サマリー */
 .p5-2-stats{display:flex;background:#fff;border:1px solid var(--border);border-radius:4px;margin-bottom:16px;overflow:hidden}
 .p5-2-stats__item{flex:1;text-align:center;padding:16px 12px;border-right:1px solid var(--border)}
@@ -7695,7 +7672,7 @@ body.p5-1-page .ktn-content{max-width:800px}
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    P5-3 興味あり！リスト
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-.p5-3-wrap{max-width:800px;margin:0 auto;padding:20px 20px 80px}
+
 
 /* .p5-list-tab__count → .ktn-count--pill に統合（idle/active は canonical＋親is-active） */
 /* パネル */
@@ -7832,7 +7809,7 @@ body.p3-3-page .aw--plus .aw__foot>.p33-console-wrap{order:3}
 .ktn-vflyer__poster{display:flex;align-items:center;gap:8px}
 .ktn-vflyer__poster-av{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;color:#fff;font-family:var(--fm);font-size:.6rem;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ktn-vflyer__poster-av--gallery{border-radius:3px}
-.ktn-vflyer__poster-av--user{border-radius:50%}
+
 .ktn-vflyer__poster-name{font-family:var(--fs);font-size:.68rem;font-weight:600;color:var(--ink)}
 /* どの展覧会か（題・会場・会期をひとまとまり） */
 .ktn-vflyer__exh{margin-top:14px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
@@ -7941,7 +7918,7 @@ body.is-txn-paused [data-txn-op]:hover{transform:none;box-shadow:none}
 .ktn-demo-note{margin:10px 0 16px;font-size:.76rem;line-height:1.7;color:var(--muted)}   /* デモだけの注記（本番では出さない） */
 .ktn-stop-inline{margin:8px 0 0;font-size:.78rem;line-height:1.6;color:#b43c14}
 .is-stop-disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
-.ktn-stop-tag{margin-left:6px;font-size:.66rem;color:#b43c14;font-weight:600}
+
 /* 作品管理（P2-12・P2-12-1）は見るだけ：作品の追加の欄を出さず、並べ替え（ドラッグ）・取り外しも動かさない（2026-11-18） */
 /* 展覧会の公開のページで、公開中の作品が0点のとき：LIAISON の印と作品への入口を出さない（2026-11-22・ktnNoWorksApply） */
 body.is-no-works #p2LiaisonBadge,body.is-no-works .p2-subnav__item--liaison,body.is-no-works .p2-liaison-banner,body.is-no-works #p2-sec-works,body.is-no-works #p2SideLinkWorks{display:none !important}
@@ -8013,7 +7990,7 @@ body.ktn-offline-page{background:var(--paper)}
 .ktn-card-grid{--g:clamp(10px,2.5vw,16px);container-type:inline-size;display:flex;flex-wrap:wrap;gap:var(--g);align-items:stretch}
 .ktn-card-grid > *{--cols:2;width:calc((100% - (var(--cols) - 1) * var(--g)) / var(--cols));flex:none;min-width:0;display:flex;flex-direction:column}
 .ktn-card-grid > [hidden]{display:none}
-.ktn-card-grid > * > :is(.ec,.aw,.mc,.cc,.gc,.uc,.rel-card){flex:1}
+.ktn-card-grid > * > :is(.ec,.aw,.mc,.cc,.gc,.uc){flex:1}
 .ktn-card-grid :is(.ec,.aw){display:flex;flex-direction:column}
 .ktn-card-grid .aw__foot{margin-top:auto}
 /* 展覧会カード：タイトルはいつも2行分・会場は1行＝LIAISON の帯がないカードどうしは、興味あり！の行（.ec__foot）がそろう。LIAISON／LIAISON+ の帯（.ec__liaison-strip）があるカードは、その分だけ下に伸びる（行の高さはそろえない・2026-12-29 ユーザー指示） */
@@ -8248,7 +8225,7 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 
 /* ── 作品カード ── */
 
-.p515-aw-card__thumb-wrap{display:block;flex-shrink:0;width:72px;height:72px;border-radius:3px;overflow:hidden}
+
 
 /* ── ステッププログレス（共通コンポーネント・p3-16/p4-16/p5-15/p11-4 で使用。旧 .p515-step/.p316-step を統合・2026-07-28）── */
 .ktn-steps{background:#fff;border:1px solid var(--border);border-radius:4px;padding:14px 12px 12px}
@@ -8362,8 +8339,8 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p515-cancelled__back{display:inline-flex;align-self:flex-start;text-decoration:none}
 
 /* expired: 申込個人情報は非表示（出品者メッセージは保持） */
-.p515-wrap--expired .p515-log-apply:not(.p515-log-apply--msg){display:none}
-.p316-wrap--expired .p515-log-apply:not(.p515-log-apply--msg){display:none}
+.p515-wrap--expired .p515-log-apply{display:none}
+.p316-wrap--expired .p515-log-apply{display:none}
 
 /* ── 配送先入力フォーム ── */
 .p515-delivery{background:var(--paper);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
@@ -8406,7 +8383,7 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 
 /* ── 申込内容（ログ内） ── */
 .p515-log-apply{margin-top:4px;display:flex;flex-direction:column;gap:2px}
-.p515-log-apply:not(.p515-log-apply--msg)::after{content:var(--txn-keep-note,'※ 個人情報は取引完了から14日後に削除されます');font-size:.65rem;color:var(--muted);margin-top:2px}
+.p515-log-apply::after{content:var(--txn-keep-note,'※ 個人情報は取引完了から14日後に削除されます');font-size:.65rem;color:var(--muted);margin-top:2px}
 .p515-log-apply__row{display:flex;gap:6px;font-size:.75rem;color:var(--ink);line-height:1.5}
 .p515-log-apply__label{min-width:52px;flex-shrink:0;color:var(--muted)}
 
@@ -8483,8 +8460,8 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 
 /* ── 出品者カード ── */
 
-.p515-seller__avatar{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#b0c8e8,#5a82a8);flex-shrink:0;border:2px solid #fff;outline:2px solid rgba(42,95,122,.45);outline-offset:2px}
-.p515-seller__info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+
+
 
 /* ── 購入作品 + 出品者 ── */
 .p515-purchase-box{background:#fff;border:1px solid var(--border);border-radius:4px;display:flex;overflow:hidden}
@@ -8669,7 +8646,7 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 }
 
 @media(max-width:540px){
-  .p515-aw-card__thumb-wrap{width:60px;height:60px}
+  
   
   .p515-status__head{padding-left:4px;padding-right:4px}
   .p515-status__body{padding-left:4px;padding-right:4px}
@@ -8727,7 +8704,7 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 
 /* ── D-2 売上サマリーカウンター ── */
 
-.p315-summary__main{flex:1;min-width:0}
+
 
 /* D-3b. 会場売約済・出品取消ガイド */
 .p315-ops-guide{background:#fff;border:1px solid var(--border);border-radius:6px;padding:14px 16px;margin-bottom:16px}
@@ -8737,7 +8714,7 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p315-ops-guide__desc{flex:1;min-width:0;font-size:.82rem;line-height:1.75;color:var(--ink);margin:0}
 .p315-ops-guide__lead{font-size:.82rem;line-height:1.75;color:var(--ink);margin:0 0 10px}
 .p315-ops-guide__lead strong{font-weight:700}
-.p315-ops-guide__note{font-size:.75rem;color:var(--muted);margin:10px 0 0}
+
 /* → 共通クラス .ktn-guide-link に統一済み（ガイドリンクの色はブランド青 --accent #005da7 ＝ロゴと同色） */
 
 /* ── D-4 展覧会ブロック ── */
@@ -8754,9 +8731,9 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p315-exh-head__dates{font-family:var(--fm);white-space:nowrap}
 .p315-exh-status--live{color:#16a34a;font-weight:600}
 .p315-exh-status--ended{color:var(--muted)}
-.p315-exh-head__mgmt{font-size:.7rem;color:var(--muted);padding:5px 20px 6px;margin:0}
-.p315-exh-head__mgmt a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
-.p315-exh-head__mgmt a:hover{color:var(--ink)}
+
+
+
 
 /* 作品内訳バー */
 .p315-works-summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 20px;background:var(--paper);border-top:1px solid var(--border)}
@@ -8770,9 +8747,9 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 
 /* ── 取引状況概況バー（展覧会ヘッダー内・1展覧会につき1本） ── */
 
-.p315-work-card__main{display:flex;align-items:center;gap:12px;padding:14px 20px}
 
-.p315-work-card__badge-row{display:flex;align-items:center;gap:6px}
+
+
 
 /* 申込アコーディオン */
 
@@ -8799,8 +8776,8 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 .p315-archive-block{background:#fff}
 
 .p315-archive-result{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:12px 20px;background:var(--paper);border-bottom:1px solid var(--border)}
-.p315-archive-result__item{display:flex;align-items:center;gap:6px}
-.p315-archive-result__label{font-size:.75rem;color:var(--muted)}
+
+
 .p315-archive-result__val{font-size:.9rem;font-weight:600}
 
 .p315-archive-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -8909,7 +8886,7 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
 /* ── レスポンシブ ── */
 @media(max-width:640px){
 
-.p315-work-card__main{flex-wrap:wrap;padding:14px 4px;align-items:flex-start}
+
 
 .p315-apply-row{gap:6px 8px;flex-wrap:wrap}
 
@@ -8946,7 +8923,7 @@ a.p514-aw__exh-name:hover{text-decoration:underline;color:var(--accent,#2a7fa8)}
   
   .p315-exh-head{padding:9px 12px!important}
   .p315-works-summary{padding:10px 12px!important}
-  .p315-exh-head__mgmt{padding:5px 12px 6px}
+  
 
 .p317-hero__amt{font-size:1.8rem}
 }
@@ -8981,7 +8958,7 @@ body.p4-15-page{--page-accent:#8b5e3c}
 
 /* 作品グループ */
 
-.p315-work-group__info{flex:1;min-width:0}
+
 
 /* 取引行 */
 /* 進行中マーカー: 申込番号の左（行ボックス内側）に置く小さな三角
@@ -8989,32 +8966,30 @@ body.p4-15-page{--page-accent:#8b5e3c}
    - 塗り色＝誰の番か（赤=自分 / グレー=相手待ち）
    - 塗り三角＝購入確定後（正式に進行中） / 破線三角＝購入確定前（S1=暫定）
    - mask + currentColor で色を一括管理（solid=塗り / dashed=破線アウトライン） */
-.p315-turn-badge{position:absolute;left:-15px;top:4px;width:9px;height:1.3rem;display:flex;align-items:center;justify-content:center;font-size:0;line-height:0;color:#b43c14}
-.p315-txn-row--active .p315-turn-badge,.p315-txn-row--waiting:has(.p315-turn-badge) .p315-turn-badge{top:8px}
-.p315-turn-badge--yours{color:#b43c14}
-.p315-turn-badge--wait{color:var(--muted)}
+
+
+
+
 /* 塗り三角（既定＝購入確定後） */
-.p315-turn-badge::before{content:'';display:block;width:8px;height:10px;margin:auto;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M0 0 8 5 0 10Z' fill='%23000'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M0 0 8 5 0 10Z' fill='%23000'/%3E%3C/svg%3E") no-repeat center/contain}
+
 /* 中抜き三角（購入確定前 S1=購入確定待ち）: 実線アウトライン */
-.p315-txn-row:has(.p315-apply-status--stock) .p315-turn-badge::before{width:9px;height:11px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'%3E%3Cpath d='M0.9 1 8 5.5 0.9 10Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'%3E%3Cpath d='M0.9 1 8 5.5 0.9 10Z' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.p315-txn-row{display:flex;align-items:flex-start;gap:6px 8px;padding:4px 6px;font-size:.79rem;flex-wrap:wrap;border-radius:3px;position:relative;margin-left:20px}
-.p315-txn-row+.p315-txn-row{margin-top:3px}
+
+
+
 .p315-txn-row--active{background:rgba(180,60,20,.07);border-radius:4px;padding:8px 10px;align-items:flex-start;margin-top:4px}
-.p315-txn-row--waiting{margin-top:4px}
-.p315-txn-row--waiting:has(.p315-turn-badge){background:rgba(100,110,120,.07);border-radius:4px;padding:8px 10px;align-items:flex-start}
-.p315-txn-row--active:first-child,.p315-witem__txns>.p315-txn-row--active:first-of-type{margin-top:0}
-.p315-txn-row--active+.p315-txn-row{margin-top:6px}
 
-.p315-txn-row__num{font-family:var(--fm);font-size:.7rem;color:var(--muted);min-width:18px;flex-shrink:0}
-.p315-txn-row__name{font-size:.79rem;color:var(--ink);flex-shrink:0}
+
+.p315-txn-row--active:first-child{margin-top:0}
+
+
+
+
 .p315-txn-row__status{font-size:.78rem;font-weight:500;flex-shrink:0;padding:2px 7px;border-radius:3px}
-.p315-txn-row__deadline{font-family:var(--fm);font-size:.73rem;color:var(--muted);flex-shrink:0}
 
-.p315-txn-row__link{margin-left:auto;flex-shrink:0}
+
+
 /* txn-row の alert ルール（p315-apply-status--* クラスと連動） */
-.p315-txn-row--active:has(.p315-apply-status--stock) .p315-txn-row__deadline,
-.p315-txn-row--active:has(.p315-apply-status--ship) .p315-txn-row__deadline,
-.p315-txn-row--active:has(.p315-apply-status--finish) .p315-txn-row__deadline{color:#b43c14;font-weight:600}
+
 /* 要対応のみフィルタ（Tab1「期間中展覧会」・p3-15/p4-15共通。JSは p315ToggleUrgentFilter が
    .p315-tab-panel に .p315-filter-urgent を付け外しするのみで、表示制御は全てCSS側が担う。
    2026-08-17：小型スイッチのみだと見落とされる懸念のため、.p315-ws-badge--alert と同じ
@@ -9024,67 +8999,67 @@ body.p4-15-page{--page-accent:#8b5e3c}
    .p5-filter-checkin-label と同型・ネイティブ input なので機能が一目で伝わる）へ変更 */
 .p315-urgent-filter{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:13px 18px;background:#fbeae5;border:1px solid rgba(180,60,20,.4);border-left:4px solid #b43c14;border-radius:4px}
 .p315-urgent-filter[hidden]{display:none}
-.p315-urgent-filter__info{display:flex;align-items:center;gap:8px;min-width:0}
-.p315-urgent-filter__icon{flex-shrink:0;font-size:.55rem;color:#b43c14}
-.p315-urgent-filter__text{font-family:var(--fn);font-size:.85rem;font-weight:600;color:#7a1800}
+
+
+
 .p315-urgent-filter__count{font-family:var(--fm);font-size:1.05rem;font-weight:700;margin:0 2px}
-.p315-urgent-filter__check{display:flex;align-items:center;gap:7px;flex-shrink:0;cursor:pointer;font-family:var(--fn);font-size:.8rem;font-weight:600;color:#7a1800;white-space:nowrap}
-.p315-urgent-filter__check input{width:16px;height:16px;cursor:pointer;accent-color:#b43c14}
+
+
 @media (max-width:540px){
   .p315-urgent-filter{flex-wrap:wrap;padding:12px 14px}
-  .p315-urgent-filter__text{font-size:.8rem}
+  
 }
 .p315-tab-panel.p315-filter-urgent .p315-exh-block:not(.p315-exh-card):not(:has(.p315-witem--yours)){display:none}   /* 一覧の展覧会のまとまり（.p315-exh-card）は data-urgent で決める（2026-11-04） */
 .p315-tab-panel.p315-filter-urgent .p315-witem:not(.p315-witem--yours){display:none}
-.p315-tab-panel.p315-filter-urgent .p315-witem--yours .p315-txn-row:not(.p315-txn-row--active){display:none}
+
 .p315-urgent-filter__empty{margin:24px 0 0}
 /* 展覧会タブ 作品リスト（簡略版） */
 
-.p315-exh-work-item__info{flex:1;min-width:0}
+
 
 /* 作品アイテム（新デザイン・展覧会ブロック内） */
-.p315-witem-list{background:#fff;padding:0 20px}
-.p315-no-apply{font-size:.82rem;color:var(--muted);padding:18px 0;text-align:center}
+
+
 .p315-witem{border-bottom:1px solid var(--border);padding:10px 0}
 .p315-witem:last-child{border-bottom:none;padding-bottom:14px}
 /* witem 完了系バリアント */
-.p315-witem--sold{opacity:.6}
+
 /* 会場売約済 */
-.p315-witem--venue-sold .p315-witem__title-row .p315-witem__ops-inline{display:none}
-.p315-witem__status-badge{display:inline-block;font-family:var(--fm);font-size:.66rem;font-weight:600;letter-spacing:.06em;padding:2px 7px;border-radius:3px;background:rgba(100,110,120,.1);color:var(--muted);white-space:nowrap;vertical-align:middle}
-.p315-witem__sold-note{font-size:.78rem;color:var(--muted);padding:4px 0 2px;margin:0 0 4px}
+
+
+
 /* 出品取消 */
-.p315-witem--withdrawn .p315-witem__head{opacity:.5}
-.p315-witem--withdrawn .p315-witem__title-row .p315-witem__ops-inline{display:none}
-.p315-witem--withdrawn .p315-witem__price{opacity:.5}
+
+
+
 /* キャンセル済申込行 */
-.p315-txn-row--cancelled{opacity:.5;display:flex;align-items:center;gap:6px 8px;padding:3px 6px;font-size:.75rem;color:var(--muted);flex-wrap:wrap;border-radius:3px}
-.p315-txn-row__cancelled-tag{font-family:var(--fm);font-size:.68rem;font-weight:600;letter-spacing:.04em;color:var(--muted);background:rgba(100,110,120,.1);border-radius:2px;padding:1px 6px;white-space:nowrap}
-.p315-witem__thumb{width:40px;height:40px;flex-shrink:0;border-radius:3px;overflow:hidden;background:#ddd8d0;align-self:flex-start}
-.p315-witem__thumb img,.p315-witem__thumb svg{display:block;width:100%;height:100%;object-fit:cover}
-.p315-witem__head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.p315-witem--sold:not(:has(.p315-witem__txns)) .p315-witem__head{margin-bottom:0}
-.p315-witem__info{flex:1;min-width:0}
-.p315-witem__title-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.p315-witem__title{font-family:var(--fs);font-size:.93rem;font-weight:600;color:var(--ink)}
-.p315-witem__artist{display:block;font-size:.75rem;color:var(--ink);margin-top:2px}
-.p315-witem__status-note{display:block;font-size:.75rem;color:var(--muted);margin-top:2px}
-.p315-witem__price{font-family:var(--fm);font-size:.86rem;font-weight:500;color:var(--ink);white-space:nowrap;align-self:flex-start;margin-top:3px}
-.p315-witem__ops-inline{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.p315-witem__title-row .p315-witem__ops-inline{margin-top:0}
-.p315-witem__ops-link{font-size:.73rem;color:#b43c14;background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0;white-space:nowrap;flex-shrink:0;font-family:inherit}
-.p315-witem__ops-link:hover{color:#8b2e0a}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* S2以降（支払待ち・発送待ち・受取確認待ち・完了確認待ち）では会場売約済・出品取消を非アクティブ化 */
-.p315-witem:has(.p315-apply-status--pay,.p315-apply-status--ship,.p315-apply-status--recv,.p315-apply-status--finish) .p315-witem__ops-link{opacity:.35;cursor:default;pointer-events:none}
-.p315-witem__ops-sep{color:var(--border);font-size:.72rem;flex-shrink:0}
-.p315-witem__txns-label{margin-top:5px;margin-left:50px;font-size:.72rem;color:var(--muted)}
-.p315-witem__txns-label strong{color:var(--ink);font-weight:600;font-family:var(--fm)}
-.p315-witem__txns{overflow:visible;display:flex;flex-direction:column;gap:4px;margin-top:3px;margin-left:50px;padding-left:10px;border-left:1.5px solid var(--border)}
+
+
+
+
+
 .p315-ws-badge--alert{color:#7a1800;border-color:rgba(180,60,20,.4);background:rgba(180,60,20,.06)}
-.p315-archive-standalone{border:1px solid var(--border);border-radius:6px;overflow:hidden}
+
 @media(max-width:640px){
   .p315-tab-btn{padding:9px 12px}
-  .p315-witem-list{padding:0 14px}
+  
 }
 /* 横inset(8px)は .ktn-mgmt-stack のモバイル値(540px/8px)に合わせる。板側paddingで供給 */
 @media(max-width:540px){
@@ -9669,7 +9644,7 @@ body.p4-15-page{--page-accent:#8b5e3c}
 .p211-draft-check{align-items:flex-start}
 .p211-draft-check__text{display:flex;flex-direction:column;gap:2px}
 .p211-draft-check__label{font-size:.85rem;font-weight:600;color:var(--ink)}
-.p211-draft-check__desc{font-size:.75rem;color:var(--muted);line-height:1.7}
+
 /* p2-11 は下書きのチェックを「保存前の確認」の中（了承のチェックの下）に置く（2026-10-26・ユーザー指示＝保存の前に決める流れ） */
 .p211-presave__draft{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
 .p211-presave__draft[hidden]{display:none} /* .p211-check の display:flex が [hidden] を上書きするためのガード */
@@ -9869,7 +9844,7 @@ a.p314-hist__name:hover{color:var(--page-accent)}
 .p319-item__body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .p319-item__title-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .p319-item__title{display:block;margin-top:4px;font-family:var(--fs);font-size:.95rem;font-weight:600;color:var(--ink);line-height:1.4}
-.p319-item__meta{font-size:.74rem;color:var(--muted)}
+
 /* 掲載先（この記事が紐づく作品/展覧会、またはクリエイターページ単独掲載）＝記事1件につき1つ固定 */
 .p319-item__dest{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;font-size:.74rem;color:var(--muted)}
 .p319-item__dest .cb{font-size:.56rem}
@@ -9985,7 +9960,7 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
 /* 1セルに2項目（処理内容＋完了日時等）をまとめた列の見出しを、セル内表示と同じく主項目＋副項目を縦2段で示す（2026-08-10） */
 .p902-th-sub{display:block;font-size:.62rem;font-weight:400;margin-top:2px}
 /* UID列は .p315-archive-table 既定の min-width:100px だと列数の多いこのテーブルでは間延びするため詰める（列順が変わっても効くよう位置ではなくクラスで指定） */
-.p902-table th.p902-col-uid,.p902-table td.p902-col-uid{min-width:64px;padding-right:8px}
+
 /* 処理完了タブ（7列）でも760px枠内にステータス列まで収まるよう、.p315-archive-table既定16pxの列間隔を全体的に詰める。
    両端の列のみ枠端の見た目を保つため16pxを維持し、中間列（申込種別・ログインメールアドレス等）は10pxへ縮小（2026-08-10） */
 .p902-table th,.p902-table td{padding-left:10px;padding-right:10px}
@@ -10055,8 +10030,8 @@ a.p319-item__dest-name:hover{color:var(--page-accent)}
 .p909-all-how--manual{background:rgba(139,94,60,.1);color:#8b5e3c}
 .p909-all-how--publish{background:rgba(42,95,122,.1);color:#2a5f7a}
 .p909-all-stop{color:#2a7a4a;font-weight:600;white-space:nowrap}
-.p909-all-body{font-family:var(--fn);font-size:.72rem;color:var(--ink);white-space:nowrap}
-.p909-all-body--none{color:#b43c14;font-weight:600}
+
+
 tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 .p909-auto-intro{font-size:.78rem;color:var(--muted);line-height:1.7;margin:0 0 16px}
 .p909-group{margin-bottom:22px}
@@ -10149,7 +10124,7 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 .p902-inquiry-note__meta-value{font-weight:700;color:var(--ink)}
 
 /* 取消のご連絡メールを送信するかの任意チェック（case-by-caseで管理者が判断） */
-.p902-cancel-check{display:flex;align-items:center;gap:7px;margin:12px 0 0;font-family:var(--fn);font-size:.8rem;color:var(--ink)}
+
 
 /* ボタンが多いため2グループに分離して縦積み（各グループ内は flex-wrap で自然折返し＝画面幅をはみ出さない） */
 .p902-review-actions{display:flex;flex-direction:column;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
@@ -10935,8 +10910,8 @@ body.p60-page .p114-submit-note{align-self:stretch;text-align:left}
 .p316-ship-route__arrow{color:var(--muted);font-size:1rem;flex-shrink:0;align-self:center;line-height:1}
 
 /* 追跡番号＋リンクのラッパー */
-.p316-tracking-num-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.p316-tracking-num-wrap .p316-tracking-form__input{flex:1;min-width:140px}
+
+
 
 /* 追跡情報リンクボタン */
 .p316-tracking-link-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border:1px solid var(--border);border-radius:3px;font-size:.75rem;color:var(--page-accent,#2a5f7a);background:#fff;cursor:pointer;transition:all .12s;text-decoration:none;white-space:nowrap;flex-shrink:0;font-family:inherit}
@@ -11197,7 +11172,7 @@ body.p60-page,body.p11-page{--page-accent:#005da7;--page-accent-bg:rgba(0,93,167
 .p70-title-band{background:#fff;border-bottom:1px solid var(--border)}
 .p70-title-band__inner{max-width:var(--w-article);margin:0 auto;}
 .p70-wrap{max-width:var(--w-article);margin:0 auto;padding:28px 20px 60px}
-.p70-head__badge-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+
 .p70-head__sub{display:flex;align-items:center;gap:12px;}
 .p70-head__title{font-family:var(--fs);color:var(--ink);}
 .p70-head__en{font-family:var(--font-en-label);display:block;}
@@ -11228,7 +11203,7 @@ body.p60-page,body.p11-page{--page-accent:#005da7;--page-accent-bg:rgba(0,93,167
 .p70-table thead th{background:var(--paper);font-weight:600;color:var(--ink);font-size:.76rem;letter-spacing:.02em}
 .p70-table tbody td:last-child{font-family:var(--fm);font-weight:600;color:var(--ink);white-space:nowrap}
 .p70-table__note{display:block;margin-top:3px;font-family:var(--fn);font-size:.68rem;font-weight:400;color:var(--muted);letter-spacing:0;white-space:normal}
-.p70-table__band{font-family:var(--fn);font-weight:400;color:var(--muted);margin-right:8px}
+
 /* P90-17 の**説明用**の表（2026-09-20）。一覧の表のクラスとは別名にする＝
    あちらは「最後の列は右寄せ nowrap」の一覧で、同じ名前だと列レイアウトが混ざる。
    .p70-table の「最後の列＝数値」前提を打ち消し、
@@ -12106,9 +12081,9 @@ body.mgmt-page:not(.p3-page):not(.p4-page):not(.p5-page){
 
 /* ── 出展クリエイター・投稿者：罫線化（カードからの脱却） ── */
 
-.p2-creator__avatar{font-weight:700;font-size:1rem}
 
-.p2-posted__avatar{font-weight:700;font-size:1rem}
+
+
 
 /* .p2-1-section の縦間隔は .ktn-csec に一元化（固有 margin-bottom は削除済み） */
 /* セクションヘッド：p2-ic と統一して 1px var(--border) ハーライン */
@@ -13642,7 +13617,7 @@ a.p10-preset{text-decoration:none}
 .p9019-pick__head .p211-select{flex:1;min-width:200px}
 .p9019-pick__no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--fm);font-size:.72rem;font-weight:600;flex-shrink:0}
 .p9019-pick__ops{display:flex;gap:6px;margin-left:auto}
-.p9019-pick__meta{margin:6px 0 4px 34px;font-family:var(--fn);font-size:.72rem;color:var(--muted)}
+
 .p9019-pick .p211-label{margin-top:10px}
 .p9019-pick .p211-input,.p9019-pick .p211-textarea{width:100%;box-sizing:border-box}
 /* 固定枠の種類・掲載期間（2026-12-07） */
@@ -13683,9 +13658,9 @@ a.p10-preset{text-decoration:none}
 .ktn-terms-group__desc{margin:8px 0 14px;font-size:.78rem;line-height:1.7;color:var(--muted)}
 .ktn-terms-group__body{display:flex;flex-direction:column;gap:14px}
 .ktn-terms-group__body > .p211-block{margin-bottom:0}
-.ktn-terms__issuer{margin-left:10px;font-size:.7rem;color:var(--muted)}
+
 .ktn-terms__cap{margin-left:10px;font-size:.74rem;color:var(--ink)}
-.ktn-terms__sub{margin-top:8px;font-size:.72rem;font-weight:700;color:var(--muted)}
+
 .ktn-terms__list{display:flex;flex-direction:column;margin-bottom:10px}
 .ktn-terms__row{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--border)}
 .ktn-terms__row:first-child{padding-top:0}
@@ -13696,10 +13671,10 @@ a.p10-preset{text-decoration:none}
 .ktn-terms__note{margin-top:2px;font-size:.72rem;color:var(--muted);line-height:1.6}
 .ktn-terms__bar{display:block;max-width:260px;height:6px;margin-top:6px;background:var(--tag-bg);border-radius:3px;overflow:hidden}
 .ktn-terms__bar > span{display:block;height:100%;background:var(--page-accent,var(--accent))}
-.ktn-terms__cond{margin-top:6px;padding-left:18px;position:relative}
-.ktn-terms__cond:first-child{margin-top:0}
-.ktn-terms__cond::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted)}
-.ktn-terms__cond.is-done::before{background:var(--page-accent,var(--accent));border-color:var(--page-accent,var(--accent))}
+
+
+
+
 .ktn-terms__page{display:inline-block;margin-top:4px}
 @media (max-width:540px){
   .ktn-terms__row{flex-direction:column;gap:2px}
@@ -13824,8 +13799,8 @@ a.p10-preset{text-decoration:none}
 .p9020-range{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
 .p9020-range .p211-input{width:auto;flex:1 1 130px;min-width:0}
 .p9020-sub{display:flex;align-items:baseline;gap:8px;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--border);font-family:var(--fn);font-size:.86rem;font-weight:700;color:var(--ink)}
-.p9020-page{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
-.p9020-page .p211-select{flex:1 1 260px;width:auto}
+
+
 /* キャンペーンの一覧＝表（1行＝1回・2段目に実績・行を開くと設定）。作りは作品へのお問合わせの表（.ktn-inq-table）と同じ（2026-10-20） */
 /* 行の2段目＝実績（下書き以外）（番号の列の幅だけ下げて、名前の列にそろえる） */
 /* 狭幅：見出し行を隠し、1行目に名前（主キー）、2行目に番号・期間・対象・状態、3行目に実績 */
@@ -13910,9 +13885,9 @@ a.p10-preset{text-decoration:none}
 /* 縦に積む：券 → 説明 → くわしく（横並びだと欄の幅が足りず崩れた・2026-10-24）。左右の余白は下のボタンの欄（.p2-visitor__action）とそろえる */
 .p2-visitor__camp{margin:0;padding:13px 18px;border-top:1px solid var(--border);font-family:var(--fn);font-size:.8rem;line-height:1.7;color:var(--ink)}
 .p2-visitor__camp > .ktn-coupon{margin-bottom:6px}
-.p2-visitor__camp-text{display:block}
+
 .p2-visitor__camp .ktn-guide-link{display:inline-block;margin-top:2px;white-space:nowrap}
-.p2-visitor__camp-text strong{font-weight:700}
+
 .p2-visitor__camp[hidden]{display:none}
 /* hidden を付けたボタンは確実に消す（.ktn-btn などの display の指定が hidden より強く効くため・2026-10-24） */
 .p2-sticky-cta__btn[hidden],.p2-visitor__checkin-btn[hidden]{display:none!important}
@@ -14006,8 +13981,8 @@ body.p2-7-page .p26-toolbar{flex-wrap:wrap}
 /* LIAISON+ のまとまり（外枠の中・ロゴと金色の線）。S では線を付けずロゴだけ */
 .ktn-coupon__svc{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:2px 0;padding:4px 0 4px 10px;border-left:3px solid #b87c10;background:linear-gradient(90deg,rgba(184,124,16,.10),rgba(184,124,16,0))}
 .ktn-coupon__svc .ktn-coupon__name{color:var(--ink)}
-.ktn-coupon__brand{display:inline-flex;align-items:center;gap:5px}
-.ktn-coupon__brand img{width:14px;height:14px;display:block}
+
+
 /* 金額の欄＝個展なびのロゴ（青の地＋右下に白の点・kotennavi-logo3.svg の形・2026-10-21 ユーザー指示＝文字が白なので点も白）。印刷でも地と点を出す（print-color-adjust） */
 .ktn-coupon__stub{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 18px 14px 16px;background:var(--coupon-c) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 102.05 102.05'><path fill='%23ffffff' d='M80.09,102.05c-1.22-.8-2.57-2.87-3.34-4.33-2.48-5.91-4.85-14.23-13.31-20.15-1.9-1.23-2.03-2-1.94-2.48.11-.83.82-1.52,2.3-1.3,11.09,1.95,15.22,3.96,21.07,7.61,7.85,5.36,9.57,10.76,9.65,14.09.15,2.3-.18,5.11-2.61,6.56Z'/></svg>") no-repeat right bottom / auto 55%;color:#fff;border-right:2px dashed rgba(255,255,255,.75);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ktn-coupon__stub::before,.ktn-coupon__stub::after{content:"";position:absolute;right:-3.5px;width:7px;height:7px;transform:rotate(45deg);background:var(--coupon-notch);border:1.5px solid var(--coupon-c)}
@@ -14047,7 +14022,7 @@ button.ktn-coupon__btn{border:none;font-family:inherit;cursor:pointer}
 .p26-banner .ktn-coupon{--coupon-notch:var(--warm)}
 .p6-dark .ktn-coupon{--coupon-notch:var(--lbg)}
 .ktn-coupon-hint__chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}   /* 券を横に並べる（1行目）・リンクは2行目（2026-10-25 ユーザー） */
-.ktn-coupon-hint__text{vertical-align:middle}
+
 .ktn-coupon-hint__chips + .ktn-coupon-hint__link{margin-left:0}
 .ktn-coupon-hint__item{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}   /* 券と、その横の印（受取済み・会期終了後から） */
 .ktn-coupon-hint__one{color:var(--lmuted,rgba(255,255,255,.62))}   /* 2枚以上のとき・リンクの前（2026-10-25） */
@@ -14137,7 +14112,7 @@ a.ktn-coupon--link:hover{opacity:.86}
 .p9021-step__num{position:absolute;left:0;top:0;width:27px;height:27px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:50%;background:#fff;font-family:var(--fm);font-size:.78rem;font-weight:600;color:var(--ink)}
 .p9021-step.is-done .p9021-step__num{background:var(--ink);color:#fff}
 .p9021-step__title{margin:0;font-family:var(--fn);font-size:.9rem;font-weight:700;color:var(--ink);line-height:27px}
-.p9021-step__opt{margin-left:8px;font-size:.72rem;font-weight:400;color:var(--muted)}
+
 .p9021-step__body > * + *{margin-top:10px}
 .p9021-step__acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .p9021-step__acts:empty{display:none}
@@ -14181,7 +14156,7 @@ a.ktn-coupon--link:hover{opacity:.86}
 a.p9022-title{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .p9022-detail{margin-top:4px;font-family:var(--fn);font-size:.74rem;line-height:1.7;color:var(--muted)}
 .p9022-detail a{color:var(--accent)}
-.p9022-table tr.is-seen td{color:var(--muted)}
+
 .p9022-seen.is-on{background:var(--tag-bg,#f5f3ef);color:var(--muted)}
 
 
@@ -14399,7 +14374,7 @@ a.p905-who--link{color:var(--accent);text-decoration:underline;text-underline-of
 /* P3-18／P4-18：削除の依頼の状態（2026-11-17） */
 .p318-delreq{display:block;font-size:.74rem;line-height:1.5}
 .p318-delreq--req{color:var(--muted)}
-.p318-delreq--no{color:#b43c14}
+
 /* P90-1-1：LIAISON+ での購入（ユーザーの機能）と LIAISON+（出品・販売）の区切り・停止のモーダルのメールの送信（2026-11-15） */
 .p9011-sep{margin:14px 0;border:0;border-top:1px solid var(--border)}
 .p901-rv-mail__foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:8px 0 0}
@@ -14473,7 +14448,7 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 @media (max-width:540px){body[class^="p90"] .p315-archive-table .p9013-bd-row > td,.p315-archive-table .p9013-bd-row > td{display:block;text-align:left;padding:12px 14px}.p315-archive-table .p9013-bd-row > td::before{display:none}}
 .p9013-exfilter[hidden]{display:none}
 /* P90-13 取引デスク（管理者）：販売期間中／終了のタブ（2026-11-03） */
-.p9013-tabs{margin-bottom:6px}
+
 .p9013-tab-note{margin:0 0 4px;font-size:.76rem;line-height:1.7;color:var(--muted)}
 /* P90-12「申込・取引」：申込・取引中＝ブランド青（進んでいる取引）／終了＝薄い灰（記録）。要対応は赤で一番上（2026-11-03） */
 .p9012-cnt--live{color:var(--accent)}
@@ -14483,7 +14458,7 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 .p9012-tab-legend{margin:-8px 0 12px;font-size:.74rem;line-height:1.8;color:var(--muted)}
 /* 管理者のページの下線タブ（.p902-tab-nav・P90-2／3／4／5／11／12／13／17／21）も、スマホの幅では折り返してすべて見せる（.p909-tab-nav と同じ・2026-11-03） */
 @media (max-width:540px){.p902-tab-nav,.p909-tab-nav{flex-wrap:wrap;overflow-x:visible}.p902-tab-btn,.p909-tab-btn{padding-left:10px;padding-right:10px}}   /* 管理画面のタブはスマホの幅で折り返して、すべてのタブを見せる（3つの定義をまとめた・2026-12-23） */
-.p9012-works-note{margin:0 0 10px;font-size:.78rem;line-height:1.7;color:var(--muted)}   /* P90-12 出品作品のタブの説明（2026-11-03） */
+   /* P90-12 出品作品のタブの説明（2026-11-03） */
 /* P90-12 展覧会の作品（行の下のアコーディオン）・作品で探したときの件数（2026-11-03） */
 .p9012-wrow[hidden]{display:none}
 .p9012-wrow > td{background:#faf7f1}
@@ -14561,7 +14536,7 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 .p315-exh-card__acts{display:flex;justify-content:flex-end;padding:10px 20px 14px;border-top:1px solid var(--border)}   /* ほかの段と同じ左右 20px（2026-11-05） */
 @media(max-width:540px){.p315-exh-card__acts{padding:10px 12px 12px}}
 .p315-filter-urgent .p315-exh-card:not([data-urgent]){display:none}
-.p315-exh-block[hidden],.p315-exh-archive[hidden],.p315-ops-guide[hidden]{display:none}
+.p315-exh-block[hidden],.p315-ops-guide[hidden]{display:none}
 /* リエゾン+コンソールの一覧：要対応の説明（帯の代わり・2026-11-05） */
 .p315-urgent-note{margin:0 0 14px;padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:4px}
 .p315-urgent-note__text{margin:0;font-size:.8rem;line-height:1.8;color:var(--ink)}
@@ -14586,14 +14561,14 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 .kc-sec[hidden]{display:none}
 .kc-sec__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
 .kc-sec__title{margin:0 0 10px;font-size:.98rem;font-weight:700;color:var(--ink)}
-.kc-sec__link{font-size:.78rem}
-.kc-now{display:flex;flex-direction:column;border:1px solid rgba(180,60,20,.35);border-radius:6px;overflow:hidden;background:#fff}
-.kc-now__row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;border-bottom:1px solid var(--border)}
-.kc-now__row:last-child{border-bottom:0}
-.kc-now__body{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.kc-now__t,.kc-row__t{font-family:var(--fs);font-weight:600;color:var(--ink);text-decoration:none}
-.kc-now__t:hover,.kc-row__t:hover{text-decoration:underline}
-.kc-now__do{font-size:.82rem;font-weight:600;color:#7a1800}
+
+
+
+
+
+.kc-row__t{font-family:var(--fs);font-weight:600;color:var(--ink);text-decoration:none}
+.kc-row__t:hover{text-decoration:underline}
+
 .kc-thumb{flex:0 0 40px;width:40px;height:40px;border-radius:4px;background:linear-gradient(135deg,#e6e0d6,#bfb6a8)}
 .kc-empty{margin:0}
 .kc-sec .ktn-pwa-line{margin:8px 0 0}
@@ -14623,8 +14598,8 @@ body:not(.ktn-page-new) [data-new-only]{display:none !important}
 .kc-exh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;width:100%;padding:12px 14px;background:var(--paper);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:4px;box-sizing:border-box}
 .kc-exh__media{flex:0 0 56px;width:56px;height:56px;border-radius:4px}
 .kc-exh__body{flex:1 1 240px;display:flex;flex-direction:column;gap:3px;min-width:0}
-.kc-exh__name{font-family:var(--fs);font-size:1.02rem;font-weight:700;color:var(--ink);text-decoration:none}
-.kc-exh__name:hover{text-decoration:underline}
+
+
 .kc-exh__meta{font-size:.78rem;color:var(--muted)}
 .kc-exh__view{font-size:.8rem;margin-left:auto}
 #ktnConWorksSec .kc-tiles{margin-bottom:14px}   /* 数字のまとめは「出品している作品」の見出しの下（2026-11-05） */
@@ -14838,8 +14813,8 @@ body.is-admin-view [aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 .p9012-tabs .p902-tab-btn{flex-direction:column;align-items:flex-start;gap:3px;padding-top:8px;padding-bottom:8px}
 .p9012-tab__main{display:inline-flex;align-items:baseline;gap:6px}
 .p9012-tab__sub{display:inline-flex;gap:8px;font-size:.68rem;color:var(--muted)}
-.p9012-tab__alert{color:#b43c14;font-weight:600}
-.p9012-tab-legend .p9012-tab__alert{font-weight:600}
+
+
 
 /* P90-13 の検索の欄：3段に分ける（2026-11-12 ユーザー指示）。1段目＝取引番号・申込NID・取引状態／2段目＝作品・展覧会の NID・URL／3段目＝出品者・購入者・名前 */
 .p90-13-page .p9013-filters{flex:1 1 100%;flex-direction:column;flex-wrap:nowrap;gap:10px}   /* 縦の並びで折り返しを許すと、段の高さを折り返した形で測って間が空く */
@@ -14891,10 +14866,10 @@ body.is-admin-view [aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 .p9013-uid.is-none{font-family:var(--fn);color:#b43c14;font-weight:600}
 .p9013-qi__acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .p9013-flag{display:block;margin-top:4px;font-size:.66rem;font-weight:700;color:#b43c14}
-.p9013-flag.is-2{color:#4b44c9}
+
 .p9013-flag.is-info{color:var(--muted);font-weight:600}   /* 決済の失敗（要対応ではない・2026-11-28） */
 .p9013-qp__who{font-size:.74rem;font-weight:600;color:var(--muted)}
-.p9013-flag.is-3{color:var(--accent)}
+
 
 /* P90-13：1つの表の中で区分ごとにまとめる（2026-11-12）。区分の見出しの行・行の中の「対応待ち」の段 */
 .p9013-today__cell{font:inherit;text-align:left;cursor:pointer}
@@ -14923,10 +14898,10 @@ body.is-admin-view [aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 .p9013-qp--2{border-left-color:#635bff}
 .p9013-qp--3{border-left-color:var(--accent)}
 .p9013-qp__head{margin:0;font-weight:600}
-.p9013-qp__num{margin-right:6px;font-family:var(--fm);color:#b43c14}
-.p9013-qp--2 .p9013-qp__num{color:#4b44c9}
-.p9013-qp--3 .p9013-qp__num{color:var(--accent)}
-.p9013-qp__where{margin:0;font-size:.74rem;color:var(--muted);line-height:1.6}
+
+
+
+
 
 /* 申込のあとに作品が非公開になったとき（取引の画面・購入管理・2026-11-12） */
 .ktn-work-hidden-note{padding:10px 14px;border:1px solid var(--border);border-left:3px solid #8a8070;border-radius:4px;background:#faf7f1;font-size:.8rem;line-height:1.7;color:var(--ink)}
@@ -15032,7 +15007,7 @@ body.is-txn-paused .p515-comments__form{display:none}
 @media(max-width:540px){.p909-tab-panel select.p319-filter__sel,.p909-tab-panel .p319-filter--q .p319-filter__sel{width:100%}}
 .p4-prof-map-distance__btn{background:none;border:0;padding:0;font:inherit;cursor:pointer}   /* P4 の「現在地から 距離を見る」（押したときだけ位置情報をたずねる・2026-12-02） */
 /* P90-9 自動送信の表：PC の列幅（12%・32% など）がスマホのカードでも効いて、番号と発火イベントが1文字ずつ折り返していた（2026-12-02） */
-@media(max-width:640px){.p909-auto-table th:nth-child(n),.p909-auto-table td:nth-child(n){width:auto}.p909-auto-table{table-layout:auto}.p909-table .ktn-fold__btn,.p909-table button{white-space:nowrap}}
+@media(max-width:640px){.p909-auto-table th:nth-child(n),.p909-auto-table td:nth-child(n){width:auto}.p909-auto-table{table-layout:auto}.p909-table button{white-space:nowrap}}
 /* 「事務局が非公開」の印が、縦に並べた枠（flex の縦）の中で横いっぱいに伸びないように（2026-12-02） */
 .ktn-admin-hidden-tag{align-self:flex-start;flex:0 0 auto}
 /* P90-9 のスマホ：手動送信の操作（編集・削除など）を横に並べる（2026-12-02） */
