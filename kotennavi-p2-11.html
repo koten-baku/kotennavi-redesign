@@ -1683,10 +1683,10 @@ function initP211Combo(cfg) {
     /* cfg.newMsg あり＝新規テキスト入力不可のコンボ（管理者のページリンク設定）。候補外は案内文のみ表示 */
     if (typed && !exact) {
       html += '<div class="p211-combo__new">' + (cfg.newMsg
-        || '「<strong>' + escHtml(typed) + '</strong>」は候補にありません。このまま新しい名称として' + cfg.newVerb + 'できます(登録内容は管理者の確認時に反映されます)。') + '</div>';
+        || '「<strong>' + escHtml(typed) + '</strong>」は候補にありません。このまま新しい' + cfg.newKind + 'として' + cfg.newVerb + 'できます(' + cfg.newKind + 'のページは、事務局が確認するときに作られます)。') + '</div>';
     } else if (!rows.length) {
       html = '<div class="p211-combo__new">' + (cfg.newMsg
-        || '候補がありません。入力した名称のまま' + cfg.newVerb + 'できます(登録内容は管理者の確認時に反映されます)。') + '</div>';
+        || '候補がありません。入力した名前のまま、新しい' + cfg.newKind + 'として' + cfg.newVerb + 'できます(' + cfg.newKind + 'のページは、事務局が確認するときに作られます)。') + '</div>';
     }
     list.innerHTML = html;
   }
@@ -1984,13 +1984,13 @@ function submitPrimary() {
 /* 会場・クリエイター選択コンボの初期化（datalist 代替） */
 initP211Combo({
   comboId: 'p211VenueCombo', inputId: 'p211Venue', listId: 'p211VenueComboList',
-  pool: VENUE_POOL, newVerb: '入力',
+  pool: VENUE_POOL, newVerb: '入力', newKind: '会場',
   onInput: function () { checkVenueNew(false); },
   onSelect: function () { checkVenueNew(true); }
 });
 initP211Combo({
   comboId: 'p211ArtistCombo', inputId: 'p211ArtistInput', listId: 'p211ArtistComboList',
-  pool: CREATOR_POOL, newVerb: '追加',
+  pool: CREATOR_POOL, newVerb: '追加', newKind: 'クリエイター',
   onSelect: function () { addArtist(); }   /* 候補の「選択」で即リストへ追加 */
 });
 
