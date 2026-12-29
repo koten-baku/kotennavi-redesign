@@ -651,7 +651,7 @@
             <p class="p211-help" id="p211VenueHelp">別の会場は、これまでの展覧会の会場を候補から選ぶか、会場名を入力してください。同じ名前の会場は、候補の「確認 ↗」で確かめてから選べます。</p>
             <p class="p211-venue-new-note" id="p211VenueNewNote" hidden>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15" style="flex-shrink:0;margin-top:1px"><path d="M8 1.5 15 14H1z" stroke-linejoin="round"/><line x1="8" y1="6" x2="8" y2="9.5"/><line x1="8" y1="11.5" x2="8" y2="11.51"/></svg>
-              <span><strong>候補にない会場です。</strong>下の「開催場所の詳細情報」に、わかる情報をご記入ください。<strong>場所名読み(カナ)・住所は必須</strong>です(事務局が確認するときに、個展なびにある会場のページにつなぐか、新しく作成します)。</span>
+              <span><strong>候補にない会場です。</strong>下の「開催場所の詳細情報」に、わかる情報をご記入ください。<strong>場所名読み(カナ)・住所は必須</strong>です。</span>
             </p>
             <p class="p211-confirmed-note" id="p211VenueConfNote">✓ 管理者確認済 — 開催場所ページへのリンクが設定されています。 <a class="ktn-guide-link" href="kotennavi-p2-2.html">会場ページを確認 →</a><span id="p211VenueConfContact"><br>開催場所の変更が必要な場合は、<a class="ktn-guide-link" href="./kotennavi-p60-11.html">問合せ</a> からご連絡ください。</span></p>
           </div>
@@ -917,7 +917,7 @@
                   </div>
                   <button class="ktn-op-btn ktn-op-btn--sm" type="button" onclick="addArtist()">追加</button>
                 </div>
-                <p class="p211-help">過去の展覧会のクリエイターは候補から選べます。候補から選んだクリエイターは入力不要です。ただし、プロフィールなどが変わっているときは、リストの「詳細」に変わった情報をご記入ください。候補にないクリエイターは、リストの「詳細」からプロフィールをご記入ください(事務局が確認するときに、個展なびにあるクリエイターページにつなぐか、新しく作成します)。</p>
+                <p class="p211-help">過去の展覧会のクリエイターは候補から選べます。候補から選んだクリエイターは入力不要です。ただし、プロフィールなどが変わっているときは、リストの「詳細」に変わった情報をご記入ください。候補にないクリエイターは、リストの「詳細」からプロフィールをご記入ください。</p>
               </div>
             </div>
           </div>
@@ -1682,10 +1682,10 @@ function initP211Combo(cfg) {
     /* cfg.newMsg あり＝新規テキスト入力不可のコンボ（管理者のページリンク設定）。候補外は案内文のみ表示 */
     if (typed && !exact) {
       html += '<div class="p211-combo__new">' + (cfg.newMsg
-        || '「<strong>' + escHtml(typed) + '</strong>」は候補にありません。このまま' + cfg.newVerb + 'できます(事務局が確認するときに、個展なびにある' + cfg.newPage + 'につなぐか、新しく作成します)。') + '</div>';
+        || '「<strong>' + escHtml(typed) + '</strong>」は候補にありません。このまま' + cfg.newVerb + 'できます。') + '</div>';
     } else if (!rows.length) {
       html = '<div class="p211-combo__new">' + (cfg.newMsg
-        || '候補がありません。入力した名前のまま' + cfg.newVerb + 'できます(事務局が確認するときに、個展なびにある' + cfg.newPage + 'につなぐか、新しく作成します)。') + '</div>';
+        || '候補がありません。入力した名前のまま' + cfg.newVerb + 'できます。') + '</div>';
     }
     list.innerHTML = html;
   }
@@ -1983,13 +1983,13 @@ function submitPrimary() {
 /* 会場・クリエイター選択コンボの初期化（datalist 代替） */
 initP211Combo({
   comboId: 'p211VenueCombo', inputId: 'p211Venue', listId: 'p211VenueComboList',
-  pool: VENUE_POOL, newVerb: '入力', newPage: '会場のページ',
+  pool: VENUE_POOL, newVerb: '入力',
   onInput: function () { checkVenueNew(false); },
   onSelect: function () { checkVenueNew(true); }
 });
 initP211Combo({
   comboId: 'p211ArtistCombo', inputId: 'p211ArtistInput', listId: 'p211ArtistComboList',
-  pool: CREATOR_POOL, newVerb: '追加', newPage: 'クリエイターページ',
+  pool: CREATOR_POOL, newVerb: '追加',
   onSelect: function () { addArtist(); }   /* 候補の「選択」で即リストへ追加 */
 });
 
