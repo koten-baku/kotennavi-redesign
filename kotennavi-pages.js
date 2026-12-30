@@ -10921,9 +10921,9 @@ function P9011Data() {
     { id: 'mt-p9011-3', screenId: 'p90-11', screenLabel: 'LIAISON+ 利用申請管理', pattern: 'abnormal', variantKey: 'confirm-info-mismatch', from: 'liaison@koten-navi.com',
       name: '登録情報と書類の不一致', subject: '【個展なび】ご登録情報と本人確認書類について確認のお願い(LIAISON+ 利用申請)',
       body: '{{userName}} 様\n\n個展なび事務局です。\nLIAISON+ の利用申請(申請NID：{{applyId}})について、\n' +
-        'ご登録いただいた情報と、ご提出いただいた本人確認書類に記載の内容が一いたしない箇所がございました。\n\n' +
+        'ご登録いただいた情報と、ご提出いただいた本人確認書類に記載の内容が一致しない箇所がございました。\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、現在の情報が確認できる書類とあわせてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
-      status: 'active', usageNote: '登録情報と本人確認書類の記載内容が一いたしない時に送る。', updatedAt: '2026.08.10' },
+      status: 'active', usageNote: '登録情報と本人確認書類の記載内容が一致しない時に送る。', updatedAt: '2026.08.10' },
     { id: 'mt-p9011-4', screenId: 'p90-11', screenLabel: 'LIAISON+ 利用申請管理', pattern: 'abnormal', variantKey: 'confirm-resp-info', from: 'liaison@koten-navi.com',
       name: '責任者情報の不備(ギャラリーのみ)', subject: '【個展なび】責任者情報について確認のお願い(LIAISON+ 利用申請)',
       body: '{{userName}} 様\n\n個展なび事務局です。\nLIAISON+ の利用申請(申請NID：{{applyId}})について、\n' +
@@ -11940,9 +11940,9 @@ function ktnMailTemplates() {
     { id: 'mt-p9011-3', screenId: 'p90-11', pattern: 'abnormal', variantKey: 'confirm-info-mismatch', from: 'liaison@koten-navi.com',
       name: '登録情報と書類の不一致', subject: '【個展なび】ご登録情報と本人確認書類について確認のお願い(LIAISON+ 利用申請)',
       body: '{{userName}} 様\n\n個展なび事務局です。\nLIAISON+ の利用申請(申請NID：{{applyId}})について、\n' +
-        'ご登録いただいた情報と、ご提出いただいた本人確認書類に記載の内容が一いたしない箇所がございました。\n\n' +
+        'ご登録いただいた情報と、ご提出いただいた本人確認書類に記載の内容が一致しない箇所がございました。\n\n' +
         'お手数をおかけいたしますが、本メールへの返信にて、現在の情報が確認できる書類とあわせてご回答いただけますと幸いです。\n\n{{replyDeadlineNote}}\n\n{{commonFooter}}',
-      status: 'active', usageNote: '登録情報と本人確認書類の記載内容が一いたしない時に送る(利用申請審査の画面)。', updatedAt: '2026.08.11' },
+      status: 'active', usageNote: '登録情報と本人確認書類の記載内容が一致しない時に送る(利用申請審査の画面)。', updatedAt: '2026.08.11' },
     { id: 'mt-p9011-4', screenId: 'p90-11', pattern: 'abnormal', variantKey: 'confirm-resp-info', from: 'liaison@koten-navi.com',
       name: '責任者情報の不備(ギャラリーのみ)', subject: '【個展なび】責任者情報について確認のお願い(LIAISON+ 利用申請)',
       body: '{{userName}} 様\n\n個展なび事務局です。\nLIAISON+ の利用申請(申請NID：{{applyId}})について、\n' +

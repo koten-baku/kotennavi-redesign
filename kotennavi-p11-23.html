@@ -164,7 +164,7 @@ function p1123Submit() {
   if (pw2f.value.trim() === '') { f2.classList.add('is-error'); errs.push('「パスワード(確認用)」が未入力です。'); }
   if (pw1f.value && pw2f.value && pw1f.value !== pw2f.value) {
     f1.classList.add('is-error'); f2.classList.add('is-error');
-    errs.push('入力されたパスワードが一いたしません。');
+    errs.push('入力されたパスワードが一致しません。');
   }
   if (errs.length) {
     errList.innerHTML = errs.map(function (e) { return '<li class="ktn-form-error__item">' + e + '</li>'; }).join('');

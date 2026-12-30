@@ -310,7 +310,7 @@ KTN.init({ page: 'p5-12', role: 'user+' });
       if (!newPw.value)   errs.push(['p512NewField', '「新しいパスワード」が未入力です。']);
       else if (newPw.value.length < 8) errs.push(['p512NewField', '「新しいパスワード」は8文字以上で入力してください。']);
       if (!confirm.value) errs.push(['p512ConfirmField', '「新しいパスワード(確認)」が未入力です。']);
-      else if (newPw.value && newPw.value !== confirm.value) errs.push(['p512ConfirmField', '「新しいパスワード(確認)」が「新しいパスワード」と一いたしません。']);
+      else if (newPw.value && newPw.value !== confirm.value) errs.push(['p512ConfirmField', '「新しいパスワード(確認)」が「新しいパスワード」と一致しません。']);
       ['p512CurrentField', 'p512NewField', 'p512ConfirmField'].forEach(function (id) {
         document.getElementById(id).classList.toggle('is-error', errs.some(function (e) { return e[0] === id; }));
       });
