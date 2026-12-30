@@ -191,11 +191,11 @@
             <!-- ギャラリーID -->
             <div class="p211-field">
               <label class="p211-label" for="p411GalleryId">ギャラリーID（URL）<span class="ktn-req">必須</span></label>
-              <input class="p211-input" id="p411GalleryId" type="text" value="soil_shibuya" pattern="[a-zA-Z0-9_-]+" autocomplete="off">
+              <input class="p211-input" id="p411GalleryId" type="text" data-edit-roles="admin" disabled value="soil_shibuya" pattern="[a-zA-Z0-9_-]+" autocomplete="off">
               <div class="p211-id-preview">
                 <span class="p211-id-preview__base">kotennavi.jp/gallery/</span><span class="p211-id-preview__val" id="p411IdPreview">soil_shibuya</span>
               </div>
-              <p class="p211-help">半角英数字・アンダースコア・ハイフンのみ。変更すると旧URLは無効になります。</p>
+              <p class="p211-help" data-roles="admin" hidden>半角英数字・アンダースコア・ハイフンのみ。</p>
             </div>
 
           </div>
