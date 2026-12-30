@@ -4226,7 +4226,7 @@ function getActions(page, role) {
       'p6-15': '#article-edit',
     };
     const guideAnchor = P6_GUIDE_ANCHOR[page] || '';
-    const guideBtn = owbtn('info', 'ガイド', guideAnchor ? `window.open('${guideFile}${guideAnchor}','_blank')` : '');
+    const guideBtn = guideAnchor ? owbtn('info', 'ガイド', `window.open('${guideFile}${guideAnchor}','_blank')`) : '';   /* 行き先の無いページ（P6-13）には出さない（2026-12-30） */
     if (role === 'creator' || role === 'gallery') return guideBtn + dd('オーナーメニュー', p6OwnerItems(page, role));
     if (role === 'admin') return guideBtn + dd('オーナーメニュー', p6OwnerItems(page, 'admin')) + dd('管理者メニュー', p6AdminItems(page));
     return '';
@@ -4247,8 +4247,10 @@ function getActions(page, role) {
   }
 
   if (page === 'p7-11') {
-    if (role === 'creator' || role === 'gallery') return owbtn('info', 'ガイド');
-    if (role === 'admin') return owbtn('info', 'ガイド') + sep() + dd('管理者メニュー', ddi('info', '詳細'));
+    /* ガイド＝P60-6／P60-7 の「記事の登録・編集」（押しても何も起きなかった・2026-12-30） */
+    const p711Guide = owbtn('info', 'ガイド', "window.open('" + (role === 'gallery' ? './kotennavi-p60-7.html' : './kotennavi-p60-6.html') + "#article-edit','_blank')");
+    if (role === 'creator' || role === 'gallery') return p711Guide;
+    if (role === 'admin') return p711Guide + sep() + dd('管理者メニュー', ddi('info', '詳細'));
     return '';
   }
 
