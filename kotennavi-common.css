@@ -9854,6 +9854,9 @@ a.p314-hist__name:hover{color:var(--page-accent)}
 
 /* 掲載先（この記事が紐づく作品/展覧会、またはクリエイターページ単独掲載）＝記事1件につき1つ固定 */
 .p319-item__dest{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;font-size:.74rem;color:var(--muted)}
+/* 公開停止の作品・記事の「事務局に問い合わせる →」（作品ストック・記事の管理・2026-12-30） */
+.ktn-admin-hidden-ask{font-size:.74rem;white-space:nowrap}
+.p319-item__ask,.ktn-admin-hidden-ask-row{margin-top:4px}
 .p319-item__dest .cb{font-size:.56rem}
 a.p319-item__dest-name{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 a.p319-item__dest-name:hover{color:var(--page-accent)}
