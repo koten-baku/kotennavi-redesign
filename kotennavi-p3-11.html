@@ -236,16 +236,16 @@
           </div>
         </div>
 
-        <!-- ブロック3: 取扱・アトリエ -->
+        <!-- ブロック3: 取扱ギャラリー・店舗（作品を扱っているギャラリー・店舗）。アトリエ・工房（クリエイター自身の）は次のブロック＝別のもの（2026-12-30 ユーザー指摘） -->
         <div class="p211-block">
           <div class="p211-block__head">
-            <h3 class="p211-block__title">取扱ギャラリー・アトリエ <span class="p211-block__title-en">VENUES</span></h3>
+            <h3 class="p211-block__title">取扱ギャラリー・店舗 <span class="p211-block__title-en">VENUES</span></h3>
           </div>
           <div class="p211-block__body">
 
-            <!-- 取扱ギャラリー・店舗 -->
             <div class="p211-field">
               <label class="p211-label">取扱ギャラリー・店舗</label>
+              <p class="p211-help">あなたの作品を扱っているギャラリー・店舗です。</p>
               <div class="p211-repeat" id="p311VenueList">
                 <div class="p211-repeat__row">
                   <input maxlength="60" data-count class="p211-input" type="text" value="Gallery SOIL 渋谷（東京）">
@@ -259,13 +259,22 @@
               <button class="ktn-op-btn ktn-op-btn--sm p211-repeat__add" type="button" data-target="p311VenueList" data-placeholder="ギャラリー・店舗名（地域）">＋ ギャラリー・店舗を追加</button>
             </div>
 
-            <!-- アトリエ -->
+          </div>
+        </div>
+
+        <!-- ブロック3-2: アトリエ・工房（クリエイター自身の制作の場所） -->
+        <div class="p211-block">
+          <div class="p211-block__head">
+            <h3 class="p211-block__title">アトリエ・工房 <span class="p211-block__title-en">STUDIO</span></h3>
+          </div>
+          <div class="p211-block__body">
+            <p class="p211-help" style="margin-top:0">あなた自身のアトリエ・工房があれば、ご記入ください。</p>
             <div class="p211-field">
-              <label class="p211-label" for="p311AtelierName">アトリエ名</label>
+              <label class="p211-label" for="p311AtelierName">アトリエ・工房の名前</label>
               <input maxlength="40" data-count class="p211-input" id="p311AtelierName" type="text" value="アトリエ 音ノ間">
             </div>
             <div class="p211-field">
-              <label class="p211-label" for="p311AtelierDesc">アトリエ説明</label>
+              <label class="p211-label" for="p311AtelierDesc">アトリエ・工房の説明</label>
               <input maxlength="80" data-count class="p211-input" id="p311AtelierDesc" type="text" value="制作・展示・ワークショップを行う複合アトリエ">
             </div>
             <div class="p211-row">
