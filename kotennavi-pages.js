@@ -3185,15 +3185,8 @@ function ktnHideMail(screen, owner, kind, name, url) {
 }
 /* 事務局が非公開にした作品・記事・レビューの印（オーナーの管理の画面・2026-11-18 ユーザー確認／2026-12-19 に記事・レビューへ広げた）。公開のページへのリンクは出さない（管理者の非公開はオーナーにも公開のページを見せない）。
    編集はできる＝画像・説明が理由なら直して知らせる。削除もできる（非公開のあいだはオーナーが削除できる・2026.12.19 ユーザー指示）。公開に戻すのは事務局だけ。
-   異議の入口は、お知らせ（S-FR-02／S-W-04）への返信とお問合わせ。作品ストック・記事の管理の、その作品・記事の行に「事務局に問い合わせる →」（ktnHiddenAsk）＝2026.12.19 に外したが、お知らせを送らないこともあるため 2026-12-30 に戻した（ユーザー指示） */
+   異議の入口は、お知らせ（S-FR-02／S-W-04）への返信とお問合わせ（印の横に「事務局に問い合わせる →」を置いたが、なくても困らないため 2026.12.19 に外した） */
 /* 印の言葉は「公開停止」（2026-12-19・しおりが長いため短く。オーナー自身の「非公開」と見分ける。作品ストック・記事の管理のしおり、P2-12・P2-12-1・P5-2 のチップ、コンソールの状態で同じ言葉） */
-/* 公開停止の作品・記事について事務局に問い合わせる入口（2026-12-30 ユーザー指示・12-19 に「なくても困らない」として外したのを戻した）。
-   P60-11 に ?about=hidden&kind=work|article&target=名前&id=番号&from=ページ を渡す＝どの作品・記事の話か分かった状態で始まる */
-function ktnHiddenAsk(kind, title, id) {
-  var from = (window.ktnState && window.ktnState.page) || '';
-  var q = 'about=hidden&kind=' + kind + '&target=' + encodeURIComponent(String(title || '').replace(/^《|》$/g, '')) + (id ? '&id=' + encodeURIComponent(id) : '') + (from ? '&from=' + from : '');
-  return '<a class="ktn-guide-link ktn-admin-hidden-ask" href="./kotennavi-p60-11.html?' + q + '">事務局に問い合わせる →</a>';
-}
 function ktnAdminHiddenTag() { return '<span class="ktn-review-status ktn-review-status--cancelled ktn-admin-hidden-tag" title="確認のため、事務局が公開を止めています。取引がある場合は一時停止しています">公開停止</span>'; }
 /* クーポンの詳細（条件）をたたむ「詳細」ボタンと中身（P2-12-1 の購入者のためのクーポン）。id ごとに開いていたかを覚えている */
 function ktnFoldMore(id, inner) {
@@ -7730,8 +7723,8 @@ KTN.pages['p3-14'] = function () {
         '</div>' +
         '<div class="p314-item__side">' +
           /* 下書きは公開できない＝スイッチ自体を出さない（右肩の「下書き」リボン＋詳細ノートで代替） */
-          (draft ? ''
-            : w.adminHidden ? ktnHiddenAsk('work', w.title, w.awid)   /* 事務局が非公開のあいだはスイッチを出さず、問い合わせる入口を置く（2026-12-30） */
+          (draft || w.adminHidden   /* 事務局が非公開のあいだはオーナーが公開に戻せないので、スイッチを出さない（右肩のしおりと重ならないように・2026.12.19） */
+            ? ''
             : '<button type="button" class="ktn-switch p314-pub-sw' + (w.pub ? ' is-on' : '') +
                 '" role="switch" aria-checked="' + w.pub + '" title="押すと公開/非公開を切り替えます">' +
                 '<span class="ktn-switch__track"><span class="ktn-switch__knob"></span></span>' +
@@ -8135,7 +8128,6 @@ KTN.pages['p4-14'] = function () {
           '</div>' +
           '<div class="p314-item__meta">' + [w.year, w.medium].filter(Boolean).join('　') + '</div>' +
           '<div class="p314-item__exhs">' + exhHtml + '</div>' +
-          (w.adminHidden ? '<div class="ktn-admin-hidden-ask-row">' + ktnHiddenAsk('work', w.title, w.awid) + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<div class="p314-item__dates">登録 ' + w.reg + '<span class="p314-item__dates-sep">·</span>更新 ' + w.upd + '</div>' +
@@ -9396,7 +9388,6 @@ KTN.pages['p3-19'] = function () {
           '</div>' +
           '<div class="p319-item__title">' + a.title + '</div>' +
           '<div class="p319-item__dest">掲載先：' + destHtml + '</div>' +
-          (a.adminHidden ? '<div class="p319-item__ask">' + ktnHiddenAsk('article', a.title) + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<div class="p319-item__dates">'
@@ -16399,7 +16390,6 @@ KTN.pages['p2-13'] = function () {
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
           '<div class="p319-item__title">' + a.title + '</div>' +
-          (a.adminHidden ? '<div class="p319-item__ask">' + ktnHiddenAsk('article', a.title) + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<div class="p319-item__dates">'
@@ -16596,7 +16586,6 @@ KTN.pages['p6-15'] = function () {
             '<span class="at ' + t.cls + '">' + t.label + '</span>' +
           '</div>' +
           '<div class="p319-item__title">' + a.title + '</div>' +
-          (a.adminHidden ? '<div class="p319-item__ask">' + ktnHiddenAsk('article', a.title) + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<div class="p319-item__dates">'
@@ -16967,7 +16956,6 @@ KTN.pages['p4-19'] = function () {
           '</div>' +
           '<div class="p319-item__title">' + a.title + '</div>' +
           '<div class="p319-item__dest">掲載先：' + destHtml + '</div>' +
-          (a.adminHidden ? '<div class="p319-item__ask">' + ktnHiddenAsk('article', a.title) + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<div class="p319-item__dates">'

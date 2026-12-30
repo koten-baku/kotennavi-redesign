@@ -297,18 +297,6 @@ function p6011ReadContext() {
      「開示を請求する作品」に、作品（題名＝作品のページへのリンク・作品の ID）・出品者（ページへのリンク）・出品先の展覧会を出し、隠しの欄に入れる */
   /* 広告を出したい方（P60-3）から来たとき：種類を「広告・タイアップのご相談」にしておく（変えられる・2026-12-27） */
   if (q.get('about') === 'ad') document.getElementById('p6011Cat').value = '広告・タイアップのご相談';
-  /* 公開停止の作品・記事について（作品ストック・記事の管理の「事務局に問い合わせる →」・2026-12-30）：対象を出し、件名を入れる */
-  if (q.get('about') === 'hidden' && q.get('target')) {
-    var hk = q.get('kind') === 'article' ? '記事' : '作品';
-    var ht = q.get('target'), hid = q.get('id') || '';
-    var he = function (v) { return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-    document.getElementById('p6011Cat').value = 'その他';
-    var hs = document.getElementById('p6011Subject'); if (hs && !hs.value) hs.value = '公開停止の' + hk + 'について';
-    document.getElementById('p6011RefLabel').textContent = '公開停止の' + hk;
-    document.getElementById('p6011RefPage').innerHTML = (hk === '作品' ? '《' + he(ht) + '》' : he(ht)) + (hid ? '<span class="ktn-aw-id" style="margin-left:6px">' + he(hid) + '</span>' : '');
-    var hr = document.getElementById('p6011RefQa'); hr.textContent = ''; hr.hidden = true;
-    document.getElementById('p6011Ref').hidden = false;
-  }
   /* クリエイター機能・ギャラリー機能の申込のよくある質問（CAP-・GAP-）から来たとき：種類を「クリエイター・ギャラリー機能について」にしておく（2026-12-27） */
   if (/^(CAP|GAP)-/.test(q.get('qa') || '')) document.getElementById('p6011Cat').value = 'クリエイター・ギャラリー機能について';
   if (q.get('about') === 'tokusho' && q.get('from') === 'p6-2' && q.get('work')) {
