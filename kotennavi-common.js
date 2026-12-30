@@ -4956,8 +4956,6 @@ KTN.init = function (opts) {
     var r = (window.ktnState && window.ktnState.role) || 'guest';
     var g = r === 'admin' ? 'admin' : r === 'guest' ? 'guest' : /creator/.test(r) ? 'creator' : /gallery/.test(r) ? 'gallery' : 'user';
     [].forEach.call(document.querySelectorAll('[data-roles]'), function (el) { el.hidden = (' ' + el.getAttribute('data-roles') + ' ').indexOf(' ' + g + ' ') < 0; });
-    /* data-edit-roles＝書き換えられるロール（ほかのロールでは入力を止めて表示だけ・2026-12-30＝クリエイターID・ギャラリーID は管理者だけ） */
-    [].forEach.call(document.querySelectorAll('[data-edit-roles]'), function (el) { el.disabled = (' ' + el.getAttribute('data-edit-roles') + ' ').indexOf(' ' + g + ' ') < 0; });
   }
   function _renderHeader() {
     _applyRoleVis();

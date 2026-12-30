@@ -188,15 +188,6 @@
               <p class="p211-help">名前の下に表示されます（例：TANAKA Toru）。</p>
             </div>
 
-            <!-- クリエイターID -->
-            <div class="p211-field">
-              <label class="p211-label" for="p311CreatorId">クリエイターID（URL）<span class="ktn-req">必須</span></label>
-              <input class="p211-input" id="p311CreatorId" type="text" data-edit-roles="admin" disabled value="toru_tanaka" pattern="[a-zA-Z0-9_-]+" autocomplete="off">
-              <div class="p211-id-preview">
-                <span class="p211-id-preview__base">kotennavi.jp/creator/</span><span class="p211-id-preview__val" id="p311IdPreview">toru_tanaka</span>
-              </div>
-              <p class="p211-help" data-roles="admin" hidden>半角英数字・アンダースコア・ハイフンのみ。</p>
-            </div>
 
           </div>
         </div>
@@ -497,6 +488,18 @@
           </div>
         </div>
         <div class="ktn-admin-note" data-admin-camp="creator" hidden></div>
+        <!-- クリエイターページの URL（クリエイターID）は管理者だけが決める＝オーナーには出さない（2026-12-30 ユーザー判断） -->
+        <div class="ktn-admin-note" hidden>
+          <div class="ktn-admin-note__head"><span class="ktn-admin-note__badge">Admin</span><span class="ktn-admin-note__title">ページの URL</span></div>
+          <div class="p211-field">
+            <label class="p211-label" for="p311CreatorId">クリエイターID（URL）<span class="ktn-req">必須</span></label>
+            <input class="p211-input" id="p311CreatorId" type="text" value="toru_tanaka" pattern="[a-zA-Z0-9_-]+" autocomplete="off">
+            <div class="p211-id-preview">
+              <span class="p211-id-preview__base">kotennavi.jp/creator/</span><span class="p211-id-preview__val" id="p311IdPreview">toru_tanaka</span>
+            </div>
+            <p class="p211-help">半角英数字・アンダースコア・ハイフンのみ。</p>
+          </div>
+        </div>
         <!-- 管理者コメント欄（role=admin のときのみ表示・共通 syncAdminNote が切替） -->
         <div class="ktn-admin-note" id="p311AdminNote" hidden>
           <div class="ktn-admin-note__head">
