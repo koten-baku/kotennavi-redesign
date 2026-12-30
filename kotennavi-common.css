@@ -10670,7 +10670,11 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 /* 展覧会リストは「展覧会名／会期」を縦積み（記事リストは投稿先が独立列なので子は1つ） */
 .ins-item-list__head-name{flex:1;min-width:0;font-family:var(--fn);font-size:.62rem;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .ins-item-list__head-stat{flex:0 0 70px;text-align:right;font-family:var(--fn);font-size:.62rem;font-weight:600;color:var(--muted);display:flex;justify-content:flex-end}
-.ins-item-list__head-stat .p315-buyers-sort-btn{justify-content:flex-end}
+/* 見出しは列の幅に固定（文字が長いときは左のすき間へはみ出す＝数字の列とずれない・2026-12-30） */
+.ins-item-list__head-stat{min-width:0}
+.ins-item-list__head-stat .p315-buyers-sort-btn{justify-content:flex-end;line-height:1.35}
+/* 長い見出しは2行（新しい／ウォッチャー）・列の幅を超えて数字とずれないように（2026-12-30） */
+.ins-head-2l{text-align:right}
 
 /* ── ページを伸ばすヒント（行動→反響の相関メッセージ） ── */
 
@@ -10752,7 +10756,11 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
   .ins-period{gap:6px}
   .ins-period__label{flex:0 0 100%;margin:0 0 6px}
   .ins-period__btn{padding:6px 10px;font-size:.7rem}
-  .ins-item-list__head-stat,.ins-item-list__stat{flex-basis:50px}
+  /* 名前（と投稿先）を1行目に全幅、数の列は2行目に右寄せで並べる（数の列が4つになり、390px で名前が約40pxしか残らなかったため・2026-12-30） */
+  .ins-item-list__head,.ins-item-list__row{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+  .ins-item-list__head-name,.ins-item-list__main{flex:1 1 100%}
+  .ins-item-list__head:has(.ins-item-list__head-target) .ins-item-list__head-name,.ins-item-list__row:has(.ins-item-list__target) .ins-item-list__main{flex-basis:calc(100% - 58px)}
+  .ins-item-list__head-stat,.ins-item-list__stat{flex-basis:60px}
   .ins-item-list__head-target,.ins-item-list__target{flex-basis:48px}
   .ins-item-list__head-target{font-size:.58rem}
   .ins-item-list__head-stat{font-size:.58rem}
