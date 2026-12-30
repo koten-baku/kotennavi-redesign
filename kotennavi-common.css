@@ -8012,7 +8012,7 @@ body.ktn-offline-page{background:var(--paper)}
 @container (min-width:880px){.ktn-sub-rec .ktn-card-grid--works > *{--cols:4}}
 /* いつも3列（入れ物の幅が 300px から）：クリエイターページのトップの作品＝展覧会ごとに3点（2026-12-30 ユーザー指示） */
 @container (min-width:300px){.ktn-card-grid--cols3 > *{--cols:3}}
-@media (max-width:540px){.ktn-card-grid--cols3 > *{--cols:2}}   /* スマホは2列（3列だとカードが 115px ほどになる・2026-12-30 ユーザー指示） */
+@media (max-width:540px){.ktn-card-grid--cols3 > *{--cols:1}}   /* スマホは1列（2列・3列だとタイトルの幅がほとんどなくなり、表示もずれる・2026-12-30 ユーザー判断） */
 /* P10 の作品の棚（4件描く）は、3列のときだけ4件目を隠す＝半端な1件を残さない */
 @container (min-width:640px){.p10-shelf .ktn-card-grid--works:not(.ktn-card-grid--wide):has(> :nth-child(4):last-child) > :nth-child(4){display:none}}
 /* 展覧会カードのタイトルは1行（長いときは「…」・2026-12-29 ユーザー指示）。横長・小さなカードは対象外 */
