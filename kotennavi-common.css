@@ -10716,6 +10716,11 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 .ins-sub-title__note{margin-left:8px;font-weight:400;font-size:.72rem;color:var(--muted)}
 .ins-hbar--text .ins-hbar__label{flex:0 0 12em;font-family:var(--fn);font-size:.74rem;color:var(--ink);text-align:left}
 .ins-hbar--text .ins-hbar__val{flex-basis:56px}
+/* 累計の棒に過去30日の分を重ねる（棒全体＝累計は薄い色・左から過去30日を濃い色・2026-12-30） */
+.ins-hbar--split .ins-hbar__fill{background:color-mix(in srgb,var(--page-accent,#2a5f7a) 32%,#fff)}
+.ins-hbar__fill-recent{display:block;height:100%;background:var(--page-accent,#2a5f7a);border-radius:2px 0 0 2px}
+.ins-hbar-legend{display:flex;flex-wrap:wrap;gap:14px;margin:2px 0 0}
+.ins-trend__legend--past::before{background:color-mix(in srgb,var(--page-accent,#2a5f7a) 32%,#fff)}
 .ins-of{display:block;margin-top:2px;font-family:var(--fn);font-size:.62rem;font-weight:500;color:var(--muted)}
 @media(max-width:540px){.ins-hbar--text .ins-hbar__label{flex-basis:9em;font-size:.7rem}.ins-kpi--lead .ins-kpi__val{font-size:2.2rem}}
 

@@ -882,6 +882,15 @@ function ktnTrendSvg(dates, vals, markers, segs, unit) {
     + dots + axis + markSvg + segSvg
     + '</svg>';
 }
+/* 閲覧数の棒（.ins-hbar--split）の1本目に、過去30日の数と濃い色の幅を入れる */
+KTN.insViewsRecent = function (id, recent) {
+  var of = document.getElementById(id + 'Recent'), bar = document.getElementById(id + 'RecentBar');
+  if (!of || !bar) return;
+  var tot = parseInt(of.parentNode.firstChild.textContent.replace(/,/g, ''), 10) || 1;
+  of.textContent = 'うち ' + ktnFmtNum(recent);
+  bar.style.width = Math.max(1, Math.round(recent / tot * 100)) + '%';
+};
+
 KTN.renderTrend = function (hostId, period, peakBase) {
   var host = document.getElementById(hostId);
   if (!host) return;

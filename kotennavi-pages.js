@@ -7100,7 +7100,9 @@ KTN.pages['p3-12'] = function () {
   // 3. 期間セレクター：折れ線チャートを実データ生成で再描画
   var periodBox = document.getElementById('p312Period');
   if (periodBox) {
-    KTN.renderTrend('p312Trend', '30', 296);
+    var p312R30 = KTN.renderTrend('p312Trend', '30', 296);
+    /* 閲覧数の棒：クリエイター（ギャラリー）ページの「うち過去30日」は、推移の過去30日の合計と同じ数（2026-12-30） */
+    KTN.insViewsRecent('p312Views', p312R30.total);
     periodBox.querySelectorAll('.ins-period__btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         periodBox.querySelectorAll('.ins-period__btn').forEach(function (b) { b.classList.remove('is-active'); });
@@ -7219,7 +7221,9 @@ KTN.pages['p4-12'] = function () {
 
   var periodBox = document.getElementById('p412Period');
   if (periodBox) {
-    KTN.renderTrend('p412Trend', '30', 247);
+    var p412R30 = KTN.renderTrend('p412Trend', '30', 247);
+    /* 閲覧数の棒：クリエイター（ギャラリー）ページの「うち過去30日」は、推移の過去30日の合計と同じ数（2026-12-30） */
+    KTN.insViewsRecent('p412Views', p412R30.total);
     periodBox.querySelectorAll('.ins-period__btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         periodBox.querySelectorAll('.ins-period__btn').forEach(function (b) { b.classList.remove('is-active'); });
