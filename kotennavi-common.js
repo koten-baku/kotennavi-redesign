@@ -887,7 +887,7 @@ KTN.insViewsRecent = function (id, recent) {
   var of = document.getElementById(id + 'Recent'), bar = document.getElementById(id + 'RecentBar');
   if (!of || !bar) return;
   var tot = parseInt(of.parentNode.firstChild.textContent.replace(/,/g, ''), 10) || 1;
-  of.textContent = 'うち ' + ktnFmtNum(recent);
+  of.textContent = '過去30日 ' + ktnFmtNum(recent);
   bar.style.width = Math.max(1, Math.round(recent / tot * 100)) + '%';
 };
 
