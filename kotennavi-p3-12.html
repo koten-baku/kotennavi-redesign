@@ -182,37 +182,135 @@
           </div>
         </div>
 
-        <!-- 1. KPIサマリー（PERIODによる絞り込みはしない） -->
+        <!-- インサイトの組み立て（2026-12-30 作り直し・handoff 追174-627）：ウォッチャーが主役。
+             ① サマリー → ② ウォッチャー（推移・どこから） → ③ ウォッチャーの反応（チェックイン・興味あり！のうちウォッチャー）
+             → ④ 会場に来た人（リピーター） → ⑤ 閲覧数（内訳・推移） → ⑥ 人を呼んだ展覧会・記事・作品（表） → ⑦ LIAISON+ の作品の反応
+             ウォッチャーを追いかけない＝チェックイン・興味あり！をした時点でウォッチャーだったかを数えるだけ（名前は出さない） -->
+
+        <!-- ① サマリー（期間で絞り込まない） -->
         <section class="ktn-section">
           <div class="ktn-section__head">
             <h3 class="ktn-section__title">サマリー<span class="ktn-sec-en">Overview</span></h3>
           </div>
-          <div class="ins-kpi-grid">
+          <div class="ins-kpi-grid ins-kpi-grid--eq3">
+            <div class="ins-kpi ins-kpi--lead">
+              <p class="ins-kpi__label">
+                <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="2.4"/></svg>
+                ウォッチャー
+              </p>
+              <p class="ins-kpi__val">342<span class="unit">人</span></p>
+              <span class="ins-kpi__delta ins-kpi__delta--up">+86<span class="ins-kpi__delta-note">過去30日の新規</span></span>
+            </div>
+            <div class="ins-kpi">
+              <p class="ins-kpi__label">
+                <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="6" r="3"/><path d="M8 9c-3 0-5 2-5 4.5h10C13 11 11 9 8 9z"/></svg>
+                のべチェックイン
+              </p>
+              <p class="ins-kpi__val">156<span class="unit">人</span></p>
+              <span class="ins-kpi__delta ins-kpi__delta--up">+18<span class="ins-kpi__delta-note">過去30日</span></span>
+            </div>
             <div class="ins-kpi">
               <p class="ins-kpi__label">
                 <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></svg>
                 ページ閲覧数
               </p>
               <p class="ins-kpi__val">26,480<span class="unit">回</span></p>
-              <span class="ins-kpi__delta ins-kpi__delta--up">+3,248<span class="ins-kpi__delta-note">過去30日の閲覧</span></span>
+              <span class="ins-kpi__delta ins-kpi__delta--up">+3,248<span class="ins-kpi__delta-note">過去30日</span></span>
+            </div>
+          </div>
+          <p class="ins-note">どれも現在までの累計です。ページ閲覧数は、クリエイターページ(タブを含む)の閲覧数です。チェックインの詳細は<a class="ktn-guide-link" href="kotennavi-p3-13.html">オーディエンス管理 →</a></p>
+        </section>
+
+        <!-- ② ウォッチャー（推移＋新しいウォッチャーはどこから） -->
+        <section class="ktn-section">
+          <div class="ktn-section__head">
+            <h3 class="ktn-section__title">ウォッチャー<span class="ktn-sec-en">Watchers</span></h3>
+          </div>
+          <div class="ins-trend">
+            <div class="ins-linechart" id="p312WatchTrend"></div>
+            <div class="ins-trend__foot">
+              <span class="ins-trend__legend">週別 新規ウォッチャー数(直近12週)</span>
+              <span class="ins-trend__legend" id="p312WatchTrendPeak" style="--page-accent:transparent"></span>
+            </div>
+          </div>
+          <h4 class="ins-sub-title">新しいウォッチャーは、どこからウォッチしたか<span class="ins-sub-title__note">過去90日・86人</span></h4>
+          <div class="ins-hbar ins-hbar--text">
+            <div class="ins-hbar__row"><span class="ins-hbar__label">会場でチェックイン</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:100%"></span></span><span class="ins-hbar__val">38</span></div>
+            <div class="ins-hbar__row"><span class="ins-hbar__label">展覧会のページ</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:71%"></span></span><span class="ins-hbar__val">27</span></div>
+            <div class="ins-hbar__row"><span class="ins-hbar__label">クリエイターページ</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:39%"></span></span><span class="ins-hbar__val">15</span></div>
+            <div class="ins-hbar__row"><span class="ins-hbar__label">作品・記事のページ</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:16%"></span></span><span class="ins-hbar__val">6</span></div>
+          </div>
+          <div class="ins-grow__card" style="margin-top:14px">
+            <svg class="ins-grow__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="2.4"/></svg>
+            <div class="ins-grow__body">
+              <p class="ins-grow__msg"><strong>ヒント：</strong>新しい展覧会を投稿すると、ウォッチしてくれている人にお知らせが届きます。会期より前に投稿しておくと、その人たちが予定を立てる時間ができます。</p>
+              <p class="ins-grow__cta"><a class="ktn-guide-link" href="kotennavi-p2-11.html?mode=new&amp;author=tanaka&amp;self=1">新しい展覧会を投稿する →</a></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ③ ウォッチャーの反応（チェックイン・興味あり！のうち、その時点でウォッチャーだった人） -->
+        <section class="ktn-section">
+          <div class="ktn-section__head">
+            <h3 class="ktn-section__title">ウォッチャーの反応<span class="ktn-sec-en">Watcher Response</span></h3>
+          </div>
+          <div class="ins-kpi-grid">
+            <div class="ins-kpi">
+              <p class="ins-kpi__label">
+                <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="6" r="3"/><path d="M8 9c-3 0-5 2-5 4.5h10C13 11 11 9 8 9z"/></svg>
+                チェックインのうちウォッチャー
+              </p>
+              <p class="ins-kpi__val">61<span class="unit">人</span><span class="unit">/ 156人</span></p>
+              <p class="ins-kpi__sub">チェックインしたときに、あなたをウォッチしていた人</p>
             </div>
             <div class="ins-kpi">
               <p class="ins-kpi__label">
-                <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="2.4"/></svg>
-                ウォッチャー数
+                <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 13.5C7.6 13.2 1.5 9.3 1.5 5.6A3.1 3.1 0 0 1 8 5a3.1 3.1 0 0 1 6.5.6C14.5 9.3 8.4 13.2 8 13.5z"/></svg>
+                展覧会の興味あり！のうちウォッチャー
               </p>
-              <p class="ins-kpi__val">342<span class="unit">人</span></p>
-              <span class="ins-kpi__delta ins-kpi__delta--up">+86<span class="ins-kpi__delta-note">過去30日の新規</span></span>
+              <p class="ins-kpi__val">112<span class="unit">件</span><span class="unit">/ 238件</span></p>
+              <p class="ins-kpi__sub">興味あり！を付けたときに、あなたをウォッチしていた人</p>
             </div>
           </div>
-          <p class="ins-note">ページ閲覧数・ウォッチャー数は現在までの累計です。チェックインの詳細は<a class="ktn-guide-link" href="kotennavi-p3-13.html">オーディエンス管理 →</a></p>
+          <p class="ins-note">展覧会ごとの数は、下の「人を呼んだ展覧会・記事・作品」で確かめられます。チェックインは任意なので、来場者の全員ではありません。</p>
         </section>
 
-        <!-- 2. 閲覧数の推移（期間で絞り込めるのはこのセクションのみ） -->
+        <!-- ④ 会場に来た人（リピーター） -->
         <section class="ktn-section">
           <div class="ktn-section__head">
-            <h3 class="ktn-section__title">閲覧数の推移<span class="ktn-sec-en">Trend</span></h3>
+            <h3 class="ktn-section__title">会場に来た人<span class="ktn-sec-en">Visitors</span></h3>
           </div>
+          <div class="ins-kpi-grid">
+            <div class="ins-kpi">
+              <p class="ins-kpi__label">
+                <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 8a5.5 5.5 0 0 1 9.5-3.9M13.5 8a5.5 5.5 0 0 1-9.5 3.9" stroke-linecap="round"/><path d="M12 2.5v2.4h-2.4M4 13.5v-2.4h2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                リピーター
+              </p>
+              <p class="ins-kpi__val">34<span class="unit">人</span><span class="unit">(リピート率22%)</span></p>
+              <p class="ins-kpi__sub">2回以上チェックインした人数・チェックインした人全体に占める割合</p>
+            </div>
+          </div>
+          <div class="ins-hbar">
+            <div class="ins-hbar__row"><span class="ins-hbar__label ins-hbar__label--lg">1回</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:100%"></span></span><span class="ins-hbar__val">122</span></div>
+            <div class="ins-hbar__row"><span class="ins-hbar__label ins-hbar__label--lg">2回</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:20%"></span></span><span class="ins-hbar__val">24</span></div>
+            <div class="ins-hbar__row"><span class="ins-hbar__label ins-hbar__label--lg">3回以上</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:8%"></span></span><span class="ins-hbar__val">10</span></div>
+          </div>
+          <p class="ins-note">これまでのすべての展覧会のチェックインから集計しています(チェックインは任意なので、来場者の全員ではありません)。</p>
+        </section>
+
+        <!-- ⑤ 閲覧数（内訳＋推移・期間で絞り込めるのは推移だけ） -->
+        <section class="ktn-section">
+          <div class="ktn-section__head">
+            <h3 class="ktn-section__title">閲覧数<span class="ktn-sec-en">Views</span></h3>
+          </div>
+          <div class="ins-hbar ins-hbar--text">
+            <div class="ins-hbar__row"><span class="ins-hbar__label">クリエイターページ</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:100%"></span></span><span class="ins-hbar__val">26,480</span></div>
+            <div class="ins-hbar__row"><span class="ins-hbar__label">展覧会のページ</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:11%"></span></span><span class="ins-hbar__val">2,930</span></div>
+            <div class="ins-hbar__row"><span class="ins-hbar__label">記事のページ</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:16%"></span></span><span class="ins-hbar__val">4,150</span></div>
+            <div class="ins-hbar__row"><span class="ins-hbar__label">作品のページ</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:4%"></span></span><span class="ins-hbar__val">1,132</span></div>
+          </div>
+          <p class="ins-note">現在までの累計です。展覧会・作品のくわしい数は、それぞれの展覧会・作品のインサイトで確かめられます。</p>
+          <h4 class="ins-sub-title">クリエイターページの閲覧数の推移</h4>
           <div class="ins-period" id="p312Period">
             <span class="ins-period__label">Period</span>
             <button class="ins-period__btn" type="button" data-period="7">過去7日</button>
@@ -231,65 +329,64 @@
               <span class="ins-trend__legend" id="p312TrendPeak" style="--page-accent:transparent"></span>
             </div>
           </div>
-          <div class="ins-grow__card" style="margin-top:14px">
-            <svg class="ins-grow__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="2.4"/></svg>
-            <div class="ins-grow__body">
-              <p class="ins-grow__msg"><strong>ヒント：</strong>新しい展覧会を投稿すると、ウォッチしてくれている人にお知らせが届きます。会期より前に投稿しておくと、その人たちが予定を立てる時間ができます。</p>
-              <p class="ins-grow__cta"><a class="ktn-guide-link" href="kotennavi-p2-11.html?mode=new&amp;author=tanaka&amp;self=1">新しい展覧会を投稿する →</a></p>
-            </div>
-          </div>
         </section>
 
-        <!-- 3. ウォッチャーの推移（週次固定・期間セレクターなし） -->
+        <!-- ⑥ 人を呼んだ展覧会・記事・作品（タブ切替・年別グループ＋ページング・列ソート）。チェックイン・興味あり！には「うちウォッチャー」を下段に -->
         <section class="ktn-section">
           <div class="ktn-section__head">
-            <h3 class="ktn-section__title">ウォッチャーの推移<span class="ktn-sec-en">Watcher Trend</span></h3>
+            <h3 class="ktn-section__title">人を呼んだ展覧会・記事・作品<span class="ktn-sec-en">Content</span></h3>
           </div>
-          <div class="ins-trend">
-            <div class="ins-linechart" id="p312WatchTrend"></div>
-            <div class="ins-trend__foot">
-              <span class="ins-trend__legend">週別 新規ウォッチャー数(直近12週)</span>
-              <span class="ins-trend__legend" id="p312WatchTrendPeak" style="--page-accent:transparent"></span>
+          <div class="p5-type-tabs" id="p312InsTabs">
+            <button type="button" class="p5-type-tab is-active" data-tab="exh">展覧会<span class="ktn-count ktn-count--pill is-idle">6件</span></button>
+            <button type="button" class="p5-type-tab" data-tab="article">記事<span class="ktn-count ktn-count--pill is-idle">6件</span></button>
+            <button type="button" class="p5-type-tab" data-tab="artwork">作品<span class="ktn-count ktn-count--pill is-idle">6件</span></button>
+          </div>
+
+          <div class="p312-ins-panel" data-panel="exh">
+            <div class="ins-item-list" id="p312ExhList">
+              <div class="ins-item-list__head" id="p312ExhHead">
+                <span class="ins-item-list__head-name"><button type="button" class="p315-buyers-sort-btn" data-sort="name">展覧会名<span class="p315-buyers-sort-btn__arrow"></span></button><button type="button" class="p315-buyers-sort-btn" data-sort="period">会期<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat0">閲覧数<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat1">チェックイン<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat2">興味あり！<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat3">新しいウォッチャー<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+              </div>
             </div>
+            <div class="ktn-pagination" id="p312ExhPager"></div>
+            <p class="ins-note">「うち」は、そのときにあなたをウォッチしていた人の数です。新しいウォッチャーは、その展覧会のページや会場でのチェックインから、あなたをウォッチした人の数です。</p>
+          </div>
+
+          <div class="p312-ins-panel" data-panel="article" hidden>
+            <div class="ins-item-list" id="p312ArticleList">
+              <div class="ins-item-list__head" id="p312ArticleHead">
+                <span class="ins-item-list__head-target"><button type="button" class="p315-buyers-sort-btn" data-sort="linkTarget">投稿先<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-name"><button type="button" class="p315-buyers-sort-btn" data-sort="name">記事タイトル<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat0">閲覧数<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat1">興味あり！<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat2">新しいウォッチャー<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+              </div>
+            </div>
+            <div class="ktn-pagination" id="p312ArticlePager"></div>
+            <p class="ins-note"><a class="ktn-guide-link" href="kotennavi-p3-19.html">記事を管理する →</a></p>
+          </div>
+
+          <div class="p312-ins-panel" data-panel="artwork" hidden>
+            <div class="ins-item-list" id="p312ArtworkList">
+              <div class="ins-item-list__head" id="p312ArtworkHead">
+                <span class="ins-item-list__head-name"><button type="button" class="p315-buyers-sort-btn" data-sort="name">作品名<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat0">閲覧数<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat1">興味あり！<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat2">出展回数<span class="p315-buyers-sort-btn__arrow"></span></button></span>
+              </div>
+            </div>
+            <div class="ktn-pagination" id="p312ArtworkPager"></div>
           </div>
         </section>
 
-        <!-- 4. リピーターの可視化 -->
-        <section class="ktn-section">
-          <div class="ktn-section__head">
-            <h3 class="ktn-section__title">リピーターの可視化<span class="ktn-sec-en">Repeat Visitors</span></h3>
-          </div>
-          <div class="ins-kpi-grid">
-            <div class="ins-kpi">
-              <p class="ins-kpi__label">
-                <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="6" r="3"/><path d="M8 9c-3 0-5 2-5 4.5h10C13 11 11 9 8 9z"/></svg>
-                のべチェックイン数
-              </p>
-              <p class="ins-kpi__val">156<span class="unit">人</span></p>
-              <p class="ins-kpi__sub">これまでの全展覧会の合計チェックイン数</p>
-            </div>
-            <div class="ins-kpi">
-              <p class="ins-kpi__label">
-                <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 8a5.5 5.5 0 0 1 9.5-3.9M13.5 8a5.5 5.5 0 0 1-9.5 3.9" stroke-linecap="round"/><path d="M12 2.5v2.4h-2.4M4 13.5v-2.4h2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                リピーター
-              </p>
-              <p class="ins-kpi__val">34<span class="unit">人</span><span class="unit">(リピート率22%)</span></p>
-              <p class="ins-kpi__sub">2回以上チェックインした人数・チェックインした人全体に占める割合</p>
-            </div>
-          </div>
-          <div class="ins-hbar">
-            <div class="ins-hbar__row"><span class="ins-hbar__label ins-hbar__label--lg">1回</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:100%"></span></span><span class="ins-hbar__val">122</span></div>
-            <div class="ins-hbar__row"><span class="ins-hbar__label ins-hbar__label--lg">2回</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:20%"></span></span><span class="ins-hbar__val">24</span></div>
-            <div class="ins-hbar__row"><span class="ins-hbar__label ins-hbar__label--lg">3回以上</span><span class="ins-hbar__track"><span class="ins-hbar__fill" style="width:8%"></span></span><span class="ins-hbar__val">10</span></div>
-          </div>
-          <p class="ins-note">これまでのすべての展覧会のチェックインから集計しています(チェックインは任意なので、来場者の全員ではありません)。</p>
-        </section>
-
-        <!-- 5. LIAISON+ の販売（2026.10.14・handoff 追174-324／2026-10-15 売り込みの文を外した）。開催者のオンラインの売上と、そのうちアフターセール（会期のあとの販売）の分を、事実として見せる（LIAISON+ を売り込む文は置かない）。
-             数えるのは取引が完了したものだけ・金額は作品代金（税込）。未申請のアカウントには案内だけを出す（syncFunnel） -->
+        <!-- ⑦ LIAISON+ の作品の反応（売れた額＋作品販売のうごき）。未申請のアカウントには案内だけ（syncFunnel）。売り込みの文は置かない（追174-324） -->
         <section class="ktn-section" id="p312Sales">
           <div class="ktn-section__head">
-            <h3 class="ktn-section__title">LIAISON+ の販売<span class="ktn-sec-en">Online Sales</span></h3>
+            <h3 class="ktn-section__title">LIAISON+ の作品の反応<span class="ktn-sec-en">Online Sales</span></h3>
           </div>
           <div id="p312SalesBody">
             <div class="ins-kpi-grid">
@@ -305,152 +402,34 @@
                 <p class="ins-kpi__sub">取引が完了した 5 件の作品代金の合計</p>
               </div>
             </div>
-            <p class="ins-note">取引が完了したものだけを、作品代金(税込・送料と梱包費は除く)で数えます。クーポンを使った取引も値引きの前の金額です。「アフターセール」は、会期が終わったあと、販売期間の中で申込があった取引です。<a class="ktn-guide-link" href="kotennavi-p3-15.html">LIAISON+ コンソールへ →</a></p>
+            <h4 class="ins-sub-title">作品販売のうごき</h4>
+            <div class="ins-funnel" id="p312Funnel">
+              <div class="ins-funnel__row">
+                <div class="ins-funnel__label"><span class="ins-funnel__stage">作品を見た</span><span class="ins-funnel__sub">作品ページ閲覧</span></div>
+                <div class="ins-funnel__track"><div class="ins-funnel__bar" style="width:100%"><span class="ins-funnel__num">1,132</span></div></div>
+                <span class="ins-funnel__rate">100%</span>
+              </div>
+              <div class="ins-funnel__row">
+                <div class="ins-funnel__label"><span class="ins-funnel__stage">興味あり！</span><span class="ins-funnel__sub">気になる登録</span></div>
+                <div class="ins-funnel__track"><div class="ins-funnel__bar" style="width:46%"><span class="ins-funnel__num">521</span></div></div>
+                <span class="ins-funnel__rate">46%</span>
+              </div>
+              <div class="ins-funnel__row">
+                <div class="ins-funnel__label"><span class="ins-funnel__stage">購入を申込</span><span class="ins-funnel__sub">申込フォーム送信</span></div>
+                <div class="ins-funnel__track"><div class="ins-funnel__bar" style="width:11%"><span class="ins-funnel__num">12</span></div></div>
+                <span class="ins-funnel__rate">1.1%</span>
+              </div>
+              <div class="ins-funnel__row">
+                <div class="ins-funnel__label"><span class="ins-funnel__stage">購入成立</span><span class="ins-funnel__sub">取引完了</span></div>
+                <div class="ins-funnel__track"><div class="ins-funnel__bar" style="width:7%"><span class="ins-funnel__num">5</span></div></div>
+                <span class="ins-funnel__rate">0.4%</span>
+              </div>
+            </div>
+            <p class="ins-note">取引が完了したものだけを、作品代金(税込・送料と梱包費は除く)で数えます。クーポンを使った取引も値引きの前の金額です。「アフターセール」は、会期が終わったあと、販売期間の中で申込があった取引です。会場での販売は入りません。<a class="ktn-guide-link" href="kotennavi-p3-15.html">LIAISON+ コンソールへ →</a></p>
           </div>
           <div class="ins-funnel-notice" id="p312SalesNotice" hidden>
             <svg class="ins-funnel-notice__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3.5l2.2 2.2"/></svg>
-            <p class="ins-funnel-notice__text">LIAISON+ の利用を申請すると、LIAISON+ で売れた額と、そのうちアフターセールの分を、ここで確認できます。<a class="ktn-guide-link" href="kotennavi-p70-2.html">LIAISON+ について →</a></p>
-          </div>
-        </section>
-
-        <!-- STEP：展覧会・記事・作品それぞれへの関心をまとめる -->
-        <div class="ins-phase-divider">
-          <p class="ins-phase-divider__title">展覧会・記事・作品それぞれへの関心<span class="ktn-sec-en">Content Interest</span></p>
-          <p class="ins-phase-divider__lead">ここからは、あなたが投稿した展覧会・記事・作品それぞれに集まった関心を見ていきます。</p>
-        </div>
-
-        <!-- 5. 人気コンテンツ（Top3サマリー） -->
-        <section class="ktn-section">
-          <div class="ktn-section__head">
-            <h3 class="ktn-section__title">人気コンテンツ<span class="ktn-sec-en">Top Content</span></h3>
-          </div>
-          <div class="ins-top-grid">
-            <div class="ins-top-list">
-              <p class="ins-top-list__label">展覧会 Top3</p>
-              <div class="ins-top-list__item"><span class="ins-top-list__rank">1</span><a class="ins-top-list__title" href="kotennavi-p2.html">あなたが知らないオノマトペ — 田中透 個展</a><span class="ktn-count"><strong>892</strong></span></div>
-              <div class="ins-top-list__item"><span class="ins-top-list__rank">2</span><a class="ins-top-list__title" href="kotennavi-p2.html">声と線 — 新作展</a><span class="ktn-count"><strong>654</strong></span></div>
-              <div class="ins-top-list__item"><span class="ins-top-list__rank">3</span><a class="ins-top-list__title" href="kotennavi-p2.html">色と音のあいだ 個展</a><span class="ktn-count"><strong>512</strong></span></div>
-            </div>
-            <div class="ins-top-list">
-              <p class="ins-top-list__label">記事 Top3</p>
-              <div class="ins-top-list__item"><span class="ins-top-list__rank">1</span><a class="ins-top-list__title" href="kotennavi-p3-2.html">オノマトペと絵画のあいだ</a><span class="ktn-count"><strong>1,240</strong></span></div>
-              <div class="ins-top-list__item"><span class="ins-top-list__rank">2</span><a class="ins-top-list__title" href="kotennavi-p3-2.html">音から生まれる色の話</a><span class="ktn-count"><strong>980</strong></span></div>
-              <div class="ins-top-list__item"><span class="ins-top-list__rank">3</span><a class="ins-top-list__title" href="kotennavi-p3-2.html">オノマトペの庭 制作について</a><span class="ktn-count"><strong>720</strong></span></div>
-            </div>
-            <div class="ins-top-list">
-              <p class="ins-top-list__label">作品 Top3</p>
-              <div class="ins-top-list__item"><span class="ins-top-list__rank">1</span><a class="ins-top-list__title" href="kotennavi-p3-3.html">《ふわふわ》</a><span class="ktn-count"><strong>320</strong></span></div>
-              <div class="ins-top-list__item"><span class="ins-top-list__rank">2</span><a class="ins-top-list__title" href="kotennavi-p3-3.html">《ドキドキ #3》</a><span class="ktn-count"><strong>245</strong></span></div>
-              <div class="ins-top-list__item"><span class="ins-top-list__rank">3</span><a class="ins-top-list__title" href="kotennavi-p3-3.html">《しんしん》</a><span class="ktn-count"><strong>198</strong></span></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 6. 展覧会・記事・作品それぞれへの関心（タブ切替・年別グループ＋ページング） -->
-        <section class="ktn-section">
-          <div class="ktn-section__head">
-            <h3 class="ktn-section__title">展覧会・記事・作品への関心<span class="ktn-sec-en">Content Interest</span></h3>
-          </div>
-          <div class="p5-type-tabs" id="p312InsTabs">
-            <button type="button" class="p5-type-tab is-active" data-tab="exh">展覧会<span class="ktn-count ktn-count--pill is-idle">6件</span></button>
-            <button type="button" class="p5-type-tab" data-tab="article">記事<span class="ktn-count ktn-count--pill is-idle">6件</span></button>
-            <button type="button" class="p5-type-tab" data-tab="artwork">作品<span class="ktn-count ktn-count--pill is-idle">6件</span></button>
-          </div>
-
-          <div class="p312-ins-panel" data-panel="exh">
-            <div class="ins-kpi-grid">
-              <div class="ins-kpi">
-                <p class="ins-kpi__label">
-                  <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 13.5C7.6 13.2 1.5 9.3 1.5 5.6A3.1 3.1 0 0 1 8 5a3.1 3.1 0 0 1 6.5.6C14.5 9.3 8.4 13.2 8 13.5z"/></svg>
-                  展覧会の「興味あり！」合計
-                </p>
-                <p class="ins-kpi__val">238<span class="unit">件</span></p>
-                <p class="ins-kpi__sub">これまでに投稿した全展覧会の合計</p>
-              </div>
-            </div>
-            <div class="ins-item-list" id="p312ExhList">
-              <div class="ins-item-list__head" id="p312ExhHead">
-                <span class="ins-item-list__head-name"><button type="button" class="p315-buyers-sort-btn" data-sort="name">展覧会名<span class="p315-buyers-sort-btn__arrow"></span></button><button type="button" class="p315-buyers-sort-btn" data-sort="period">会期<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat0">閲覧数<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat1">チェックイン<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat2">興味あり！<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-              </div>
-            </div>
-            <div class="ktn-pagination" id="p312ExhPager"></div>
-            <p class="ins-note">チェックインは任意なので、来場者の全員ではありません。「LIAISON+ で売れた額」に会場での販売は入りません。</p>
-          </div>
-
-          <div class="p312-ins-panel" data-panel="article" hidden>
-            <div class="ins-kpi-grid">
-              <div class="ins-kpi">
-                <p class="ins-kpi__label">
-                  <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="1"/><path d="M4.5 6h7M4.5 8.5h7M4.5 11h4.5"/></svg>
-                  興味あり！
-                </p>
-                <p class="ins-kpi__val">58<span class="unit">件</span></p>
-                <p class="ins-kpi__sub">投稿した記事の「興味あり！」合計</p>
-              </div>
-            </div>
-            <div class="ins-item-list" id="p312ArticleList">
-              <div class="ins-item-list__head" id="p312ArticleHead">
-                <span class="ins-item-list__head-target"><button type="button" class="p315-buyers-sort-btn" data-sort="linkTarget">投稿先<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-                <span class="ins-item-list__head-name"><button type="button" class="p315-buyers-sort-btn" data-sort="name">記事タイトル<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat0">閲覧数<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat1">興味あり！<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-              </div>
-            </div>
-            <div class="ktn-pagination" id="p312ArticlePager"></div>
-            <p class="ins-note">展覧会に紐づけた記事は、その展覧会のページにも表示されます。<a class="ktn-guide-link" href="kotennavi-p3-19.html">記事を管理する →</a></p>
-          </div>
-
-          <div class="p312-ins-panel" data-panel="artwork" hidden>
-            <div class="ins-kpi-grid">
-              <div class="ins-kpi">
-                <p class="ins-kpi__label">
-                  <svg class="ins-kpi__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 13.5C7.6 13.2 1.5 9.3 1.5 5.6A3.1 3.1 0 0 1 8 5a3.1 3.1 0 0 1 6.5.6C14.5 9.3 8.4 13.2 8 13.5z"/></svg>
-                  興味あり！
-                </p>
-                <p class="ins-kpi__val">521<span class="unit">件</span></p>
-                <p class="ins-kpi__sub">LIAISON+出品作品の「興味あり！」合計</p>
-              </div>
-            </div>
-            <div class="ins-item-list" id="p312ArtworkList">
-              <div class="ins-item-list__head" id="p312ArtworkHead">
-                <span class="ins-item-list__head-name"><button type="button" class="p315-buyers-sort-btn" data-sort="name">作品名<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat0">閲覧数<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat1">興味あり！<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-                <span class="ins-item-list__head-stat"><button type="button" class="p315-buyers-sort-btn" data-sort="stat2">出展回数<span class="p315-buyers-sort-btn__arrow"></span></button></span>
-              </div>
-            </div>
-            <div class="ktn-pagination" id="p312ArtworkPager"></div>
-            <p class="ins-note">出品した作品は、展覧会のページの作品一覧と、作品の検索にも載ります。</p>
-            <div class="ins-funnel" id="p312Funnel">
-            <div class="ins-funnel__row">
-              <div class="ins-funnel__label"><span class="ins-funnel__stage">作品を見た</span><span class="ins-funnel__sub">作品ページ閲覧</span></div>
-              <div class="ins-funnel__track"><div class="ins-funnel__bar" style="width:100%"><span class="ins-funnel__num">1,132</span></div></div>
-              <span class="ins-funnel__rate">100%</span>
-            </div>
-            <div class="ins-funnel__row">
-              <div class="ins-funnel__label"><span class="ins-funnel__stage">興味あり！</span><span class="ins-funnel__sub">気になる登録</span></div>
-              <div class="ins-funnel__track"><div class="ins-funnel__bar" style="width:46%"><span class="ins-funnel__num">521</span></div></div>
-              <span class="ins-funnel__rate">46%</span>
-            </div>
-            <div class="ins-funnel__row">
-              <div class="ins-funnel__label"><span class="ins-funnel__stage">購入を申込</span><span class="ins-funnel__sub">申込フォーム送信</span></div>
-              <div class="ins-funnel__track"><div class="ins-funnel__bar" style="width:11%"><span class="ins-funnel__num">12</span></div></div>
-              <span class="ins-funnel__rate">1.1%</span>
-            </div>
-            <div class="ins-funnel__row">
-              <div class="ins-funnel__label"><span class="ins-funnel__stage">購入成立</span><span class="ins-funnel__sub">取引完了</span></div>
-              <div class="ins-funnel__track"><div class="ins-funnel__bar" style="width:7%"><span class="ins-funnel__num">5</span></div></div>
-              <span class="ins-funnel__rate">0.4%</span>
-            </div>
-          </div>
-          <p class="ins-note" id="p312FunnelNote">LIAISON+ で販売中の作品が対象です。</p>
-          <div class="ins-funnel-notice" id="p312FunnelNotice" hidden>
-            <svg class="ins-funnel-notice__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3.5l2.2 2.2"/></svg>
-            <p class="ins-funnel-notice__text">LIAISON+ の利用を申請すると、作品の販売状況もここで確認できるようになります。<a class="ktn-guide-link" href="kotennavi-p70-2.html">LIAISON+ について →</a></p>
-          </div>
+            <p class="ins-funnel-notice__text">LIAISON+ の利用を申請すると、LIAISON+ で売れた額と、作品販売のうごきを、ここで確認できます。<a class="ktn-guide-link" href="kotennavi-p70-2.html">LIAISON+ について →</a></p>
           </div>
         </section>
 

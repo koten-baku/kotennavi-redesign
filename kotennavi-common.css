@@ -10705,6 +10705,15 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 
 /* ── インサイト注記 ── */
 .ins-note{font-size:.72rem;color:var(--muted);line-height:1.7;margin:14px 0 0;padding:12px 14px;background:var(--paper);border-radius:4px}
+/* インサイトの作り直し（2026-12-30・追174-627）：主役のウォッチャー・小見出し・名前の長い横棒・「うち」の下段 */
+.ins-kpi--lead{background:var(--page-accent-bg,rgba(42,95,122,.1))}
+.ins-kpi--lead .ins-kpi__val{font-size:2.6rem}
+.ins-sub-title{font-family:var(--fn);font-size:.82rem;font-weight:700;color:var(--ink);margin:22px 0 10px}
+.ins-sub-title__note{margin-left:8px;font-weight:400;font-size:.72rem;color:var(--muted)}
+.ins-hbar--text .ins-hbar__label{flex:0 0 12em;font-family:var(--fn);font-size:.74rem;color:var(--ink);text-align:left}
+.ins-hbar--text .ins-hbar__val{flex-basis:56px}
+.ins-of{display:block;margin-top:2px;font-family:var(--fn);font-size:.62rem;font-weight:500;color:var(--muted)}
+@media(max-width:540px){.ins-hbar--text .ins-hbar__label{flex-basis:9em;font-size:.7rem}.ins-kpi--lead .ins-kpi__val{font-size:2.2rem}}
 
 /* ── 次にやること（ページ全体の数字から導く優先アクション。既存の文脈内ヒント＝気づき／本コンポーネント＝次の一手、の役割分担） ── */
 

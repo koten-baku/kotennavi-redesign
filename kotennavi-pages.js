@@ -7132,31 +7132,32 @@ KTN.pages['p3-12'] = function () {
   window.ktnRender = function () { if (typeof _prevRenderP312 === 'function') _prevRenderP312(); syncFunnel(); };
 
   // 5. 展覧会・記事・作品への関心：タブ切替＋年別グループ・ページング・列ソート
+  /* デモの数（2026-12-30 作り直し）。「うち」＝チェックイン・興味あり！をしたときに、このクリエイターをウォッチしていた人。新しいウォッチャー＝その展覧会・記事のページや会場でのチェックインからウォッチした人 */
   var P312_INS = {
     exh: [
-      { href: 'kotennavi-p2.html', name: '声と線 — 新作展', year: 2026, period: '2026.03.20–03.31', periodSort: 20260320, sales: { total: 168000, after: 48000 }, stats: ['654', '34<span class="unit">人</span>', '58<span class="unit">件</span>'] },
-      { href: 'kotennavi-p2.html', name: 'あなたが知らないオノマトペ — 田中透 個展', year: 2026, period: '2026.02.18–03.05', periodSort: 20260218, sales: { total: 244000, after: 120000 }, stats: ['892', '48<span class="unit">人</span>', '76<span class="unit">件</span>'] },
-      { href: 'kotennavi-p2.html', name: '色と音のあいだ 個展', year: 2025, period: '2025.11.10–11.20', periodSort: 20251110, stats: ['512', '28<span class="unit">人</span>', '44<span class="unit">件</span>'] },
-      { href: 'kotennavi-p2.html', name: '線と余白', year: 2025, period: '2025.06.01–06.10', periodSort: 20250601, stats: ['276', '14<span class="unit">人</span>', '18<span class="unit">件</span>'] },
-      { href: 'kotennavi-p2.html', name: 'ざわざわ — 田中透 新作展', year: 2024, period: '2024.10.12–10.27', periodSort: 20241012, stats: ['398', '22<span class="unit">人</span>', '32<span class="unit">件</span>'] },
-      { href: 'kotennavi-p2.html', name: 'ふわふわ — 春の新作', year: 2024, period: '2024.04.13–04.28', periodSort: 20240413, stats: ['198', '10<span class="unit">人</span>', '10<span class="unit">件</span>'] },
+      { href: 'kotennavi-p2.html', name: '声と線 — 新作展', year: 2026, period: '2026.03.20–03.31', periodSort: 20260320, sales: { total: 168000, after: 48000 }, stats: ['654', '34<span class="unit">人</span><span class="ins-of">うち 15</span>', '58<span class="unit">件</span><span class="ins-of">うち 29</span>', '21<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: 'あなたが知らないオノマトペ — 田中透 個展', year: 2026, period: '2026.02.18–03.05', periodSort: 20260218, sales: { total: 244000, after: 120000 }, stats: ['892', '48<span class="unit">人</span><span class="ins-of">うち 19</span>', '76<span class="unit">件</span><span class="ins-of">うち 38</span>', '32<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: '色と音のあいだ 個展', year: 2025, period: '2025.11.10–11.20', periodSort: 20251110, stats: ['512', '28<span class="unit">人</span><span class="ins-of">うち 11</span>', '44<span class="unit">件</span><span class="ins-of">うち 21</span>', '14<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: '線と余白', year: 2025, period: '2025.06.01–06.10', periodSort: 20250601, stats: ['276', '14<span class="unit">人</span><span class="ins-of">うち 6</span>', '18<span class="unit">件</span><span class="ins-of">うち 9</span>', '7<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: 'ざわざわ — 田中透 新作展', year: 2024, period: '2024.10.12–10.27', periodSort: 20241012, stats: ['398', '22<span class="unit">人</span><span class="ins-of">うち 7</span>', '32<span class="unit">件</span><span class="ins-of">うち 11</span>', '9<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: 'ふわふわ — 春の新作', year: 2024, period: '2024.04.13–04.28', periodSort: 20240413, stats: ['198', '10<span class="unit">人</span><span class="ins-of">うち 3</span>', '10<span class="unit">件</span><span class="ins-of">うち 4</span>', '3<span class="unit">人</span>'] },
     ],
     /* linkTarget＝投稿先。'creator'（自分のクリエイターページへの直接投稿）はノーマーク＝投稿先列を空セルにする */
     article: [
-      { href: 'kotennavi-p3-2.html', name: 'オノマトペの庭 制作について', year: 2026, linkTarget: 'artwork', stats: ['720', '11<span class="unit">件</span>'] },
-      { href: 'kotennavi-p3-2.html', name: '展示の見どころ — 5つの版表現', year: 2026, linkTarget: 'exhibition', stats: ['260', '2<span class="unit">件</span>'] },
-      { href: 'kotennavi-p3-2.html', name: 'オノマトペと絵画のあいだ', year: 2026, linkTarget: 'creator', stats: ['1,240', '18<span class="unit">件</span>'] },
-      { href: 'kotennavi-p3-2.html', name: '個展を終えて — 振り返りと感謝', year: 2025, linkTarget: 'exhibition', stats: ['540', '8<span class="unit">件</span>'] },
-      { href: 'kotennavi-p3-2.html', name: '音から生まれる色の話', year: 2025, linkTarget: 'creator', stats: ['980', '14<span class="unit">件</span>'] },
-      { href: 'kotennavi-p3-2.html', name: '絵の具の混ぜ方と感情の話', year: 2025, linkTarget: 'creator', stats: ['410', '5<span class="unit">件</span>'] },
+      { href: 'kotennavi-p3-2.html', name: 'オノマトペの庭 制作について', year: 2026, linkTarget: 'artwork', stats: ['720', '11<span class="unit">件</span><span class="ins-of">うち 6</span>', '4<span class="unit">人</span>'] },
+      { href: 'kotennavi-p3-2.html', name: '展示の見どころ — 5つの版表現', year: 2026, linkTarget: 'exhibition', stats: ['260', '2<span class="unit">件</span><span class="ins-of">うち 1</span>', '1<span class="unit">人</span>'] },
+      { href: 'kotennavi-p3-2.html', name: 'オノマトペと絵画のあいだ', year: 2026, linkTarget: 'creator', stats: ['1,240', '18<span class="unit">件</span><span class="ins-of">うち 7</span>', '9<span class="unit">人</span>'] },
+      { href: 'kotennavi-p3-2.html', name: '個展を終えて — 振り返りと感謝', year: 2025, linkTarget: 'exhibition', stats: ['540', '8<span class="unit">件</span><span class="ins-of">うち 6</span>', '2<span class="unit">人</span>'] },
+      { href: 'kotennavi-p3-2.html', name: '音から生まれる色の話', year: 2025, linkTarget: 'creator', stats: ['980', '14<span class="unit">件</span><span class="ins-of">うち 5</span>', '6<span class="unit">人</span>'] },
+      { href: 'kotennavi-p3-2.html', name: '絵の具の混ぜ方と感情の話', year: 2025, linkTarget: 'creator', stats: ['410', '5<span class="unit">件</span><span class="ins-of">うち 2</span>', '1<span class="unit">人</span>'] },
     ],
     artwork: [
-      { href: 'kotennavi-p3-3.html', name: '《ふわふわ》', year: 2026, stats: ['320', '148<span class="unit">件</span>', '3<span class="unit">回</span>'] },
-      { href: 'kotennavi-p3-3.html', name: '《しんしん》', year: 2026, stats: ['198', '88<span class="unit">件</span>', '2<span class="unit">回</span>'] },
-      { href: 'kotennavi-p3-3.html', name: '《うきうき》', year: 2026, stats: ['164', '74<span class="unit">件</span>', '2<span class="unit">回</span>'] },
-      { href: 'kotennavi-p3-3.html', name: '《わくわく》', year: 2026, stats: ['128', '58<span class="unit">件</span>', '1<span class="unit">回</span>'] },
-      { href: 'kotennavi-p3-3.html', name: '《ドキドキ #3》', year: 2025, stats: ['245', '112<span class="unit">件</span>', '2<span class="unit">回</span>'] },
-      { href: 'kotennavi-p3-3.html', name: '《きらきら》', year: 2025, stats: ['77', '41<span class="unit">件</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: '《ふわふわ》', year: 2026, stats: ['320', '148<span class="unit">件</span><span class="ins-of">うち 62</span>', '3<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: '《しんしん》', year: 2026, stats: ['198', '88<span class="unit">件</span><span class="ins-of">うち 35</span>', '2<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: '《うきうき》', year: 2026, stats: ['164', '74<span class="unit">件</span><span class="ins-of">うち 30</span>', '2<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: '《わくわく》', year: 2026, stats: ['128', '58<span class="unit">件</span><span class="ins-of">うち 21</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: '《ドキドキ #3》', year: 2025, stats: ['245', '112<span class="unit">件</span><span class="ins-of">うち 47</span>', '2<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: '《きらきら》', year: 2025, stats: ['77', '41<span class="unit">件</span><span class="ins-of">うち 14</span>', '1<span class="unit">回</span>'] },
     ],
   };
   var P312_PER_PAGE = 4;
@@ -7250,33 +7251,34 @@ KTN.pages['p4-12'] = function () {
   window.ktnRender = function () { if (typeof _prevRenderP412 === 'function') _prevRenderP412(); syncFunnel(); };
 
   // 5. 展覧会・記事・作品への関心：タブ切替＋年別グループ・ページング・列ソート
+  /* デモの数（2026-12-30 作り直し・P3-12 と同じ組み立て）。「うち」＝チェックイン・興味あり！をしたときに、このギャラリーをウォッチしていた人 */
   var P412_INS = {
     exh: [
-      { href: 'kotennavi-p2.html', name: '声と線 — 新作展', year: 2026, period: '2026.03.20–03.31', periodSort: 20260320, sales: { total: 258000, after: 96000 }, stats: ['560', '44<span class="unit">人</span>', '42<span class="unit">件</span>'] },
-      { href: 'kotennavi-p2.html', name: 'あなたが知らないオノマトペ — 田中透 個展', year: 2026, period: '2026.02.18–03.05', periodSort: 20260218, sales: { total: 280000, after: 150000 }, stats: ['780', '62<span class="unit">人</span>', '58<span class="unit">件</span>'] },
-      { href: 'kotennavi-p2.html', name: '色と音のあいだ 個展', year: 2025, period: '2025.11.10–11.20', periodSort: 20251110, stats: ['420', '36<span class="unit">人</span>', '32<span class="unit">件</span>'] },
-      { href: 'kotennavi-p2.html', name: '線と余白', year: 2025, period: '2025.06.01–06.10', periodSort: 20250601, stats: ['220', '20<span class="unit">人</span>', '14<span class="unit">件</span>'] },
-      { href: 'kotennavi-p2.html', name: 'ざわざわ — 田中透 新作展', year: 2024, period: '2024.10.12–10.27', periodSort: 20241012, stats: ['310', '28<span class="unit">人</span>', '24<span class="unit">件</span>'] },
-      { href: 'kotennavi-p2.html', name: '秋の個展 2023', year: 2023, period: '2023.10.07–10.22', periodSort: 20231007, stats: ['150', '13<span class="unit">人</span>', '6<span class="unit">件</span>'] },
+      { href: 'kotennavi-p2.html', name: '声と線 — 新作展', year: 2026, period: '2026.03.20–03.31', periodSort: 20260320, sales: { total: 258000, after: 96000 }, stats: ['560', '44<span class="unit">人</span><span class="ins-of">うち 17</span>', '42<span class="unit">件</span><span class="ins-of">うち 18</span>', '11<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: 'あなたが知らないオノマトペ — 田中透 個展', year: 2026, period: '2026.02.18–03.05', periodSort: 20260218, sales: { total: 280000, after: 150000 }, stats: ['780', '62<span class="unit">人</span><span class="ins-of">うち 24</span>', '40<span class="unit">件</span><span class="ins-of">うち 19</span>', '14<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: '色と音のあいだ 個展', year: 2025, period: '2025.11.10–11.20', periodSort: 20251110, stats: ['420', '36<span class="unit">人</span><span class="ins-of">うち 14</span>', '32<span class="unit">件</span><span class="ins-of">うち 14</span>', '8<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: '線と余白', year: 2025, period: '2025.06.01–06.10', periodSort: 20250601, stats: ['220', '20<span class="unit">人</span><span class="ins-of">うち 8</span>', '14<span class="unit">件</span><span class="ins-of">うち 7</span>', '4<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: 'ざわざわ — 田中透 新作展', year: 2024, period: '2024.10.12–10.27', periodSort: 20241012, stats: ['310', '28<span class="unit">人</span><span class="ins-of">うち 9</span>', '24<span class="unit">件</span><span class="ins-of">うち 8</span>', '4<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: '秋の個展 2023', year: 2023, period: '2023.10.07–10.22', periodSort: 20231007, stats: ['150', '13<span class="unit">人</span><span class="ins-of">うち 2</span>', '6<span class="unit">件</span><span class="ins-of">うち 2</span>', '1<span class="unit">人</span>'] },
     ],
     /* linkTarget＝投稿先。'gallery'（自分のギャラリーページへの直接投稿）はノーマーク＝投稿先列を空セルにする */
     article: [
-      { href: 'kotennavi-p4-2.html', name: '《オノマトペの庭》について — ギャラリーノート', year: 2026, linkTarget: 'artwork', stats: ['410', '9<span class="unit">件</span>'] },
-      { href: 'kotennavi-p4-2.html', name: 'アーティストトーク開催のお知らせ', year: 2026, linkTarget: 'exhibition', stats: ['320', '7<span class="unit">件</span>'] },
-      { href: 'kotennavi-p4-2.html', name: '展示レポート — 音と色が交差する空間へ', year: 2026, linkTarget: 'exhibition', stats: ['480', '11<span class="unit">件</span>'] },
-      { href: 'kotennavi-p4-2.html', name: '田中 透×Gallery SOIL 渋谷 制作インタビュー「音が見えて、絵が聞こえる」', year: 2026, linkTarget: 'artwork', stats: ['590', '13<span class="unit">件</span>'] },
-      { href: 'kotennavi-p4-2.html', name: 'ギャラリーが語る「素材と空間」— SOIL NOTES vol.3', year: 2026, linkTarget: 'gallery', stats: ['680', '14<span class="unit">件</span>'] },
-      { href: 'kotennavi-p4-2.html', name: '渋谷で巡るアートスポット5選', year: 2026, linkTarget: 'gallery', stats: ['260', '5<span class="unit">件</span>'] },
-      { href: 'kotennavi-p4-2.html', name: '2025年 Gallery SOIL 渋谷 年間振り返り', year: 2025, linkTarget: 'gallery', stats: ['190', '3<span class="unit">件</span>'] },
-      { href: 'kotennavi-p4-2.html', name: 'Gallery SOIL 渋谷 個展なびへの掲載開始のお知らせ', year: 2025, linkTarget: 'gallery', stats: ['140', '2<span class="unit">件</span>'] },
+      { href: 'kotennavi-p4-2.html', name: '《オノマトペの庭》について — ギャラリーノート', year: 2026, linkTarget: 'artwork', stats: ['410', '9<span class="unit">件</span><span class="ins-of">うち 4</span>', '2<span class="unit">人</span>'] },
+      { href: 'kotennavi-p4-2.html', name: 'アーティストトーク開催のお知らせ', year: 2026, linkTarget: 'exhibition', stats: ['320', '7<span class="unit">件</span><span class="ins-of">うち 5</span>', '2<span class="unit">人</span>'] },
+      { href: 'kotennavi-p4-2.html', name: '展示レポート — 音と色が交差する空間へ', year: 2026, linkTarget: 'exhibition', stats: ['480', '11<span class="unit">件</span><span class="ins-of">うち 5</span>', '3<span class="unit">人</span>'] },
+      { href: 'kotennavi-p4-2.html', name: '田中 透×Gallery SOIL 渋谷 制作インタビュー「音が見えて、絵が聞こえる」', year: 2026, linkTarget: 'artwork', stats: ['590', '13<span class="unit">件</span><span class="ins-of">うち 6</span>', '4<span class="unit">人</span>'] },
+      { href: 'kotennavi-p4-2.html', name: 'ギャラリーが語る「素材と空間」— SOIL NOTES vol.3', year: 2026, linkTarget: 'gallery', stats: ['680', '14<span class="unit">件</span><span class="ins-of">うち 7</span>', '5<span class="unit">人</span>'] },
+      { href: 'kotennavi-p4-2.html', name: '渋谷で巡るアートスポット5選', year: 2026, linkTarget: 'gallery', stats: ['260', '5<span class="unit">件</span><span class="ins-of">うち 1</span>', '2<span class="unit">人</span>'] },
+      { href: 'kotennavi-p4-2.html', name: '2025年 Gallery SOIL 渋谷 年間振り返り', year: 2025, linkTarget: 'gallery', stats: ['190', '3<span class="unit">件</span><span class="ins-of">うち 2</span>', '0<span class="unit">人</span>'] },
+      { href: 'kotennavi-p4-2.html', name: 'Gallery SOIL 渋谷 個展なびへの掲載開始のお知らせ', year: 2025, linkTarget: 'gallery', stats: ['140', '2<span class="unit">件</span><span class="ins-of">うち 1</span>', '1<span class="unit">人</span>'] },
     ],
     artwork: [
-      { href: 'kotennavi-p4-14.html', name: '《静かな水面》', year: 2025, stats: ['245', '98<span class="unit">件</span>', '2<span class="unit">回</span>'] },
-      { href: 'kotennavi-p4-14.html', name: '《余白のコンポジション》', year: 2025, stats: ['198', '82<span class="unit">件</span>', '2<span class="unit">回</span>'] },
-      { href: 'kotennavi-p4-14.html', name: '《朝の気配》', year: 2024, stats: ['164', '68<span class="unit">件</span>', '1<span class="unit">回</span>'] },
-      { href: 'kotennavi-p4-14.html', name: '《海の記憶》', year: 2024, stats: ['49', '21<span class="unit">件</span>', '1<span class="unit">回</span>'] },
-      { href: 'kotennavi-p4-14.html', name: '《庭の記憶》', year: 2023, stats: ['128', '54<span class="unit">件</span>', '1<span class="unit">回</span>'] },
-      { href: 'kotennavi-p4-14.html', name: '《光の粒》', year: 2023, stats: ['92', '38<span class="unit">件</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '《静かな水面》', year: 2025, stats: ['245', '98<span class="unit">件</span><span class="ins-of">うち 40</span>', '2<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '《余白のコンポジション》', year: 2025, stats: ['198', '82<span class="unit">件</span><span class="ins-of">うち 33</span>', '2<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '《朝の気配》', year: 2024, stats: ['164', '68<span class="unit">件</span><span class="ins-of">うち 25</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '《海の記憶》', year: 2024, stats: ['49', '21<span class="unit">件</span><span class="ins-of">うち 8</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '《庭の記憶》', year: 2023, stats: ['128', '54<span class="unit">件</span><span class="ins-of">うち 19</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '《光の粒》', year: 2023, stats: ['92', '38<span class="unit">件</span><span class="ins-of">うち 12</span>', '1<span class="unit">回</span>'] },
     ],
   };
   var P412_PER_PAGE = 4;
