@@ -2607,16 +2607,10 @@ function _p6Init(opts) {
     /* おすすめの作品（P6・P6-1・P6-2 のページの下・2026-12-29 ユーザー判断）：本番は ①LIAISON+ の販売期間中で、売約済ではない作品 → ②LIAISON の展示作品 → ③新着の作品 の順に、表示している作品を除いて並べる。それぞれの数が多いときは、その中からランダムに選ぶ（開くたびに選び直す）。「もっと見る」は作品の検索（P10-1）。ここはデモの2点 */
     var el = document.getElementById('p6RecGrid');
     if (!el) return;
-    el.innerHTML = P6_REC.map(function(w) {
-      return '<div class="ktn-card-grid__item">' +
-        '<a class="aw aw--portfolio" href="#">' +
-        '<div class="aw__img"><div class="aw__img-ph" style="background:' + w.bg + '"></div></div>' +
-        '<div class="aw__body">' +
-        '<div class="aw__badge-row"><span class="cb cb-content cb-artwork">artwork</span></div>' +
-        '<div class="aw__title-row"><div class="aw__title">' + w.title + '</div></div>' +
-        '<div class="aw__creator">' + w.creator + '</div>' +
-        '<div class="aw__spec">' + w.spec + '</div>' +
-        '</div></a></div>';
+    var P6_REC_INTEREST = [14, 9, 21, 6];   /* デモの興味あり！の数 */
+    el.innerHTML = P6_REC.map(function(w, i) {
+      /* 共通の作品カード（興味あり！の数とボタンつき・2026-12-30＝前の作り直しで .aw--portfolio のままだったので数とボタンが出ていなかった） */
+      return '<div class="ktn-card-grid__item">' + buildArtworkCard({ title: w.title.replace(/[\u300a\u300b]/g, ''), name: w.creator, bg: w.bg, spec: w.spec, interest: P6_REC_INTEREST[i] }) + '</div>';
     }).join('');
   }
 
@@ -4714,9 +4708,9 @@ KTN.pages['p3'] = function () {
 
     } else if (!hasLiaison) {
       // パターン1: 通常グリッド表示（p25c）
-      worksGrid.className = 'p2-5-grid ktn-card-grid ktn-card-grid--works';
+      worksGrid.className = 'p2-5-grid ktn-card-grid ktn-card-grid--works ktn-card-grid--cols3';
       var sorted = d.works.slice().sort(function(a,b){ return (b.isLiaison?1:0)-(a.isLiaison?1:0); });
-      worksGrid.innerHTML = sorted.slice(0, 4).map(function(w){
+      worksGrid.innerHTML = sorted.slice(0, 3).map(function(w){   /* トップは3列×1段（LIAISON の展覧会ごとの3点とそろえる・2026-12-30） */
         return buildArtworkCard(w, { status: false, plus: !!w.price });
       }).join('');
 
@@ -4746,7 +4740,7 @@ KTN.pages['p3'] = function () {
           +venueHtml
           +'<span class="p3-works-liaison-band__meta">'+metaText+'</span>'
           +'</div>'
-          +'<div class="p3-works-liaison-band__cards ktn-card-grid ktn-card-grid--works">'+cards+'</div>'
+          +'<div class="p3-works-liaison-band__cards ktn-card-grid ktn-card-grid--works ktn-card-grid--cols3">'+cards+'</div>'
           +'</div>';
       }).join('');
 
