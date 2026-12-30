@@ -4217,7 +4217,12 @@ function getActions(page, role) {
      p60-7（ギャラリー編）を出し分ける。p6-11=作品の管理章（p60-6は#portfolio-mgmt、p60-7は
      #inventory-mgmt＝章idがファイルで異なる）、p6-12=インサイト章、p6-15=記事の登録・編集章。
      p6-14（この作品へのお問合わせ）は p60-6／p60-7 の「作品へのお問合わせ」章（#inquiry・2026.09.28）。p6-13（問合せを送る側）は出品者のメニューを出さないため対象外。 */
-  if (['p6-11', 'p6-12', 'p6-13', 'p6-14', 'p6-15'].includes(page)) {
+  /* P6-13（作品への問合せを送る画面）＝送る人の画面なので、オーナーメニューは出さず、ガイドは購入ガイド（P70-3）の「よくある質問」（作品への問合せの Q&A がある）へ（2026-12-30・ガイドにはすべて行き先を付ける） */
+  if (page === 'p6-13') {
+    if (role === 'guest') return '';
+    return owbtn('info', 'ガイド', "window.open('./kotennavi-p70-3.html#faq','_blank')");
+  }
+  if (['p6-11', 'p6-12', 'p6-14', 'p6-15'].includes(page)) {
     const guideFile = role === 'gallery' ? './kotennavi-p60-7.html' : './kotennavi-p60-6.html';
     const P6_GUIDE_ANCHOR = {
       'p6-11': role === 'gallery' ? '#inventory-mgmt' : '#portfolio-mgmt',
@@ -4226,7 +4231,7 @@ function getActions(page, role) {
       'p6-15': '#article-edit',
     };
     const guideAnchor = P6_GUIDE_ANCHOR[page] || '';
-    const guideBtn = guideAnchor ? owbtn('info', 'ガイド', `window.open('${guideFile}${guideAnchor}','_blank')`) : '';   /* 行き先の無いページ（P6-13）には出さない（2026-12-30） */
+    const guideBtn = owbtn('info', 'ガイド', `window.open('${guideFile}${guideAnchor}','_blank')`);
     if (role === 'creator' || role === 'gallery') return guideBtn + dd('オーナーメニュー', p6OwnerItems(page, role));
     if (role === 'admin') return guideBtn + dd('オーナーメニュー', p6OwnerItems(page, 'admin')) + dd('管理者メニュー', p6AdminItems(page));
     return '';
