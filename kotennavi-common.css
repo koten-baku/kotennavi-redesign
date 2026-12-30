@@ -10726,6 +10726,9 @@ tr.is-flash td{background:rgba(0,93,167,.1);transition:background .3s}
 .ins-sub-title__note--recent{color:var(--page-accent,#2a5f7a)}
 /* サマリーの「+〇 過去30日」（累計のうちの過去30日＝増えた・減ったの比べではないので緑にしない） */
 .ins-kpi__delta--recent,.ins-kpi__delta--recent .ins-kpi__delta-note{color:var(--page-accent,#2a5f7a)}
+/* 期間のない累計の棒（会場に来た人のリピーター）は、過去30日の濃い色と見分けるため灰色 */
+.ins-hbar--total .ins-hbar__track{background:rgba(61,79,94,.1)}
+.ins-hbar--total .ins-hbar__fill{background:var(--muted)}
 .ins-trend__legend--past::before{background:color-mix(in srgb,var(--page-accent,#2a5f7a) 32%,#fff)}
 .ins-of{display:block;margin-top:2px;font-family:var(--fn);font-size:.62rem;font-weight:500;color:var(--muted)}
 @media(max-width:540px){.ins-hbar--text .ins-hbar__label{flex-basis:9em;font-size:.7rem}.ins-kpi--lead .ins-kpi__val{font-size:2.2rem}}
