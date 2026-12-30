@@ -761,6 +761,31 @@ document.addEventListener('input', function (e) { if (e.target && e.target.match
 document.addEventListener('focusin', function (e) { if (e.target && e.target.matches && e.target.matches('[data-count][maxlength]')) ktnCharCount(e.target); });   /* JS で後から作った欄 */
 document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('[data-count][maxlength]').forEach(ktnCharCount); });
 
+/* ── 長い一覧の「さらに読み込む」（[data-more]＝はじめに出す件数・既定 4）。インサイトの表（KTN.insightList）と同じ形：
+   はじめ N 件を出し、ボタンで N 件ずつ下に足す・残りが無くなったらボタンを消す。ページ送りは使わない（2026-12-30・追174-633）。
+   行のセレクタは data-more-item（既定＝.ins-top-list__item, .ins-item-list__row） ── */
+function ktnMoreList(box) {
+  var per = parseInt(box.getAttribute('data-more'), 10) || 4;
+  var sel = box.getAttribute('data-more-item') || '.ins-top-list__item, .ins-item-list__row';
+  var items = [].slice.call(box.querySelectorAll(sel));
+  var shown = per;
+  var wrap = box.nextElementSibling && box.nextElementSibling.classList.contains('ktn-more-wrap-auto') ? box.nextElementSibling : null;
+  if (!wrap) {
+    wrap = document.createElement('div');
+    wrap.className = 'p10-more-wrap ktn-more-wrap-auto';
+    wrap.innerHTML = '<button type="button" class="ktn-op-btn">さらに読み込む</button>';
+    box.insertAdjacentElement('afterend', wrap);
+    wrap.firstChild.addEventListener('click', function () { shown += per; draw(); });
+  }
+  function draw() {
+    items.forEach(function (it, i) { it.classList.toggle('ktn-more-hide', i >= shown); });
+    wrap.hidden = items.length <= shown;
+  }
+  draw();
+}
+KTN.moreList = function (root) { (root || document).querySelectorAll('[data-more]').forEach(ktnMoreList); };
+document.addEventListener('DOMContentLoaded', function () { KTN.moreList(); });
+
 /* ══════════════════════════════════
    インサイト：推移ラインチャート（SVG）
    7日〜全期間（最大365日＝1年開催を想定）まで
