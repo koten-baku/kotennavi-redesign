@@ -888,6 +888,9 @@ KTN.insViewsRecent = function (id, recent) {
   if (!of || !bar) return;
   var tot = parseInt(of.parentNode.firstChild.textContent.replace(/,/g, ''), 10) || 1;
   of.textContent = '過去30日 ' + ktnFmtNum(recent);
+  /* サマリーのページ閲覧数の「+〇 過去30日」も同じ数 */
+  var kpi = document.getElementById(id + 'Kpi');
+  if (kpi) kpi.textContent = '+' + ktnFmtNum(recent);
   bar.style.width = Math.max(1, Math.round(recent / tot * 100)) + '%';
 };
 
