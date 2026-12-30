@@ -7138,7 +7138,7 @@ KTN.pages['p3-12'] = function () {
   var P312_INS = {
     exh: [
       { href: 'kotennavi-p2.html', name: '声と線 — 新作展', year: 2026, period: '2026.03.20–03.31', periodSort: 20260320, sales: { total: 168000, after: 48000 }, stats: ['654', '34<span class="unit">人</span><span class="ins-of">うち 15</span>', '58<span class="unit">件</span><span class="ins-of">うち 29</span>', '21<span class="unit">人</span>'] },
-      { href: 'kotennavi-p2.html', name: 'あなたが知らないオノマトペ — 田中透 個展', year: 2026, period: '2026.02.18–03.05', periodSort: 20260218, sales: { total: 244000, after: 120000 }, stats: ['892', '48<span class="unit">人</span><span class="ins-of">うち 19</span>', '76<span class="unit">件</span><span class="ins-of">うち 38</span>', '32<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: 'あなたが知らないオノマトペ — 田中透 個展', year: 2026, period: '2026.02.18–03.05', periodSort: 20260218, sales: { total: 244000, after: 120000 }, stats: ['958', '34<span class="unit">人</span><span class="ins-of">うち 9</span>', '27<span class="unit">件</span><span class="ins-of">うち 12</span>', '24<span class="unit">人</span>'] },   /* P2-14 のデモの数とそろえた（2026-12-30・追174-631） */
       { href: 'kotennavi-p2.html', name: '色と音のあいだ 個展', year: 2025, period: '2025.11.10–11.20', periodSort: 20251110, stats: ['512', '28<span class="unit">人</span><span class="ins-of">うち 11</span>', '44<span class="unit">件</span><span class="ins-of">うち 21</span>', '14<span class="unit">人</span>'] },
       { href: 'kotennavi-p2.html', name: '線と余白', year: 2025, period: '2025.06.01–06.10', periodSort: 20250601, stats: ['276', '14<span class="unit">人</span><span class="ins-of">うち 6</span>', '18<span class="unit">件</span><span class="ins-of">うち 9</span>', '7<span class="unit">人</span>'] },
       { href: 'kotennavi-p2.html', name: 'ざわざわ — 田中透 新作展', year: 2024, period: '2024.10.12–10.27', periodSort: 20241012, stats: ['398', '22<span class="unit">人</span><span class="ins-of">うち 7</span>', '32<span class="unit">件</span><span class="ins-of">うち 11</span>', '9<span class="unit">人</span>'] },
@@ -7259,7 +7259,7 @@ KTN.pages['p4-12'] = function () {
   var P412_INS = {
     exh: [
       { href: 'kotennavi-p2.html', name: '声と線 — 新作展', year: 2026, period: '2026.03.20–03.31', periodSort: 20260320, sales: { total: 258000, after: 96000 }, stats: ['560', '44<span class="unit">人</span><span class="ins-of">うち 17</span>', '42<span class="unit">件</span><span class="ins-of">うち 18</span>', '11<span class="unit">人</span>'] },
-      { href: 'kotennavi-p2.html', name: 'あなたが知らないオノマトペ — 田中透 個展', year: 2026, period: '2026.02.18–03.05', periodSort: 20260218, sales: { total: 280000, after: 150000 }, stats: ['780', '62<span class="unit">人</span><span class="ins-of">うち 24</span>', '40<span class="unit">件</span><span class="ins-of">うち 19</span>', '14<span class="unit">人</span>'] },
+      { href: 'kotennavi-p2.html', name: 'あなたが知らないオノマトペ — 田中透 個展', year: 2026, period: '2026.02.18–03.05', periodSort: 20260218, sales: { total: 280000, after: 150000 }, stats: ['958', '34<span class="unit">人</span><span class="ins-of">うち 7</span>', '27<span class="unit">件</span><span class="ins-of">うち 10</span>', '11<span class="unit">人</span>'] },   /* P2-14 のデモの数とそろえた（2026-12-30・追174-631） */
       { href: 'kotennavi-p2.html', name: '色と音のあいだ 個展', year: 2025, period: '2025.11.10–11.20', periodSort: 20251110, stats: ['420', '36<span class="unit">人</span><span class="ins-of">うち 14</span>', '32<span class="unit">件</span><span class="ins-of">うち 14</span>', '8<span class="unit">人</span>'] },
       { href: 'kotennavi-p2.html', name: '線と余白', year: 2025, period: '2025.06.01–06.10', periodSort: 20250601, stats: ['220', '20<span class="unit">人</span><span class="ins-of">うち 8</span>', '14<span class="unit">件</span><span class="ins-of">うち 7</span>', '4<span class="unit">人</span>'] },
       { href: 'kotennavi-p2.html', name: 'ざわざわ — 田中透 新作展', year: 2024, period: '2024.10.12–10.27', periodSort: 20241012, stats: ['310', '28<span class="unit">人</span><span class="ins-of">うち 9</span>', '24<span class="unit">件</span><span class="ins-of">うち 8</span>', '4<span class="unit">人</span>'] },
@@ -9214,7 +9214,10 @@ KTN.pages['p6-12'] = function () {
 
   var periodBox = document.getElementById('p612Period');
   if (periodBox) {
-    KTN.renderTrend('p612Trend', '30', 61);
+    var p612R30 = KTN.renderTrend('p612Trend', '30', 61);
+    /* サマリーの「+〇 過去30日」は、推移の過去30日の合計と同じ数（2026-12-30・追174-631） */
+    var p612Kpi = document.getElementById('p612ViewsKpi');
+    if (p612Kpi && p612R30) p612Kpi.textContent = '+' + ktnFmtNum(p612R30.total);
     periodBox.querySelectorAll('.ins-period__btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         periodBox.querySelectorAll('.ins-period__btn').forEach(function (b) { b.classList.remove('is-active'); });
@@ -16820,22 +16823,28 @@ KTN.pages['p2-14'] = function () {
     var wViewsSub = document.getElementById('p214ArtworkViewsSub');
     var wVal = document.getElementById('p214ArtworkInterestVal');
     var wSub = document.getElementById('p214ArtworkInterestSub');
+    /* 「うちウォッチャー」＝興味あり！を付けたときに、出展クリエイター・会場のどれかをウォッチしていた人（2026-12-30・追174-631） */
+    var wOf = document.getElementById('p214ArtworkInterestOf');
+    var setOf = function (n) { if (wOf) { wOf.hidden = n == null; if (n != null) wOf.innerHTML = 'うちウォッチャー <strong>' + n + '件</strong>'; } };
     if (wVal && wSub) {
       if (!hasWorks) {
         if (wViewsVal) wViewsVal.innerHTML = '0<span class="unit">回</span>';
         if (wViewsSub) wViewsSub.textContent = '作品はまだ登録されていません';
         wVal.innerHTML = '0<span class="unit">件</span>';
         wSub.textContent = '作品はまだ登録されていません';
+        setOf(null);
       } else if (mode === 'plus') {
         if (wViewsVal) wViewsVal.innerHTML = '743<span class="unit">回</span>';
         if (wViewsSub) wViewsSub.textContent = 'LIAISON+出品作品ページ閲覧数(会期＋販売期間の合計)';
         wVal.innerHTML = '71<span class="unit">件</span>';
         wSub.textContent = 'LIAISON+出品作品の「興味あり！」合計(会期＋販売期間)';
+        setOf(30);
       } else {
         if (wViewsVal) wViewsVal.innerHTML = '512<span class="unit">回</span>';
         if (wViewsSub) wViewsSub.textContent = 'LIAISON出品作品ページ閲覧数(会期のみの合計)';
         wVal.innerHTML = '46<span class="unit">件</span>';
         wSub.textContent = 'LIAISON出品作品の「興味あり！」合計(会期のみ)';
+        setOf(19);
       }
     }
     // 作品未登録（0件）時は人気作品ランキングを表示しない
