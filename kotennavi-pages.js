@@ -173,7 +173,10 @@ function buildArtworkCard(w, o) {
       + (q ? '<div class="aw__queue">' + q + '人が申込中</div>' : '') + (o.console || '') + '</div>';
   }
   var cls = 'aw' + (isPlus ? ' aw--plus' : '') + (w.status === 'sold' ? ' aw--sold' : '');
-  return '<a class="' + cls + '" href="' + (o.href || '#') + '"' + (o.attrs || '') + '>' + img
+  /* リンク先：作品のページ（LIAISON+＝P6-2・LIAISON＝P6-1・それ以外＝P6）。本番は作品と出品の id（2026-12-30） */
+  var href = o.href || w.href || (isPlus ? './kotennavi-p6-2.html' : w.liaison === 'li' ? './kotennavi-p6-1.html' : './kotennavi-p6.html');
+  if (href === '#') href = isPlus ? './kotennavi-p6-2.html' : w.liaison === 'li' ? './kotennavi-p6-1.html' : './kotennavi-p6.html';
+  return '<a class="' + cls + '" href="' + href + '"' + (o.attrs || '') + '>' + img
     + '<div class="aw__body">' + badge + title + creator + specHtml + action + '</div>' + foot + '</a>';
 }
 
@@ -2749,29 +2752,9 @@ KTN.pages['p6'] = function() {
       ];
       var grid = document.getElementById('p6MoreByGrid');
       if (grid) {
+        /* 共通の作品カード（2026-12-30・独自に組んでいたのを buildArtworkCard に） */
         grid.innerHTML = MORE_BY.map(function(w) {
-          return '<a class="aw" href="' + w.href + '" data-liaison="normal" data-status="nsale">' +
-            '<div class="aw__img">' +
-              '<div class="aw__img-ph" style="background:' + w.bg + '">' +
-                '<div class="aw__img-ph-text">\u300a' + w.title + '\u300b</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="aw__body">' +
-              '<div class="aw__badge-row"><span class="cb cb-content cb-artwork">artwork</span></div>' +
-              '<div class="aw__title-row"><div class="aw__title">\u300a' + w.title + '\u300b</div></div>' +
-              '<div class="aw__spec">' + w.spec + '</div>' +
-              '<div class="aw__action-row">' +
-                '<span class="aw__counter">' +
-                  '<svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z"/></svg>' +
-                  w.count +
-                '</span>' +
-                '<button class="ktn-icon-btn" data-action="interest" onclick="handleAction(this,\'interest\');event.preventDefault()">' +
-                  '<svg viewBox="0 0 16 16" fill="none" width="15" height="15"><path d="M8 13.2C7.6 12.9 1.5 9 1.5 5.5a3.1 3.1 0 0 1 6.5-.55 3.1 3.1 0 0 1 6.5.55C14.5 9 8.4 12.9 8 13.2z" fill="#7a8a99" fill-opacity=".3" stroke="#7a8a99" stroke-opacity=".25" stroke-width=".6" stroke-linejoin="round"/></svg>' +
-                  '<span class="tip">\u8208\u5473\u3042\u308b\uff01\u306b\u8ffd\u52a0\u3059\u308b</span>' +
-                '</button>' +
-              '</div>' +
-            '</div>' +
-          '</a>';
+          return buildArtworkCard({ title: w.title, bg: w.bg, spec: w.spec, interest: w.count }, { attrs: ' data-liaison="normal" data-status="nsale"' });
         }).join('');
       }
     },
@@ -4588,7 +4571,7 @@ KTN.pages['p3'] = function () {
         var thumb = a.hasImg
           ? '<div class="lc__thumb lc__thumb--article"><span class="lc__thumb-label">article</span></div>'
           : '';
-        return '<a class="lc lc--article' + (a.hasImg ? '' : ' lc--noimg') + '" href="#">'
+        return '<a class="lc lc--article' + (a.hasImg ? '' : ' lc--noimg') + '" href="' + (a.href || './kotennavi-p7.html') + '">'
           + thumb
           + '<div class="lc__body">'
           + '<div class="lc__badge-row">'
@@ -5512,7 +5495,7 @@ KTN.pages['p4'] = function () {
       var thumb = a.hasImg
         ? '<div class="lc__thumb lc__thumb--article"><span class="lc__thumb-label">article</span></div>'
         : '';
-      return '<a class="lc lc--article' + (a.hasImg ? '' : ' lc--noimg') + '" href="#">'
+      return '<a class="lc lc--article' + (a.hasImg ? '' : ' lc--noimg') + '" href="' + (a.href || './kotennavi-p7.html') + '">'
         + thumb + '<div class="lc__body">'
         + '<div class="lc__badge-row">'
         + KTN.newBadge(a)
