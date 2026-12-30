@@ -5210,7 +5210,8 @@ KTN.insightList = (function () {
     var totalPages = Math.max(1, Math.ceil(items.length / perPage));
     if (page > totalPages) page = totalPages;
     listEl.querySelectorAll('.ins-item-list__row,.ins-item-list__year').forEach(function (el) { el.remove(); });
-    var pageRows = items.slice((page - 1) * perPage, page * perPage);
+    /* 「さらに読み込む」で perPage 件ずつ下に足す（ページ送りはやめた＝ページの途中の段のページャは分かりにくい・2026-12-30）。page＝何回分を出しているか */
+    var pageRows = items.slice(0, page * perPage);
     var lastYear = null;
     pageRows.forEach(function (it) {
       if (groupByYear && it.year !== lastYear) {
@@ -5243,11 +5244,11 @@ KTN.insightList = (function () {
       listEl.appendChild(row);
     });
     if (pagerEl) {
-      KTN.pagination.render(pagerEl, {
-        page: page,
-        totalPages: totalPages,
-        onGoto: onGoto,
-      });
+      /* 検索の結果と同じ「さらに読み込む」（.p10-more-wrap の .ktn-op-btn）。残りが無ければ出さない */
+      var more = page < totalPages;
+      pagerEl.hidden = !more;
+      pagerEl.innerHTML = more ? '<button type="button" class="ktn-op-btn">さらに読み込む</button>' : '';
+      if (more) pagerEl.firstChild.addEventListener('click', function () { onGoto(page + 1); });
     }
     return page;
   }

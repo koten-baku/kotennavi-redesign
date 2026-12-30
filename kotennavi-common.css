@@ -12876,6 +12876,7 @@ a.p10-preset{text-decoration:none}
 .p10-toolbar__sort[hidden]{display:none}
 .p10-toolbar__sort select{border:1px solid var(--border);border-radius:4px;padding:5px 8px;font-family:var(--fn);font-size:.76rem;color:var(--ink);background:#fff}
 .p10-more-wrap{display:flex;justify-content:center;margin-top:24px}
+.p10-more-wrap[hidden]{display:none}
 /* ── D-b. 注目 Highlights（「おすすめ順」のときだけ出る巻頭型クラスタ枠）──
    中身は共通コンポーネント `.ktn-cl`（P1巻頭と同一）。ここは並べ方＝2カラムの外枠だけを持つ。
    `.ktn-cl` の既定 `flex:1 1 300px` がそのまま2等分になるので寸法モディファイアは付けない。
