@@ -158,7 +158,7 @@ function buildArtworkCard(w, o) {
   var no = w.no ? '<span class="aw__no">No.' + e(w.no) + '</span>' : '';
   var img = '<div class="aw__img">' + lb + no + '<div class="aw__img-ph" style="background:' + w.bg + '"><div class="aw__img-ph-text">' + e(w.title) + '</div></div></div>';
   var badge = '<div class="aw__badge-row">' + KTN.newBadge(w) + '<span class="cb cb-content cb-artwork">artwork</span>' + (o.status === false ? '' : (STATUS[w.status] || '')) + '</div>';
-  var title = '<div class="aw__title-row"><div class="aw__title">《' + e(w.title) + '》</div></div>';
+  var title = '<div class="aw__title-row"><div class="aw__title">' + e(w.title) + '</div></div>';
   var creator = w.name ? '<div class="aw__creator" onclick="event.stopPropagation();event.preventDefault();location.href=\'' + (w.creatorUrl || '#') + '\'">' + e(w.name) + '</div>' : '';
   var spec = w.spec ? (w.year ? w.year + ' / ' : '') + w.spec : [w.year, w.medium, w.size].filter(Boolean).join(' / ');
   var specHtml = spec ? '<div class="aw__spec">' + spec + '</div>' : '';
@@ -2212,7 +2212,7 @@ function _p6Init(opts) {
     document.title = w.title + ' — ' + w.creator + ' | 個展なび';
     var el;
     el = document.getElementById('workTitle');
-    if (el) el.innerHTML = '<span class="wh-title-kagi">《</span>' + w.title + '<span class="wh-title-kagi">》</span>';
+    if (el) el.textContent = w.title;
     el = document.getElementById('workTitleEn');
     if (el) el.textContent = w.titleEn;
     el = document.getElementById('mainImgBg');
@@ -3292,27 +3292,27 @@ KTN.pages['p2-12'] = function() {
 
   /* ── サンプルデータ（author＝作者。creator/gallery 共通で常時表示） ── */
   var INITIAL = [
-    { id:'w1', title:'《オノマトペの庭》', author:'田中 透', year:'2026年', medium:'キャンバスに油彩', size:'116.7×91.0cm', bg:'linear-gradient(155deg,#b8d8cc,#6a9e8a)', status:'inquiry' },
-    { id:'w2', title:'《ふわふわ》',       adminHidden:true, author:'田中 透', year:'2025年', medium:'キャンバスに油彩', size:'72.7×60.6cm',  bg:'linear-gradient(155deg,#f0e8d0,#d4b896)', status:'sale' },
-    { id:'w3', title:'《ざわざわ(夜)》',  author:'田中 透', year:'2025年', medium:'アクリル・パネル', size:'53.0×45.5cm',  bg:'linear-gradient(155deg,#3d3530,#1f1a18)', status:'nonsale' },
+    { id:'w1', title:'オノマトペの庭', author:'田中 透', year:'2026年', medium:'キャンバスに油彩', size:'116.7×91.0cm', bg:'linear-gradient(155deg,#b8d8cc,#6a9e8a)', status:'inquiry' },
+    { id:'w2', title:'ふわふわ',       adminHidden:true, author:'田中 透', year:'2025年', medium:'キャンバスに油彩', size:'72.7×60.6cm',  bg:'linear-gradient(155deg,#f0e8d0,#d4b896)', status:'sale' },
+    { id:'w3', title:'ざわざわ(夜)',  author:'田中 透', year:'2025年', medium:'アクリル・パネル', size:'53.0×45.5cm',  bg:'linear-gradient(155deg,#3d3530,#1f1a18)', status:'nonsale' },
   ];
   var EXTRA = [
-    { id:'w4', title:'《ドキドキ #3》',   author:'田中 透', year:'2025年', bg:'linear-gradient(155deg,#f0d0d0,#c88080)', status:'inquiry' },
-    { id:'w5', title:'《シュワシュワ》',   author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#d0e8f0,#7ab4cc)', status:'inquiry' },
-    { id:'w6', title:'《言葉の断片 I》',  author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#d8c8e8,#a888cc)', status:'inquiry' },
-    { id:'w7', title:'《言葉の断片 II》', author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#c8d8e8,#7898b8)', status:'inquiry' },
-    { id:'w8', title:'《ふわふわ No.2》', author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#e0d8c8,#b4a88a)', status:'inquiry' },
+    { id:'w4', title:'ドキドキ #3',   author:'田中 透', year:'2025年', bg:'linear-gradient(155deg,#f0d0d0,#c88080)', status:'inquiry' },
+    { id:'w5', title:'シュワシュワ',   author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#d0e8f0,#7ab4cc)', status:'inquiry' },
+    { id:'w6', title:'言葉の断片 I',  author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#d8c8e8,#a888cc)', status:'inquiry' },
+    { id:'w7', title:'言葉の断片 II', author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#c8d8e8,#7898b8)', status:'inquiry' },
+    { id:'w8', title:'ふわふわ No.2', author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#e0d8c8,#b4a88a)', status:'inquiry' },
     /* creator 個展ロールで候補が閾値（10件）を超え検索欄が出ることを確認するためのデモ作品 */
-    { id:'w9',  title:'《きらきら》',      author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#f0ead0,#c8b878)', status:'inquiry' },
-    { id:'w10', title:'《ざわざわ(朝)》', author:'田中 透', year:'2023年', bg:'linear-gradient(155deg,#dce8e0,#8ca898)', status:'inquiry' },
-    { id:'w11', title:'《ぐるぐる #2》',   author:'田中 透', year:'2023年', bg:'linear-gradient(155deg,#e8dcd0,#b89878)', status:'inquiry' },
-    { id:'w12', title:'《ぽつぽつ》',      author:'田中 透', year:'2023年', bg:'linear-gradient(155deg,#d0d8e8,#8090b8)', status:'inquiry' },
+    { id:'w9',  title:'きらきら',      author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#f0ead0,#c8b878)', status:'inquiry' },
+    { id:'w10', title:'ざわざわ(朝)', author:'田中 透', year:'2023年', bg:'linear-gradient(155deg,#dce8e0,#8ca898)', status:'inquiry' },
+    { id:'w11', title:'ぐるぐる #2',   author:'田中 透', year:'2023年', bg:'linear-gradient(155deg,#e8dcd0,#b89878)', status:'inquiry' },
+    { id:'w12', title:'ぽつぽつ',      author:'田中 透', year:'2023年', bg:'linear-gradient(155deg,#d0d8e8,#8090b8)', status:'inquiry' },
     /* 別作家の作品：gallery グループ展ロールでは出展クリエイター（佐藤・鈴木）として候補に出る。
        creator 個展ロールでは出展外のため候補に出ない（isAllowedAuthor がロールで判定）。 */
-    { id:'x1', title:'《余白のコンポジション》', author:'佐藤 みなと', year:'2025年', bg:'linear-gradient(155deg,#e8e2d4,#b0a888)', status:'inquiry' },
-    { id:'x2', title:'《海の記憶》',            author:'佐藤 みなと', year:'2024年', bg:'linear-gradient(155deg,#cfe0e8,#7a9cb0)', status:'inquiry' },
-    { id:'x3', title:'《かたちの記譜》',         author:'鈴木 洋', year:'2025年', bg:'linear-gradient(155deg,#e2d8e8,#9a86b4)', status:'inquiry' },
-    { id:'x4', title:'《遠い水平線》',           author:'鈴木 洋', year:'2023年', bg:'linear-gradient(155deg,#d4e2dc,#84a89a)', status:'inquiry' },
+    { id:'x1', title:'余白のコンポジション', author:'佐藤 みなと', year:'2025年', bg:'linear-gradient(155deg,#e8e2d4,#b0a888)', status:'inquiry' },
+    { id:'x2', title:'海の記憶',            author:'佐藤 みなと', year:'2024年', bg:'linear-gradient(155deg,#cfe0e8,#7a9cb0)', status:'inquiry' },
+    { id:'x3', title:'かたちの記譜',         author:'鈴木 洋', year:'2025年', bg:'linear-gradient(155deg,#e2d8e8,#9a86b4)', status:'inquiry' },
+    { id:'x4', title:'遠い水平線',           author:'鈴木 洋', year:'2023年', bg:'linear-gradient(155deg,#d4e2dc,#84a89a)', status:'inquiry' },
   ];
   var ALL = INITIAL.concat(EXTRA);
 
@@ -3787,34 +3787,34 @@ KTN.pages['p2-121'] = function() {
 
   var INITIAL = [
     /* locked:true = 販売中・申込者あり → 状態・価格ロック */
-    { id:'w1', title:'《オノマトペの庭》', author:'田中 透', year:'2026年', medium:'キャンバスに油彩', size:'116.7×91.0cm', bg:'linear-gradient(155deg,#b8d8cc,#6a9e8a)', status:'sale', price:480000, locked:true, applyCount:2 },
+    { id:'w1', title:'オノマトペの庭', author:'田中 透', year:'2026年', medium:'キャンバスに油彩', size:'116.7×91.0cm', bg:'linear-gradient(155deg,#b8d8cc,#6a9e8a)', status:'sale', price:480000, locked:true, applyCount:2 },
     /* otherExh = 他の展覧会への出品設定（保存バリデーションのデモ用）。販売期間をこの期間と重なる形に延長すると保存エラー */
-    { id:'w2', title:'《ふわふわ》',       author:'田中 透', year:'2025年', medium:'キャンバスに油彩', size:'72.7×60.6cm',  bg:'linear-gradient(155deg,#f0e8d0,#d4b896)', status:'sale', adminHidden:true,    price:220000,
+    { id:'w2', title:'ふわふわ',       author:'田中 透', year:'2025年', medium:'キャンバスに油彩', size:'72.7×60.6cm',  bg:'linear-gradient(155deg,#f0e8d0,#d4b896)', status:'sale', adminHidden:true,    price:220000,
       otherExh:{ title:'グループ展「余白のかたち」', start:'2026-03-10', end:'2026-03-24' } },
-    { id:'w3', title:'《ざわざわ(夜)》',  author:'田中 透', year:'2025年', medium:'アクリル・パネル', size:'53.0×45.5cm',  bg:'linear-gradient(155deg,#3d3530,#1f1a18)', status:'nonsale',
+    { id:'w3', title:'ざわざわ(夜)',  author:'田中 透', year:'2025年', medium:'アクリル・パネル', size:'53.0×45.5cm',  bg:'linear-gradient(155deg,#3d3530,#1f1a18)', status:'nonsale',
       otherExh:{ title:'グループ展「余白のかたち」', start:'2026-03-10', end:'2026-03-24' } },
     /* soldOnline:true = オンライン取引完了 → 状態・価格ロック */
-    { id:'w9', title:'《言葉の重力 No.3》', author:'田中 透', year:'2024年', medium:'油彩', size:'72.7×60.6cm', bg:'linear-gradient(135deg,#c8a87a,#8b6040)', status:'sold', price:120000, soldOnline:true },
+    { id:'w9', title:'言葉の重力 No.3', author:'田中 透', year:'2024年', medium:'油彩', size:'72.7×60.6cm', bg:'linear-gradient(135deg,#c8a87a,#8b6040)', status:'sold', price:120000, soldOnline:true },
     /* priceLocked:true = 会場売約済 → 状態選択可・価格ロック */
-    { id:'w10', title:'《ざわざわ No.2》', author:'田中 透', year:'2024年', medium:'アクリル・パネル', size:'45.5×38.0cm', bg:'linear-gradient(155deg,#c8c0d8,#8880a8)', status:'sold', price:85000, priceLocked:true },
+    { id:'w10', title:'ざわざわ No.2', author:'田中 透', year:'2024年', medium:'アクリル・パネル', size:'45.5×38.0cm', bg:'linear-gradient(155deg,#c8c0d8,#8880a8)', status:'sold', price:85000, priceLocked:true },
     /* 価格の安い小品のデモ（最低価格は展覧会の会期の初日の値で決まる・2026-11-09） */
-    { id:'w12', title:'《ぽつぽつ(小品)》', author:'田中 透', year:'2026年', medium:'紙に水彩', size:'15.8×22.7cm', bg:'linear-gradient(155deg,#e8eef0,#a8bcc4)', status:'sale', price:2500 },
+    { id:'w12', title:'ぽつぽつ(小品)', author:'田中 透', year:'2026年', medium:'紙に水彩', size:'15.8×22.7cm', bg:'linear-gradient(155deg,#e8eef0,#a8bcc4)', status:'sale', price:2500 },
   ];
   var EXTRA = [
-    { id:'w4', title:'《ドキドキ #3》',   author:'田中 透', year:'2025年', bg:'linear-gradient(155deg,#f0d0d0,#c88080)', status:'inquiry' },
-    { id:'w5', title:'《シュワシュワ》',   author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#d0e8f0,#7ab4cc)', status:'inquiry' },
-    { id:'w6', title:'《言葉の断片 I》',  author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#d8c8e8,#a888cc)', status:'inquiry' },
-    { id:'w7', title:'《言葉の断片 II》', author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#c8d8e8,#7898b8)', status:'inquiry' },
-    { id:'w8', title:'《ふわふわ No.2》', author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#e0d8c8,#b4a88a)', status:'inquiry' },
+    { id:'w4', title:'ドキドキ #3',   author:'田中 透', year:'2025年', bg:'linear-gradient(155deg,#f0d0d0,#c88080)', status:'inquiry' },
+    { id:'w5', title:'シュワシュワ',   author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#d0e8f0,#7ab4cc)', status:'inquiry' },
+    { id:'w6', title:'言葉の断片 I',  author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#d8c8e8,#a888cc)', status:'inquiry' },
+    { id:'w7', title:'言葉の断片 II', author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#c8d8e8,#7898b8)', status:'inquiry' },
+    { id:'w8', title:'ふわふわ No.2', author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#e0d8c8,#b4a88a)', status:'inquiry' },
     /* creator 個展ロールで候補が閾値（10件）を超え検索欄が出ることを確認するためのデモ作品（w9/w10 は INITIAL 使用済のため w11 から） */
-    { id:'w11', title:'《きらきら》',    author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#f0ead0,#c8b878)', status:'inquiry' },
-    { id:'w12', title:'《ぐるぐる #2》', author:'田中 透', year:'2023年', bg:'linear-gradient(155deg,#e8dcd0,#b89878)', status:'inquiry' },
+    { id:'w11', title:'きらきら',    author:'田中 透', year:'2024年', bg:'linear-gradient(155deg,#f0ead0,#c8b878)', status:'inquiry' },
+    { id:'w12', title:'ぐるぐる #2', author:'田中 透', year:'2023年', bg:'linear-gradient(155deg,#e8dcd0,#b89878)', status:'inquiry' },
     /* 別作家の作品：gallery グループ展ロールでは出展クリエイター（佐藤・鈴木）として候補に出る。
        creator 個展ロールでは出展外のため候補に出ない（isAllowedAuthor がロールで判定）。 */
-    { id:'x1', title:'《余白のコンポジション》', author:'佐藤 みなと', year:'2025年', bg:'linear-gradient(155deg,#e8e2d4,#b0a888)', status:'inquiry' },
-    { id:'x2', title:'《海の記憶》',            author:'佐藤 みなと', year:'2024年', bg:'linear-gradient(155deg,#cfe0e8,#7a9cb0)', status:'inquiry' },
-    { id:'x3', title:'《かたちの記譜》',         author:'鈴木 洋', year:'2025年', bg:'linear-gradient(155deg,#e2d8e8,#9a86b4)', status:'inquiry' },
-    { id:'x4', title:'《遠い水平線》',           author:'鈴木 洋', year:'2023年', bg:'linear-gradient(155deg,#d4e2dc,#84a89a)', status:'inquiry' },
+    { id:'x1', title:'余白のコンポジション', author:'佐藤 みなと', year:'2025年', bg:'linear-gradient(155deg,#e8e2d4,#b0a888)', status:'inquiry' },
+    { id:'x2', title:'海の記憶',            author:'佐藤 みなと', year:'2024年', bg:'linear-gradient(155deg,#cfe0e8,#7a9cb0)', status:'inquiry' },
+    { id:'x3', title:'かたちの記譜',         author:'鈴木 洋', year:'2025年', bg:'linear-gradient(155deg,#e2d8e8,#9a86b4)', status:'inquiry' },
+    { id:'x4', title:'遠い水平線',           author:'鈴木 洋', year:'2023年', bg:'linear-gradient(155deg,#d4e2dc,#84a89a)', status:'inquiry' },
   ];
   var ALL = INITIAL.concat(EXTRA);
   var displayedIds = INITIAL.map(function(w){ return w.id; });
@@ -7131,12 +7131,12 @@ KTN.pages['p3-12'] = function () {
       { href: 'kotennavi-p3-2.html', name: '絵の具の混ぜ方と感情の話', year: 2025, linkTarget: 'creator', stats: ['410', '5<span class="unit">件</span><span class="ins-of">うち 2</span>', '1<span class="unit">人</span>'] },
     ],
     artwork: [
-      { href: 'kotennavi-p3-3.html', name: '《ふわふわ》', year: 2026, stats: ['320', '148<span class="unit">件</span><span class="ins-of">うち 62</span>', '3<span class="unit">回</span>'] },
-      { href: 'kotennavi-p3-3.html', name: '《しんしん》', year: 2026, stats: ['198', '88<span class="unit">件</span><span class="ins-of">うち 35</span>', '2<span class="unit">回</span>'] },
-      { href: 'kotennavi-p3-3.html', name: '《うきうき》', year: 2026, stats: ['164', '74<span class="unit">件</span><span class="ins-of">うち 30</span>', '2<span class="unit">回</span>'] },
-      { href: 'kotennavi-p3-3.html', name: '《わくわく》', year: 2026, stats: ['128', '58<span class="unit">件</span><span class="ins-of">うち 21</span>', '1<span class="unit">回</span>'] },
-      { href: 'kotennavi-p3-3.html', name: '《ドキドキ #3》', year: 2025, stats: ['245', '112<span class="unit">件</span><span class="ins-of">うち 47</span>', '2<span class="unit">回</span>'] },
-      { href: 'kotennavi-p3-3.html', name: '《きらきら》', year: 2025, stats: ['77', '41<span class="unit">件</span><span class="ins-of">うち 14</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: 'ふわふわ', year: 2026, stats: ['320', '148<span class="unit">件</span><span class="ins-of">うち 62</span>', '3<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: 'しんしん', year: 2026, stats: ['198', '88<span class="unit">件</span><span class="ins-of">うち 35</span>', '2<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: 'うきうき', year: 2026, stats: ['164', '74<span class="unit">件</span><span class="ins-of">うち 30</span>', '2<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: 'わくわく', year: 2026, stats: ['128', '58<span class="unit">件</span><span class="ins-of">うち 21</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: 'ドキドキ #3', year: 2025, stats: ['245', '112<span class="unit">件</span><span class="ins-of">うち 47</span>', '2<span class="unit">回</span>'] },
+      { href: 'kotennavi-p3-3.html', name: 'きらきら', year: 2025, stats: ['77', '41<span class="unit">件</span><span class="ins-of">うち 14</span>', '1<span class="unit">回</span>'] },
     ],
   };
   var P312_PER_PAGE = 4;
@@ -7254,12 +7254,12 @@ KTN.pages['p4-12'] = function () {
       { href: 'kotennavi-p4-2.html', name: 'Gallery SOIL 渋谷 個展なびへの掲載開始のお知らせ', year: 2025, linkTarget: 'gallery', stats: ['140', '2<span class="unit">件</span><span class="ins-of">うち 1</span>', '1<span class="unit">人</span>'] },
     ],
     artwork: [
-      { href: 'kotennavi-p4-14.html', name: '《静かな水面》', year: 2025, stats: ['245', '98<span class="unit">件</span><span class="ins-of">うち 40</span>', '2<span class="unit">回</span>'] },
-      { href: 'kotennavi-p4-14.html', name: '《余白のコンポジション》', year: 2025, stats: ['198', '82<span class="unit">件</span><span class="ins-of">うち 33</span>', '2<span class="unit">回</span>'] },
-      { href: 'kotennavi-p4-14.html', name: '《朝の気配》', year: 2024, stats: ['164', '68<span class="unit">件</span><span class="ins-of">うち 25</span>', '1<span class="unit">回</span>'] },
-      { href: 'kotennavi-p4-14.html', name: '《海の記憶》', year: 2024, stats: ['49', '21<span class="unit">件</span><span class="ins-of">うち 8</span>', '1<span class="unit">回</span>'] },
-      { href: 'kotennavi-p4-14.html', name: '《庭の記憶》', year: 2023, stats: ['128', '54<span class="unit">件</span><span class="ins-of">うち 19</span>', '1<span class="unit">回</span>'] },
-      { href: 'kotennavi-p4-14.html', name: '《光の粒》', year: 2023, stats: ['92', '38<span class="unit">件</span><span class="ins-of">うち 12</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '静かな水面', year: 2025, stats: ['245', '98<span class="unit">件</span><span class="ins-of">うち 40</span>', '2<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '余白のコンポジション', year: 2025, stats: ['198', '82<span class="unit">件</span><span class="ins-of">うち 33</span>', '2<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '朝の気配', year: 2024, stats: ['164', '68<span class="unit">件</span><span class="ins-of">うち 25</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '海の記憶', year: 2024, stats: ['49', '21<span class="unit">件</span><span class="ins-of">うち 8</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '庭の記憶', year: 2023, stats: ['128', '54<span class="unit">件</span><span class="ins-of">うち 19</span>', '1<span class="unit">回</span>'] },
+      { href: 'kotennavi-p4-14.html', name: '光の粒', year: 2023, stats: ['92', '38<span class="unit">件</span><span class="ins-of">うち 12</span>', '1<span class="unit">回</span>'] },
     ],
   };
   var P412_PER_PAGE = 4;
@@ -7564,27 +7564,27 @@ KTN.pages['p3-14'] = function () {
      p3-15/p3-16/p5-14/p5-15/p6 の既存デモIDと同一） */
   var WORKS = [
     /* 下書き（p6-11 の一時保存で作成・未完成＝サイズ未入力）。pub:false 固定・hist なし＝公開/出品候補に出ない */
-    { id:'w10', title:'《かさかさ》',       awid:'AW-C42-1852', year:'2026年', medium:'キャンバスに油彩', size:'', bg:'linear-gradient(155deg,#e0d4bc,#b8a884)', pub:false, reg:'2026.02.22', upd:'2026.02.22', rs:20260222, draft:true,
+    { id:'w10', title:'かさかさ',       awid:'AW-C42-1852', year:'2026年', medium:'キャンバスに油彩', size:'', bg:'linear-gradient(155deg,#e0d4bc,#b8a884)', pub:false, reg:'2026.02.22', upd:'2026.02.22', rs:20260222, draft:true,
       hist:[], memo:'サイズ未確定。写真を撮り直してから仕上げる。' },
-    { id:'w11', title:'《まだらの朝(仮)》', awid:'AW-C42-1849', year:'2026年', medium:'', size:'', bg:'linear-gradient(155deg,#d8c8b0,#a89878)', pub:false, reg:'2026.02.10', upd:'2026.02.14', rs:20260210, draft:true,
+    { id:'w11', title:'まだらの朝(仮)', awid:'AW-C42-1849', year:'2026年', medium:'', size:'', bg:'linear-gradient(155deg,#d8c8b0,#a89878)', pub:false, reg:'2026.02.10', upd:'2026.02.14', rs:20260210, draft:true,
       hist:[], memo:'技法・サイズ未定。タイトルも仮。会期に間に合えば出品検討。' },
-    { id:'w1', title:'《オノマトペの庭》',  awid:'AW-C42-1847', adminHidden:true, year:'2026年', medium:'キャンバスに油彩', size:'116.7×91.0cm', bg:'linear-gradient(155deg,#b8d8cc,#6a9e8a)', pub:true,  reg:'2026.01.12', upd:'2026.02.20', rs:20260112,
+    { id:'w1', title:'オノマトペの庭',  awid:'AW-C42-1847', adminHidden:true, year:'2026年', medium:'キャンバスに油彩', size:'116.7×91.0cm', bg:'linear-gradient(155deg,#b8d8cc,#6a9e8a)', pub:true,  reg:'2026.01.12', upd:'2026.02.20', rs:20260112,
       hist:[rec(EXH_NOW,'inquiry')], memo:'DM掲載作品。会期初日に価格の問い合わせ1件(未提示・要問合せのまま様子見)。' },
-    { id:'w2', title:'《ふわふわ》',        awid:'AW-C42-1731', year:'2025年', medium:'キャンバスに油彩', size:'72.7×60.6cm',  bg:'linear-gradient(155deg,#f0e8d0,#d4b896)', pub:true,  reg:'2025.04.03',  upd:'2026.02.18', rs:20250403,
+    { id:'w2', title:'ふわふわ',        awid:'AW-C42-1731', year:'2025年', medium:'キャンバスに油彩', size:'72.7×60.6cm',  bg:'linear-gradient(155deg,#f0e8d0,#d4b896)', pub:true,  reg:'2025.04.03',  upd:'2026.02.18', rs:20250403,
       hist:[rec(EXH_NOW,'sale','¥180,000',false,2), rec(EXH_PAST,'sale','¥165,000')], memo:'前回出品 ¥165,000 → 今回 ¥180,000 に改定。初日から興味あり！が多め。現在2件の購入申込あり(取引準備中)。' },
-    { id:'w3', title:'《ざわざわ(夜)》',   awid:'AW-C42-1790', year:'2025年', medium:'アクリル・パネル', size:'53.0×45.5cm',  bg:'linear-gradient(155deg,#3d3530,#1f1a18)', pub:true,  reg:'2025.09.20', upd:'2026.01.30', rs:20250920,
+    { id:'w3', title:'ざわざわ(夜)',   awid:'AW-C42-1790', year:'2025年', medium:'アクリル・パネル', size:'53.0×45.5cm',  bg:'linear-gradient(155deg,#3d3530,#1f1a18)', pub:true,  reg:'2025.09.20', upd:'2026.01.30', rs:20250920,
       hist:[rec(EXH_NOW,'nonsale')], memo:'' },
-    { id:'w4', title:'《ドキドキ #3》',     awid:'AW-C42-1815', year:'2025年', medium:'キャンバスに油彩', size:'45.5×38.0cm',  bg:'linear-gradient(155deg,#f0d0d0,#c88080)', pub:false, reg:'2025.11.08', upd:'2025.11.08', rs:20251108,
+    { id:'w4', title:'ドキドキ #3',     awid:'AW-C42-1815', year:'2025年', medium:'キャンバスに油彩', size:'45.5×38.0cm',  bg:'linear-gradient(155deg,#f0d0d0,#c88080)', pub:false, reg:'2025.11.08', upd:'2025.11.08', rs:20251108,
       hist:[], memo:'' },
-    { id:'w9', title:'《ぱちぱち》',        awid:'AW-C42-1798', year:'2025年', medium:'キャンバスに油彩', size:'53.0×45.5cm',  bg:'linear-gradient(155deg,#e8d8b8,#c89858)', pub:true,  reg:'2025.10.02', upd:'2025.12.08', rs:20251002, p6id:5,
+    { id:'w9', title:'ぱちぱち',        awid:'AW-C42-1798', year:'2025年', medium:'キャンバスに油彩', size:'53.0×45.5cm',  bg:'linear-gradient(155deg,#e8d8b8,#c89858)', pub:true,  reg:'2025.10.02', upd:'2025.12.08', rs:20251002, p6id:5,
       hist:[rec(EXH_PAST3,'sold','¥120,000',true)], memo:'LIAISON+で販売・取引完了。ご購入者がコレクションルームで公開中。' },
-    { id:'w5', title:'《シュワシュワ》',     awid:'AW-C42-1655', year:'2024年', medium:'アクリル・パネル', size:'41.0×31.8cm',  bg:'linear-gradient(155deg,#d0e8f0,#7ab4cc)', pub:true,  reg:'2024.08.15', upd:'2025.06.10', rs:20240815,
+    { id:'w5', title:'シュワシュワ',     awid:'AW-C42-1655', year:'2024年', medium:'アクリル・パネル', size:'41.0×31.8cm',  bg:'linear-gradient(155deg,#d0e8f0,#7ab4cc)', pub:true,  reg:'2024.08.15', upd:'2025.06.10', rs:20240815,
       hist:[rec(EXH_PAST,'inquiry')], memo:'小品。次に出すときは額装を変えて再出品したい。' },
-    { id:'w6', title:'《言葉の断片 I》',    awid:'AW-C42-1620', year:'2024年', medium:'紙にインク',       size:'36.4×25.7cm',  bg:'linear-gradient(155deg,#d8c8e8,#a888cc)', pub:true,  reg:'2024.05.02',  upd:'2025.07.02',  rs:20240502,
+    { id:'w6', title:'言葉の断片 I',    awid:'AW-C42-1620', year:'2024年', medium:'紙にインク',       size:'36.4×25.7cm',  bg:'linear-gradient(155deg,#d8c8e8,#a888cc)', pub:true,  reg:'2024.05.02',  upd:'2025.07.02',  rs:20240502,
       hist:[rec(EXH_PAST,'sold','¥95,000'), rec(EXH_PAST2,'sale','¥95,000')], memo:'' },
-    { id:'w7', title:'《言葉の断片 II》',   awid:'AW-C42-1621', year:'2024年', medium:'紙にインク',       size:'36.4×25.7cm',  bg:'linear-gradient(155deg,#c8d8e8,#7898b8)', pub:false, reg:'2024.05.02',  upd:'2024.05.02',  rs:20240502,
+    { id:'w7', title:'言葉の断片 II',   awid:'AW-C42-1621', year:'2024年', medium:'紙にインク',       size:'36.4×25.7cm',  bg:'linear-gradient(155deg,#c8d8e8,#7898b8)', pub:false, reg:'2024.05.02',  upd:'2024.05.02',  rs:20240502,
       hist:[], memo:'' },
-    { id:'w8', title:'《ふわふわ No.2》',   awid:'AW-C42-1698', year:'2024年', medium:'キャンバスに油彩', size:'53.0×45.5cm',  bg:'linear-gradient(155deg,#e0d8c8,#b4a88a)', pub:true,  reg:'2024.12.01', upd:'2024.12.01', rs:20241201,
+    { id:'w8', title:'ふわふわ No.2',   awid:'AW-C42-1698', year:'2024年', medium:'キャンバスに油彩', size:'53.0×45.5cm',  bg:'linear-gradient(155deg,#e0d8c8,#b4a88a)', pub:true,  reg:'2024.12.01', upd:'2024.12.01', rs:20241201,
       hist:[], memo:'' },
   ];
 
@@ -7963,25 +7963,25 @@ KTN.pages['p4-14'] = function () {
      ※ギャラリーインベントリーはギャラリーページに公開表示されないため公開/非公開の概念は持たない。 */
   var WORKS = [
     /* 下書き（p6-11 の一時保存で作成・未完成）。hist なし＝出品候補に出ない。作者は登録済みクリエイター */
-    { id:'g10', title:'《岸辺のスケッチ》',    author:'高橋 信',     awid:'AW-T18-2260', year:'2026年', medium:'キャンバスに油彩', bg:'linear-gradient(155deg,#e0d4bc,#b8a884)', reg:'2026.02.21', upd:'2026.02.21', rs:20260221, draft:true,
+    { id:'g10', title:'岸辺のスケッチ',    author:'高橋 信',     awid:'AW-T18-2260', year:'2026年', medium:'キャンバスに油彩', bg:'linear-gradient(155deg,#e0d4bc,#b8a884)', reg:'2026.02.21', upd:'2026.02.21', rs:20260221, draft:true,
       hist:[], memo:'素材・技法は仮。作家に額装の有無を確認してから仕上げる。' },
-    { id:'g11', title:'《無題(習作)》',       author:'佐藤 みなと', awid:'AW-S24-1533', year:'2026年', medium:'', bg:'linear-gradient(155deg,#d8c8b0,#a89878)', reg:'2026.02.09', upd:'2026.02.13', rs:20260209, draft:true,
+    { id:'g11', title:'無題(習作)',       author:'佐藤 みなと', awid:'AW-S24-1533', year:'2026年', medium:'', bg:'linear-gradient(155deg,#d8c8b0,#a89878)', reg:'2026.02.09', upd:'2026.02.13', rs:20260209, draft:true,
       hist:[], memo:'技法未定・タイトル仮。作家と展示可否を相談中。' },
-    { id:'g1', title:'《静かな水面》', adminHidden:true,        author:'高橋 信',     awid:'AW-T18-2203', year:'2025年', medium:'キャンバスに油彩', bg:'linear-gradient(155deg,#cfe0e8,#7a9cb0)', reg:'2025.11.04', upd:'2026.02.18', rs:20251104,
+    { id:'g1', title:'静かな水面', adminHidden:true,        author:'高橋 信',     awid:'AW-T18-2203', year:'2025年', medium:'キャンバスに油彩', bg:'linear-gradient(155deg,#cfe0e8,#7a9cb0)', reg:'2025.11.04', upd:'2026.02.18', rs:20251104,
       hist:[rec(EXH_NOW,'sale','¥240,000',false,2)], memo:'グループ展の目玉作品。初日から複数の問い合わせあり。現在2件の購入申込あり(取引準備中)。' },
-    { id:'g2', title:'《余白のコンポジション》', author:'佐藤 みなと', awid:'AW-S24-1510', year:'2025年', medium:'キャンバスに油彩', bg:'linear-gradient(155deg,#e8e2d4,#b0a888)', reg:'2025.10.20', upd:'2026.02.18', rs:20251020,
+    { id:'g2', title:'余白のコンポジション', author:'佐藤 みなと', awid:'AW-S24-1510', year:'2025年', medium:'キャンバスに油彩', bg:'linear-gradient(155deg,#e8e2d4,#b0a888)', reg:'2025.10.20', upd:'2026.02.18', rs:20251020,
       hist:[rec(EXH_NOW,'sale','¥180,000')], memo:'' },
-    { id:'g3', title:'《海の記憶》',           author:'佐藤 みなと', awid:'AW-S24-1489', year:'2024年', medium:'アクリル・パネル', bg:'linear-gradient(155deg,#cfe0e8,#7a9cb0)', reg:'2025.06.02', upd:'2025.10.01', rs:20250602,
+    { id:'g3', title:'海の記憶',           author:'佐藤 みなと', awid:'AW-S24-1489', year:'2024年', medium:'アクリル・パネル', bg:'linear-gradient(155deg,#cfe0e8,#7a9cb0)', reg:'2025.06.02', upd:'2025.10.01', rs:20250602,
       hist:[rec(EXH_PAST2,'sale','¥120,000')], memo:'三人の視点展に出品。会期後に一件商談があったが不成立。次回展で再出品予定。' },
-    { id:'g4', title:'《朝の気配》',           author:'高橋 信',     awid:'AW-T18-2150', year:'2024年', medium:'キャンバスに油彩', bg:'linear-gradient(155deg,#f0e8d0,#d4b896)', reg:'2025.08.15', upd:'2025.10.05', rs:20250815,
+    { id:'g4', title:'朝の気配',           author:'高橋 信',     awid:'AW-T18-2150', year:'2024年', medium:'キャンバスに油彩', bg:'linear-gradient(155deg,#f0e8d0,#d4b896)', reg:'2025.08.15', upd:'2025.10.05', rs:20250815,
       hist:[rec(EXH_PAST3,'sold','¥150,000',true)], memo:'オンライン・セレクションで販売・取引完了。ご購入者がコレクションルームで公開中。' },
-    { id:'g5', title:'《無題(青の連作 I)》',  author:'大野 藍',     awid:'AW-O31-0442', year:'2026年', medium:'ミクストメディア', bg:'linear-gradient(155deg,#c8d8e8,#7898b8)', reg:'2026.01.10', upd:'2026.02.18', rs:20260110,
+    { id:'g5', title:'無題(青の連作 I)',  author:'大野 藍',     awid:'AW-O31-0442', year:'2026年', medium:'ミクストメディア', bg:'linear-gradient(155deg,#c8d8e8,#7898b8)', reg:'2026.01.10', upd:'2026.02.18', rs:20260110,
       hist:[rec(EXH_NOW,'sale','¥200,000')], memo:'' },
-    { id:'g6', title:'《無題(青の連作 II)》', author:'大野 藍',     awid:'AW-O31-0443', year:'2026年', medium:'ミクストメディア', bg:'linear-gradient(155deg,#d0e8f0,#7ab4cc)', reg:'2026.01.10', upd:'2026.01.10', rs:20260110,
+    { id:'g6', title:'無題(青の連作 II)', author:'大野 藍',     awid:'AW-O31-0443', year:'2026年', medium:'ミクストメディア', bg:'linear-gradient(155deg,#d0e8f0,#7ab4cc)', reg:'2026.01.10', upd:'2026.01.10', rs:20260110,
       hist:[], memo:'連作の対。次回展で I とセット展示を検討。' },
-    { id:'g7', title:'《庭の記憶》',           author:'高橋 信',     awid:'AW-T18-2098', year:'2023年', medium:'キャンバスに油彩', bg:'linear-gradient(155deg,#d8c8e8,#a888cc)', reg:'2024.09.03', upd:'2025.06.01', rs:20240903,
+    { id:'g7', title:'庭の記憶',           author:'高橋 信',     awid:'AW-T18-2098', year:'2023年', medium:'キャンバスに油彩', bg:'linear-gradient(155deg,#d8c8e8,#a888cc)', reg:'2024.09.03', upd:'2025.06.01', rs:20240903,
       hist:[rec(EXH_PAST,'sold','¥160,000')], memo:'冬のグループ展の会場で売約(会場手続き)。' },
-    { id:'g8', title:'《光の粒》',             author:'佐藤 みなと', awid:'AW-S24-1402', year:'2023年', medium:'和紙・岩絵具',     bg:'linear-gradient(155deg,#f0d0d0,#c88080)', reg:'2024.07.20', upd:'2024.07.20', rs:20240720,
+    { id:'g8', title:'光の粒',             author:'佐藤 みなと', awid:'AW-S24-1402', year:'2023年', medium:'和紙・岩絵具',     bg:'linear-gradient(155deg,#f0d0d0,#c88080)', reg:'2024.07.20', upd:'2024.07.20', rs:20240720,
       hist:[], memo:'' },
   ];
 
@@ -8525,7 +8525,7 @@ function ktnConsoleRender() {
         '<button data-txn-op class="p315-takedown-btn" type="button" data-work="' + w.t + '" data-count="' + w.apps + '">出品取消</button></span></span>' : '';
       /* 公開停止は、バッジ（要対応などと形と色が似ていた）ではなく、行の先頭のしおり（作品ストック・記事の管理の下書きのしおりと同じ形・画像にかかってよい・2026-12-21 ユーザー指示） */
       return '<div class="p315-witem kc-row" data-st="' + w.st + '">' + (w.st === 'paused' ? '<span class="kc-row__ribbon">公開停止</span>' : '') + '<span class="kc-thumb" aria-hidden="true"></span>' +
-        '<span class="kc-row__main">' + (w.adminHidden ? '<span class="kc-row__t">《' + w.t + '》</span>' : '<a class="kc-row__t" href="kotennavi-p6-2.html">《' + w.t + '》</a>') + '<span class="ktn-aw-id">' + w.aw + '</span></span>' +
+        '<span class="kc-row__main">' + (w.adminHidden ? '<span class="kc-row__t">' + w.t + '</span>' : '<a class="kc-row__t" href="kotennavi-p6-2.html">' + w.t + '</a>') + '<span class="ktn-aw-id">' + w.aw + '</span></span>' +
         '<span class="kc-row__price">' + yen(w.price) + '</span><span class="kc-row__apps">申込 ' + w.apps + '</span>' +
         /* 下の段＝左に状態（1行目にバッジと期限、2行目にやること・文字の幅のまま）、右に取引デスクへ（パソコンでもスマホでも同じ・2026-11-05） */
         '<span class="kc-row__foot"><span class="kc-row__st"><span class="kc-row__st-top">' + (w.st === 'paused' ? '' : '<span class="ktn-review-status ktn-review-status--' + s[1] + '">' + s[0] + '</span>') +
@@ -9304,7 +9304,7 @@ KTN.pages['p3-19'] = function () {
       dest:'standalone', destLabel:'クリエイターページ', destName:'', destHref:'',
       reg:'2025.11.15', upd:'2025.11.20', rs:20251115, draft:false, bg:'linear-gradient(155deg,#d8c8e8,#a888cc)' },
     { id:'t1', title:'オノマトペの庭 制作について', type:'c',
-      dest:'artwork', destLabel:'作品', destName:'《オノマトペの庭》', destHref:'kotennavi-p6.html',
+      dest:'artwork', destLabel:'作品', destName:'オノマトペの庭', destHref:'kotennavi-p6.html',
       reg:'2026.03.02', upd:'2026.03.05', rs:20260302, draft:false, bg:'linear-gradient(155deg,#b8d8cc,#6a9e8a)' },
     { id:'t2', title:'展評：あなたが知らないオノマトペ 会場レポート', type:'a', adminHidden:true,
       dest:'exhibition', destLabel:'展覧会', destName:'あなたが知らないオノマトペ', destHref:'kotennavi-p2.html',
@@ -9319,7 +9319,7 @@ KTN.pages['p3-19'] = function () {
       dest:'standalone', destLabel:'クリエイターページ', destName:'', destHref:'',
       reg:'2024.09.10', upd:'2024.09.10', rs:20240910, draft:false, bg:'linear-gradient(155deg,#d0e8f0,#7ab4cc)' },
     { id:'t7', title:'《かさかさ》ができるまで', type:'c',
-      dest:'artwork', destLabel:'作品', destName:'《かさかさ》', destHref:'kotennavi-p6.html',
+      dest:'artwork', destLabel:'作品', destName:'かさかさ', destHref:'kotennavi-p6.html',
       reg:'2026.03.12', upd:'2026.03.12', rs:20260312, draft:true, bg:'linear-gradient(155deg,#e0d4bc,#b8a884)' },
   ];
 
@@ -12549,9 +12549,9 @@ function ktnAutoMails() {
     { id: 'A-F-03J', category: 'form', event: "問題の報告の受付通知(事務局あて)", aud: "事務局", source: "p60-13 submit", timing: "送信直後(自動)", subject: "【問題報告】{{priorityMark}}{{targetType}}「{{targetName}}」({{requestId}})", body: "問題の報告が届きました。\n\n──────────────────────────────\n 受付番号：{{requestId}}\n 受付日時：{{requestDate}}\n 対象：{{targetType}}「{{targetName}}」\n 　{{targetUrl}}\n 掲載者：{{ownerName}}\n 理由：{{reportReason}}\n 送信者：{{senderName}}({{senderEmail}}／{{senderUid}})\n──────────────────────────────\n\n■ 詳細\n{{fixDetail}}\n\n■ 対応の目安(理由ごと・docs/moderation-policy.md の判断表)\n・プライバシーに関わる：至急。確認より先に一時非公開にし、そのあと掲載者に連絡\n・無断掲載・権利侵害：掲載者に照会。期限内(原則7日)に反論がなければ非公開\n・なりすまし・虚偽：手がかりと照らし、明らかなら非公開。判断できなければ照会\n・誹謗中傷・個人情報の掲載：規約の例に当たれば非公開(個人情報は確認より先に非公開)\n・不適切な表現・画像：明らかに当たる場合のみ非公開。判断が分かれるものは掲載を続けて記録\n・スパム・宣伝目的：削除\n・事実と異なる：掲載者に確認を依頼\n・その他・あいまい：記録のみ(同じ対象への報告が重なったら見直す)\n※「至急」と書かれていても、優先度は理由で決める。報告者の個人情報は掲載者に伝えない。", note: "docs/email-templates.md A-F-03J と同内容。件名の{{priorityMark}}は理由で決める(プライバシーに関わる＝【至急】)。判断表＝docs/moderation-policy.md。", updatedAt: '2026.09.27' },
     { id: 'A-F-04', category: 'form', event: "修正依頼受付(自動返信・控え)", aud: "送信者", source: "p60-14 submit", timing: "送信直後(自動)", subject: "【個展なび】修正依頼を受け付けました", body: "{{userName}} 様\n\n個展なびをご利用いただきありがとうございます。\n以下の内容で修正依頼を受け付けました。\n\n──────────────────────────────\n 受付番号：{{requestId}}\n 対象：{{targetType}}「{{targetName}}」\n 修正してほしい箇所：{{fixField}}\n──────────────────────────────\n\n内容は個展なび事務局で確認し、対応します。\n内容によっては、ご依頼に沿えない場合があります。\n個別の対応結果についてはご返信できない場合があります。\n\n※本メールは送信専用です。\n\n{{commonFooter}}", note: "docs/email-templates.md A-F-04 と同内容。", updatedAt: '2026.09.27' },
     { id: 'A-F-04J', category: 'form', event: "修正依頼の受付通知(事務局あて)", aud: "事務局", source: "p60-14 submit", timing: "送信直後(自動)", subject: "【修正依頼】{{targetType}}「{{targetName}}」({{requestId}})", body: "修正依頼が届きました。\n\n──────────────────────────────\n 受付番号：{{requestId}}\n 受付日時：{{requestDate}}\n 対象：{{targetType}}「{{targetName}}」\n 　{{targetUrl}}\n 掲載者：{{ownerName}}\n 修正してほしい箇所：{{fixField}}\n 送信者：{{senderName}}({{senderEmail}}／{{senderUid}})\n──────────────────────────────\n\n■ 詳細\n{{fixDetail}}\n\n■ 対応の目安\n・掲載者がいて連絡がつく場合：掲載者へ修正をお願いする(テンプレート「掲載者への修正のお願い」)\n・掲載者がいない、または連絡がつかない場合：事務局で直接修正する\n・削除の依頼が含まれる場合：原則お受けしない(テンプレート「掲載の削除のご依頼について」)。\n　無断掲載やプライバシーに関わる事情の場合は、問題報告として扱う", note: "docs/email-templates.md A-F-04J と同内容。回答はテンプレート(使用画面＝修正依頼)から。", updatedAt: '2026.09.27' },
-    { id: 'A-F-05', category: 'form', event: "作品への問合せ(出品者への通知)", aud: "出品者(クリエイター・ギャラリー)", source: "p6-13 submit", timing: "送信直後(自動)", subject: "【個展なび】作品「{{artworkName}}」にお問い合わせが届きました", body: "{{ownerName}} 様\n\nいつも個展なびをご利用いただきありがとうございます。\n作品「{{artworkName}}」について、お問い合わせが届きました。\n\n──────────────────────────────\n お問い合わせの種類：{{inquiryType}}\n 送信者：{{senderNickname}}\n 受付日時：{{requestDate}}\n──────────────────────────────\n\n■ お問い合わせ内容\n{{inquiryBody}}\n\n内容のご確認とご返信は、下記のページから行えます。\n　{{replyUrl}}\n\n返信は1回です。返信の内容は、送信者にメールでお知らせします。\n返信しない場合は、同じページで「返信せずに終える」を選ぶと\n対応済になります(送信者には通知されません)。\n\nほかの作品へのお問い合わせも含めて、まとめて確認できます。\n　{{inboxUrl}}\n\n※送信者のメールアドレスはお伝えしていません。ご返信は上記のページからお願いします。\n\n{{commonFooter}}", note: "docs/email-templates.md A-F-05 と同内容。宛先は作品の出品者(クリエイター・ギャラリー)。送信者のメールアドレス・本名は伝えない。", updatedAt: '2026.09.28' },
-    { id: 'A-F-06', category: 'form', event: "作品への問合せ受付(送信者の控え)", aud: "送信者", source: "p6-13 submit", timing: "送信直後(自動)", subject: "【個展なび】作品「{{artworkName}}」へのお問い合わせを送信しました", body: "{{userName}} 様\n\n個展なびをご利用いただきありがとうございます。\n作品「{{artworkName}}」について、{{ownerKind}} {{ownerName}} さんへ\n以下の内容でお問い合わせを送信しました。\n\n──────────────────────────────\n お問い合わせの種類：{{inquiryType}}\n──────────────────────────────\n\n■ お問い合わせ内容\n{{inquiryBody}}\n\n{{ownerKind}}から返信があると、メールでお知らせします。\n{{ownerKind}}の事情により、返信までにお時間がかかる場合や、\nご返信できない場合があります。あらかじめご了承ください。\n\n送ったお問い合わせは、myページの「問合せ履歴」でも確認できます。\n　{{sentUrl}}\n\n※本メールは送信専用です。\n\n{{commonFooter}}", note: "docs/email-templates.md A-F-06 と同内容。返信の時期や有無は約束しない。", updatedAt: '2026.09.28' },
-    { id: 'A-F-07', category: 'form', event: "問合せへの返信が届きました", aud: "問合せの送信者", source: "p6-14 返信送信", timing: "送信直後(自動)", subject: "【個展なび】作品「{{artworkName}}」へのお問い合わせに返信が届きました", body: "{{userName}} 様\n\n作品「{{artworkName}}」へのお問い合わせに、\n{{ownerKind}} {{ownerName}} さんから返信が届きました。\n\n──────────────────────────────\n 作品：{{artworkName}}\n　{{pageUrl}}\n──────────────────────────────\n\n■ {{ownerKind}}からの返信\n{{replyBody}}\n\nお問い合わせへの返信は1回です。続けてお問い合わせをされる場合は、\n作品ページからあらためてお送りください。\nこれまでのお問い合わせと返信は、myページの「問合せ履歴」で確認できます。\n　{{sentUrl}}\n\n※本メールは送信専用です。このメールに返信しても{{ownerKind}}には届きません。\n\n{{commonFooter}}", note: "docs/email-templates.md A-F-07 と同内容。返信の内容を載せる・返信は1回。出品者のメールアドレスは伝えない。「返信せずに終える」では送らない。", updatedAt: '2026.09.28' },
+    { id: 'A-F-05', category: 'form', event: "作品への問合せ(出品者への通知)", aud: "出品者(クリエイター・ギャラリー)", source: "p6-13 submit", timing: "送信直後(自動)", subject: "【個展なび】作品《{{artworkName}}》にお問い合わせが届きました", body: "{{ownerName}} 様\n\nいつも個展なびをご利用いただきありがとうございます。\n作品《{{artworkName}}》について、お問い合わせが届きました。\n\n──────────────────────────────\n お問い合わせの種類：{{inquiryType}}\n 送信者：{{senderNickname}}\n 受付日時：{{requestDate}}\n──────────────────────────────\n\n■ お問い合わせ内容\n{{inquiryBody}}\n\n内容のご確認とご返信は、下記のページから行えます。\n　{{replyUrl}}\n\n返信は1回です。返信の内容は、送信者にメールでお知らせします。\n返信しない場合は、同じページで「返信せずに終える」を選ぶと\n対応済になります(送信者には通知されません)。\n\nほかの作品へのお問い合わせも含めて、まとめて確認できます。\n　{{inboxUrl}}\n\n※送信者のメールアドレスはお伝えしていません。ご返信は上記のページからお願いします。\n\n{{commonFooter}}", note: "docs/email-templates.md A-F-05 と同内容。宛先は作品の出品者(クリエイター・ギャラリー)。送信者のメールアドレス・本名は伝えない。", updatedAt: '2026.09.28' },
+    { id: 'A-F-06', category: 'form', event: "作品への問合せ受付(送信者の控え)", aud: "送信者", source: "p6-13 submit", timing: "送信直後(自動)", subject: "【個展なび】作品《{{artworkName}}》へのお問い合わせを送信しました", body: "{{userName}} 様\n\n個展なびをご利用いただきありがとうございます。\n作品《{{artworkName}}》について、{{ownerKind}} {{ownerName}} さんへ\n以下の内容でお問い合わせを送信しました。\n\n──────────────────────────────\n お問い合わせの種類：{{inquiryType}}\n──────────────────────────────\n\n■ お問い合わせ内容\n{{inquiryBody}}\n\n{{ownerKind}}から返信があると、メールでお知らせします。\n{{ownerKind}}の事情により、返信までにお時間がかかる場合や、\nご返信できない場合があります。あらかじめご了承ください。\n\n送ったお問い合わせは、myページの「問合せ履歴」でも確認できます。\n　{{sentUrl}}\n\n※本メールは送信専用です。\n\n{{commonFooter}}", note: "docs/email-templates.md A-F-06 と同内容。返信の時期や有無は約束しない。", updatedAt: '2026.09.28' },
+    { id: 'A-F-07', category: 'form', event: "問合せへの返信が届きました", aud: "問合せの送信者", source: "p6-14 返信送信", timing: "送信直後(自動)", subject: "【個展なび】作品《{{artworkName}}》へのお問い合わせに返信が届きました", body: "{{userName}} 様\n\n作品《{{artworkName}}》へのお問い合わせに、\n{{ownerKind}} {{ownerName}} さんから返信が届きました。\n\n──────────────────────────────\n 作品：{{artworkName}}\n　{{pageUrl}}\n──────────────────────────────\n\n■ {{ownerKind}}からの返信\n{{replyBody}}\n\nお問い合わせへの返信は1回です。続けてお問い合わせをされる場合は、\n作品ページからあらためてお送りください。\nこれまでのお問い合わせと返信は、myページの「問合せ履歴」で確認できます。\n　{{sentUrl}}\n\n※本メールは送信専用です。このメールに返信しても{{ownerKind}}には届きません。\n\n{{commonFooter}}", note: "docs/email-templates.md A-F-07 と同内容。返信の内容を載せる・返信は1回。出品者のメールアドレスは伝えない。「返信せずに終える」では送らない。", updatedAt: '2026.09.28' },
     { id: 'A-F-08', category: 'form', event: "取引の相談の受付(送信者の控え)", aud: "相談した人(購入者または出品者)", source: "取引デスク・取引ワークスペースの「事務局に相談する」", timing: "送信直後(自動)", subject: "【個展なび】取引についてのご相談を受け付けました(受付番号：{{requestId}})", body: "{{userName}} 様\n\n取引についてのご相談を受け付けました。\n内容を確認のうえ、個展なび事務局より回答をお送りします。\n\n──────────────────────────────\n 受付番号：{{requestId}}\n 受付日時：{{requestDate}}\n 作品：《{{artworkName}}》(申込ID{{applyId}})\n──────────────────────────────\n\n■ ご相談の内容\n{{consultBody}}\n\n※ご相談いただいたことは、取引の相手にはお知らせしません。\n※取引の期限は、ご相談中も変わりません。期限が近い操作がある場合は、\n　取引のページもあわせてご確認ください。\n　{{txnUrl}}\n\n※本メールは送信専用です。ご不明な点は下記よりお問い合わせください。\n　{{supportUrl}}\n\n{{commonFooter}}", note: '2026.10.05 追加', updatedAt: '2026.10.05' },
     { id: 'A-F-08J', category: 'form', event: "取引の相談の受付通知(事務局あて)", aud: "事務局", source: "取引デスク・取引ワークスペースの「事務局に相談する」", timing: "送信直後(自動)", subject: "【取引の相談】《{{artworkName}}》({{requestId}})", body: "取引についての相談が届きました。\n\n──────────────────────────────\n 受付番号：{{requestId}}\n 受付日時：{{requestDate}}\n 作品：《{{artworkName}}》(申込ID{{applyId}})\n 状態：{{txnState}}({{deadlineLabel}}：{{deadline}})\n 相談した人：{{senderName}}({{senderRole}}／{{senderEmail}}／{{senderUid}})\n 取引デスク(事務局)：{{adminTxnUrl}}\n──────────────────────────────\n\n■ 相談の内容\n{{consultBody}}\n\n■ 対応の目安\n・期限が近い場合は先に対応する(相談中も期限は止まらない)\n・回答はテンプレート「取引のご相談へのご回答」(S-T-01)、内容の確認は S-T-02", note: '2026.10.05 追加', updatedAt: '2026.10.05' },
     { id: 'A-M-01', category: 'apply', event: 'クリエイター機能 申込受付', aud: '申込者', source: 'p11-2 submit', timing: '送信直後(自動)',
@@ -12602,7 +12602,7 @@ function ktnAutoMails() {
     { id: 'A-R-01', category: 'activity', event: "① リマインダー(今日から開催／もうすぐ終了／もうすぐ開催＋興味あり！の作品の出品・販売期間の終わり・受け取った興味あり！のクーポン)", aud: "全ユーザー(P5-13 で停止可)", source: "ウォッチ・興味あり！の展覧会と作品", timing: "1日1回・朝(該当が無い日は送らない)", subject: "【個展なび】今日のリマインダー({{date}})", body: "{{userName}} 様\n\nウォッチ中のクリエイター・ギャラリーの展覧会と、\n「興味あり！」を付けた展覧会・作品のお知らせです。\n\n{{reminderItems}}\n\n※このメールは、通知設定で「リマインダー」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "旧 daily mail＋旧 興味あり！を統合。同じ展覧会が複数日届いてよい。移行＝旧どちらかがオンならオン", updatedAt: '2026.10.05' },
     { id: 'A-N-02', category: 'activity', event: "③ 個展なびからのおすすめ", aud: "対象＝全員・ユーザー全員→登録ユーザー全員／クリエイター・ギャラリー・クリエイター・ギャラリー→その機能の利用者(P5-13 で停止可・既定オフ)", source: "P61-11 でカテゴリ「おすすめ」・「メールでも送る」をチェックして公開", timing: "お知らせを公開したあと、管理者が P61-11 の「メールを送信する」で(夜間 21:00〜翌 8:00 は送れない)", subject: '', body: '', note: "文面は手動送信タブ「お知らせ-新規/編集」のテンプレート「おすすめ」(P61-11 で読み込み、お知らせごとに編集)。送るかは事務局が1件ずつ選ぶ。広告にあたるため既定オフ・P11-1 の任意チェックで同意", updatedAt: '2026.09.27' },
     { id: 'A-N-03', category: 'activity', event: "④ ウォッチ・チェックイン・コメントのお知らせ", aud: "クリエイター・ギャラリー機能の利用者(P5-13 で停止可)", source: "ウォッチ・チェックイン／展覧会の公開", timing: "1日1回(0件の日は送らない)＋展覧会の公開時", subject: "【個展なび】昨日のウォッチ・チェックイン({{date}})", body: "{{userName}} 様\n\n{{pageName}}への、昨日のウォッチとチェックインのお知らせです。\n\n{{activityItems}}\n\n詳しい数字は、インサイトでご覧いただけます。\n　{{insightUrl}}\n\n※このメールは、通知設定で「ウォッチ・チェックイン・コメントのお知らせ」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "公開時はお知らせを送ったウォッチャーの一覧", updatedAt: '2026.10.05' },
-    { id: 'A-N-05', category: 'activity', event: "作品にコメントが届きました", aud: "作品の出品者(クリエイター・ギャラリー・P5-13 の④で停止可)", source: "作品(P6・P6-1・P6-2)へのコメントの投稿", timing: "随時(短時間に続いたら1通にまとめる)", subject: "【個展なび】作品「{{artworkName}}」にコメントが届きました", body: "{{userName}} 様\n\n作品「{{artworkName}}」に、コメントが届きました。\n\n──────────────────────────────\n 作品：{{artworkName}}\n 　{{pageUrl}}\n コメントした方：{{senderNickname}}\n──────────────────────────────\n\n■ コメント\n{{commentBody}}\n\nコメントは作品ページに公開されています。\n\n※このメールは、myページの「通知設定」の\n　「ウォッチ・チェックイン・コメントのお知らせ」で止められます。\n\n{{commonFooter}}", note: "docs/email-templates.md A-N-05 と同内容。サイト内ではお知らせ(あなた宛 NT-06)にも出る。", updatedAt: '2026.09.28' },
+    { id: 'A-N-05', category: 'activity', event: "作品にコメントが届きました", aud: "作品の出品者(クリエイター・ギャラリー・P5-13 の④で停止可)", source: "作品(P6・P6-1・P6-2)へのコメントの投稿", timing: "随時(短時間に続いたら1通にまとめる)", subject: "【個展なび】作品《{{artworkName}}》にコメントが届きました", body: "{{userName}} 様\n\n作品《{{artworkName}}》に、コメントが届きました。\n\n──────────────────────────────\n 作品：{{artworkName}}\n 　{{pageUrl}}\n コメントした方：{{senderNickname}}\n──────────────────────────────\n\n■ コメント\n{{commentBody}}\n\nコメントは作品ページに公開されています。\n\n※このメールは、myページの「通知設定」の\n　「ウォッチ・チェックイン・コメントのお知らせ」で止められます。\n\n{{commonFooter}}", note: "docs/email-templates.md A-N-05 と同内容。サイト内ではお知らせ(あなた宛 NT-06)にも出る。", updatedAt: '2026.09.28' },
     { id: 'A-I-01', category: 'activity', event: "⑤ インサイトの月次レポート", aud: "クリエイター・ギャラリー機能の利用者(P5-13 で停止可)", source: "月次集計", timing: "月1回", subject: "【個展なび】{{reportMonth}}のレポート：{{pageName}}", body: "{{userName}} 様\n\n{{pageName}}の{{reportMonth}}のレポートです。\n\n──────────────────────────────\n ページの閲覧数：{{pageViews}}\n ウォッチャー：{{watchers}}人(前の月から {{watchersDelta}})\n──────────────────────────────\n\n■ 展覧会の閲覧数\n{{exhibitionLines}}\n\n詳しい数字や推移は、インサイトでご覧いただけます。\n　{{insightUrl}}\n\n※このメールは、通知設定で「インサイトの月次レポート」を受け取る設定にしている方にお送りしています。\n　受け取らない設定は、myページの通知設定から変えられます。\n　{{settingsUrl}}\n\n{{commonFooter}}", note: "ページ・展覧会の閲覧数、ウォッチャー数(P3-12／P4-12 へのリンク)", updatedAt: '2026.10.05' },
     { id: 'A-N-04', category: 'activity', event: "個展なびからのお知らせ(ニュース)", aud: "対象の登録ユーザー(停止できない)", source: "P61-11 でカテゴリ「ニュース」・「メールでも送る」をチェックして公開", timing: "お知らせを公開したあと、管理者が P61-11 の「メールを送信する」で(1回だけ・夜間 21:00〜翌 8:00 は送れない)", subject: '', body: '', note: "文面は手動送信タブ「お知らせ-新規/編集」のテンプレート「ニュース」(P61-11 で読み込み、お知らせごとに編集)", updatedAt: '2026.09.27' },
     { id: 'A-N-01J', category: 'activity', event: "ウォッチ新着の送信件数の報告(事務局あて)", aud: "事務局", source: "1日分の送信が終わったとき(その日に送った件数の合計)", timing: "毎日(自動)", subject: "【送信件数】ウォッチ新着({{batchEnd}})送った {{sentCount}}件／送れなかった {{failedCount}}件", body: "{{batchName}}のメールの送信が終わりました。\n\n──────────────────────────────\n 種類：{{batchName}}({{mailId}})\n 対象：{{batchTarget}}\n 送信の開始：{{batchStart}}\n 送信の終了：{{batchEnd}}\n 送る予定：{{plannedCount}}件\n 送った：{{sentCount}}件\n 送れなかった：{{failedCount}}件\n──────────────────────────────\n\n※ 送れなかった件数が多いとき、またはこのメールが届かないときは、バッチが正常に動いているかを確かめてください。", note: "2026.11.14 ユーザー指示(大量に送るメールは1通ずつコピーせず、種類ごとに送った件数を watchnotice@ に知らせる。バッチが正常に動いたかの確認)。A-N-01 と同じ契機。", updatedAt: '2026.11.14' },
@@ -16884,10 +16884,10 @@ KTN.pages['p4-19'] = function () {
       dest:'exhibition', destLabel:'展覧会', destName:'色彩の対話 — 現代絵画グループ展', destHref:'kotennavi-p2.html',
       reg:'2026.01.15', upd:'2026.01.15', rs:20260115, draft:false, bg:'linear-gradient(155deg,#f0e8d0,#d4b896)' },
     { id:'g-t4', title:'《静かな水面》ができるまで', type:'c',
-      dest:'artwork', destLabel:'作品', destName:'《静かな水面》', destHref:'kotennavi-p6.html',
+      dest:'artwork', destLabel:'作品', destName:'静かな水面', destHref:'kotennavi-p6.html',
       reg:'2026.02.10', upd:'2026.02.14', rs:20260210, draft:false, bg:'linear-gradient(155deg,#b8d8cc,#6a9e8a)' },
     { id:'g-t5', title:'高橋信の制作環境について', type:'f',
-      dest:'artwork', destLabel:'作品', destName:'《静かな水面》', destHref:'kotennavi-p6.html',
+      dest:'artwork', destLabel:'作品', destName:'静かな水面', destHref:'kotennavi-p6.html',
       reg:'2025.12.01', upd:'2025.12.01', rs:20251201, draft:false, bg:'linear-gradient(155deg,#d0e8f0,#7ab4cc)' },
     { id:'g-t6', title:'Gallery SOIL 渋谷 オーナーインタビュー：これまでとこれから', type:'b',
       dest:'standalone', destLabel:'ギャラリーページ', destName:'', destHref:'',
@@ -25581,7 +25581,7 @@ KTN.pages['p6-14'] = function () {
     document.body.classList.remove('p3-page', 'p4-page');
     document.body.classList.add(w.owner === 'gallery' ? 'p4-page' : 'p3-page');
     set('p614Media', function (el) { el.style.background = w.thumb; el.href = w.href; });
-    set('p614Name', function (el) { el.innerHTML = '<a href="' + w.href + '">《' + w.name + '》</a>'; });
+    set('p614Name', function (el) { el.innerHTML = '<a href="' + w.href + '">' + w.name + '</a>'; });
     set('p614Meta', function (el) { el.textContent = w.meta; });
     set('p614OwnerBadge', function (el) { el.className = 'cb cb-person cb-' + w.owner; el.textContent = w.owner; });
     set('p614OwnerName', function (el) { el.textContent = w.ownerName; el.href = w.owner === 'gallery' ? 'kotennavi-p4.html' : 'kotennavi-p3.html'; });
@@ -29473,7 +29473,7 @@ KTN.pages['p90-23'] = function () {
       { id: 'w4', nid: '30512', title: '余白の詩学 I', url: 'kotennavi-p6-1.html', who: '松田啓佑(出品：YUGEN Gallery)', date: '2026.04.27', status: 'public' },
       { id: 'w5', nid: '29903', title: '色彩の対話 #7', url: 'kotennavi-p6.html', who: '小林ゆう(出品：Gallery SOIL 渋谷)', date: '2026.03.10', status: 'hidden' }
     ],
-    cells: function (r) { return ['<a class="p90cm-title" href="' + r.url + '" target="_blank" rel="noopener">《' + r.title + '》</a><span class="p90cm-sub">NID ' + r.nid + '</span>' + (r.lp ? '<span class="p90cm-mark">LIAISON+ 出品中</span>' : ''), r.who, r.date]; },
+    cells: function (r) { return ['<a class="p90cm-title" href="' + r.url + '" target="_blank" rel="noopener">' + r.title + '</a><span class="p90cm-sub">NID ' + r.nid + '</span>' + (r.lp ? '<span class="p90cm-mark">LIAISON+ 出品中</span>' : ''), r.who, r.date]; },
     extraFilter: { label: '販売', options: [['', 'すべて'], ['lp', 'LIAISON+ 出品中']], match: function (r, v) { return v === 'lp' ? !!r.lp : true; } },
     editUrl: function () { return 'kotennavi-p6-11.html'; },
     cloneUrl: function () { return 'kotennavi-p6-11.html?mode=clone'; }, cloneLevel: 'A', deleteLevel: 'A'
@@ -32262,8 +32262,8 @@ KTN.pages['p90-12'] = function () {
   function wHit(w, v) { v = String(v || '').trim(); if (!v) return false; return w.title.indexOf(v) >= 0 || ktnMatchId({ nid: w.nid }, v); }
   var FULL = KTN.ADMIN_LEVELS[KTN.adminLevel()].n >= KTN.ADMIN_LEVELS.A.n, SALE_OK = KTN.ADMIN_LEVELS[KTN.adminLevel()].n >= KTN.ADMIN_LEVELS.L.n;
   function workTr(w) {
-    var name = w.deleted ? '<span class="p90cm-title">《' + w.title + '》</span><span class="ktn-review-status ktn-review-status--cancelled p9012-del">削除済み</span>'
-      : '<a class="p90cm-title" href="' + w.url + '" target="_blank" rel="noopener">《' + w.title + '》</a>' + (w.hidden ? '<span class="ktn-review-status ktn-review-status--cancelled p9012-del">非公開</span>' : '') + (KTN.aReq ? KTN.aReq.mark({ t: 'work', nid: w.nid }) : '');
+    var name = w.deleted ? '<span class="p90cm-title">' + w.title + '</span><span class="ktn-review-status ktn-review-status--cancelled p9012-del">削除済み</span>'
+      : '<a class="p90cm-title" href="' + w.url + '" target="_blank" rel="noopener">' + w.title + '</a>' + (w.hidden ? '<span class="ktn-review-status ktn-review-status--cancelled p9012-del">非公開</span>' : '') + (KTN.aReq ? KTN.aReq.mark({ t: 'work', nid: w.nid }) : '');
     var acts = w.deleted ? '' : '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-wact="contact" data-wid="' + w.id + '">出品者に連絡する</button>' + '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-wact="pub" data-wid="' + w.id + '">' + (w.hidden ? '公開に戻す' : '非公開にする') + '</button>' +
       (SALE_OK ? '<button type="button" class="ktn-op-btn ktn-op-btn--sm" data-wact="sale" data-wid="' + w.id + '">販売状態を変える</button>' : '') +   /* 管理者のキャンセルのあとに手で変える（L・A・2026.11.30） */
       (FULL ? '<a class="ktn-action-btn" href="kotennavi-p90-23.html?nid=' + w.nid + '">作品管理 →</a>' : '') +

@@ -3265,7 +3265,7 @@ function ktnEditDelete() {
       var m = document.getElementById('ktnEditDeleteModal');
       if (!m) {
         document.body.insertAdjacentHTML('beforeend', '<div class="p211-modal" id="ktnEditDeleteModal" hidden><div class="p211-modal__overlay" data-ed-close></div><div class="p211-modal__box" role="dialog" aria-modal="true">' +
-          '<p class="p211-modal__title">この作品を削除しますか？</p><p class="p211-modal__note">作品「オノマトペの庭」を削除します。削除すると元に戻せません(過去に購入の申込があった作品は、取引の記録のために事務局に残ります)。</p>' +
+          '<p class="p211-modal__title">この作品を削除しますか？</p><p class="p211-modal__note">作品《オノマトペの庭》を削除します。削除すると元に戻せません(過去に購入の申込があった作品は、取引の記録のために事務局に残ります)。</p>' +
           '<div class="p211-modal__foot"><button class="ktn-op-btn" type="button" data-ed-close>キャンセル</button><button class="ktn-op-btn ktn-op-btn--danger" type="button" data-ed-ok>削除する</button></div></div></div>');
         m = document.getElementById('ktnEditDeleteModal');
         m.addEventListener('click', function (e) {

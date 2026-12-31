@@ -307,7 +307,7 @@ function p6011ReadContext() {
     var esc = function (v) { return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var w = q.get('work'), aw = q.get('awid') || '', sl = q.get('seller') || '', sr = q.get('srole') === 'gallery' ? 'gallery' : 'creator', ex = q.get('exh') || '';
     document.getElementById('p6011RefLabel').textContent = '開示を請求する作品';
-    document.getElementById('p6011RefPage').innerHTML = '<a class="ktn-guide-link" href="./kotennavi-p6-2.html" target="_blank" rel="noopener">《' + esc(w) + '》</a>' + (aw ? '<span class="ktn-aw-id" style="margin-left:8px">' + esc(aw) + '</span>' : '');
+    document.getElementById('p6011RefPage').innerHTML = '<a class="ktn-guide-link" href="./kotennavi-p6-2.html" target="_blank" rel="noopener">' + esc(w) + '</a>' + (aw ? '<span class="ktn-aw-id" style="margin-left:8px">' + esc(aw) + '</span>' : '');
     var rn = document.getElementById('p6011RefQa');
     rn.innerHTML = (sl ? '出品者：<a class="ktn-guide-link" href="./kotennavi-' + (sr === 'gallery' ? 'p4' : 'p3') + '.html" target="_blank" rel="noopener">' + esc(sl) + '</a>(' + (sr === 'gallery' ? 'ギャラリー' : 'クリエイター') + ')' : '') + (ex ? '<br>出品先の展覧会：' + esc(ex) : '');
     rn.hidden = !(sl || ex);
